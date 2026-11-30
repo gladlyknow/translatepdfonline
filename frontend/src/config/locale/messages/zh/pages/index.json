@@ -1,45 +1,35 @@
 {
   "metadata": {
-    "title": "在线翻译 PDF｜扫描件 OCR 与版式保留",
-    "description": "在线翻译文字型或扫描版 PDF，支持 10 种语言，并在技术允许时尽量保留原有版面。上传和处理文件需要登录。"
+    "title": "PDF 工具箱：翻译、OCR、合并与压缩",
+    "description": "翻译、合并、压缩、转换和对比 PDF。本地工具免费且不上传文件；服务器工具会在使用前说明登录、积分和文件处理方式。",
+    "keywords": "PDF工具,PDF翻译,PDF合并,PDF压缩,OCR识别,PDF转换,文档对比"
   },
   "page": {
-    "show_sections": [
-      "hero",
-      "introduce",
-      "benefits",
-      "usage",
-      "features",
-      "stats",
-      "faq",
-      "cta"
-    ],
+    "show_sections": ["hero", "tools", "workflow", "features", "faq", "cta"],
     "sections": {
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "通过 OCR 与版式感知流程翻译 PDF",
-        "highlight_text": "OCR 与版式感知流程",
-        "description": "翻译文字型或扫描版 PDF，支持 10 种语言。下载前可检查 OCR 和译文结果。上传与处理需要登录，任务开始前会显示当前所需积分。",
+        "title": "一个工作区，处理日常 PDF 任务",
+        "highlight_text": "PDF 任务",
+        "description": "可以翻译并检查复杂文档，也可以在浏览器本地完成合并和压缩。每个工具都会说明它会改变什么、在哪里处理，以及是否需要账户或积分。",
         "announcement": {
-          "badge": "全新",
-          "title": "版式感知 PDF 翻译流程",
-          "url": "/ocrtranslator"
+          "title": "新增：本地 PDF 合并与压缩",
+          "url": "/merge-pdf"
         },
-        "tip": "任务开始前会显示当前所需积分",
         "buttons": [
           {
-            "title": "立即开始",
-            "icon": "Zap",
-            "url": "/ocrtranslator",
+            "title": "查看 PDF 工具",
+            "icon": "Wrench",
+            "url": "#pdf-tools",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "阅读文档",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "翻译 PDF",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "target": "_self",
             "variant": "outline"
           }
         ],
@@ -47,302 +37,175 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF 翻译预览",
+          "alt": "PDF 原文与译文对照检查工作台",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF 翻译预览",
+          "alt": "PDF 原文与译文对照检查工作台",
           "width": 1000,
           "height": 610
         }
       },
-      "introduce": {
-        "block": "features-list",
-        "id": "introduce",
-        "title": "什么是在线翻译 PDF",
-        "label": "产品",
-        "description": "Translate PDF Online 使用版式感知流程处理论文、手册、报告与书籍。在技术支持的范围内，系统会尝试把译文重新放回文档结构，而不是只输出纯文本。",
-        "image": {
-          "src": "/imgs/features/landing-page_new.webp",
-          "alt": "introduce",
-          "width": 1000,
-          "height": 610
-        },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "按任务选择",
+        "title": "你现在需要对 PDF 做什么？",
+        "description": "从需要的结果出发选择工具。快速工具在本地运行；OCR、翻译和对比会在对应页面说明处理方式。",
         "items": [
           {
-            "title": "版式保留输出",
-            "description": "系统会尝试重建多栏文字、表格、图片与标题。实际效果受源 PDF、字体、扫描质量和页面复杂度影响。",
-            "icon": "RiLayoutLine",
-            "image": {
-              "src": "/imgs/features/1.webp",
-              "alt": "introduce"
-            }
+            "title": "合并 PDF",
+            "description": "按指定顺序组合 2–20 个 PDF，文件不上传到本站服务器。",
+            "icon": "Combine",
+            "url": "/merge-pdf",
+            "tip": "本地合并"
           },
           {
-            "title": "多语言对",
-            "description": "从当前语言选择器中的 10 种语言选择源语言与目标语言，适用于论文、技术资料和专业文档。",
-            "icon": "RiTranslate2",
-            "image": {
-              "src": "/imgs/features/2.webp",
-              "alt": "introduce"
-            }
+            "title": "压缩 PDF",
+            "description": "保留可选择文字，或在明确了解画质影响后使用图像模式。",
+            "icon": "Files",
+            "url": "/compress-pdf",
+            "tip": "本地压缩"
           },
           {
-            "title": "安全与临时存储",
-            "description": "文件通过 HTTPS 传输。上传文件与生成结果通常会在约 7 天后进入删除计划，具体以公开政策和法律要求为准。",
-            "icon": "RiShieldCheckLine",
-            "image": {
-              "src": "/imgs/features/3.webp",
-              "alt": "introduce"
-            }
+            "title": "翻译 PDF",
+            "description": "翻译文字型或扫描型 PDF，并在下载前检查输出。",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "打开翻译器"
           },
           {
-            "title": "历史与任务恢复",
-            "description": "「历史」栏列出你在线翻译过的每一份 PDF，可在文件仍留存期间重新打开任务，无需重复上传。",
-            "icon": "RiHistoryLine",
-            "image": {
-              "src": "/imgs/features/4.webp",
-              "alt": "introduce"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "benefits": {
-        "block": "features-accordion",
-        "id": "benefits",
-        "title": "为什么团队选择在我们这里在线翻译 PDF",
-        "label": "优势",
-        "description": "下载前请检查译文。复杂表格、特殊字体、手写内容和低质量扫描件仍可能需要人工修正。",
-        "items": [
-          {
-            "title": "为复杂 PDF 优化",
-            "description": "面向学术与技术排版——公式、插图与表格——在流水线支持的范围内，让你在线翻译复杂 PDF 时不丢结构。",
-            "icon": "RiFilePdf2Line",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "benefits",
-              "width": 1000,
-              "height": 610
-            }
+            "title": "PDF 转文字",
+            "description": "先提取内嵌文字，扫描页没有文字层时再使用 OCR。",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "提取文字"
           },
           {
-            "title": "并排预览",
-            "description": "下载前在浏览器内左右对照原文与译文，同步滚动，让你评判在线翻译的每一份 PDF 的质量。",
-            "icon": "RiSplitCellsHorizontal",
-            "image": {
-              "src": "/imgs/features/dense_PDFs.webp",
-              "alt": "benefits",
-              "width": 630,
-              "height": 309
-            }
+            "title": "PDF 格式转换",
+            "description": "生成 Word、Excel 或 Markdown，复杂版式转换后需要复核。",
+            "icon": "Files",
+            "url": "/pdf-to-word-doc",
+            "tip": "选择格式"
           },
           {
-            "title": "可选页码范围",
-            "description": "整本翻译或只翻译需要的页面。设置页码范围能让你更快地在线翻译大 PDF，同时节省积分。",
-            "icon": "RiBookReadLine",
-            "image": {
-              "src": "/imgs/features/page_range.webp",
-              "alt": "benefits",
-              "width": 360,
-              "height": 540
-            }
+            "title": "文档对比",
+            "description": "检查两个文档版本之间的内容差异，支持符合条件的扫描件。",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "开始对比"
           }
         ]
       },
-      "usage": {
+      "workflow": {
         "block": "features-step",
-        "id": "usage",
-        "carousel": true,
-        "label": "",
-        "title": "如何在线翻译 PDF",
-        "description": "从上传到下载——五步在线翻译 PDF：",
-        "image": {
-          "src": "/imgs/features/upload_pdf.png",
-          "alt": "usage",
-          "width": 382,
-          "height": 113
-        },
-        "image_position": "left",
-        "text_align": "center",
+        "id": "workflow",
+        "title": "开始前先知道文件如何处理",
+        "description": "本地工具与账户型文档服务分开说明，便于按照隐私、费用和输出要求作出选择。",
         "items": [
           {
-            "title": "上传",
-            "description": "拖入 PDF 或选择文件。翻译页所示限制内支持大文档，让你一次性在线翻译大 PDF。",
-            "image": {
-              "src": "/imgs/features/upload_pdf.png",
-              "alt": "上传 PDF 文件",
-              "width": 382,
-              "height": 113
-            }
+            "title": "浏览器本地工具",
+            "description": "合并与压缩在当前页面读取文件，不要求账户、不消耗积分，也不会上传到本站服务器。"
           },
           {
-            "title": "源语言",
-            "description": "选择文档语言，确保在线翻译 PDF 时引擎从正确的源文开始翻译。",
-            "image": {
-              "src": "/imgs/features/choose_language_source.png",
-              "alt": "选择源语言",
-              "width": 254,
-              "height": 409
-            }
+            "title": "OCR 与格式转换",
+            "description": "图像识别和文档转换可能使用服务器处理，准确度受扫描质量、表格、字体和结构影响。"
           },
           {
-            "title": "目标语言",
-            "description": "选择受支持的目标语言——英语、中文、西班牙语、法语、意大利语、希腊语、日语、韩语、德语或俄语——然后开始任务。",
-            "image": {
-              "src": "/imgs/features/choose_language_target.png",
-              "alt": "选择目标语言",
-              "width": 257,
-              "height": 411
-            }
+            "title": "翻译工作流",
+            "description": "登录后选择语言和页码范围，查看当前积分费用，再在导出前检查译文。"
           },
           {
-            "title": "下载",
-            "description": "任务完成后在同一界面下载译文 PDF。结果在支持范围内保留原始版式。",
-            "image": {
-              "src": "/imgs/features/download.png",
-              "alt": "下载翻译后的 PDF",
-              "width": 257,
-              "height": 124
-            }
-          },
-          {
-            "title": "历史记录",
-            "description": "在文件仍可用期间，可随时从历史重新打开已完成的翻译，绝不丢失在线翻译过的 PDF。",
-            "image": {
-              "src": "/imgs/features/history.png",
-              "alt": "翻译历史记录",
-              "width": 245,
-              "height": 302
-            }
+            "title": "保留原文件",
+            "description": "重建、翻译或图像压缩后的 PDF 可能与原件不同，重要文档需要保留原件并复核。"
           }
-        ],
-        "className": "bg-muted"
+        ]
       },
       "features": {
         "id": "features",
-        "title": "在线翻译 PDF 时你能获得什么",
-        "description": "面向真实 PDF 翻译工作流的实用能力。",
+        "title": "围绕真实文档决策设计",
+        "description": "没有一个承诺适用于所有 PDF。每个工具页面会写明当前限制和可能的输出变化。",
         "items": [
           {
-            "title": "矢量友好流水线",
-            "description": "采用先进 AI 文字排版路径，在支持时把译文写回 PDF 结构——这正是在线翻译的 PDF 能保留版式的原因。",
-            "icon": "RiStackLine"
+            "title": "处理位置",
+            "description": "明确文件只留在浏览器，还是会发送到服务器服务。",
+            "icon": "RiShieldCheckLine"
           },
           {
-            "title": "积分与计费",
-            "description": "按页数与产品设置用积分计费，让在线翻译 PDF 的成本可预期。",
-            "icon": "RiCoinsLine"
+            "title": "输出取舍",
+            "description": "提前了解文字、链接、表单、版式或画质是否可能改变。",
+            "icon": "RiFileInfoLine"
           },
           {
-            "title": "账号处理流程",
-            "description": "登录后可处理文档、使用积分，并在文件仍处于保留期时跨设备从历史记录重新打开任务。",
-            "icon": "RiUserLine"
+            "title": "限制可见",
+            "description": "处理前说明大小、页数、格式和账户要求。",
+            "icon": "RiListCheck3"
           },
           {
-            "title": "下载前预览",
-            "description": "下载结果前，可在浏览器中检查原文页面与译文页面。",
-            "icon": "RiCloudy2Fill"
+            "title": "使用前复核",
+            "description": "工作流支持时，先预览或检查生成文档再使用。",
+            "icon": "RiSearchEyeLine"
           },
           {
-            "title": "公开文档",
-            "description": "/docs 提供架构、留存策略与合规说明，让你透明了解在线翻译 PDF 时发生了什么。",
-            "icon": "RiBookOpenLine"
+            "title": "按场景引导",
+            "description": "根据邮件、归档、研究、合同或申请材料选择工具。",
+            "icon": "RiRouteLine"
           },
           {
-            "title": "支持扫描版 PDF",
-            "description": "对于支持的扫描版 PDF，系统会在翻译前通过 OCR 提取文本；准确率受扫描质量、语言和页面复杂度影响。",
-            "icon": "RiCodeSSlashLine"
+            "title": "结果不夸大",
+            "description": "压缩和版式重建展示实际结果，不保证文件必然更小或完全一致。",
+            "icon": "RiScales3Line"
           }
         ]
       },
-      "stats": {
-        "id": "stats",
-        "title": "为严肃文档而造",
-        "description": "可在翻译工作台显示的文件与页数限制内处理论文、报告和手册。",
-        "items": [
-          {
-            "title": "10",
-            "description": "界面语言"
-          },
-          {
-            "title": "7",
-            "description": "默认保留天数"
-          },
-          {
-            "title": "1",
-            "description": "条版式感知流水线"
-          }
-        ],
-        "className": "bg-muted"
-      },
       "faq": {
         "id": "faq",
-        "title": "在线翻译 PDF 的常见问题",
-        "description": "在线翻译 PDF 前的快速解答。更多细节见 /docs，或邮件 hello@translatepdfonline.com。",
+        "title": "关于 PDF 工作区的常见问题",
+        "description": "了解本地工具和服务器工具的主要区别。",
         "items": [
           {
-            "question": "文字型 PDF 和扫描版 PDF 都能翻译吗？",
-            "answer": "可以。文字型 PDF 会直接进入翻译流程，扫描版或图片型 PDF 会先进行 OCR。模糊扫描、手写内容、复杂表格、特殊字体和受保护文件可能需要预处理或人工复核。"
+            "question": "哪些工具不会上传文件？",
+            "answer": "当前的“合并 PDF”和“压缩 PDF”在浏览器本地运行，不会把所选文件发送到本站服务器。翻译、OCR、转换和对比可能使用服务器服务，具体以对应页面说明为准。"
           },
           {
-            "question": "目前支持哪些语言？",
-            "answer": "当前支持英语、中文、西班牙语、法语、意大利语、希腊语、日语、韩语、德语和俄语。开始任务前，请从语言选择器中选择受支持的源语言和目标语言。"
+            "question": "所有 PDF 工具都免费吗？",
+            "answer": "合并和压缩目前免费且无需账户。翻译、OCR 等服务器任务可能要求登录和积分，开始处理前会在产品界面显示当前费用。"
           },
           {
-            "question": "需要账号吗？处理费用怎么计算？",
-            "answer": "上传和处理文档需要登录。翻译和 OCR 会根据当前任务配置使用积分，所需积分及可能提供的体验积分会在产品或账户界面显示，不在本页面作固定承诺。"
+            "question": "转换或翻译后会和原文件完全一样吗？",
+            "answer": "不一定。复杂表格、特殊字体、手写内容、扫描页和交互元素都可能发生变化。版式重建是目标而不是保证，重要输出需要复核。"
           },
           {
-            "question": "PDF 是否全部在浏览器内处理？",
-            "answer": "不是。上传、检查和下载通过浏览器界面完成，OCR、翻译和文档重建由后端服务执行。文件通过 HTTPS 传输，并遵循公开的文件留存政策。"
+            "question": "PDF 压缩应该选择哪种方式？",
+            "answer": "可搜索文档和表单优先选择“保留文字”。均衡或强力图像模式可以进一步减小扫描件，但会把页面扁平化为图片，移除可选择文字和交互功能。"
           },
           {
-            "question": "可以只翻译指定页面吗？",
-            "answer": "可以。开始任务时设置页码范围，只处理需要的页面。对于较长文档，这可以减少处理时间和积分消耗。"
-          },
-          {
-            "question": "翻译后的 PDF 会保留原版式吗？",
-            "answer": "版式保留是目标，不是保证。系统会在技术支持的范围内尝试重建文本块、分栏、图片和标题。复杂表格、特殊字体、手写内容和低质量扫描件可能产生差异，请在下载前检查预览。"
+            "question": "支持扫描型 PDF 吗？",
+            "answer": "支持的 OCR 和翻译流程可以处理许多扫描型 PDF。结果取决于分辨率、对比度、语言、页面结构和手写情况。"
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "翻译你的第一份 PDF",
-        "description": "在翻译页上传，立即在线翻译 PDF——用「历史」随时回到最近的任何任务。",
+        "title": "从眼前的 PDF 任务开始",
+        "description": "在本地组合文件、为上传减小体积，或打开翻译工作台处理多语言内容。",
         "buttons": [
           {
-            "title": "开始翻译",
-            "url": "/ocrtranslator",
+            "title": "合并 PDF",
+            "url": "/merge-pdf",
             "target": "_self",
-            "icon": "Zap"
+            "icon": "Files"
           },
           {
-            "title": "文档",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "压缩 PDF",
+            "url": "/compress-pdf",
+            "target": "_self",
             "variant": "outline",
-            "icon": "BookOpenText"
+            "icon": "Minimize2"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "订阅更新",
-        "description": "获取在线 PDF 翻译的产品动态。",
-        "submit": {
-          "input": {
-            "placeholder": "输入邮箱"
-          },
-          "button": {
-            "title": "订阅"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

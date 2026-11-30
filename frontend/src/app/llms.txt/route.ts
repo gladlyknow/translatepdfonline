@@ -7,9 +7,9 @@ export async function GET(request: Request) {
   void request;
   const base = canonicalSiteOrigin;
 
-  const content = `# TranslatePDFOnline — PDF Translation and OCR Tools
+  const content = `# TranslatePDFOnline — PDF Translation, OCR, and Document Tools
 
-> An online platform for translating text-based and scanned PDF documents. The translation workflow uses layout-aware, best-effort formatting where the document and export format support it. The interface currently supports English, Chinese, Spanish, French, German, Italian, Japanese, Korean, Russian, and Greek.
+> A PDF workspace for translation, OCR, conversion, comparison, and browser-local document utilities. The translation workflow uses layout-aware, best-effort formatting where the document and export format support it. The interface currently supports English, Chinese, Spanish, French, German, Italian, Japanese, Korean, Russian, and Greek.
 
 ## Core Features
 
@@ -17,6 +17,7 @@ export async function GET(request: Request) {
 - **10 Interface Languages**: The public interface and localized guides currently cover zh, en, es, fr, it, el, ja, ko, de, and ru. Available source and target languages are shown in the product before a job starts.
 - **Account-based Processing**: Users sign in to process documents, manage credits, and access available job history.
 - **Data Retention**: Uploaded and generated objects are normally scheduled for deletion after approximately seven days, subject to the published policy and legal requirements.
+- **Browser-local Utilities**: Merge PDF and Compress PDF run in the current browser tab, require no account or credits, and do not upload the selected file to the TranslatePDFOnline server.
 
 ## REST API
 
@@ -27,6 +28,8 @@ export async function GET(request: Request) {
 
 ## Tools
 
+- Merge PDF: ${base}/merge-pdf — combines 2–20 PDFs locally; encrypted PDFs and some interactive features are not supported.
+- Compress PDF: ${base}/compress-pdf — local text-preserving or raster compression with explicit editability and quality tradeoffs.
 - PDF to Text: ${base}/pdf-to-text
 - Image to Text: ${base}/image-to-text
 - JPG to Word: ${base}/jpg-to-word
@@ -42,7 +45,7 @@ export async function GET(request: Request) {
 
 ## Product Boundaries
 
-- Sign-in is required before document processing.
+- Sign-in is required for translation, OCR, conversion, and comparison processing. Browser-local merge and compression are the stated exceptions.
 - Password-protected files, handwriting, low-resolution scans, unusual fonts, and complex tables may require preprocessing or manual review.
 - Layout and formatting preservation are best effort, not guaranteed for every PDF.
 - Uploaded and generated objects are normally scheduled for deletion after approximately seven days, subject to the published privacy policy and legal requirements.

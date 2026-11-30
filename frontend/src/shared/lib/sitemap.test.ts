@@ -86,6 +86,11 @@ test('indexable route registry excludes legal pages and limits duplicate shells'
   assert.equal(pricingLocales.has('de'), false);
   assert.equal(pricingLocales.has('es'), false);
   assert.equal(pricingLocales.has('ru'), false);
+
+  for (const path of ['/merge-pdf', '/compress-pdf']) {
+    const tool = indexableLandingRoutes.find((route) => route.path === path);
+    assert.deepEqual(tool?.locales, ['en', 'zh']);
+  }
 });
 
 test('sitemap output omits ignored priority and changefreq hints', () => {

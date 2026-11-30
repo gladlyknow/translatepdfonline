@@ -1,44 +1,33 @@
 {
   "metadata": {
-    "title": "PDF Translator with OCR & Layout Preview",
-    "description": "Translate text-based and scanned PDFs in 10 languages. Review OCR and layout-aware results before download. Sign-in and credits are required.",
-    "keywords": "pdf translator, translate pdf, OCR PDF translation, scanned PDF translator, layout-aware PDF translation"
+    "title": "PDF Tools for Translation, OCR, Merge & Compress",
+    "description": "Translate, merge, compress, convert and compare PDFs. Browser-local utilities are free and private; server-based tools explain sign-in, credits and retention before use.",
+    "keywords": "PDF tools, PDF translator, merge PDF, compress PDF, OCR PDF, PDF converter, compare documents"
   },
   "page": {
-    "show_sections": [
-      "hero",
-      "introduce",
-      "benefits",
-      "usage",
-      "features",
-      "stats",
-      "faq",
-      "cta"
-    ],
+    "show_sections": ["hero", "tools", "workflow", "features", "faq", "cta"],
     "sections": {
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "Translate PDFs with OCR and layout-aware output",
-        "highlight_text": "OCR and layout-aware output",
-        "description": "Translate text-based or scanned PDFs across 10 supported languages. Review OCR and side-by-side results before download. Sign-in is required, and processing uses credits shown before each task.",
+        "title": "One practical workspace for everyday PDF tasks",
+        "highlight_text": "PDF tasks",
+        "description": "Translate and review complex documents, or handle quick jobs such as merging and compression directly in your browser. Each tool explains what it changes, where processing happens and when an account or credits are required.",
         "announcement": {
-          "badge": "New",
-          "title": "Layout-aware PDF translation workflow",
-          "url": "/ocrtranslator"
+          "title": "New: private PDF merge and compression",
+          "url": "/merge-pdf"
         },
-        "tip": "Current credit costs are shown before processing",
         "buttons": [
           {
-            "title": "Open OCR Translator",
-            "icon": "ScanLine",
-            "url": "/ocrtranslator",
+            "title": "Explore PDF tools",
+            "icon": "Wrench",
+            "url": "#pdf-tools",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "Get Started",
-            "icon": "Zap",
+            "title": "Translate a PDF",
+            "icon": "Languages",
             "url": "/ocrtranslator",
             "target": "_self",
             "variant": "outline"
@@ -48,302 +37,175 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF translation preview",
+          "alt": "PDF translation workspace with source and translated page preview",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF translation preview",
+          "alt": "PDF translation workspace with source and translated page preview",
           "width": 1000,
           "height": 610
         }
       },
-      "introduce": {
-        "block": "features-list",
-        "id": "introduce",
-        "title": "What is Translate PDF Online",
-        "label": "Product",
-        "description": "Translate PDF Online processes papers, manuals, reports and books through a layout-aware translation workflow. It attempts to place translated text back into the document structure where supported, instead of returning only a plain-text dump.",
-        "image": {
-          "src": "/imgs/features/landing-page_new.webp",
-          "alt": "introduce",
-          "width": 1000,
-          "height": 610
-        },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Choose by task",
+        "title": "What do you need to do with your PDF?",
+        "description": "Start with the result you need. Quick utilities run locally; OCR, translation and comparison use the processing model stated on their page.",
         "items": [
           {
-            "title": "Layout-preserving output",
-            "description": "The layout pipeline attempts to reconstruct multi-column text, tables, images and headings. Results vary with the source PDF, fonts, scan quality and page complexity.",
-            "icon": "RiLayoutLine",
-            "image": {
-              "src": "/imgs/features/1.webp",
-              "alt": "introduce"
-            }
+            "title": "Merge PDF",
+            "description": "Combine 2–20 PDFs in your chosen order without uploading them to our server.",
+            "icon": "Combine",
+            "url": "/merge-pdf",
+            "tip": "Merge locally"
           },
           {
-            "title": "Many language pairs",
-            "description": "Choose a source and target language from the 10 languages currently shown in the selector for academic, technical and professional documents.",
-            "icon": "RiTranslate2",
-            "image": {
-              "src": "/imgs/features/2.webp",
-              "alt": "introduce"
-            }
+            "title": "Compress PDF",
+            "description": "Keep selectable text or choose an image-based mode with a clear quality tradeoff.",
+            "icon": "Files",
+            "url": "/compress-pdf",
+            "tip": "Compress locally"
           },
           {
-            "title": "Secure, ephemeral storage",
-            "description": "Files move over HTTPS. Uploaded and generated objects are normally scheduled for deletion after about seven days, subject to the published policy and legal requirements.",
-            "icon": "RiShieldCheckLine",
-            "image": {
-              "src": "/imgs/features/3.webp",
-              "alt": "introduce"
-            }
+            "title": "Translate PDF",
+            "description": "Translate text-based or scanned PDFs and review the output before download.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Open translator"
           },
           {
-            "title": "History & task recovery",
-            "description": "The History panel lists every PDF you translate online, so you can reopen a task without re-uploading the same file while it is still retained.",
-            "icon": "RiHistoryLine",
-            "image": {
-              "src": "/imgs/features/4.webp",
-              "alt": "introduce"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "benefits": {
-        "block": "features-accordion",
-        "id": "benefits",
-        "title": "Why teams translate PDFs online with us",
-        "label": "Benefits",
-        "description": "Review the translated document before download. Complex tables, unusual fonts, handwriting and low-quality scans can still require manual correction.",
-        "items": [
-          {
-            "title": "Built for dense PDFs",
-            "description": "Tuned for academic and technical layouts — equations, figures and tables — so you can translate dense PDFs online without losing structure where the pipeline supports it.",
-            "icon": "RiFilePdf2Line",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "benefits",
-              "width": 1000,
-              "height": 610
-            }
+            "title": "PDF to text",
+            "description": "Extract embedded text first and use OCR when a page is image-based.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Extract text"
           },
           {
-            "title": "Side-by-side preview",
-            "description": "Before you download, compare source and translated pages in the browser with synced scrolling, so you can judge the quality of every PDF you translate online.",
-            "icon": "RiSplitCellsHorizontal",
-            "image": {
-              "src": "/imgs/features/dense_PDFs.webp",
-              "alt": "benefits",
-              "width": 630,
-              "height": 309
-            }
+            "title": "PDF converters",
+            "description": "Create Word, Excel or Markdown output and review complex layouts after conversion.",
+            "icon": "Files",
+            "url": "/pdf-to-word-doc",
+            "tip": "Choose a format"
           },
           {
-            "title": "Optional page ranges",
-            "description": "Translate the whole file or only the pages you need. Setting a page range lets you translate a big PDF online faster while saving credits.",
-            "icon": "RiBookReadLine",
-            "image": {
-              "src": "/imgs/features/page_range.webp",
-              "alt": "benefits",
-              "width": 360,
-              "height": 540
-            }
+            "title": "Compare documents",
+            "description": "Review content differences between two document versions, including supported scans.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Start a comparison"
           }
         ]
       },
-      "usage": {
+      "workflow": {
         "block": "features-step",
-        "id": "usage",
-        "carousel": true,
-        "label": "",
-        "title": "How to translate a PDF online",
-        "description": "From upload to download — translate PDF online in five steps:",
-        "image": {
-          "src": "/imgs/features/upload_pdf.png",
-          "alt": "usage",
-          "width": 382,
-          "height": 113
-        },
-        "image_position": "left",
-        "text_align": "center",
+        "id": "workflow",
+        "title": "A tool should explain its processing before you start",
+        "description": "We separate browser-local utilities from account-based document services so you can choose with the right privacy, cost and output expectations.",
         "items": [
           {
-            "title": "Upload",
-            "description": "Drop a PDF or pick a file. Large documents are supported within the limits shown on the translate page, so you can translate a big PDF online in one go.",
-            "image": {
-              "src": "/imgs/features/upload_pdf.png",
-              "alt": "Upload a PDF file",
-              "width": 382,
-              "height": 113
-            }
+            "title": "Browser-local utilities",
+            "description": "Merge and compress read files in the current tab. They do not require an account, use credits or upload files to our server."
           },
           {
-            "title": "Source language",
-            "description": "Select the document language so the engine translates from the correct source when you translate PDF online.",
-            "image": {
-              "src": "/imgs/features/choose_language_source.png",
-              "alt": "Choose source language",
-              "width": 254,
-              "height": 409
-            }
+            "title": "OCR and conversion",
+            "description": "Image recognition and document conversion may use backend processing. Accuracy depends on scan quality, tables, fonts and document structure."
           },
           {
-            "title": "Target language",
-            "description": "Pick the language you want the PDF translated into — English, Chinese, Spanish, French, Italian, German, Greek, Japanese, Korean or Russian — then start the job.",
-            "image": {
-              "src": "/imgs/features/choose_language_target.png",
-              "alt": "Choose target language",
-              "width": 257,
-              "height": 411
-            }
+            "title": "Translation workflow",
+            "description": "Sign in, choose languages and pages, see the current credit cost, then review the translated result before export."
           },
           {
-            "title": "Download",
-            "description": "When the job finishes, download the translated PDF from the same screen. The result attempts to preserve the source layout where the pipeline supports it.",
-            "image": {
-              "src": "/imgs/features/download.png",
-              "alt": "Download translated PDF",
-              "width": 257,
-              "height": 124
-            }
-          },
-          {
-            "title": "History",
-            "description": "Reopen finished translations from History while the file is still available, so you never lose a PDF you translated online.",
-            "image": {
-              "src": "/imgs/features/history.png",
-              "alt": "Translation history",
-              "width": 245,
-              "height": 302
-            }
+            "title": "Keep the original",
+            "description": "Rebuilt, translated or raster-compressed PDFs can differ from the source. Retain the original and verify important documents."
           }
-        ],
-        "className": "bg-muted"
+        ]
       },
       "features": {
         "id": "features",
-        "title": "What you get when you translate PDF online",
-        "description": "Practical capabilities for real PDF translation workflows.",
+        "title": "Designed around real document decisions",
+        "description": "No single claim fits every PDF. The page for each tool states its current limits and likely output behavior.",
         "items": [
           {
-            "title": "Vector-friendly pipeline",
-            "description": "Uses an advanced AI text-placement path so translated text is placed back into the PDF structure where supported — that is how a PDF translated online keeps its layout.",
-            "icon": "RiStackLine"
+            "title": "Processing location",
+            "description": "Know whether a file stays in the browser or is sent to a backend service.",
+            "icon": "RiShieldCheckLine"
           },
           {
-            "title": "Credits & billing",
-            "description": "Pay for what you translate with a credits model tied to pages and product settings, so translating a PDF online stays predictable.",
-            "icon": "RiCoinsLine"
+            "title": "Output tradeoffs",
+            "description": "Understand when text, links, forms, layout or image quality may change.",
+            "icon": "RiFileInfoLine"
           },
           {
-            "title": "Account-based processing",
-            "description": "Sign in to process documents, use credits and reopen available jobs from your history across devices.",
-            "icon": "RiUserLine"
+            "title": "Visible limits",
+            "description": "See supported sizes, page counts, formats and account requirements before processing.",
+            "icon": "RiListCheck3"
           },
           {
-            "title": "Preview before download",
-            "description": "Review source and translated pages in the browser before downloading the result.",
-            "icon": "RiCloudy2Fill"
+            "title": "Review before use",
+            "description": "Preview or inspect generated documents when the workflow supports it.",
+            "icon": "RiSearchEyeLine"
           },
           {
-            "title": "Documentation",
-            "description": "Architecture, retention and compliance notes in /docs for transparency about what happens when you translate PDF online.",
-            "icon": "RiBookOpenLine"
+            "title": "Scenario-based guidance",
+            "description": "Choose a tool based on email, archive, research, contract or application workflows.",
+            "icon": "RiRouteLine"
           },
           {
-            "title": "Scanned PDF support",
-            "description": "OCR extracts text from supported scanned PDFs before translation; accuracy depends on scan quality, language and page complexity.",
-            "icon": "RiFilePdf2Line"
+            "title": "Honest results",
+            "description": "Compression and layout reconstruction report outcomes without guaranteeing a smaller or identical file.",
+            "icon": "RiScales3Line"
           }
         ]
       },
-      "stats": {
-        "id": "stats",
-        "title": "Built for serious documents",
-        "description": "Process papers, reports and manuals within the file and page limits shown in the translation workspace.",
-        "items": [
-          {
-            "title": "10",
-            "description": "Interface languages"
-          },
-          {
-            "title": "7",
-            "description": "Day default retention"
-          },
-          {
-            "title": "1",
-            "description": "Layout-aware pipeline"
-          }
-        ],
-        "className": "bg-muted"
-      },
       "faq": {
         "id": "faq",
-        "title": "Frequently asked questions about translating PDF online",
-        "description": "Quick answers before you translate PDF online. More detail in /docs or email hello@translatepdfonline.com.",
+        "title": "Questions about this PDF workspace",
+        "description": "The short version of how local and server-based tools differ.",
         "items": [
           {
-            "question": "Can I translate both text-based and scanned PDFs?",
-            "answer": "Yes. Text-based PDFs use the layout-aware translation workflow directly. Scanned or image-based PDFs run through OCR first. Blurry scans, handwriting, complex tables, unusual fonts and password-protected files may need preprocessing or manual review."
+            "question": "Which tools work without uploading my files?",
+            "answer": "The current Merge PDF and Compress PDF tools run in your browser and do not send the selected file to our server. Translation, OCR, conversion and comparison can use backend services; their pages describe the relevant workflow."
           },
           {
-            "question": "Which languages are currently supported?",
-            "answer": "The selector currently supports English, Chinese, Spanish, French, Italian, Greek, Japanese, Korean, German and Russian. Choose a supported source and target language before starting the task."
+            "question": "Are all PDF tools free?",
+            "answer": "Merge and compress are currently free and require no account. Translation, OCR and other server-based tasks may require sign-in and credits. The current cost is shown in the product interface before processing."
           },
           {
-            "question": "Do I need an account, and how is processing charged?",
-            "answer": "Sign-in is required to upload and process documents. Translation and OCR use credits according to the current task settings. The applicable cost and any introductory credits are shown in the product or account interface rather than guaranteed in this page."
+            "question": "Will a converted or translated PDF look exactly like the source?",
+            "answer": "Not always. Complex tables, unusual fonts, handwriting, scans and interactive elements can change. Layout reconstruction is a goal rather than a guarantee, so review important output."
           },
           {
-            "question": "Does all PDF processing happen in my browser?",
-            "answer": "No. You use the browser to upload, review and download files, while OCR, translation and document reconstruction run on backend services. Files are transferred over HTTPS and follow the published retention policy."
+            "question": "Which compression mode should I choose?",
+            "answer": "Use Preserve text for searchable documents and forms. Balanced or Strong visual modes can reduce scan size further, but they flatten each page into an image and remove selectable text and interactive features."
           },
           {
-            "question": "Can I translate only selected pages?",
-            "answer": "Yes. Set a page range when starting the task to process only the pages you need. This can reduce processing time and credit use for longer documents."
-          },
-          {
-            "question": "Will the translated PDF preserve its layout?",
-            "answer": "Layout preservation is a goal, not a guarantee. The service attempts to reconstruct text blocks, columns, images and headings where supported. Review the preview because complex tables, unusual fonts, handwriting and low-quality scans can produce differences."
+            "question": "Do you support scanned PDFs?",
+            "answer": "Yes, supported OCR and translation workflows can process many scanned PDFs. Results depend on resolution, contrast, language, page structure and handwriting."
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "Translate your first PDF online",
-        "description": "Upload on the translate page and translate PDF online now — use History to return to any recent job.",
+        "title": "Start with the PDF task in front of you",
+        "description": "Combine files locally, reduce a document for upload, or open the translation workspace for multilingual content.",
         "buttons": [
           {
-            "title": "Start translating",
-            "url": "/ocrtranslator",
+            "title": "Merge PDFs",
+            "url": "/merge-pdf",
             "target": "_self",
-            "icon": "Zap"
+            "icon": "Files"
           },
           {
-            "title": "Documentation",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "Compress a PDF",
+            "url": "/compress-pdf",
+            "target": "_self",
             "variant": "outline",
-            "icon": "BookOpenText"
+            "icon": "Minimize2"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Subscribe to our newsletter",
-        "description": "Get product updates from Translate PDF Online.",
-        "submit": {
-          "input": {
-            "placeholder": "Enter your email"
-          },
-          "button": {
-            "title": "Subscribe"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

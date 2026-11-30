@@ -6,6 +6,7 @@ import test from 'node:test';
 import { locales } from '@/config/locale';
 import { resolveImageAlt } from '@/shared/lib/image-alt';
 import { isOcrWorkbenchMode } from '@/shared/lib/ocr-workbench-mode';
+import { PDF_TOOL_CONTENT } from '@/shared/pdf-tools/pdf-tool-content';
 
 const ROOT = process.cwd();
 const MESSAGES_ROOT = path.join(ROOT, 'src/config/locale/messages');
@@ -41,7 +42,7 @@ test('every locale has dedicated home and OCR metadata plus a visible OCR H1', (
   }
 });
 
-test('home pages expose one factual, highlight-safe content contract', () => {
+test('home pages expose a factual, highlight-safe content contract', () => {
   for (const locale of locales) {
     const home = readJson(
       `src/config/locale/messages/${locale}/pages/index.json`
@@ -56,12 +57,31 @@ test('home pages expose one factual, highlight-safe content contract', () => {
       hero.title.includes(hero.highlight_text),
       `${locale} home highlight must be part of the H1`
     );
-    assert.equal(faqItems.length, 6, `${locale} concise home FAQ`);
-    assert.equal(
-      sections?.stats?.items?.[0]?.title,
-      '10',
-      `${locale} supported-language count`
-    );
+    assert.ok(faqItems.length >= 5, `${locale} concise home FAQ`);
+
+    if (locale === 'en' || locale === 'zh') {
+      assert.equal(sections?.tools?.block, 'tool-grid', `${locale} tool hub`);
+      const toolUrls = new Set(
+        (sections?.tools?.items ?? []).map((item: any) => item.url)
+      );
+      assert.equal(toolUrls.has('/merge-pdf'), true, `${locale} merge entry`);
+      assert.equal(
+        toolUrls.has('/compress-pdf'),
+        true,
+        `${locale} compress entry`
+      );
+      assert.match(
+        JSON.stringify(home),
+        /browser|浏览器/,
+        `${locale} processing boundary`
+      );
+    } else {
+      assert.equal(
+        sections?.stats?.items?.[0]?.title,
+        '10',
+        `${locale} supported-language count`
+      );
+    }
   }
 
   const featuresStep = fs.readFileSync(
@@ -69,6 +89,69 @@ test('home pages expose one factual, highlight-safe content contract', () => {
     'utf8'
   );
   assert.match(featuresStep, /!useCarousel \? \(/);
+});
+
+test('English and Chinese navigation expose local PDF utilities', () => {
+  for (const locale of ['en', 'zh']) {
+    const landing = readJson(
+      `src/config/locale/messages/${locale}/landing.json`
+    );
+    const links = JSON.stringify(landing.header?.nav?.items ?? []);
+    assert.match(links, /\/merge-pdf/, `${locale} merge nav`);
+    assert.match(links, /\/compress-pdf/, `${locale} compress nav`);
+  }
+});
+
+test('browser-local PDF tools publish complete English and Chinese boundaries', () => {
+  for (const kind of ['merge', 'compress'] as const) {
+    for (const locale of ['en', 'zh'] as const) {
+      const content = PDF_TOOL_CONTENT[kind][locale];
+      assert.ok(content.metadata.title.trim(), `${kind} ${locale} title`);
+      assert.ok(content.description.trim(), `${kind} ${locale} description`);
+      assert.ok(content.privacyNote.trim(), `${kind} ${locale} privacy`);
+      assert.ok(content.steps.length >= 3, `${kind} ${locale} steps`);
+      assert.ok(content.limits.length >= 4, `${kind} ${locale} limits`);
+      assert.ok(content.faq.length >= 4, `${kind} ${locale} FAQ`);
+      assert.match(
+        JSON.stringify(content),
+        /browser|浏览器/,
+        `${kind} ${locale} browser boundary`
+      );
+    }
+  }
+
+  const compression = JSON.stringify(PDF_TOOL_CONTENT.compress);
+  assert.match(compression, /selectable text|可选择文字/);
+  assert.match(compression, /digital signatures|数字签名/);
+});
+
+test('English and Chinese converter pages avoid absolute OCR and layout promises', () => {
+  const converterPages = [
+    'pdf-to-text',
+    'image-to-text',
+    'jpg-to-word',
+    'photo-to-word',
+    'pdf-to-word-doc',
+    'pdf-to-excel',
+    'pdf-to-md',
+  ];
+  const forbidden = [
+    /complete in seconds|mirrors? (?:your|the) original|formatting intact/i,
+    /preserves? (?:the )?original (?:layout|formatting)/i,
+    /all text content|any PDF table/i,
+    /完整保留|一模一样|原版一致|秒级|几秒完成|几秒钟内/i,
+    /不会错列|任意照片|任何\s*PDF|全都能/i,
+  ];
+
+  for (const locale of ['en', 'zh']) {
+    for (const page of converterPages) {
+      const file = path.join(MESSAGES_ROOT, locale, 'pages', `${page}.json`);
+      const content = fs.readFileSync(file, 'utf8');
+      for (const pattern of forbidden) {
+        assert.doesNotMatch(content, pattern, `${locale}/${page}: ${pattern}`);
+      }
+    }
+  }
 });
 
 test('home pages do not publish high-risk free, browser-only, or absolute layout claims', () => {
@@ -90,7 +173,7 @@ test('home pages do not publish high-risk free, browser-only, or absolute layout
     /無料|すべてブラウザ内で(?:安全に)?処理|あらゆる規模/i,
     /무료|모든 과정이 브라우저|어떤 규모/i,
     /бесплатн|всё происходит в браузере|любом масштабе/i,
-    /免费|全程在浏览器|任意规模/i,
+    /免费(?:在线)?(?:AI|PDF\s*翻译)|全程在浏览器|任意规模/i,
     /Konto- oder Gast|Λογαριασμός ή επισκέπτης|Cuenta o invitado/i,
     /Compte ou invité|Account o sessione ospite|アカウントまたはゲスト/i,
     /계정 또는 게스트|Аккаунт или гость|账号或访客/i,

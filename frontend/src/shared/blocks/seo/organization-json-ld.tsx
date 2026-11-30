@@ -16,7 +16,7 @@ export function OrganizationJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/brand/logo.webp`,
     description:
-      'Online service for translating text-based and scanned PDFs across 10 supported languages, with OCR and layout-aware output where supported.',
+      'PDF workspace for translation, OCR, conversion, comparison, and browser-local merge and compression tools.',
     sameAs: [
       'https://x.com/translatep73025',
       'https://github.com/translatepdfonline',

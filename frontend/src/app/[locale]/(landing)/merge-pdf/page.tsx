@@ -1,0 +1,57 @@
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+
+import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
+import { getMetadata } from '@/shared/lib/seo';
+import { LocalPdfToolPage } from '@/shared/pdf-tools/local-pdf-tool-page';
+import {
+  isPdfToolLocale,
+  PDF_TOOL_CONTENT,
+  PDF_TOOL_LOCALES,
+} from '@/shared/pdf-tools/pdf-tool-content';
+
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return PDF_TOOL_LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata(input: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await input.params;
+  if (!isPdfToolLocale(locale)) return {};
+  const metadata = PDF_TOOL_CONTENT.merge[locale].metadata;
+  return getMetadata({
+    ...metadata,
+    canonicalUrl: '/merge-pdf',
+    indexLocales: PDF_TOOL_LOCALES,
+    hreflangLocales: PDF_TOOL_LOCALES,
+  })(input);
+}
+
+export default async function MergePdfPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isPdfToolLocale(locale)) notFound();
+  setRequestLocale(locale);
+  const content = PDF_TOOL_CONTENT.merge[locale];
+  const url = `https://translatepdfonline.com${locale === 'en' ? '' : `/${locale}`}/merge-pdf`;
+
+  return (
+    <>
+      <SoftwareApplicationJsonLd
+        name={content.title}
+        description={content.metadata.description}
+        applicationCategory="UtilitiesApplication"
+        url={url}
+      />
+      <HomeFaqJsonLd items={content.faq} />
+      <LocalPdfToolPage kind="merge" content={content} />
+    </>
+  );
+}

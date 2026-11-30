@@ -19,7 +19,24 @@
           "icon": "FileText"
         },
         {
-          "title": "AI OCR",
+          "title": "PDF Tools",
+          "children": [
+            {
+              "title": "Merge PDF",
+              "description": "Combine PDFs locally in your browser",
+              "url": "/merge-pdf",
+              "icon": "Files"
+            },
+            {
+              "title": "Compress PDF",
+              "description": "Reduce PDF size with clear quality choices",
+              "url": "/compress-pdf",
+              "icon": "Minimize2"
+            }
+          ]
+        },
+        {
+          "title": "Convert & OCR",
           "children": [
             {
               "title": "PDF to Text",
@@ -113,7 +130,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "Layout-preserving PDF translation in the browser. Many language pairs; files are encrypted in transit and removed on a fixed retention schedule.",
+      "description": "PDF translation, OCR and document utilities. Merge and compress run locally in your browser; server-based tools state their processing and retention behavior on each page.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",

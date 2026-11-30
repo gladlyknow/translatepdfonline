@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+
 // HelpCircle/Menu/X → SmartIcon 懒加载，减少首屏同步 lucide-react chunk
 
 import { Link, usePathname } from '@/core/i18n/navigation';
@@ -26,11 +27,11 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger as RawNavigationMenuTrigger,
 } from '@/shared/components/ui/navigation-menu';
+import { useTranslateHistoryDrawerOptional } from '@/shared/contexts/translate-history-drawer';
 import { useMedia } from '@/shared/hooks/use-media';
 import { cn } from '@/shared/lib/utils';
 import { NavItem } from '@/shared/types/blocks/common';
 import { Header as HeaderType } from '@/shared/types/blocks/landing';
-import { useTranslateHistoryDrawerOptional } from '@/shared/contexts/translate-history-drawer';
 
 function NavItemIcon({
   item,
@@ -83,11 +84,28 @@ export function Header({ header }: { header: HeaderType }) {
   const pathname = usePathname();
   const pathSegments = pathname.split('/').filter(Boolean);
   const historyDrawer = useTranslateHistoryDrawerOptional();
-  const solidPages = ['pdf-to-text', 'image-to-text', 'jpg-to-word', 'photo-to-word', 'pdf-to-word-doc', 'pdf-to-excel', 'pdf-to-md', 'contract-comparison', 'blog', 'upload', 'translate', 'ocrtranslator'];
+  const solidPages = [
+    'pdf-to-text',
+    'image-to-text',
+    'jpg-to-word',
+    'photo-to-word',
+    'pdf-to-word-doc',
+    'pdf-to-excel',
+    'pdf-to-md',
+    'merge-pdf',
+    'compress-pdf',
+    'contract-comparison',
+    'blog',
+    'upload',
+    'translate',
+    'ocrtranslator',
+  ];
   const isHomePage =
     pathSegments.length === 0 ||
-    (pathSegments.length === 1 && locales.includes(pathSegments[0] as (typeof locales)[number]));
-  const isSolidPage = pathSegments.length === 2 && solidPages.includes(pathSegments[1]);
+    (pathSegments.length === 1 &&
+      locales.includes(pathSegments[0] as (typeof locales)[number]));
+  const isSolidPage =
+    pathSegments.length === 2 && solidPages.includes(pathSegments[1]);
   const headerSolid = isScrolled || isHomePage || isSolidPage;
   const navItems = header.nav?.items ?? [];
 
@@ -147,7 +165,7 @@ export function Header({ header }: { header: HeaderType }) {
         viewport={false}
         className="**:data-[slot=navigation-menu-content]:top-10 max-lg:hidden"
       >
-        <NavigationMenuList className="gap-2 flex-nowrap">
+        <NavigationMenuList className="flex-nowrap gap-2">
           {navItems.map((item, idx) => {
             if (!item.children || item.children.length === 0) {
               return (
@@ -157,7 +175,7 @@ export function Header({ header }: { header: HeaderType }) {
                     target={item.target || '_self'}
                     title={item.title ?? ''}
                     onClick={(event) => handleNavItemClick(event, item)}
-                    className={`flex flex-row items-center gap-2 px-4 py-1.5 text-sm text-foreground hover:bg-muted/30 hover:text-foreground whitespace-nowrap ${
+                    className={`text-foreground hover:bg-muted/30 hover:text-foreground flex flex-row items-center gap-2 px-4 py-1.5 text-sm whitespace-nowrap ${
                       item.is_active || pathname.endsWith(item.url as string)
                         ? 'bg-muted/40 text-muted-foreground'
                         : ''
@@ -172,7 +190,7 @@ export function Header({ header }: { header: HeaderType }) {
 
             return (
               <NavigationMenuItem key={idx}>
-                <NavigationMenuTrigger className="flex flex-row items-center gap-2 text-sm text-foreground whitespace-nowrap">
+                <NavigationMenuTrigger className="text-foreground flex flex-row items-center gap-2 text-sm whitespace-nowrap">
                   <NavItemIcon item={item} className="h-4 w-4" />
                   {item.title}
                 </NavigationMenuTrigger>
@@ -349,8 +367,16 @@ export function Header({ header }: { header: HeaderType }) {
                   }
                   className="relative z-20 -m-2.5 -mr-3 block cursor-pointer p-2.5 lg:hidden"
                 >
-                  <SmartIcon name="Menu" size={20} className="m-auto duration-200 in-data-[state=active]:scale-0 in-data-[state=active]:rotate-180 in-data-[state=active]:opacity-0" />
-                  <SmartIcon name="X" size={20} className="absolute inset-0 m-auto scale-0 -rotate-180 opacity-0 duration-200 in-data-[state=active]:scale-100 in-data-[state=active]:rotate-0 in-data-[state=active]:opacity-100" />
+                  <SmartIcon
+                    name="Menu"
+                    size={20}
+                    className="m-auto duration-200 in-data-[state=active]:scale-0 in-data-[state=active]:rotate-180 in-data-[state=active]:opacity-0"
+                  />
+                  <SmartIcon
+                    name="X"
+                    size={20}
+                    className="absolute inset-0 m-auto scale-0 -rotate-180 opacity-0 duration-200 in-data-[state=active]:scale-100 in-data-[state=active]:rotate-0 in-data-[state=active]:opacity-100"
+                  />
                 </button>
               </div>
 
@@ -360,7 +386,7 @@ export function Header({ header }: { header: HeaderType }) {
               )}
 
               {/* Header right section: theme toggler, locale selector, sign, buttons */}
-              <div className="mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 in-data-[state=active]:flex max-lg:in-data-[state=active]:mt-6 md:flex-nowrap lg:ml-auto lg:m-0 lg:flex lg:w-auto lg:shrink-0 lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
+              <div className="mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 in-data-[state=active]:flex max-lg:in-data-[state=active]:mt-6 md:flex-nowrap lg:m-0 lg:ml-auto lg:flex lg:w-auto lg:shrink-0 lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
                 <div className="flex w-full flex-row items-center justify-end gap-4 sm:flex-row sm:gap-6 sm:space-y-0 md:w-fit">
                   {header.buttons &&
                     header.buttons.map((button, idx) => (
@@ -389,7 +415,7 @@ export function Header({ header }: { header: HeaderType }) {
 
                   <Link
                     href="/docs"
-                    className="inline-flex items-center justify-center size-9 rounded-full text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                    className="text-muted-foreground hover:bg-accent hover:text-foreground inline-flex size-9 items-center justify-center rounded-full transition-colors"
                     title="Help"
                     aria-label="Help & Documentation"
                   >

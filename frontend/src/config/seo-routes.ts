@@ -48,6 +48,16 @@ export const indexableLandingRoutes: readonly IndexableRoute[] = [
   { path: '/pdf-to-word-doc', localePolicy: 'all' },
   { path: '/pdf-to-excel', localePolicy: 'all' },
   { path: '/pdf-to-md', localePolicy: 'all' },
+  {
+    path: '/merge-pdf',
+    localePolicy: 'all',
+    locales: ['en', 'zh'],
+  },
+  {
+    path: '/compress-pdf',
+    localePolicy: 'all',
+    locales: ['en', 'zh'],
+  },
   { path: '/ocrtranslator', localePolicy: 'all' },
   { path: '/contract-comparison', localePolicy: 'all' },
   {
