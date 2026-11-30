@@ -55,6 +55,13 @@ export function outputFileName(sourceName: string, suffix: string): string {
   return `${base}-${suffix}.pdf`;
 }
 
+export function keepSmallerPdfBytes(
+  source: Uint8Array,
+  candidate: Uint8Array
+): Uint8Array {
+  return candidate.byteLength < source.byteLength ? candidate : source;
+}
+
 export async function mergePdfBuffers(
   inputs: readonly Uint8Array[]
 ): Promise<PdfProcessResult> {
@@ -123,8 +130,7 @@ export async function compressPdfFile(
       addDefaultPage: false,
       objectsPerTick: 40,
     });
-    const bytes =
-      optimized.byteLength < sourceBytes.byteLength ? optimized : sourceBytes;
+    const bytes = keepSmallerPdfBytes(sourceBytes, optimized);
     return {
       bytes,
       pageCount,
@@ -203,11 +209,21 @@ export async function compressPdfFile(
       onProgress?.(pageNumber, source.numPages);
     }
 
-    const bytes = await output.save({
+    const rasterizedBytes = await output.save({
       useObjectStreams: true,
       addDefaultPage: false,
       objectsPerTick: 20,
     });
+
+    // PDF.js may transfer its input buffer to the worker. Re-read the browser
+    // File only when that happened so a larger rasterized candidate can still
+    // fall back to the intact source PDF.
+    const originalBytes =
+      sourceBytes.byteLength === inputSize
+        ? sourceBytes
+        : new Uint8Array(await file.arrayBuffer());
+    const bytes = keepSmallerPdfBytes(originalBytes, rasterizedBytes);
+    const rasterized = bytes === rasterizedBytes;
 
     return {
       bytes,
@@ -215,7 +231,7 @@ export async function compressPdfFile(
       sourceBytes: inputSize,
       outputBytes: bytes.byteLength,
       reduced: bytes.byteLength < inputSize,
-      rasterized: true,
+      rasterized,
     };
   } finally {
     await source.destroy();

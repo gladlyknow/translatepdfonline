@@ -8,6 +8,7 @@ import {
   formatBytes,
   hasPdfSignature,
   isPdfFile,
+  keepSmallerPdfBytes,
   mergePdfBuffers,
   outputFileName,
 } from './local-pdf-tools';
@@ -62,6 +63,15 @@ test('visual compression presets disclose distinct quality levels', () => {
     COMPRESSION_PRESETS.balanced.jpegQuality >
       COMPRESSION_PRESETS.strong.jpegQuality
   );
+});
+
+test('compression never replaces a PDF with a larger candidate', () => {
+  const source = new Uint8Array(100);
+  const smaller = new Uint8Array(80);
+  const larger = new Uint8Array(120);
+
+  assert.equal(keepSmallerPdfBytes(source, smaller), smaller);
+  assert.equal(keepSmallerPdfBytes(source, larger), source);
 });
 
 test('preserve-text compression returns a valid PDF without rasterizing it', async () => {

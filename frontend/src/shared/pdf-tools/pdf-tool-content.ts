@@ -370,12 +370,12 @@ export const PDF_TOOL_CONTENT: Record<
           balanced: {
             title: 'Balanced visual',
             description:
-              'Rebuilds each page as a 120 DPI JPEG. Usually smaller, but text is no longer selectable.',
+              'Tries a 120 DPI JPEG copy. It is used only when smaller; selectable text is then removed.',
           },
           strong: {
             title: 'Strong visual',
             description:
-              'Rebuilds each page as a 96 DPI JPEG. Smaller output with a clearer quality loss.',
+              'Tries a 96 DPI JPEG copy. It is used only when smaller and has clearer quality loss.',
           },
         },
         errors: {
@@ -407,8 +407,8 @@ export const PDF_TOOL_CONTENT: Record<
       ],
       limitsTitle: 'Choose the right compression mode',
       limits: [
-        'Preserve text safely rewrites the file and never replaces it with a larger result.',
-        'Balanced and strong modes turn each page into an image and remove selectable text.',
+        'No mode replaces the source with a larger result; the original PDF is returned when a candidate is not smaller.',
+        'When balanced or strong compression succeeds, each page becomes an image and selectable text is removed.',
         'Image modes do not preserve forms, links, annotations, layers or digital signatures.',
         'Already optimized or mostly text-only PDFs may not become smaller.',
       ],
@@ -449,7 +449,7 @@ export const PDF_TOOL_CONTENT: Record<
         {
           question: 'Why did the size not change?',
           answer:
-            'Many PDFs already use compressed images and efficient object streams. Rewriting cannot guarantee further savings.',
+            'Many PDFs already use compressed images and efficient object streams. If the selected mode creates a larger candidate, this tool returns the original PDF instead.',
         },
         {
           question: 'Do visual modes keep forms or signatures?',
@@ -510,12 +510,12 @@ export const PDF_TOOL_CONTENT: Record<
           balanced: {
             title: '均衡图像',
             description:
-              '将每页重建为约 120 DPI 的 JPEG，通常更小，但文字不可再选择。',
+              '尝试生成约 120 DPI 的 JPEG 副本；仅在更小时采用，采用后文字不可选择。',
           },
           strong: {
             title: '强力图像',
             description:
-              '将每页重建为约 96 DPI 的 JPEG，文件更小，画质损失也更明显。',
+              '尝试生成约 96 DPI 的 JPEG 副本；仅在更小时采用，画质损失更明显。',
           },
         },
         errors: {
@@ -544,8 +544,8 @@ export const PDF_TOOL_CONTENT: Record<
       ],
       limitsTitle: '如何选择压缩方式',
       limits: [
-        '“保留文字”会安全地重写文件，不会用更大的结果替换原文件。',
-        '“均衡图像”和“强力图像”会把每页变成图片，文字无法再选择。',
+        '所有方式都不会用更大的结果替换源文件；候选结果不够小时会返回原 PDF。',
+        '“均衡图像”或“强力图像”压缩成功时，每页会变成图片，文字无法再选择。',
         '图像模式不保留表单、链接、批注、图层和数字签名。',
         '已经优化过或以文字为主的 PDF，体积可能不会继续减小。',
       ],
@@ -582,7 +582,7 @@ export const PDF_TOOL_CONTENT: Record<
         {
           question: '为什么体积没有变化？',
           answer:
-            '很多 PDF 已经使用压缩图片和高效对象流，重写不能保证继续减小。',
+            '很多 PDF 已经使用压缩图片和高效对象流；如果所选方式生成的候选文件更大，工具会改为返回原 PDF。',
         },
         {
           question: '图像模式保留表单或签名吗？',
