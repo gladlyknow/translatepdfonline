@@ -392,7 +392,7 @@
 - 日期：2026-11-30
 - 执行人：Codex
 - 关联任务：PROD-001、CNT-001、SEO-003、GEO-001、产品 Wave 0 / Wave 1B
-- 状态：等待部署
+- 状态：dev 已完成，等待生产
 - 本次范围：英文、中文全局导航与首页入口；全局 PDF 工具注册表；PDF 拆分、PDF 页面整理真实功能；sitemap、`llms.txt`、结构化数据、相关工具内链和自动测试。
 - 明确不包含：其他八种语言；`/pdf-tools` 聚合页；JPG↔PDF、水印、页码、保护/解锁；生产分支；GSC 写操作；Cloudflare 控制台变量变更。
 - 修改前证据：英文、中文顶部同时存在只有两个入口的 PDF Tools 与七个入口的 Convert & OCR，中等桌面宽度导航拥挤；首页首屏公告、工具网格和底部 CTA 重复展示合并/压缩；工具路径散落在 locale JSON、SEO 路由、页头实心页列表、`llms.txt` 和测试；拆分与页面整理尚无功能闭环。
@@ -405,13 +405,14 @@
 - 影响 URL：`/`、`/zh`、`/split-pdf`、`/zh/split-pdf`、`/organize-pdf`、`/zh/organize-pdf`，以及英文、中文全局页头。
 - 功能与隐私边界：新工具单文件 50 MB、100 页；处理、缩略图和 ZIP 均留在当前浏览器；无需账户或积分；加密/受损文件不支持；输出重建后书签、附件、表单、链接、图层或数字签名可能改变或丢失。
 - 本地验证：`pnpm exec tsc --noEmit` 通过；PDF 工具测试 9/9；SEO/内容合同 25/25；生产构建成功并生成 211/211 静态页面，新增四个英文/中文路由均完成 SSG。`unzip -t` 对本地生成的双文件 ZIP 返回 0 error。真实浏览器使用四页 PDF 验证：`1-2, 4` 生成 2 个 PDF 的 2.4 KB ZIP；页面整理生成 4 个缩略图，旋转并复制两页后为 6 页，提取第 1/3 页得到 2 页 PDF，继续编辑、移动并删除所选页后保存为 4 页 PDF；Blob URL 和下载文件名有效。单一 Tools 菜单按两组显示，首页六个任务入口无旧新品公告。构建仍记录仓库既有的 `eslint-plugin-react-hooks` 缺失提示，但编译、类型、静态生成和退出码成功。
-- 分支 / 提交：`develop`，尚未提交。
-- Cloudflare 部署证据：尚未推送；等待 develop 自动构建。
+- 分支 / 提交：`develop` / `b7699a37`（`feat: add local PDF split and page organizer`），已推送 `origin/develop`；用户未跟踪的根目录 `translatepdfonline.sh` 未修改、未提交。
+- Cloudflare 部署证据：dev Web Build `c287c298-e17e-4ca0-bb68-7c3efb177d22` 与 dev Queue Build `5db50339-6de6-42c1-b239-08fd0fa3b9f6` 均为 `completed/success`，完成时间分别为 2026-11-30 09:57:15 UTC 与 09:56:34 UTC。
+- dev 现场验证：英文/中文首页和四个新 URL 均为 200；`/fr/split-pdf` 为 404；dev 按预期输出 `noindex, follow`、dev 自引用 canonical 和单 H1；sitemap 只发布英文、中文的拆分/整理 URL。真实浏览器在 Cloudflare dev 上重复 `1-2, 4` 拆分，得到 2 个 PDF 的 2.4 KB ZIP；页面整理完成 4 页预览、旋转/复制至 6 页、提取 2 页、继续编辑、移动/删除后保存 4 页，两个下载文件名均有效；首页单一 Tools 菜单按“Local PDF tools / Convert & OCR”分组显示。
 - 生产验证：未执行。
 - GSC 验证：未进入生产，不请求收录；生产后需要新增检查四个 URL，并与已有合并/压缩组成八个本地工具 URL 清单。
-- 验收结论：代码、内容、SEO 合同与生产构建通过；仍需提交、Cloudflare dev 构建和真实浏览器功能回归，当前不能标记完成。
+- 验收结论：代码、内容、SEO 合同、生产构建、Cloudflare dev Web/Queue 和 dev 真实浏览器功能均通过；尚未进入生产，当前状态为“dev 已完成，等待生产”。
 - 回滚方式：独立回滚本批提交；拆分与页面整理会退出导航、首页、sitemap 和 `llms.txt`，既有合并、压缩、OCR 与翻译任务数据不受影响。
-- 下一动作：提交并推送 `develop`；等待 dev Web/队列构建；逐项验证首页导航、拆分 ZIP 可解压、页面排序/旋转/删除/复制/提取与输出页数，再更新本记录。
+- 下一动作：用户确认 dev 后合入生产；生产部署后核对八个本地工具 URL 的状态、canonical、robots、H1、结构化数据、sitemap 与功能闭环，再在 GSC 对四个新增 URL 做实时测试并各请求一次收录；下一产品波次评审 JPG↔PDF。
 
 ## 待执行队列
 

@@ -144,7 +144,8 @@
 - [ ] 生产发布后在 GSC 对四个新 URL 执行实时测试和一次请求收录。
 - [ ] 根据真实用户文件建立合并、压缩兼容性样本库和公开方法页。
 - [x] 完成 Wave 1B：拆分 PDF 与页面整理的本地实现和自动验证。
-- [ ] 完成 Wave 1B 的 Cloudflare dev 部署与真实浏览器回归。
+- [x] 完成 Wave 1B 的 Cloudflare dev Web/Queue 部署与真实浏览器回归。
+- [ ] 合入生产并验证八个本地工具 URL，再在 GSC 处理四个新增 URL。
 - [ ] 启动 Wave 1C：JPG 转 PDF 与 PDF 转 JPG。
 
 ## 7. 后续记录方式
