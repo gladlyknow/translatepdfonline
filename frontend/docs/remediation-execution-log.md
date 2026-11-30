@@ -378,7 +378,7 @@
 - 隐私与功能边界：合并和压缩不上传本站服务器、不要求登录或积分；图像压缩会移除可选择文字和交互内容；重建 PDF 可能不保留书签、表单行为、附件或数字签名。
 - 本地验证：`pnpm exec tsc --noEmit` 通过；PDF 工具测试 5/5；SEO/内容合同 25/25；`git diff --check` 通过；生产构建成功并生成 207/207 静态页面（原 203 页 + 新增 4 页）。独立 ESLint 仍受仓库既有缺失 `eslint-plugin-react-hooks` 影响，构建记录了同一 ENG-003 工具链问题，但编译、类型、静态生成和退出码均成功。
 - 页面输出回归：`/zh`、`/zh/merge-pdf`、`/zh/compress-pdf` 返回 200；新页面单 H1、SoftwareApplication/FAQ JSON-LD 存在；`/fr/merge-pdf` 与 `/fr/compress-pdf` 返回 404；本地 sitemap 只新增英文、中文四个工具 URL。开发配置按预期输出 dev canonical 和 `noindex,follow`。
-- 分支 / 提交：`develop`；待提交。
+- 分支 / 提交：`develop`；实现提交 `75210a9b`。
 - Cloudflare 部署证据：待推送后记录。
 - 生产验证：未执行。
 - GSC 验证：新 URL 尚未上线，不请求收录。
