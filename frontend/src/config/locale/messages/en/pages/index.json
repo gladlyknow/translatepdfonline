@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "PDF Tools for Translation, OCR, Merge & Compress",
-    "description": "Translate, merge, compress, convert and compare PDFs. Browser-local utilities are free and private; server-based tools explain sign-in, credits and retention before use.",
-    "keywords": "PDF tools, PDF translator, merge PDF, compress PDF, OCR PDF, PDF converter, compare documents"
+    "title": "PDF Tools for Translation, OCR, Merge, Split & Organize",
+    "description": "Translate, merge, compress, split and organize PDFs. Browser-local utilities are free and private; server-based tools explain sign-in, credits and retention before use.",
+    "keywords": "PDF tools, PDF translator, merge PDF, compress PDF, split PDF, organize PDF pages, OCR PDF"
   },
   "page": {
     "show_sections": ["hero", "tools", "workflow", "features", "faq", "cta"],
@@ -12,11 +12,7 @@
         "variant": "translateDark",
         "title": "One practical workspace for everyday PDF tasks",
         "highlight_text": "PDF tasks",
-        "description": "Translate and review complex documents, or handle quick jobs such as merging and compression directly in your browser. Each tool explains what it changes, where processing happens and when an account or credits are required.",
-        "announcement": {
-          "title": "New: private PDF merge and compression",
-          "url": "/merge-pdf"
-        },
+        "description": "Translate and review complex documents, or merge, compress, split and organize pages directly in your browser. Each tool explains what it changes, where processing happens and when an account or credits are required.",
         "buttons": [
           {
             "title": "Explore PDF tools",
@@ -70,6 +66,20 @@
             "tip": "Compress locally"
           },
           {
+            "title": "Split PDF",
+            "description": "Export page groups such as 1-3, 5 or every page, packaged into one ZIP.",
+            "icon": "Scissors",
+            "url": "/split-pdf",
+            "tip": "Split locally"
+          },
+          {
+            "title": "Organize PDF pages",
+            "description": "Preview, reorder, rotate, delete, duplicate or extract pages without uploading.",
+            "icon": "GalleryVerticalEnd",
+            "url": "/organize-pdf",
+            "tip": "Organize locally"
+          },
+          {
             "title": "Translate PDF",
             "description": "Translate text-based or scanned PDFs and review the output before download.",
             "icon": "Languages",
@@ -82,20 +92,6 @@
             "icon": "ScanText",
             "url": "/pdf-to-text",
             "tip": "Extract text"
-          },
-          {
-            "title": "PDF converters",
-            "description": "Create Word, Excel or Markdown output and review complex layouts after conversion.",
-            "icon": "Files",
-            "url": "/pdf-to-word-doc",
-            "tip": "Choose a format"
-          },
-          {
-            "title": "Compare documents",
-            "description": "Review content differences between two document versions, including supported scans.",
-            "icon": "FileSearch",
-            "url": "/contract-comparison",
-            "tip": "Start a comparison"
           }
         ]
       },
@@ -107,7 +103,7 @@
         "items": [
           {
             "title": "Browser-local utilities",
-            "description": "Merge and compress read files in the current tab. They do not require an account, use credits or upload files to our server."
+            "description": "Merge, compress, split and page organization read files in the current tab. They do not require an account, use credits or upload files to our server."
           },
           {
             "title": "OCR and conversion",
@@ -167,11 +163,11 @@
         "items": [
           {
             "question": "Which tools work without uploading my files?",
-            "answer": "The current Merge PDF and Compress PDF tools run in your browser and do not send the selected file to our server. Translation, OCR, conversion and comparison can use backend services; their pages describe the relevant workflow."
+            "answer": "Merge PDF, Compress PDF, Split PDF and Organize PDF run in your browser and do not send the selected file to our server. Translation, OCR, conversion and comparison can use backend services; their pages describe the relevant workflow."
           },
           {
             "question": "Are all PDF tools free?",
-            "answer": "Merge and compress are currently free and require no account. Translation, OCR and other server-based tasks may require sign-in and credits. The current cost is shown in the product interface before processing."
+            "answer": "Merge, compress, split and page organization are currently free and require no account. Translation, OCR and other server-based tasks may require sign-in and credits. The current cost is shown in the product interface before processing."
           },
           {
             "question": "Will a converted or translated PDF look exactly like the source?",
@@ -190,20 +186,13 @@
       "cta": {
         "id": "cta",
         "title": "Start with the PDF task in front of you",
-        "description": "Combine files locally, reduce a document for upload, or open the translation workspace for multilingual content.",
+        "description": "Choose the task you need from the browser-local utilities and document workflows above.",
         "buttons": [
           {
-            "title": "Merge PDFs",
-            "url": "/merge-pdf",
+            "title": "View PDF tools",
+            "url": "#pdf-tools",
             "target": "_self",
-            "icon": "Files"
-          },
-          {
-            "title": "Compress a PDF",
-            "url": "/compress-pdf",
-            "target": "_self",
-            "variant": "outline",
-            "icon": "Minimize2"
+            "icon": "Wrench"
           }
         ],
         "className": "bg-muted"

@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { getThemeBlock } from '@/core/theme';
+import { withRegisteredToolsNavigation } from '@/config/pdf-tool-registry';
 import type {
   Footer as FooterType,
   Header as HeaderType,
 } from '@/shared/types/blocks/landing';
-import { Header } from '@/themes/default/blocks/header';
 import { FooterWithTranslateBehavior } from '@/themes/default/blocks/FooterWithTranslateBehavior';
+import { Header } from '@/themes/default/blocks/header';
 
 import { TranslateAppShell } from './TranslateAppShell';
 
@@ -17,8 +18,12 @@ export default async function TranslateGroupLayout({
   children: ReactNode;
 }) {
   const t = await getTranslations('landing');
+  const locale = await getLocale();
   const footer = t.raw('footer') as FooterType;
-  const landingHeader = t.raw('header') as HeaderType;
+  const landingHeader = withRegisteredToolsNavigation(
+    t.raw('header') as HeaderType,
+    locale
+  );
   const Footer = await getThemeBlock('footer');
 
   return (

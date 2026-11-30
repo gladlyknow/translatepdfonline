@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "PDF 工具箱：翻译、OCR、合并与压缩",
-    "description": "翻译、合并、压缩、转换和对比 PDF。本地工具免费且不上传文件；服务器工具会在使用前说明登录、积分和文件处理方式。",
-    "keywords": "PDF工具,PDF翻译,PDF合并,PDF压缩,OCR识别,PDF转换,文档对比"
+    "title": "PDF 工具箱：翻译、OCR、合并、拆分与页面整理",
+    "description": "翻译、合并、压缩、拆分和整理 PDF。本地工具免费且不上传文件；服务器工具会在使用前说明登录、积分和文件处理方式。",
+    "keywords": "PDF工具,PDF翻译,PDF合并,PDF压缩,PDF拆分,PDF页面整理,OCR识别"
   },
   "page": {
     "show_sections": ["hero", "tools", "workflow", "features", "faq", "cta"],
@@ -12,11 +12,7 @@
         "variant": "translateDark",
         "title": "一个工作区，处理日常 PDF 任务",
         "highlight_text": "PDF 任务",
-        "description": "可以翻译并检查复杂文档，也可以在浏览器本地完成合并和压缩。每个工具都会说明它会改变什么、在哪里处理，以及是否需要账户或积分。",
-        "announcement": {
-          "title": "新增：本地 PDF 合并与压缩",
-          "url": "/merge-pdf"
-        },
+        "description": "可以翻译并检查复杂文档，也可以在浏览器本地完成合并、压缩、拆分和页面整理。每个工具都会说明它会改变什么、在哪里处理，以及是否需要账户或积分。",
         "buttons": [
           {
             "title": "查看 PDF 工具",
@@ -70,6 +66,20 @@
             "tip": "本地压缩"
           },
           {
+            "title": "拆分 PDF",
+            "description": "按 1-3、5 这样的页码组或逐页导出，并打包为一个 ZIP。",
+            "icon": "Scissors",
+            "url": "/split-pdf",
+            "tip": "本地拆分"
+          },
+          {
+            "title": "整理 PDF 页面",
+            "description": "预览、排序、旋转、删除、复制或提取页面，文件无需上传。",
+            "icon": "GalleryVerticalEnd",
+            "url": "/organize-pdf",
+            "tip": "本地整理"
+          },
+          {
             "title": "翻译 PDF",
             "description": "翻译文字型或扫描型 PDF，并在下载前检查输出。",
             "icon": "Languages",
@@ -82,20 +92,6 @@
             "icon": "ScanText",
             "url": "/pdf-to-text",
             "tip": "提取文字"
-          },
-          {
-            "title": "PDF 格式转换",
-            "description": "生成 Word、Excel 或 Markdown，复杂版式转换后需要复核。",
-            "icon": "Files",
-            "url": "/pdf-to-word-doc",
-            "tip": "选择格式"
-          },
-          {
-            "title": "文档对比",
-            "description": "检查两个文档版本之间的内容差异，支持符合条件的扫描件。",
-            "icon": "FileSearch",
-            "url": "/contract-comparison",
-            "tip": "开始对比"
           }
         ]
       },
@@ -107,7 +103,7 @@
         "items": [
           {
             "title": "浏览器本地工具",
-            "description": "合并与压缩在当前页面读取文件，不要求账户、不消耗积分，也不会上传到本站服务器。"
+            "description": "合并、压缩、拆分和页面整理在当前页面读取文件，不要求账户、不消耗积分，也不会上传到本站服务器。"
           },
           {
             "title": "OCR 与格式转换",
@@ -167,11 +163,11 @@
         "items": [
           {
             "question": "哪些工具不会上传文件？",
-            "answer": "当前的“合并 PDF”和“压缩 PDF”在浏览器本地运行，不会把所选文件发送到本站服务器。翻译、OCR、转换和对比可能使用服务器服务，具体以对应页面说明为准。"
+            "answer": "“合并 PDF”“压缩 PDF”“拆分 PDF”和“整理 PDF 页面”都在浏览器本地运行，不会把所选文件发送到本站服务器。翻译、OCR、转换和对比可能使用服务器服务，具体以对应页面说明为准。"
           },
           {
             "question": "所有 PDF 工具都免费吗？",
-            "answer": "合并和压缩目前免费且无需账户。翻译、OCR 等服务器任务可能要求登录和积分，开始处理前会在产品界面显示当前费用。"
+            "answer": "合并、压缩、拆分和页面整理目前免费且无需账户。翻译、OCR 等服务器任务可能要求登录和积分，开始处理前会在产品界面显示当前费用。"
           },
           {
             "question": "转换或翻译后会和原文件完全一样吗？",
@@ -190,20 +186,13 @@
       "cta": {
         "id": "cta",
         "title": "从眼前的 PDF 任务开始",
-        "description": "在本地组合文件、为上传减小体积，或打开翻译工作台处理多语言内容。",
+        "description": "从上方的浏览器本地工具和文档处理流程中选择当前任务。",
         "buttons": [
           {
-            "title": "合并 PDF",
-            "url": "/merge-pdf",
+            "title": "查看 PDF 工具",
+            "url": "#pdf-tools",
             "target": "_self",
-            "icon": "Files"
-          },
-          {
-            "title": "压缩 PDF",
-            "url": "/compress-pdf",
-            "target": "_self",
-            "variant": "outline",
-            "icon": "Minimize2"
+            "icon": "Wrench"
           }
         ],
         "className": "bg-muted"

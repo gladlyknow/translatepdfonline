@@ -4,6 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
+import { LocalPdfToolClient } from '@/shared/pdf-tools/local-pdf-tool-client';
 import { LocalPdfToolPage } from '@/shared/pdf-tools/local-pdf-tool-page';
 import {
   isPdfToolLocale,
@@ -51,7 +52,13 @@ export default async function MergePdfPage({
         url={url}
       />
       <HomeFaqJsonLd items={content.faq} />
-      <LocalPdfToolPage kind="merge" content={content} />
+      <LocalPdfToolPage content={content}>
+        <LocalPdfToolClient
+          kind="merge"
+          content={content.tool}
+          privacyNote={content.privacyNote}
+        />
+      </LocalPdfToolPage>
     </>
   );
 }

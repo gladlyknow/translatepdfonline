@@ -19,61 +19,9 @@
           "icon": "FileText"
         },
         {
-          "title": "PDF Tools",
-          "children": [
-            {
-              "title": "Merge PDF",
-              "description": "Combine PDFs locally in your browser",
-              "url": "/merge-pdf",
-              "icon": "Files"
-            },
-            {
-              "title": "Compress PDF",
-              "description": "Reduce PDF size with clear quality choices",
-              "url": "/compress-pdf",
-              "icon": "Minimize2"
-            }
-          ]
-        },
-        {
-          "title": "Convert & OCR",
-          "children": [
-            {
-              "title": "PDF to Text",
-              "url": "/pdf-to-text",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF to Word Doc",
-              "url": "/pdf-to-word-doc",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF to Markdown",
-              "url": "/pdf-to-md",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF to Excel",
-              "url": "/pdf-to-excel",
-              "icon": "FileSpreadsheet"
-            },
-            {
-              "title": "Image to Text",
-              "url": "/image-to-text",
-              "icon": "Image"
-            },
-            {
-              "title": "JPG to Word",
-              "url": "/jpg-to-word",
-              "icon": "Image"
-            },
-            {
-              "title": "Photo to Word",
-              "url": "/photo-to-word",
-              "icon": "Image"
-            }
-          ]
+          "id": "tools-menu",
+          "title": "Tools",
+          "children": []
         },
         {
           "title": "Contract Comparison",
@@ -130,7 +78,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "PDF translation, OCR and document utilities. Merge and compress run locally in your browser; server-based tools state their processing and retention behavior on each page.",
+      "description": "PDF translation, OCR and document utilities. Merge, compress, split and page organization run locally in your browser; server-based tools state their processing and retention behavior on each page.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",

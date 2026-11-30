@@ -1,16 +1,16 @@
+import type { ReactNode } from 'react';
 import { Check, ShieldCheck } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 
-import { LocalPdfToolClient } from './local-pdf-tool-client';
-import type { PdfToolContent, PdfToolKind } from './pdf-tool-content';
+import type { PdfToolPageContent } from './pdf-tool-content';
 
 export function LocalPdfToolPage({
-  kind,
   content,
+  children,
 }: {
-  kind: PdfToolKind;
-  content: PdfToolContent;
+  content: PdfToolPageContent;
+  children: ReactNode;
 }) {
   return (
     <main className="bg-background min-h-dvh pt-20 lg:pt-24">
@@ -24,13 +24,7 @@ export function LocalPdfToolPage({
         <p className="text-muted-foreground mx-auto mt-5 max-w-3xl text-base leading-7 sm:text-lg">
           {content.description}
         </p>
-        <div className="mt-8">
-          <LocalPdfToolClient
-            kind={kind}
-            content={content.tool}
-            privacyNote={content.privacyNote}
-          />
-        </div>
+        <div className="mt-8">{children}</div>
       </section>
 
       <section className="border-border bg-muted/25 border-y">

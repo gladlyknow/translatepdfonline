@@ -4,8 +4,13 @@ import path from 'node:path';
 import test from 'node:test';
 
 import { locales } from '@/config/locale';
+import {
+  browserLocalPdfTools,
+  withRegisteredToolsNavigation,
+} from '@/config/pdf-tool-registry';
 import { resolveImageAlt } from '@/shared/lib/image-alt';
 import { isOcrWorkbenchMode } from '@/shared/lib/ocr-workbench-mode';
+import { PAGE_PDF_TOOL_CONTENT } from '@/shared/pdf-tools/page-pdf-tool-content';
 import { PDF_TOOL_CONTENT } from '@/shared/pdf-tools/pdf-tool-content';
 
 const ROOT = process.cwd();
@@ -70,6 +75,12 @@ test('home pages expose a factual, highlight-safe content contract', () => {
         true,
         `${locale} compress entry`
       );
+      assert.equal(toolUrls.has('/split-pdf'), true, `${locale} split entry`);
+      assert.equal(
+        toolUrls.has('/organize-pdf'),
+        true,
+        `${locale} organize entry`
+      );
       assert.match(
         JSON.stringify(home),
         /browser|浏览器/,
@@ -96,9 +107,16 @@ test('English and Chinese navigation expose local PDF utilities', () => {
     const landing = readJson(
       `src/config/locale/messages/${locale}/landing.json`
     );
-    const links = JSON.stringify(landing.header?.nav?.items ?? []);
-    assert.match(links, /\/merge-pdf/, `${locale} merge nav`);
-    assert.match(links, /\/compress-pdf/, `${locale} compress nav`);
+    const header = withRegisteredToolsNavigation(landing.header, locale);
+    const links = JSON.stringify(header.nav?.items ?? []);
+    for (const tool of browserLocalPdfTools) {
+      assert.match(links, new RegExp(tool.path), `${locale} ${tool.id} nav`);
+    }
+    assert.equal(
+      header.nav?.items.filter((item) => item.id === 'tools-menu').length,
+      1,
+      `${locale} single tools menu`
+    );
   }
 });
 
@@ -123,6 +141,23 @@ test('browser-local PDF tools publish complete English and Chinese boundaries', 
   const compression = JSON.stringify(PDF_TOOL_CONTENT.compress);
   assert.match(compression, /selectable text|可选择文字/);
   assert.match(compression, /digital signatures|数字签名/);
+
+  for (const kind of ['split', 'organize'] as const) {
+    for (const locale of ['en', 'zh'] as const) {
+      const content = PAGE_PDF_TOOL_CONTENT[kind][locale];
+      assert.ok(content.metadata.title.trim(), `${kind} ${locale} title`);
+      assert.ok(content.description.trim(), `${kind} ${locale} description`);
+      assert.ok(content.privacyNote.trim(), `${kind} ${locale} privacy`);
+      assert.ok(content.steps.length >= 3, `${kind} ${locale} steps`);
+      assert.ok(content.limits.length >= 4, `${kind} ${locale} limits`);
+      assert.ok(content.faq.length >= 4, `${kind} ${locale} FAQ`);
+      assert.match(
+        JSON.stringify(content),
+        /browser|浏览器/,
+        `${kind} ${locale} browser boundary`
+      );
+    }
+  }
 });
 
 test('English and Chinese converter pages avoid absolute OCR and layout promises', () => {

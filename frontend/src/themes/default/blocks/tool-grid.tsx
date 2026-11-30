@@ -3,8 +3,10 @@ import {
   Combine,
   Files,
   FileSearch,
+  GalleryVerticalEnd,
   Languages,
   ScanText,
+  Scissors,
 } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -16,6 +18,8 @@ const icons = {
   Languages,
   ScanText,
   FileSearch,
+  GalleryVerticalEnd,
+  Scissors,
 };
 
 export function ToolGrid({ section }: { section: Section }) {

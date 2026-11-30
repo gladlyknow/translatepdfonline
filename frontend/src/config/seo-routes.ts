@@ -1,3 +1,5 @@
+import { livePdfTools } from './pdf-tool-registry';
+
 export type SeoLocalePolicy = 'all' | 'default-only';
 
 export const canonicalSiteOrigin = 'https://translatepdfonline.com';
@@ -41,23 +43,13 @@ export const currentPricingLocales = [
  */
 export const indexableLandingRoutes: readonly IndexableRoute[] = [
   { path: '/', localePolicy: 'all' },
-  { path: '/pdf-to-text', localePolicy: 'all' },
-  { path: '/image-to-text', localePolicy: 'all' },
-  { path: '/jpg-to-word', localePolicy: 'all' },
-  { path: '/photo-to-word', localePolicy: 'all' },
-  { path: '/pdf-to-word-doc', localePolicy: 'all' },
-  { path: '/pdf-to-excel', localePolicy: 'all' },
-  { path: '/pdf-to-md', localePolicy: 'all' },
-  {
-    path: '/merge-pdf',
-    localePolicy: 'all',
-    locales: ['en', 'zh'],
-  },
-  {
-    path: '/compress-pdf',
-    localePolicy: 'all',
-    locales: ['en', 'zh'],
-  },
+  ...livePdfTools
+    .filter((tool) => tool.sitemapVisible)
+    .map((tool) => ({
+      path: tool.path,
+      localePolicy: 'all' as const,
+      locales: tool.locales,
+    })),
   { path: '/ocrtranslator', localePolicy: 'all' },
   { path: '/contract-comparison', localePolicy: 'all' },
   {

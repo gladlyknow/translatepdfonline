@@ -1,6 +1,10 @@
-export const PDF_TOOL_LOCALES = ['en', 'zh'] as const;
+import {
+  isPdfToolLocale,
+  PDF_TOOL_LOCALES,
+  type PdfToolLocale,
+} from '@/config/pdf-tool-registry';
 
-export type PdfToolLocale = (typeof PDF_TOOL_LOCALES)[number];
+export { isPdfToolLocale, PDF_TOOL_LOCALES };
 export type PdfToolKind = 'merge' | 'compress';
 
 export type PdfToolContent = {
@@ -51,42 +55,7 @@ export type PdfToolContent = {
   related: { href: string; title: string; description: string }[];
 };
 
-const sharedRelated = {
-  en: [
-    {
-      href: '/ocrtranslator',
-      title: 'Translate a PDF',
-      description: 'Translate text-based or scanned PDFs with a review step.',
-    },
-    {
-      href: '/pdf-to-text',
-      title: 'PDF to text',
-      description: 'Extract text with OCR when a document is scanned.',
-    },
-    {
-      href: '/contract-comparison',
-      title: 'Compare documents',
-      description: 'Review differences between two document versions.',
-    },
-  ],
-  zh: [
-    {
-      href: '/ocrtranslator',
-      title: '翻译 PDF',
-      description: '翻译文字型或扫描型 PDF，并在导出前检查结果。',
-    },
-    {
-      href: '/pdf-to-text',
-      title: 'PDF 转文字',
-      description: '普通提取无结果时，可使用 OCR 识别扫描页。',
-    },
-    {
-      href: '/contract-comparison',
-      title: '文档对比',
-      description: '查看两个文档版本之间的内容差异。',
-    },
-  ],
-};
+export type PdfToolPageContent = Omit<PdfToolContent, 'tool'>;
 
 export const PDF_TOOL_CONTENT: Record<
   PdfToolKind,
@@ -215,7 +184,16 @@ export const PDF_TOOL_CONTENT: Record<
           title: 'Compress a PDF',
           description: 'Reduce a PDF locally with clear quality choices.',
         },
-        ...sharedRelated.en.slice(0, 2),
+        {
+          href: '/split-pdf',
+          title: 'Split a PDF',
+          description: 'Export page groups or every page in one ZIP.',
+        },
+        {
+          href: '/organize-pdf',
+          title: 'Organize PDF pages',
+          description: 'Reorder, rotate, delete, duplicate or extract pages.',
+        },
       ],
     },
     zh: {
@@ -319,7 +297,16 @@ export const PDF_TOOL_CONTENT: Record<
           title: '压缩 PDF',
           description: '在本地减小 PDF，并明确选择画质与可编辑性。',
         },
-        ...sharedRelated.zh.slice(0, 2),
+        {
+          href: '/split-pdf',
+          title: '拆分 PDF',
+          description: '按页码组或逐页导出一个 ZIP。',
+        },
+        {
+          href: '/organize-pdf',
+          title: '整理 PDF 页面',
+          description: '排序、旋转、删除、复制或提取页面。',
+        },
       ],
     },
   },
@@ -464,7 +451,16 @@ export const PDF_TOOL_CONTENT: Record<
           title: 'Merge PDFs',
           description: 'Combine several PDFs locally in your browser.',
         },
-        ...sharedRelated.en.slice(0, 2),
+        {
+          href: '/split-pdf',
+          title: 'Split a PDF',
+          description: 'Export page groups or every page in one ZIP.',
+        },
+        {
+          href: '/organize-pdf',
+          title: 'Organize PDF pages',
+          description: 'Reorder, rotate, delete, duplicate or extract pages.',
+        },
       ],
     },
     zh: {
@@ -597,12 +593,17 @@ export const PDF_TOOL_CONTENT: Record<
           title: '合并 PDF',
           description: '在浏览器本地组合多个 PDF。',
         },
-        ...sharedRelated.zh.slice(0, 2),
+        {
+          href: '/split-pdf',
+          title: '拆分 PDF',
+          description: '按页码组或逐页导出一个 ZIP。',
+        },
+        {
+          href: '/organize-pdf',
+          title: '整理 PDF 页面',
+          description: '排序、旋转、删除、复制或提取页面。',
+        },
       ],
     },
   },
 };
-
-export function isPdfToolLocale(locale: string): locale is PdfToolLocale {
-  return PDF_TOOL_LOCALES.includes(locale as PdfToolLocale);
-}

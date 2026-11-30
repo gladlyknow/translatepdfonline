@@ -2,6 +2,7 @@ import { Fragment, ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getThemeLayout } from '@/core/theme';
+import { withRegisteredToolsNavigation } from '@/config/pdf-tool-registry';
 import { TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME } from '@/config/translate-ui';
 import { LocaleDetector, TopBanner } from '@/shared/blocks/common';
 import { cn } from '@/shared/lib/utils';
@@ -58,7 +59,10 @@ export default async function LandingLayout({
 
   const Layout = await getThemeLayout('landing');
 
-  const header: HeaderType = t.raw('header');
+  const header = withRegisteredToolsNavigation(
+    t.raw('header') as HeaderType,
+    locale
+  );
   const footer: FooterType = t.raw('footer');
 
   const top = header.topbanner as

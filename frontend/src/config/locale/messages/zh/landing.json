@@ -19,61 +19,9 @@
           "icon": "FileText"
         },
         {
-          "title": "PDF 工具",
-          "children": [
-            {
-              "title": "合并 PDF",
-              "description": "在浏览器本地组合多个 PDF",
-              "url": "/merge-pdf",
-              "icon": "Files"
-            },
-            {
-              "title": "压缩 PDF",
-              "description": "按用途选择画质和可编辑性",
-              "url": "/compress-pdf",
-              "icon": "Minimize2"
-            }
-          ]
-        },
-        {
-          "title": "转换与 OCR",
-          "children": [
-            {
-              "title": "PDF 转文字",
-              "url": "/pdf-to-text",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF 转 Word 文档",
-              "url": "/pdf-to-word-doc",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF转Markdown",
-              "url": "/pdf-to-md",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF转Excel",
-              "url": "/pdf-to-excel",
-              "icon": "FileSpreadsheet"
-            },
-            {
-              "title": "图片转文字",
-              "url": "/image-to-text",
-              "icon": "Image"
-            },
-            {
-              "title": "JPG 转 Word",
-              "url": "/jpg-to-word",
-              "icon": "Image"
-            },
-            {
-              "title": "照片转 Word",
-              "url": "/photo-to-word",
-              "icon": "Image"
-            }
-          ]
+          "id": "tools-menu",
+          "title": "工具",
+          "children": []
         },
         {
           "title": "合同对比",
@@ -125,7 +73,7 @@
     "id": "footer",
     "brand": {
       "title": "在线 PDF 翻译",
-      "description": "提供 PDF 翻译、OCR 与文档工具。合并和压缩在浏览器本地处理；需要服务器处理的功能会在对应页面说明流程与保留策略。",
+      "description": "提供 PDF 翻译、OCR 与文档工具。合并、压缩、拆分和页面整理在浏览器本地处理；需要服务器处理的功能会在对应页面说明流程与保留策略。",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "在线 PDF 翻译",

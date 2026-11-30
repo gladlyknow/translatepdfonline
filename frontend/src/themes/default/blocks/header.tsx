@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 // HelpCircle/Menu/X → SmartIcon 懒加载，减少首屏同步 lucide-react chunk
 
 import { Link, usePathname } from '@/core/i18n/navigation';
 import { locales } from '@/config/locale';
+import { livePdfTools } from '@/config/pdf-tool-registry';
 import {
   BrandLogo,
   LocaleSelector,
@@ -85,15 +86,7 @@ export function Header({ header }: { header: HeaderType }) {
   const pathSegments = pathname.split('/').filter(Boolean);
   const historyDrawer = useTranslateHistoryDrawerOptional();
   const solidPages = [
-    'pdf-to-text',
-    'image-to-text',
-    'jpg-to-word',
-    'photo-to-word',
-    'pdf-to-word-doc',
-    'pdf-to-excel',
-    'pdf-to-md',
-    'merge-pdf',
-    'compress-pdf',
+    ...livePdfTools.map((tool) => tool.path.slice(1)),
     'contract-comparison',
     'blog',
     'upload',
@@ -104,8 +97,14 @@ export function Header({ header }: { header: HeaderType }) {
     pathSegments.length === 0 ||
     (pathSegments.length === 1 &&
       locales.includes(pathSegments[0] as (typeof locales)[number]));
-  const isSolidPage =
-    pathSegments.length === 2 && solidPages.includes(pathSegments[1]);
+  const pageSlug =
+    pathSegments.length === 1
+      ? pathSegments[0]
+      : pathSegments.length === 2 &&
+          locales.includes(pathSegments[0] as (typeof locales)[number])
+        ? pathSegments[1]
+        : null;
+  const isSolidPage = pageSlug ? solidPages.includes(pageSlug) : false;
   const headerSolid = isScrolled || isHomePage || isSolidPage;
   const navItems = header.nav?.items ?? [];
 
@@ -194,20 +193,42 @@ export function Header({ header }: { header: HeaderType }) {
                   <NavItemIcon item={item} className="h-4 w-4" />
                   {item.title}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="min-w-2xs origin-top p-0.5">
+                <NavigationMenuContent
+                  className={cn(
+                    'min-w-2xs origin-top p-0.5',
+                    item.id === 'tools-menu' && 'min-w-[40rem]'
+                  )}
+                >
                   <div className="border-foreground/5 bg-card ring-foreground/5 rounded-[calc(var(--radius)-2px)] border border-transparent p-2 shadow ring-1">
-                    <ul className="mt-1 space-y-2">
-                      {item.children?.map((subItem: NavItem, index: number) => (
-                        <ListItem
-                          key={index}
-                          href={subItem.url || ''}
-                          target={subItem.target || '_self'}
-                          title={subItem.title || ''}
-                          description={subItem.description || ''}
-                        >
-                          <NavItemIcon item={subItem} />
-                        </ListItem>
-                      ))}
+                    <ul
+                      className={cn(
+                        'mt-1 space-y-2',
+                        item.id === 'tools-menu' &&
+                          'grid grid-cols-2 space-y-0 gap-x-3 gap-y-1'
+                      )}
+                    >
+                      {item.children?.map((subItem: NavItem, index: number) => {
+                        const showGroup =
+                          subItem.group &&
+                          subItem.group !== item.children?.[index - 1]?.group;
+                        return (
+                          <Fragment key={subItem.id || index}>
+                            {showGroup ? (
+                              <li className="text-muted-foreground col-span-2 px-2 pt-2 text-xs font-semibold tracking-wide uppercase first:pt-0">
+                                {subItem.group}
+                              </li>
+                            ) : null}
+                            <ListItem
+                              href={subItem.url || ''}
+                              target={subItem.target || '_self'}
+                              title={subItem.title || ''}
+                              description={subItem.description || ''}
+                            >
+                              <NavItemIcon item={subItem} />
+                            </ListItem>
+                          </Fragment>
+                        );
+                      })}
                     </ul>
                   </div>
                 </NavigationMenuContent>
@@ -245,27 +266,45 @@ export function Header({ header }: { header: HeaderType }) {
                     </AccordionTrigger>
                     <AccordionContent className="pb-5">
                       <ul>
-                        {item.children?.map((subItem: NavItem, iidx) => (
-                          <li key={iidx}>
-                            <Link
-                              href={subItem.url || ''}
-                              onClick={closeMenu}
-                              onClickCapture={(event) =>
-                                handleNavItemClick(event, subItem, closeMenu)
-                              }
-                              title={subItem.title ?? ''}
-                              className="grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2"
-                            >
-                              <div
-                                aria-hidden
-                                className="flex items-center justify-center *:size-4"
-                              >
-                                <NavItemIcon item={subItem} />
-                              </div>
-                              <div className="text-base">{subItem.title}</div>
-                            </Link>
-                          </li>
-                        ))}
+                        {item.children?.map((subItem: NavItem, iidx) => {
+                          const showGroup =
+                            subItem.group &&
+                            subItem.group !== item.children?.[iidx - 1]?.group;
+                          return (
+                            <Fragment key={subItem.id || iidx}>
+                              {showGroup ? (
+                                <li className="text-muted-foreground px-4 pt-4 pb-1 text-xs font-semibold tracking-wide uppercase first:pt-0">
+                                  {subItem.group}
+                                </li>
+                              ) : null}
+                              <li>
+                                <Link
+                                  href={subItem.url || ''}
+                                  onClick={closeMenu}
+                                  onClickCapture={(event) =>
+                                    handleNavItemClick(
+                                      event,
+                                      subItem,
+                                      closeMenu
+                                    )
+                                  }
+                                  title={subItem.title ?? ''}
+                                  className="grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2"
+                                >
+                                  <div
+                                    aria-hidden
+                                    className="flex items-center justify-center *:size-4"
+                                  >
+                                    <NavItemIcon item={subItem} />
+                                  </div>
+                                  <div className="text-base">
+                                    {subItem.title}
+                                  </div>
+                                </Link>
+                              </li>
+                            </Fragment>
+                          );
+                        })}
                       </ul>
                     </AccordionContent>
                   </>

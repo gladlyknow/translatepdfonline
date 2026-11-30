@@ -5,12 +5,16 @@ import { PDFDocument } from 'pdf-lib';
 import {
   COMPRESSION_PRESETS,
   compressPdfFile,
+  createStoredZip,
   formatBytes,
   hasPdfSignature,
   isPdfFile,
   keepSmallerPdfBytes,
   mergePdfBuffers,
+  organizePdfBuffer,
   outputFileName,
+  parsePdfPageRanges,
+  splitPdfBuffer,
 } from './local-pdf-tools';
 
 async function samplePdf(pageCount: number) {
@@ -86,4 +90,51 @@ test('preserve-text compression returns a valid PDF without rasterizing it', asy
   assert.equal(output.getPageCount(), 2);
   assert.equal(result.rasterized, false);
   assert.ok(result.outputBytes <= result.sourceBytes);
+});
+
+test('page ranges are validated and split into separate PDFs', async () => {
+  const source = await samplePdf(5);
+  const ranges = parsePdfPageRanges('1-2, 4, 5', 5);
+  const results = await splitPdfBuffer(source, ranges);
+
+  assert.deepEqual(
+    results.map((result) => [result.label, result.pageCount]),
+    [
+      ['1-2', 2],
+      ['4', 1],
+      ['5', 1],
+    ]
+  );
+  await assert.rejects(
+    async () => parsePdfPageRanges('0-2', 5),
+    /INVALID_PAGE_RANGE/
+  );
+});
+
+test('organizePdfBuffer supports order, duplicate and rotation', async () => {
+  const source = await samplePdf(3);
+  const result = await organizePdfBuffer(source, [
+    { sourcePageIndex: 2, rotation: 90 },
+    { sourcePageIndex: 0, rotation: 0 },
+    { sourcePageIndex: 0, rotation: 180 },
+  ]);
+  const output = await PDFDocument.load(result.bytes);
+
+  assert.equal(output.getPageCount(), 3);
+  assert.equal(output.getPage(0).getRotation().angle, 90);
+  assert.equal(output.getPage(2).getRotation().angle, 180);
+});
+
+test('createStoredZip writes local, central and end records', () => {
+  const zip = createStoredZip([
+    { name: 'first.pdf', bytes: new Uint8Array([1, 2, 3]) },
+    { name: '第二页.pdf', bytes: new Uint8Array([4, 5]) },
+  ]);
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  const text = new TextDecoder().decode(zip);
+
+  assert.equal(view.getUint32(0, true), 0x04034b50);
+  assert.equal(view.getUint32(zip.byteLength - 22, true), 0x06054b50);
+  assert.match(text, /first\.pdf/);
+  assert.match(text, /第二页\.pdf/);
 });

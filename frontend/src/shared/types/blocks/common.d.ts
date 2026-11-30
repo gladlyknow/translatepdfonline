@@ -32,6 +32,7 @@ export interface NavItem {
   icon_url?: string;
   icon?: string | ReactNode;
   badge?: string;
+  group?: string;
   image?: Image;
   is_expand?: boolean;
   is_active?: boolean;
@@ -73,13 +74,7 @@ export interface Search {
 // button props for button component
 export interface Button extends NavItem {
   size?: 'default' | 'sm' | 'lg' | 'icon';
-  variant?:
-    | 'default'
-    | 'outline'
-    | 'ghost'
-    | 'link'
-    | 'destructive'
-    | 'dark';
+  variant?: 'default' | 'outline' | 'ghost' | 'link' | 'destructive' | 'dark';
   className?: string;
   onClick?: () => void;
 }
