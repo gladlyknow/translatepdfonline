@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
 import { getThemeBlock } from '@/core/theme';
 import { withRegisteredToolsNavigation } from '@/config/pdf-tool-registry';
 import type {
@@ -27,16 +28,18 @@ export default async function TranslateGroupLayout({
   const Footer = await getThemeBlock('footer');
 
   return (
-    <TranslateAppShell
-      userNav={landingHeader.user_nav}
-      header={<Header header={landingHeader} />}
-      footer={
-        <FooterWithTranslateBehavior>
-          <Footer footer={footer} />
-        </FooterWithTranslateBehavior>
-      }
-    >
-      {children}
-    </TranslateAppShell>
+    <ScopedIntlProvider namespaces={['translate']}>
+      <TranslateAppShell
+        userNav={landingHeader.user_nav}
+        header={<Header header={landingHeader} />}
+        footer={
+          <FooterWithTranslateBehavior>
+            <Footer footer={footer} />
+          </FooterWithTranslateBehavior>
+        }
+      >
+        {children}
+      </TranslateAppShell>
+    </ScopedIntlProvider>
   );
 }

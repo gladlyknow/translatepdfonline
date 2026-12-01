@@ -1,6 +1,5 @@
-function safeJsonLdStringify(payload: unknown): string {
-  return JSON.stringify(payload).replace(/</g, '\\u003c');
-}
+import { safeJsonLdStringify } from './breadcrumb-json-ld';
+import { ORGANIZATION_ID } from './organization-json-ld';
 
 export type SoftwareAppProps = {
   name?: string;
@@ -9,20 +8,20 @@ export type SoftwareAppProps = {
   operatingSystem?: string;
   price?: string;
   priceCurrency?: string;
+  isAccessibleForFree?: boolean;
   url?: string;
 };
 
 export function SoftwareApplicationJsonLd({
-  name = 'Contract Comparison Tool',
-  description = 'AI-powered contract comparison for CLM — compare PDF, Word, and scanned documents with page-level precision.',
-  applicationCategory = 'BusinessApplication',
+  name = 'TranslatePDFOnline Tool',
+  description = 'Online PDF workflow tool for translation, OCR, format conversion, and document comparison.',
+  applicationCategory = 'UtilitiesApplication',
   operatingSystem = 'Web',
-  price = '0',
+  price,
   priceCurrency = 'USD',
+  isAccessibleForFree,
   url,
 }: SoftwareAppProps = {}) {
-  // 注意：不输出 aggregateRating —— 无真实评价来源的硬编码评分会被
-  // Google 判为结构化数据造假，存在处罚风险
   const payload: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -30,12 +29,20 @@ export function SoftwareApplicationJsonLd({
     applicationCategory,
     description,
     operatingSystem,
-    offers: {
+    publisher: {
+      '@id': ORGANIZATION_ID,
+    },
+  };
+  if (typeof isAccessibleForFree === 'boolean') {
+    payload.isAccessibleForFree = isAccessibleForFree;
+  }
+  if (price !== undefined) {
+    payload.offers = {
       '@type': 'Offer',
       price,
       priceCurrency,
-    },
-  };
+    };
+  }
   if (url) {
     payload.url = url;
   }

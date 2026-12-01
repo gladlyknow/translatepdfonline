@@ -82,10 +82,12 @@ test('indexable route registry excludes legal pages and limits duplicate shells'
     (route) => route.path === '/pricing'
   );
   assert.deepEqual(pricing?.locales, currentPricingLocales);
-  const pricingLocales = new Set<string>(pricing?.locales);
-  assert.equal(pricingLocales.has('de'), false);
-  assert.equal(pricingLocales.has('es'), false);
-  assert.equal(pricingLocales.has('ru'), false);
+  assert.equal(pricing?.locales?.length, locales.length);
+
+  for (const path of ['/about', '/security']) {
+    const page = indexableLandingRoutes.find((route) => route.path === path);
+    assert.deepEqual(page?.locales, ['en', 'zh']);
+  }
 
   for (const path of [
     '/merge-pdf',

@@ -1,20 +1,39 @@
 ---
-title: Flux de televersement
-description: Televersez un PDF, choisissez les langues et lancez Translate ou OCR.
+title: Guide de téléversement et préparation de PDF
+description: Comment importer un PDF dans le traducteur OCR, choisir les langues et plages de pages, préparer vos scans et connaître les limites de taille et de conservation.
 ---
 
-## Televerser et demarrer une tache
+## Où importer vos fichiers PDF
 
-Sur `/translate/upload` :
+Tous les flux de traduction PDF côté serveur s'effectuent dans l'espace unifié **[Traducteur PDF OCR](/fr/ocrtranslator)**. Les anciennes routes `/translate` redirigent définitivement vers `/fr/ocrtranslator`.
 
-1. Televersez un PDF.
-2. Choisissez langue source et langue cible.
-3. Lancez :
-   - **PDF Translate** pour les PDF avec texte extractible.
-   - **PDF OCR** pour les PDF scannes/image.
+## Avant de commencer
 
-## Notes
+- **Connexion requise :** Vous devez vous connecter avant de téléverser un PDF et de lancer le traitement.
+- **Taille maximale :** Jusqu'à **100 Mo** par fichier PDF dans le flux de traduction.
+- **Langues prises en charge :** 10 langues dans toutes les directions — anglais, chinois, espagnol, français, italien, grec, japonais, coréen, allemand et russe.
+- **Crédits :** Le tarif en vigueur et votre solde actuel s'affichent avant confirmation de chaque tâche.
 
-- L'historique affiche les taches et fichiers televerses.
-- Si un PDF est detecte comme scan avec forte confiance, Translate est bloque et OCR est recommande.
-- Les boutons redondants apres televersement sont retires pour garder un flux unique.
+## Étapes de téléversement
+
+1. Ouvrez le [Traducteur PDF OCR](/fr/ocrtranslator) et connectez-vous.
+2. Déposez un PDF natif ou numérisé dans la zone dédiée ou sélectionnez-le sur votre appareil.
+3. Sélectionnez la **langue source** et la **langue cible**.
+4. *(Facultatif)* Indiquez une **plage de pages** (par exemple `1-10` ou `5`) pour ne traduire que l'essentiel.
+5. Lancez la tâche, relisez les blocs reconnus dans l'atelier puis exportez en PDF, Markdown ou HTML.
+
+## Conseils pour les PDF numérisés ou complexes
+
+- **Qualité du scan :** Un document droit et contrasté (200–300 DPI) améliore nettement la reconnaissance OCR par rapport à une photo inclinée.
+- **Fichiers protégés :** Les PDF chiffrés par mot de passe doivent être déverrouillés au préalable par leur détenteur autorisé.
+- **Relecture recommandée :** Le respect de la mise en page reste dépendant de la complexité du document ; vérifiez tableaux, chiffres, notes et cachets avant diffusion.
+
+## Historique et durée de conservation
+
+- Vos tâches restent isolées sur votre compte et accessibles dans le panneau d'historique.
+- Les fichiers importés et générés sont normalement planifiés pour une suppression automatique après environ **7 jours**, conformément à la [Politique de confidentialité](/fr/privacy-policy).
+
+## Pour aller plus loin
+
+- [Guide de l'atelier OCR](/fr/docs/ocr-workbench)
+- [Centre de documentation](/fr/docs)

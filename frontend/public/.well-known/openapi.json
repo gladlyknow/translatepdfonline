@@ -2,15 +2,16 @@
   "openapi": "3.0.3",
   "info": {
     "title": "TranslatePDFOnline API",
-    "version": "1.0.0",
-    "description": "REST API for translating PDF documents using OCR-powered AI translation. Supports 10 languages.",
+    "version": "1.1.0",
+    "description": "REST API for uploading PDFs, submitting OCR-powered AI translation tasks across 10 languages, polling task status, and retrieving Markdown output.",
     "contact": {
-      "email": "support@translatepdfonline.com"
+      "email": "hello@translatepdfonline.com",
+      "url": "https://translatepdfonline.com/docs/api"
     }
   },
   "servers": [
     {
-      "url": "https://www.translatepdfonline.com",
+      "url": "https://translatepdfonline.com",
       "description": "Production"
     }
   ],
@@ -35,13 +36,30 @@
       }
     },
     "schemas": {
+      "PresignedUploadRequest": {
+        "type": "object",
+        "required": ["filename", "size_bytes"],
+        "properties": {
+          "filename": { "type": "string", "description": "Original PDF or image filename." },
+          "size_bytes": { "type": "integer", "description": "File size in bytes." },
+          "content_type": { "type": "string", "default": "application/pdf" }
+        }
+      },
+      "PresignedUploadResponse": {
+        "type": "object",
+        "properties": {
+          "document_id": { "type": "string" },
+          "upload_url": { "type": "string", "format": "uri" },
+          "object_key": { "type": "string" }
+        }
+      },
       "TranslateRequest": {
         "type": "object",
         "required": ["document_id", "source_lang", "target_lang"],
         "properties": {
           "document_id": {
             "type": "string",
-            "description": "Document ID from the upload endpoint."
+            "description": "Document ID from the presigned upload endpoint."
           },
           "source_lang": {
             "type": "string",
@@ -62,33 +80,20 @@
       "TranslateResponse": {
         "type": "object",
         "properties": {
-          "task_id": {
-            "type": "string",
-            "description": "Unique task identifier."
-          },
-          "status": {
-            "type": "string",
-            "enum": ["queued"],
-            "description": "Task status."
-          },
-          "page_range_effective": {
-            "type": "string",
-            "description": "Effective page range used for translation."
-          },
-          "credits_estimated": {
-            "type": "integer",
-            "description": "Estimated credits to be consumed."
-          }
+          "task_id": { "type": "string", "description": "Unique task identifier." },
+          "status": { "type": "string", "enum": ["queued"] },
+          "page_range_effective": { "type": "string", "nullable": true },
+          "credits_estimated": { "type": "integer" }
         }
       },
       "TaskStatus": {
         "type": "object",
         "properties": {
           "id": { "type": "string" },
-          "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed"] },
+          "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed", "cancelled"] },
           "source_lang": { "type": "string" },
           "target_lang": { "type": "string" },
-          "page_range": { "type": "string" },
+          "page_range": { "type": "string", "nullable": true },
           "created_at": { "type": "string", "format": "date-time" }
         }
       },
@@ -103,16 +108,42 @@
     }
   },
   "paths": {
+    "/api/v1/upload/presigned": {
+      "post": {
+        "summary": "Create a presigned upload URL",
+        "description": "Request a presigned URL to upload a source PDF before starting translation.",
+        "operationId": "createPresignedUpload",
+        "tags": ["Upload"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PresignedUploadRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Presigned upload URL created.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PresignedUploadResponse" }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
     "/api/v1/translate": {
       "post": {
         "summary": "Translate a PDF document",
-        "description": "Submit a PDF document for OCR-powered AI translation. Returns a task_id for status polling.",
+        "description": "Submit an uploaded PDF document for OCR-powered AI translation. Returns a task_id for status polling.",
         "operationId": "translatePdf",
         "tags": ["Translation"],
-        "security": [
-          { "ApiKeyAuth": [] },
-          { "BearerAuth": [] }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -123,46 +154,83 @@
         },
         "responses": {
           "200": {
-            "description": "Translation task created successfully.",
+            "description": "Translation task queued successfully.",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/TranslateResponse" }
-              }
-            },
-            "headers": {
-              "X-RateLimit-Limit": {
-                "schema": { "type": "integer" },
-                "description": "Max requests per minute."
-              },
-              "X-RateLimit-Remaining": {
-                "schema": { "type": "integer" },
-                "description": "Remaining requests this minute."
               }
             }
           },
           "401": {
             "description": "Missing or invalid API key.",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
-              }
-            }
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
           },
           "402": {
             "description": "Insufficient credits.",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
-              }
-            }
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
           },
           "429": {
             "description": "Rate limit exceeded.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/{taskId}": {
+      "get": {
+        "summary": "Get translation task status",
+        "description": "Poll the current status and metadata of a translation task.",
+        "operationId": "getTaskStatus",
+        "tags": ["Tasks"],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current task status.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+                "schema": { "$ref": "#/components/schemas/TaskStatus" }
               }
             }
+          },
+          "404": {
+            "description": "Task not found.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/{taskId}/markdown": {
+      "get": {
+        "summary": "Retrieve translated Markdown output",
+        "description": "Download the translated Markdown output once a task reaches completed status.",
+        "operationId": "getTaskMarkdown",
+        "tags": ["Tasks"],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Translated Markdown text.",
+            "content": {
+              "text/markdown": { "schema": { "type": "string" } },
+              "application/json": { "schema": { "type": "object" } }
+            }
+          },
+          "404": {
+            "description": "Task or output not found.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
           }
         }
       }

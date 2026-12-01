@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "Μετάφραση PDF",
-          "url": "/upload",
+          "url": "/ocrtranslator",
           "icon": "FileText"
         },
         {
@@ -64,11 +64,6 @@
           "icon": "GitCompare"
         },
         {
-          "title": "Ιστολόγιο",
-          "url": "/blog",
-          "icon": "BookOpen"
-        },
-        {
           "title": "Τιμές",
           "url": "/pricing",
           "icon": "DollarSign"
@@ -113,7 +108,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "Μετάφραση PDF στον browser με διατήρηση διάταξης. Πολλά ζεύγη γλωσσών· κρυπτογραφημένη μετάδοση και διαγραφή αρχείων σύμφωνα με πολιτική διατήρησης.",
+      "description": "Μετάφραση PDF με OCR, μετατροπή και σύγκριση εγγράφων σε 10 γλώσσες. Διατήρηση διάταξης κατά το δυνατόν, κρυπτογραφημένη μεταφορά και προγραμματισμένη διαγραφή μετά από περίπου 7 ημέρες.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",
@@ -161,6 +156,77 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true
+    "show_locale": true,
+    "nav": {
+      "items": [
+        {
+          "title": "Μετάφραση και σύγκριση",
+          "children": [
+            {
+              "title": "Μεταφραστής PDF OCR",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "Σύγκριση εγγράφων",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "PDF σε Κείμενο",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "Εικόνα σε Κείμενο",
+              "url": "/image-to-text"
+            }
+          ]
+        },
+        {
+          "title": "Μετατροπή εγγράφων",
+          "children": [
+            {
+              "title": "PDF σε Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF σε Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF σε Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "JPG σε Word",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "Φωτογραφία σε Word",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "Τεκμηρίωση και τιμές",
+          "children": [
+            {
+              "title": "Τεκμηρίωση",
+              "url": "/docs"
+            },
+            {
+              "title": "Οδηγός OCR",
+              "url": "/docs/ocr-workbench"
+            },
+            {
+              "title": "Οδηγός μεταφόρτωσης",
+              "url": "/docs/upload"
+            },
+            {
+              "title": "Τιμές",
+              "url": "/pricing"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

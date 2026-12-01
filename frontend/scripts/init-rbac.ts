@@ -17,19 +17,9 @@ process.env.DB_MAX_CONNECTIONS = process.env.DB_MAX_CONNECTIONS || '2';
 import { and, eq } from 'drizzle-orm';
 
 import { closeDb, db } from '@/core/db';
-import { envConfigs } from '@/config';
 import { getUuid } from '@/shared/lib/hash';
 
 async function loadSchemaTables(): Promise<any> {
-  if (envConfigs.database_provider === 'mysql') {
-    return (await import('@/config/db/schema.mysql')) as any;
-  }
-
-  if (['sqlite', 'turso'].includes(envConfigs.database_provider)) {
-    return (await import('@/config/db/schema.sqlite')) as any;
-  }
-
-  // Default: PostgreSQL
   return (await import('@/config/db/schema')) as any;
 }
 

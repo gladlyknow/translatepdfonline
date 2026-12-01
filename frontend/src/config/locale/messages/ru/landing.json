@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "Перевести PDF",
-          "url": "/upload",
+          "url": "/ocrtranslator",
           "icon": "FileText"
         },
         {
@@ -64,11 +64,6 @@
           "icon": "GitCompare"
         },
         {
-          "title": "Блог",
-          "url": "/blog",
-          "icon": "BookOpen"
-        },
-        {
           "title": "Тарифы",
           "url": "/pricing",
           "icon": "DollarSign"
@@ -113,7 +108,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "Перевод PDF в браузере с сохранением вёрстки страницы. Много языковых пар; шифрованная передача и удаление файлов по политике хранения.",
+      "description": "Перевод PDF с OCR, конвертация и сравнение документов на 10 языках. Сохранение структуры по мере технической возможности; шифрование при передаче и удаление примерно через 7 дней.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",
@@ -161,6 +156,77 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true
+    "show_locale": true,
+    "nav": {
+      "items": [
+        {
+          "title": "Перевод и сравнение",
+          "children": [
+            {
+              "title": "OCR-переводчик PDF",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "Сравнение документов",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "PDF в текст",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "Изображение в текст",
+              "url": "/image-to-text"
+            }
+          ]
+        },
+        {
+          "title": "Конвертация документов",
+          "children": [
+            {
+              "title": "PDF в Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF в Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF в Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "JPG в Word",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "Фото в Word",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "Справка и тарифы",
+          "children": [
+            {
+              "title": "Документация",
+              "url": "/docs"
+            },
+            {
+              "title": "Руководство OCR",
+              "url": "/docs/ocr-workbench"
+            },
+            {
+              "title": "Загрузка PDF",
+              "url": "/docs/upload"
+            },
+            {
+              "title": "Тарифы",
+              "url": "/pricing"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

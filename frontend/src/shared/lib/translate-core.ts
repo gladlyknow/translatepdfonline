@@ -72,7 +72,7 @@ export function validateTranslateParams(body: any): { ok: true; params: Validate
       targetLang,
       pageRange,
       sourceSliceObjectKey: body.source_slice_object_key ?? null,
-      preprocessWithOcr: Boolean(body.preprocess_with_ocr),
+      preprocessWithOcr: body.preprocess_with_ocr !== false,
     },
   };
 }
@@ -160,7 +160,11 @@ export async function insertTranslationTask(params: CreateTaskParams): Promise<v
     pageRangeUserInput: params.pageRangeUserInput ?? null,
     status: 'queued',
     sourceSliceObjectKey: params.sourceSliceObjectKey ?? null,
-    preprocessWithOcr: params.preprocessWithOcr ?? false,
+    preprocessWithOcr: params.preprocessWithOcr ?? true,
+    progressPercent: 5,
+    progressStage: 'ocr_submit_created',
+    fcNextAttemptAt: new Date(),
+    fcDispatchAttemptCount: 0,
     creditsEstimated: params.creditsEstimated ?? undefined,
   });
 }

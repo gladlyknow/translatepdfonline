@@ -3,8 +3,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { envConfigs } from '@/config';
 import { defaultLocale } from '@/config/locale';
+import { canonicalSiteOrigin, isCanonicalSiteUrl } from '@/config/seo-routes';
 import { MarkdownContent } from '@/shared/blocks/common/markdown-content';
+import {
+  BreadcrumbJsonLd,
+  safeJsonLdStringify,
+} from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
 import { buildAlternates } from '@/shared/lib/hreflang';
 import { findPost, PostStatus } from '@/shared/models/post';
 
@@ -68,7 +75,7 @@ export async function generateMetadata({
       canonical,
       languages: { en: canonical, 'x-default': canonical },
     },
-    robots: { index: true, follow: true },
+    robots: { index: isCanonicalSiteUrl(envConfigs.app_url), follow: true },
   };
 }
 
@@ -114,15 +121,22 @@ export default async function BlogPostPage({
         }
       : undefined,
     publisher: {
-      '@type': 'Organization',
-      name: 'TranslatePDFOnline',
-      url: 'https://translatepdfonline.com',
+      '@id': ORGANIZATION_ID,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://translatepdfonline.com/blog/${slug}`,
+      '@id': `${canonicalSiteOrigin}/blog/${slug}`,
     },
   };
+
+  const breadcrumbs = [
+    { name: 'TranslatePDFOnline', url: canonicalSiteOrigin },
+    { name: 'Blog', url: `${canonicalSiteOrigin}/blog` },
+    {
+      name: post.title || 'Blog Post',
+      url: `${canonicalSiteOrigin}/blog/${slug}`,
+    },
+  ];
 
   const formattedDate = post.createdAt
     ? new Date(post.createdAt).toLocaleDateString(locale, {
@@ -134,9 +148,10 @@ export default async function BlogPostPage({
 
   return (
     <>
+      <BreadcrumbJsonLd items={breadcrumbs} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(jsonLd) }}
       />
       <div className="bg-background min-h-dvh w-full pt-14 lg:pt-18">
         <article className="mx-auto w-full max-w-4xl px-6 py-16 md:px-8 md:py-24">

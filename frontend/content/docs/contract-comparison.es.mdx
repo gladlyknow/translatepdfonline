@@ -1,39 +1,41 @@
 ---
-title: Comparación de Contratos
-description: Compara dos documentos PDF lado a lado — detección de diferencias con IA para contratos y documentos legales.
+title: Comparación de documentos y contratos
+description: Compara una versión original y una revisada en PDF, Word, WPS o imagen — formatos admitidos, aislamiento por cuenta y límites de verificación.
 ---
 
-## ¿Qué es la Comparación de Contratos?
+## Qué hace la comparación de documentos
 
-La **Comparación de Contratos** es una herramienta basada en IA que analiza dos versiones de un documento y resalta cada diferencia — texto añadido, eliminado o modificado — para que puedas revisar cambios sin escanear páginas manualmente.
+La herramienta de **Comparación de documentos** analiza un archivo original y una versión modificada para resaltar en paralelo las adiciones, eliminaciones y modificaciones de texto detectadas.
 
-Funciona con contratos, acuerdos legales, borradores de políticas, términos de servicio y cualquier PDF con texto. Sube una copia original y una modificada; la herramienta devuelve un diff estructurado con puntuación de similitud y elementos de cambio categorizados.
+Está pensada para revisar cambios textuales en contratos, políticas y borradores. Es una herramienta de diferencias de texto: **no ofrece asesoramiento legal** ni sustituye a un sistema completo de gestión de contratos (CLM).
+
+## Formatos admitidos y límites
+
+- **Entradas compatibles:** `PDF`, `DOC`, `DOCX`, `WPS`, `PNG`, `JPG` / `JPEG`, `BMP` y `TIFF`
+- **Tamaño máximo:** hasta **50 MB por archivo**
+- **Cuenta:** es obligatorio iniciar sesión antes de subir archivos y ejecutar una comparación
+- **Resultado:** vista comparativa interactiva con resumen de cambios y porcentaje de similitud
 
 ## Cómo funciona
 
-1. **Sube** el documento original y la versión modificada (ambos deben ser PDF).
-2. El sistema extrae el texto de ambos archivos y ejecuta una comparación con IA.
-3. Los resultados muestran un **porcentaje de similitud**, un **resumen de diferencias** (total de elementos, añadidos, eliminados, modificados) y detalles estructurados de cada cambio.
+1. Abre [Comparación de documentos](/es/contract-comparison) e inicia sesión.
+2. Sube el **archivo original** y el **archivo modificado** (máximo 50 MB cada uno).
+3. Inicia la comparación mientras el servidor extrae el texto y calcula las diferencias.
+4. Revisa cada cambio detectado y verifica los apartados críticos con los archivos originales.
 
-La comparación se procesa del lado del servidor. Los documentos extensos pueden tardar más; la herramienta muestra el progreso mientras se ejecuta el trabajo.
+## Privacidad, acceso y retención
 
-## Funcionalidades
+- **Aislamiento por cuenta:** solo la cuenta autenticada que creó la comparación puede ver el resultado; las tareas **no se comparten mediante enlaces públicos**.
+- **Eliminación manual:** puedes eliminar comparaciones anteriores desde el panel de historial en cualquier momento.
+- **Retención programada:** los archivos y resultados almacenados suelen programarse para su eliminación automática tras aproximadamente **7 días**, según nuestra [Política de privacidad](/es/privacy-policy).
 
-- **Comparación lado a lado** — ve el texto original y el modificado en paralelo.
-- **Puntuación de similitud** — un porcentaje que indica qué tan cercanos son los dos documentos.
-- **Diferencias categorizadas** — cambios agrupados como añadidos, eliminados o modificados.
-- **Historial de trabajos** — las comparaciones anteriores se guardan y pueden reabrirse desde el panel de Historial.
-- **Resultados compartibles** — cada comparación obtiene una URL única que puedes compartir con colegas.
+## Límites de verificación manual
 
-## Formatos compatibles
+- La precisión depende de la nitidez del texto y de la calidad del escaneo. Escaneos borrosos, escritura a mano, tablas complejas o fotos inclinadas pueden generar omisiones.
+- Comprueba siempre cifras, fechas, cláusulas clave, tablas, firmas, sellos y cambios de formato frente a los documentos originales antes de firmar.
 
-- **Entrada:** PDF (con texto; los PDFs escaneados deben pasar primero por OCR — consulta [Banco de Trabajo OCR](/es/docs/ocr-workbench)).
-- **Salida:** Vista interactiva de diferencias en el navegador; datos de diff sin procesar accesibles desde la página de resultados.
+## Guías relacionadas
 
-## Notas
-
-- La calidad de la comparación depende de la precisión de la extracción de texto. Los PDFs muy escaneados o con muchas imágenes pueden dar resultados incompletos.
-- La herramienta está optimizada para diferencias a nivel de texto en contratos y documentos legales; no compara el diseño visual, firmas ni sellos.
-- Los archivos subidos siguen la misma [política de retención](/es/docs#protección-de-datos-y-retención) que otros documentos en la plataforma.
-
-Para la herramienta interactiva completa, visita [Comparación de Contratos](/es/contract-comparison).
+- [Guía del taller OCR](/es/docs/ocr-workbench)
+- [Centro de documentación](/es/docs)
+- [Abrir Comparación de documentos](/es/contract-comparison)

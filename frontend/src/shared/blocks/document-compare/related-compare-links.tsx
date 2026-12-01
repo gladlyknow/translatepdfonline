@@ -12,7 +12,8 @@ const FALLBACKS: Record<string, string> = {
   exploreImageToText: 'AI Image to Text Converter',
   exploreImageToTextDesc: 'Convert images to editable, searchable text.',
   explorePdfTranslate: 'AI PDF Translation Tool',
-  explorePdfTranslateDesc: 'Translate PDF documents while keeping original layout.',
+  explorePdfTranslateDesc:
+    'Translate PDF documents with layout-aware OCR and reviewable output.',
   exploreJpgToWord: 'JPG to Word Converter',
   exploreJpgToWordDesc: 'Convert JPG photos to editable Word (.docx) with AI OCR.',
 };
@@ -42,7 +43,7 @@ export default function RelatedCompareLinks() {
       desc: pt('exploreImageToTextDesc'),
     },
     {
-      slug: 'upload',
+      slug: 'ocrtranslator',
       icon: 'pdf.png',
       label: pt('explorePdfTranslate'),
       desc: pt('explorePdfTranslateDesc'),

@@ -1,7 +1,9 @@
+import { permanentRedirect } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-import { redirect } from '@/core/i18n/navigation';
 
-// FC 翻译流程已移除，/translate 重定向到 OCR 翻译工作台
+import { defaultLocale } from '@/config/locale';
+
+// FC 翻译流程已移除，/translate 永久重定向 (308) 到 OCR 翻译工作台
 export default async function TranslatePage({
   params,
 }: {
@@ -9,5 +11,9 @@ export default async function TranslatePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  redirect({ href: '/ocrtranslator', locale });
+  const target =
+    !locale || locale === defaultLocale
+      ? '/ocrtranslator'
+      : `/${locale}/ocrtranslator`;
+  permanentRedirect(target);
 }

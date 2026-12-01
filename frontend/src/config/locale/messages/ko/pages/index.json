@@ -76,7 +76,7 @@
             "description": "다단 본문, 표, 이미지, 제목을 재구성하려고 시도합니다. 결과는 원본 PDF, 글꼴, 스캔 품질, 페이지 복잡도에 따라 달라집니다.",
             "icon": "RiLayoutLine",
             "image": {
-              "src": "/imgs/features/1.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -85,7 +85,7 @@
             "description": "현재 선택기에 표시되는 10개 언어에서 원본과 대상 언어를 골라 학술, 기술, 업무 문서를 처리할 수 있습니다.",
             "icon": "RiTranslate2",
             "image": {
-              "src": "/imgs/features/2.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -94,7 +94,7 @@
             "description": "파일은 HTTPS로 전송됩니다. 업로드 파일과 생성 결과는 일반적으로 약 7일 뒤 삭제 대상으로 예약되며 공개 정책과 법적 요구 사항이 우선합니다.",
             "icon": "RiShieldCheckLine",
             "image": {
-              "src": "/imgs/features/3.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -103,7 +103,7 @@
             "description": "기록 패널에 온라인으로 번역한 모든 PDF가 나열되어, 보존 기간 안에는 같은 파일을 다시 올리지 않고 작업을 다시 열 수 있습니다.",
             "icon": "RiHistoryLine",
             "image": {
-              "src": "/imgs/features/4.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           }
@@ -328,21 +328,6 @@
             "icon": "BookOpenText"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "뉴스레터 구독",
-        "description": "Translate PDF Online 소식을 받아보세요.",
-        "submit": {
-          "input": {
-            "placeholder": "이메일을 입력하세요"
-          },
-          "button": {
-            "title": "구독"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

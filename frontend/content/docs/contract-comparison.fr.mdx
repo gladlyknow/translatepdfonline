@@ -1,39 +1,41 @@
 ---
-title: Comparaison de Contrats
-description: Comparez deux documents PDF côte à côte — détection des différences par IA pour les contrats et documents juridiques.
+title: Comparaison de documents et contrats
+description: Comparez un document original et une version révisée (PDF, Word, WPS ou image) côte à côte — formats pris en charge, confidentialité et limites.
 ---
 
-## Qu'est-ce que la Comparaison de Contrats ?
+## À quoi sert la comparaison de documents
 
-La **Comparaison de Contrats** est un outil basé sur l'IA qui analyse deux versions d'un document et met en évidence chaque différence — texte ajouté, supprimé ou modifié — pour vous permettre de réviser les changements sans relire manuellement page par page.
+L'outil de **Comparaison de documents** analyse un fichier original et sa version modifiée afin de mettre en évidence, côte à côte, les ajouts, suppressions et modifications de texte détectés.
 
-Il fonctionne sur les contrats, les accords juridiques, les projets de politiques, les conditions générales et tout PDF contenant du texte. Téléversez une copie originale et une copie modifiée ; l'outil retourne un diff structuré avec un score de similarité et des éléments de changement catégorisés.
+Il facilite la relecture des versions successives de contrats, procédures ou propositions. Il s'agit d'un outil de comparaison textuelle : il **ne constitue pas un avis juridique** et ne remplace pas une plateforme CLM complète.
 
-## Fonctionnement
+## Formats pris en charge et limites
 
-1. **Téléversez** le document original et la version modifiée (les deux doivent être au format PDF).
-2. Le système extrait le texte des deux fichiers et exécute une comparaison par IA.
-3. Les résultats affichent un **pourcentage de similarité**, un **résumé des différences** (nombre total d'éléments, ajouts, suppressions, modifications) et le détail structuré de chaque changement.
+- **Formats acceptés :** `PDF`, `DOC`, `DOCX`, `WPS`, `PNG`, `JPG` / `JPEG`, `BMP` et `TIFF`
+- **Taille maximale :** jusqu'à **50 Mo par fichier**
+- **Accès :** la connexion au compte est requise avant le téléversement et l'analyse
+- **Résultat :** affichage interactif côte à côte, synthèse des écarts et taux de similarité
 
-La comparaison s'effectue côté serveur. Les documents volumineux peuvent prendre plus de temps ; l'outil indique la progression pendant l'exécution.
+## Étapes d'utilisation
 
-## Fonctionnalités
+1. Ouvrez [Comparaison de documents](/fr/contract-comparison) et connectez-vous.
+2. Téléversez le **fichier original** et le **fichier modifié** (50 Mo maximum chacun).
+3. Lancez l'analyse serveur pour extraire le texte et détecter les différences.
+4. Relisez les changements surlignés en vérifiant les passages sensibles sur les documents sources.
 
-- **Comparaison côte à côte** — visualisez le texte original et modifié en parallèle.
-- **Score de similarité** — un pourcentage indiquant la proximité des deux documents.
-- **Diffs catégorisés** — changements regroupés en ajouts, suppressions ou modifications.
-- **Historique des travaux** — les comparaisons passées sont sauvegardées et accessibles depuis le panneau Historique.
-- **Résultats partageables** — chaque comparaison reçoit une URL unique à partager avec vos collègues.
+## Confidentialité et conservation des fichiers
 
-## Formats pris en charge
+- **Isolation par compte :** les résultats restent strictement liés au compte connecté et **ne sont pas partageables via un lien public**.
+- **Suppression manuelle :** vous pouvez supprimer vos comparaisons à tout moment depuis l'historique.
+- **Durée de conservation :** les fichiers et résultats stockés sont normalement planifiés pour une suppression automatique après environ **7 jours**, conformément à la [Politique de confidentialité](/fr/privacy-policy).
 
-- **Entrée :** PDF (avec texte ; les PDF numérisés doivent d'abord passer par l'OCR — voir [Atelier OCR](/fr/docs/ocr-workbench)).
-- **Sortie :** Vue interactive des différences dans le navigateur ; données brutes du diff accessibles depuis la page de résultat.
+## Points de vigilance obligatoires
 
-## Remarques
+- La qualité de détection dépend de la netteté du texte et de la numérisation. Les scans flous, écritures manuscrites, tableaux denses et photos inclinées peuvent altérer l'extraction.
+- Vérifiez systématiquement les montants, dates, clauses, tableaux, signatures, tampons et changements de mise en page sur les originaux avant toute décision.
 
-- La qualité de la comparaison dépend de la précision de l'extraction du texte. Les PDF très numérisés ou riches en images peuvent produire des résultats incomplets.
-- L'outil est optimisé pour les différences textuelles dans les contrats et documents juridiques ; il ne compare pas la mise en page visuelle, les signatures ni les cachets.
-- Les fichiers téléversés suivent la même [politique de conservation](/fr/docs#sécurité-et-conservation-des-données) que les autres documents sur la plateforme.
+## Guides associés
 
-Pour l'outil interactif complet, visitez [Comparaison de Contrats](/fr/contract-comparison).
+- [Guide de l'atelier OCR](/fr/docs/ocr-workbench)
+- [Centre de documentation](/fr/docs)
+- [Ouvrir la comparaison de documents](/fr/contract-comparison)

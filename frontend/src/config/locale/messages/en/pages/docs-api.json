@@ -25,7 +25,7 @@
     "q3": "How much does it cost to use the API?",
     "a3": "The per-page rate comes from the current runtime configuration and is shown in the product. Starter credits may be available when enabled; check Settings → Credits for the live balance and offer.",
     "q4": "How do I check the status of my translation?",
-    "a4": "After submitting a translation, you receive a task_id. Poll GET /api/tasks/{task_id} to check the status (queued → processing → completed/failed).",
+    "a4": "After submitting a translation, you receive a task_id. Poll GET /api/v1/tasks/{task_id} with your API key to check status (queued → processing → completed/failed), then fetch Markdown from GET /api/v1/tasks/{task_id}/markdown.",
     "q5": "Is there a rate limit on the API?",
     "a5": "Yes, each API key is limited to 60 requests per minute. If you exceed this limit, you will receive a 429 response. Contact us if you need a higher limit."
   }

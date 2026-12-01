@@ -117,13 +117,6 @@ export async function getSettingGroups() {
       tab: 'general',
     },
     {
-      name: 'translate_fc',
-      title: t('groups.translate_fc'),
-      description:
-        'PDF translation worker (FC). Optional if you set TRANSLATE_FC_URL / secrets on the Worker instead.',
-      tab: 'general',
-    },
-    {
       name: 'email_auth',
       title: t('groups.email_auth'),
       description: 'custom your email auth settings',
@@ -376,24 +369,6 @@ export async function getSettings() {
       group: 'credit',
       tab: 'general',
       tip: 'description for initial credits (e.g. Welcome bonus; zh site may use 新用户赠送)',
-    },
-    {
-      name: 'translate_fc_url',
-      title: 'Translate FC URL',
-      type: 'url',
-      placeholder: 'https://xxx.fcapp.run/translate',
-      group: 'translate_fc',
-      tab: 'general',
-      tip: 'Same as Worker vars TRANSLATE_FC_URL or BABELDOC_FC_URL. Use when FC URL is not in Dashboard.',
-    },
-    {
-      name: 'translate_fc_secret',
-      title: 'Translate FC Secret',
-      type: 'password',
-      placeholder: '',
-      group: 'translate_fc',
-      tab: 'general',
-      tip: 'Sent as X-Babeldoc-Secret (or TRANSLATE_FC_AUTH_HEADER). Overrides env if set; prefer Worker secret in production.',
     },
     {
       name: 'email_auth_enabled',

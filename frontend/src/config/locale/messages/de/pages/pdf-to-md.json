@@ -1,13 +1,13 @@
 {
-  "metaTitle": "PDF in Markdown umwandeln kostenlos — online mit KI OCR",
+  "metaTitle": "PDF in Markdown umwandeln online — online mit KI OCR",
   "metaDescription": "Digitale oder gescannte PDFs mit KI-OCR in strukturiertes Markdown umwandeln. Anmeldung vor dem Upload erforderlich.",
-  "keywords": "PDF in Markdown umwandeln, PDF in Markdown konvertieren, PDF zu Markdown Konverter, PDF zu MD kostenlos, PDF in MD, PDF zu Markdown online kostenlos, KI PDF zu Markdown, PDF Markdown Konverter, PDF in md Datei umwandeln, kostenloser PDF zu Markdown Konverter",
+  "keywords": "PDF in Markdown umwandeln, PDF in Markdown konvertieren, PDF zu Markdown Konverter, PDF zu MD online, PDF in MD, PDF zu Markdown Online, KI PDF zu Markdown, PDF Markdown Konverter, PDF in md Datei umwandeln, online PDF zu Markdown Konverter",
   "heroTitle": "PDF in Markdown Konverter — PDF online in .md-Dateien umwandeln",
-  "heroText": "Verwandle jedes PDF in Sekundenschnelle in sauberes, strukturiertes Markdown. Unser PDF-zu-Markdown-Konverter nutzt KI-OCR, um Text, Tabellen und Bilder aus deinem PDF zu extrahieren und als saubere .md-Dateien neu aufzubauen — bereit für Blogs, Dokumentationsseiten und statische Websites. PDF in Markdown umwandeln kostenlos direkt im Browser, ganz ohne Software-Installation oder Anmeldung.",
-  "geoDescription": "Kostenloser Online-PDF-zu-Markdown-Konverter — KI-gestützt, extrahiert Tabellen und Bilder, funktioniert direkt im Browser.",
+  "heroText": "Verwandle unterstützte PDFs nach wenigen Schrittenschnelle in sauberes, strukturiertes Markdown. Unser PDF-zu-Markdown-Konverter nutzt KI-OCR, um Text, Tabellen und Bilder aus deinem PDF zu extrahieren und als saubere .md-Dateien neu aufzubauen — bereit für Blogs, Dokumentationsseiten und statische Websites. PDF in Markdown umwandeln online direkt im Browser, ganz ohne Software-Installation oder Anmeldung.",
+  "geoDescription": "Online-PDF-zu-Markdown-Konverter — KI-gestützt, extrahiert Tabellen und Bilder, funktioniert direkt im Browser.",
   "seoFeature1": "KI-gestützte PDF-zu-Markdown-Umwandlung",
   "seoFeature2": "Extrahiert Text, Tabellen und Bilder in saubere .md-Dateien",
-  "seoFeature3": "Kostenloser Online-PDF-zu-Markdown-Konverter, keine Installation",
+  "seoFeature3": "Online-PDF-zu-Markdown-Konverter, keine Installation",
   "howItWorks": "PDF in Markdown umwandeln in 3 Schritten",
   "howStep1Title": "PDF-Datei hochladen",
   "howStep1Desc": "Ziehe ein beliebiges PDF — digital oder gescannt — bis 50 MB hierher.",
@@ -20,7 +20,7 @@
   "why1Desc": "KI-OCR verwandelt unordentliche PDFs in sauberes Markdown — Überschriften, Absätze, Tabellen und Bilder in der richtigen Reihenfolge.",
   "why2Title": "Gescannte PDFs inklusive",
   "why2Desc": "Funktioniert mit gescannten Dokumenten und bildbasierten PDFs, nicht nur mit digitalen Dateien.",
-  "why3Title": "Kostenlos und sicher",
+  "why3Title": "online und sicher",
   "why3Desc": "Für die Umwandlung ist eine Anmeldung erforderlich. Startguthaben kann verfügbar sein, wenn es aktuell aktiviert ist. Deine Dateien werden sicher und nur für die Umwandlung verarbeitet.",
   "faqHeading": "PDF zu Markdown Konverter FAQ",
   "seoFaq": {
@@ -28,7 +28,7 @@
     "a1": "Lade dein PDF in unseren PDF-zu-Markdown-Konverter hoch und klicke auf Umwandeln. KI-OCR extrahiert Überschriften, Absätze, Tabellen und Bilder in der richtigen Lesereihenfolge und baut sie als saubere .md-Datei neu auf. Dein Markdown behält die Dokumentstruktur bei und ist bereit für Blogs, Dokumentationsseiten und statische Seitengeneratoren.",
     "q2": "Kann ich ein gescanntes PDF in Markdown umwandeln?",
     "a2": "Ja. Der Konverter verfügt über integriertes KI-OCR, das Text aus gescannten Seiten und bildbasierten PDFs liest, einschließlich handschriftlicher Notizen und Stempel. Ein fotografierter Vertrag oder eine gescannte Lehrbuchseite wird zu durchsuchbarem, bearbeitbarem Markdown — die meisten Konverter scheitern an Scans, unserer wurde genau dafür entwickelt.",
-    "q3": "Ist der PDF-zu-Markdown-Konverter kostenlos nutzbar?",
+    "q3": "Ist der PDF-zu-Markdown-Konverter online nutzbar?",
     "a3": "Eine Anmeldung ist erforderlich. Startguthaben kann verfügbar sein, wenn es in der aktuellen Produktkonfiguration aktiviert ist. Prüfe vor der Umwandlung die aktuelle Rate und dein Guthaben unter Einstellungen → Credits.",
     "q4": "Was kann ich mit dem aus PDF konvertierten Markdown machen?",
     "a4": "Markdown eignet sich perfekt für Blogs, Dokumentationsseiten und statische Seitengeneratoren wie Hugo, Jekyll oder Next.js. Nach dem Herunterladen der .md-Datei fügst du sie einfach in einen beliebigen Markdown-Editor, ein CMS oder ein Git-Repository ein — Überschriften, Tabellen und Bilder bleiben erhalten und bearbeitbar.",
@@ -47,7 +47,7 @@
   "exploreTranslateLabel": "PDF-Übersetzung",
   "exploreTranslateDesc": "Übersetze PDF-Dokumente in 10 Sprachen.",
   "exploreContractCompareLabel": "KI-Vertragsvergleich",
-  "exploreContractCompareDesc": "Vergleiche Verträge mit KI-gestützter Klauselerkennung und Side-by-Side-Diff.",
+  "exploreContractCompareDesc": "Vergleiche Verträge mit KI-gestützter Textvergleich und Side-by-Side-Diff.",
   "uploadHint": "PDF hier ablegen oder zum Durchsuchen klicken",
   "uploadSubHint": "PDF, bis 50MB — KI-OCR wandelt es in eine Markdown-Datei um.",
   "btnChange": "Ändern",
@@ -82,5 +82,5 @@
   "explorePdfToExcelLabel": "PDF in Excel",
   "explorePdfToExcelDesc": "Wandeln Sie PDF-Tabellen in bearbeitbare Excel-Tabellen um.",
   "explorePdfToWordDocLabel": "PDF in Word-Dokument",
-  "explorePdfToWordDocDesc": "PDF in ein bearbeitbares Word-Dokument umwandeln — Layout bleibt erhalten."
+  "explorePdfToWordDocDesc": "PDF in ein bearbeitbares Word-Dokument umwandeln — Struktur wird bestmöglich rekonstruiert."
 }

@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "PDF 번역",
-          "url": "/upload",
+          "url": "/ocrtranslator",
           "icon": "FileText"
         },
         {
@@ -64,11 +64,6 @@
           "icon": "GitCompare"
         },
         {
-          "title": "블로그",
-          "url": "/blog",
-          "icon": "BookOpen"
-        },
-        {
           "title": "요금",
           "url": "/pricing",
           "icon": "DollarSign"
@@ -113,7 +108,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "브라우저에서 레이아웃을 유지하며 PDF를 번역합니다. 다양한 언어 쌍, 전송 구간 암호화 및 정해진 보존 정책에 따른 파일 삭제.",
+      "description": "10개 언어 OCR PDF 번역, 문서 변환, 문서 비교 워크스페이스. 문서 구조가 허용하는 범위에서 레이아웃을 복원하며 암호화 전송 및 약 7일 자동 삭제 정책을 따릅니다.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",
@@ -161,6 +156,77 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true
+    "show_locale": true,
+    "nav": {
+      "items": [
+        {
+          "title": "번역 및 문서 비교",
+          "children": [
+            {
+              "title": "OCR PDF 번역기",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "문서 비교",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "PDF 텍스트 변환",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "이미지 텍스트 변환",
+              "url": "/image-to-text"
+            }
+          ]
+        },
+        {
+          "title": "문서 형식 변환",
+          "children": [
+            {
+              "title": "PDF Word 변환",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF Excel 변환",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF Markdown 변환",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "JPG Word 변환",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "사진 Word 변환",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "문서 및 요금",
+          "children": [
+            {
+              "title": "사용 가이드",
+              "url": "/docs"
+            },
+            {
+              "title": "OCR 가이드",
+              "url": "/docs/ocr-workbench"
+            },
+            {
+              "title": "업로드 가이드",
+              "url": "/docs/upload"
+            },
+            {
+              "title": "요금제",
+              "url": "/pricing"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

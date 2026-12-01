@@ -82,6 +82,42 @@
       },
       "url": "/"
     },
+    "nav": {
+      "items": [
+        {
+          "title": "本地 PDF 工具",
+          "children": [
+            { "title": "合并 PDF", "url": "/merge-pdf" },
+            { "title": "压缩 PDF", "url": "/compress-pdf" },
+            { "title": "拆分 PDF", "url": "/split-pdf" },
+            { "title": "整理 PDF 页面", "url": "/organize-pdf" }
+          ]
+        },
+        {
+          "title": "翻译、OCR 与格式转换",
+          "children": [
+            { "title": "OCR PDF 翻译", "url": "/ocrtranslator" },
+            { "title": "合同与文档对比", "url": "/contract-comparison" },
+            { "title": "PDF 转 Word", "url": "/pdf-to-word-doc" },
+            { "title": "PDF 转 Excel", "url": "/pdf-to-excel" },
+            { "title": "PDF 转文字", "url": "/pdf-to-text" },
+            { "title": "PDF 转 Markdown", "url": "/pdf-to-md" },
+            { "title": "图片转文字", "url": "/image-to-text" },
+            { "title": "JPG 转 Word", "url": "/jpg-to-word" },
+            { "title": "照片转 Word", "url": "/photo-to-word" }
+          ]
+        },
+        {
+          "title": "帮助与信任中心",
+          "children": [
+            { "title": "使用文档", "url": "/docs" },
+            { "title": "价格与积分", "url": "/pricing" },
+            { "title": "关于我们", "url": "/about" },
+            { "title": "安全与数据处理", "url": "/security" }
+          ]
+        }
+      ]
+    },
     "support_label": "客服：",
     "support_email": "hello@translatepdfonline.com",
     "payments_statement": "支付由 Creem 安全处理。",

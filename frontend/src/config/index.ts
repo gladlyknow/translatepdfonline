@@ -79,9 +79,9 @@ export const envConfigs: ConfigMap = {
   app_name: process.env.NEXT_PUBLIC_APP_NAME ?? 'Translate PDF Online',
   app_description: process.env.NEXT_PUBLIC_APP_DESCRIPTION ?? '',
   app_logo: process.env.NEXT_PUBLIC_APP_LOGO ?? '/brand/tpdf.svg',
-  /** 标签页图标：优先使用 `logo.webp`，并在 layout 中提供 png 回退，减少浏览器兼容差异。 */
-  app_favicon: process.env.NEXT_PUBLIC_APP_FAVICON ?? '/brand/logo.webp',
-  app_preview_image: process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE ?? '/brand/tpdf.svg',
+  /** 标签页图标：使用 PNG 保障全浏览器与社交/搜索引擎兼容性。 */
+  app_favicon: process.env.NEXT_PUBLIC_APP_FAVICON ?? '/brand/logo-64.png',
+  app_preview_image: process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE ?? '/preview.png',
   /** 与 `public/preview.png` 像素尺寸一致，供 OG/Twitter meta；若更换预览图请同步改此值或设对应 env */
   app_preview_image_width:
     process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE_WIDTH ?? '1181',

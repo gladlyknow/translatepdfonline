@@ -1,20 +1,39 @@
 ---
-title: Flujo de carga
-description: Carga PDF, selecciona idiomas e inicia tareas de Translate u OCR.
+title: Guía de carga y preparación de PDFs
+description: Cómo subir PDFs al traductor OCR, configurar idiomas y rangos de páginas, preparar escaneos y consultar límites de tamaño y retención.
 ---
 
-## Cargar e iniciar tareas
+## Dónde subir tus PDFs
 
-En `/translate/upload`:
+Todos los flujos de traducción de PDF en la nube se ejecutan en el **[Traductor PDF OCR](/es/ocrtranslator)**. Las rutas antiguas `/translate` redirigen de forma permanente a `/es/ocrtranslator`.
 
-1. Carga un archivo PDF.
-2. Selecciona idioma de origen y destino.
-3. Inicia:
-   - **PDF Translate** para PDF con texto.
-   - **PDF OCR** para PDF escaneados o de imagen.
+## Antes de subir un archivo
 
-## Notas
+- **Cuenta obligatoria:** Debes iniciar sesión antes de subir un PDF y comenzar la traducción.
+- **Límite de tamaño:** Hasta **100 MB** por archivo PDF en el flujo de traducción.
+- **Idiomas compatibles:** 10 idiomas bidireccionales — inglés, chino, español, francés, italiano, griego, japonés, coreano, alemán y ruso.
+- **Créditos:** Antes de confirmar el envío, la pantalla muestra la tarifa vigente y tu saldo disponible.
 
-- El historial muestra tareas y archivos cargados.
-- Si el archivo se detecta como escaneado con alta confianza, Translate se bloquea y se recomienda OCR.
-- Se eliminaron accesos redundantes tras la carga para mantener un único flujo de inicio.
+## Pasos para subir y traducir
+
+1. Abre [Traductor PDF OCR](/es/ocrtranslator) e inicia sesión.
+2. Arrastra un PDF digital o escaneado al área de carga o selecciónalo desde tu dispositivo.
+3. Elige el **idioma de origen** y el **idioma de destino**.
+4. *(Opcional)* Define un **rango de páginas** (por ejemplo `1-10` o `5`) para traducir solo las páginas necesarias.
+5. Inicia la tarea, revisa los bloques reconocidos en el área de trabajo y exporta a PDF, Markdown o HTML.
+
+## Preparación de PDFs escaneados o complejos
+
+- **Calidad del escaneo:** Escaneos rectos y nítidos (200–300 DPI) producen resultados OCR mucho más limpios que fotos inclinadas o copias borrosas.
+- **Archivos protegidos:** Los PDFs con contraseña deben desbloquearse previamente por su propietario autorizado.
+- **Revisión obligatoria:** La conservación del diseño se realiza según lo permita la estructura del documento; revisa tablas, cifras, notas al pie y sellos antes de compartir.
+
+## Historial y retención de datos
+
+- Tus archivos y tareas están aislados en tu cuenta y se pueden consultar o eliminar desde el panel de historial.
+- Los documentos almacenados suelen programarse para su eliminación automática tras aproximadamente **7 días**, según la [Política de privacidad](/es/privacy-policy).
+
+## Siguientes pasos
+
+- [Guía del taller OCR](/es/docs/ocr-workbench)
+- [Centro de documentación](/es/docs)

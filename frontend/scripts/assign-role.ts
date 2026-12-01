@@ -12,18 +12,9 @@
 import { and, eq } from 'drizzle-orm';
 
 import { db } from '@/core/db';
-import { envConfigs } from '@/config';
 import { getUuid } from '@/shared/lib/hash';
 
 async function loadSchemaTables(): Promise<any> {
-  if (envConfigs.database_provider === 'mysql') {
-    return (await import('@/config/db/schema.mysql')) as any;
-  }
-
-  if (['sqlite', 'turso'].includes(envConfigs.database_provider)) {
-    return (await import('@/config/db/schema.sqlite')) as any;
-  }
-
   return (await import('@/config/db/schema')) as any;
 }
 

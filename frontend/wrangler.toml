@@ -65,6 +65,6 @@ queue = "translatepdfonline-dev"
 binding = "NEXT_INC_CACHE_R2_BUCKET"
 bucket_name = "translatepdfonline"
 
-[env.develop.r2_buckets]
+[[env.develop.r2_buckets]]
 binding = "NEXT_INC_CACHE_R2_BUCKET"
 bucket_name = "translatepdfonline"

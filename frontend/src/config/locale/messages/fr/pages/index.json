@@ -76,7 +76,7 @@
             "description": "Le traitement tente de reconstruire colonnes, tableaux, images et titres. Le résultat dépend du PDF source, des polices, de la qualité du scan et de la complexité des pages.",
             "icon": "RiLayoutLine",
             "image": {
-              "src": "/imgs/features/1.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -85,7 +85,7 @@
             "description": "Choisissez la langue source et la langue cible parmi les 10 langues actuellement proposées pour vos documents universitaires, techniques ou professionnels.",
             "icon": "RiTranslate2",
             "image": {
-              "src": "/imgs/features/2.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -94,7 +94,7 @@
             "description": "Les fichiers transitent par HTTPS. Les objets importés et générés sont normalement programmés pour suppression après environ sept jours, sous réserve de la politique publiée et des obligations légales.",
             "icon": "RiShieldCheckLine",
             "image": {
-              "src": "/imgs/features/3.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -103,7 +103,7 @@
             "description": "Le panneau Historique liste chaque PDF que vous traduisez en ligne, pour rouvrir une tâche sans retéléverser le même fichier tant qu'il est conservé.",
             "icon": "RiHistoryLine",
             "image": {
-              "src": "/imgs/features/4.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           }
@@ -328,21 +328,6 @@
             "icon": "BookOpenText"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Newsletter",
-        "description": "Actualités de Translate PDF Online.",
-        "submit": {
-          "input": {
-            "placeholder": "Votre e-mail"
-          },
-          "button": {
-            "title": "S’abonner"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

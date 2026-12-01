@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "PDF übersetzen",
-          "url": "/upload",
+          "url": "/ocrtranslator",
           "icon": "FileText"
         },
         {
@@ -64,11 +64,6 @@
           "icon": "GitCompare"
         },
         {
-          "title": "Blog",
-          "url": "/blog",
-          "icon": "BookOpen"
-        },
-        {
           "title": "Preise",
           "url": "/pricing",
           "icon": "DollarSign"
@@ -113,7 +108,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "PDF-Übersetzung im Browser mit erhaltener Seitenlayout. Viele Sprachpaare; verschlüsselte Übertragung und Löschung nach festgelegter Aufbewahrungsfrist.",
+      "description": "Online-PDF-Übersetzung mit OCR, Dokumentenkonvertierung und Textvergleich für 10 Sprachen. Layout-Erhalt nach technischer Möglichkeit; verschlüsselte Übertragung und geplante Löschung nach etwa 7 Tagen.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",
@@ -121,6 +116,38 @@
         "height": 32
       },
       "url": "/"
+    },
+    "nav": {
+      "items": [
+        {
+          "title": "PDF-Übersetzung & Vergleich",
+          "children": [
+            { "title": "OCR-PDF-Übersetzer", "url": "/ocrtranslator" },
+            { "title": "Dokumentenvergleich", "url": "/contract-comparison" },
+            { "title": "PDF zu Text", "url": "/pdf-to-text" },
+            { "title": "Bild zu Text", "url": "/image-to-text" }
+          ]
+        },
+        {
+          "title": "Dokumentenkonvertierung",
+          "children": [
+            { "title": "PDF in Word", "url": "/pdf-to-word-doc" },
+            { "title": "PDF in Excel", "url": "/pdf-to-excel" },
+            { "title": "PDF in Markdown", "url": "/pdf-to-md" },
+            { "title": "JPG zu Word", "url": "/jpg-to-word" },
+            { "title": "Foto in Word", "url": "/photo-to-word" }
+          ]
+        },
+        {
+          "title": "Hilfe & Preise",
+          "children": [
+            { "title": "Dokumentation", "url": "/docs" },
+            { "title": "OCR-Leitfaden", "url": "/docs/ocr-workbench" },
+            { "title": "Upload-Leitfaden", "url": "/docs/upload" },
+            { "title": "Preise", "url": "/pricing" }
+          ]
+        }
+      ]
     },
     "support_label": "Support:",
     "support_email": "hello@translatepdfonline.com",

@@ -29,12 +29,17 @@ export interface IndexableRoute {
 export const currentPricingLocales = [
   'en',
   'zh',
-  'el',
+  'es',
   'fr',
   'it',
+  'el',
   'ja',
   'ko',
+  'de',
+  'ru',
 ] as const;
+
+export const trustEntityLocales = ['en', 'zh'] as const;
 
 /**
  * Canonical, indexable landing routes. Navigation, Sitemap and future SEO
@@ -56,6 +61,16 @@ export const indexableLandingRoutes: readonly IndexableRoute[] = [
     path: '/pricing',
     localePolicy: 'all',
     locales: currentPricingLocales,
+  },
+  {
+    path: '/about',
+    localePolicy: 'all',
+    locales: trustEntityLocales,
+  },
+  {
+    path: '/security',
+    localePolicy: 'all',
+    locales: trustEntityLocales,
   },
   { path: '/blog', localePolicy: 'default-only' },
   { path: '/docs', localePolicy: 'all' },

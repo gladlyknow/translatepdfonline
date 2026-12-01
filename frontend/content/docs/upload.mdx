@@ -1,20 +1,41 @@
 ---
-title: Upload Workflow
-description: Upload PDFs, choose languages, and start Translate or OCR tasks.
+title: Upload & Translation Preparation Guide
+description: How to upload PDFs to the OCR PDF Translator, configure language pairs and page ranges, prepare scanned files, and understand size and retention limits.
 ---
 
-## Upload and start tasks
+## Where to Upload PDFs
 
-On `/translate/upload`, complete this sequence:
+All cloud PDF translation workflows run in the unified **[OCR PDF Translator](/ocrtranslator)** workbench. Legacy `/translate` links redirect permanently to `/ocrtranslator`.
 
-1. Upload a PDF file.
-2. Select **Source Language** and **Target Language**.
-3. Start either:
-   - **PDF Translate** for text-based PDFs
-   - **PDF OCR** for scanned/image PDFs
+## Before You Upload
 
-## Notes
+- **Account required:** Sign in before uploading a PDF or starting cloud translation.
+- **File size limit:** Up to **100 MB** per PDF upload in the translation workflow.
+- **Supported languages:** 10 bidirectional languages — English, Chinese, Spanish, French, Italian, Greek, Japanese, Korean, German, and Russian.
+- **Credits:** Current per-page credit rates and your remaining balance are displayed before you confirm a translation task.
 
-- The system keeps task history and uploaded files in the History drawer.
-- If a file is detected as a high-confidence scanned PDF, Translate is blocked and OCR is recommended.
-- Redundant post-upload shortcut buttons are removed to keep one clear start flow.
+## Step-by-Step Upload Flow
+
+1. Open [OCR PDF Translator](/ocrtranslator) and sign in.
+2. Drag and drop your PDF file (digital or scanned) into the upload area, or click to select a file from your device.
+3. Choose the **Source Language** and **Target Language**.
+4. *(Optional)* Enter a **Page Range** (for example `1-10` or `5`) to translate only the pages you need.
+5. Start the task and follow progress inside the workspace. Once recognition and translation finish, inspect the blocks in the workbench and export to PDF, Markdown, or HTML.
+
+## Preparing Scanned or Complex PDFs
+
+- **Split large documents first:** If you only need specific chapters, you can trim pages locally in your browser with [Split PDF](/split-pdf) or [Organize PDF](/organize-pdf) before uploading.
+- **Check scan clarity:** Straight, high-contrast scans (200–300 DPI) yield significantly cleaner OCR output than skewed phone photos or low-resolution faxes.
+- **Unlock encrypted files:** Password-protected PDFs must be unlocked by an authorized owner before upload.
+- **Review critical outputs:** Layout retention is layout-aware and best effort; always review tables, numbers, footnotes, stamps, and specialized terminology before sharing.
+
+## History & Data Retention
+
+- Completed and in-progress tasks appear in your account History panel and are isolated to your signed-in account.
+- Uploaded files and generated outputs in object storage are normally scheduled for automatic deletion after approximately **7 days**, subject to our [Privacy Policy](/privacy-policy) and [Security & Data Handling](/security) page.
+
+## Next Steps
+
+- [OCR Workbench Guide](/docs/ocr-workbench) — proofing recognized blocks and exporting PDF/Markdown/HTML
+- [REST API Documentation](/docs/api) — upload and translate PDFs programmatically
+- [Documentation Hub](/docs) — browse all guides and tool boundaries

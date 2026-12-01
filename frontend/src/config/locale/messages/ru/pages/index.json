@@ -76,7 +76,7 @@
             "description": "Конвейер пытается восстановить многоколоночный текст, таблицы, изображения и заголовки. Результат зависит от PDF, шрифтов, качества скана и сложности страниц.",
             "icon": "RiLayoutLine",
             "image": {
-              "src": "/imgs/features/1.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -85,7 +85,7 @@
             "description": "Выберите исходный и целевой язык из 10 языков, доступных сейчас в селекторе, для академических, технических и рабочих документов.",
             "icon": "RiTranslate2",
             "image": {
-              "src": "/imgs/features/2.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -94,7 +94,7 @@
             "description": "Файлы передаются по HTTPS. Загруженные и созданные объекты обычно планируются к удалению примерно через семь дней с учётом опубликованной политики и требований закона.",
             "icon": "RiShieldCheckLine",
             "image": {
-              "src": "/imgs/features/3.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -103,7 +103,7 @@
             "description": "Панель «История» содержит каждый PDF, который вы перевели онлайн, поэтому задачу можно открыть заново без повторной загрузки файла, пока он ещё хранится.",
             "icon": "RiHistoryLine",
             "image": {
-              "src": "/imgs/features/4.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           }
@@ -328,21 +328,6 @@
             "icon": "BookOpenText"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Рассылка",
-        "description": "Новости Translate PDF Online.",
-        "submit": {
-          "input": {
-            "placeholder": "Ваш email"
-          },
-          "button": {
-            "title": "Подписаться"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

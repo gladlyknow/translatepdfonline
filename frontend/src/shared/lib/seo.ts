@@ -1,18 +1,34 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { cacheBustedPublicPath, envConfigs } from '@/config';
-import { defaultLocale } from '@/config/locale';
-import { isCanonicalSiteUrl } from '@/config/seo-routes';
+import { defaultLocale, locales } from '@/config/locale';
+import { canonicalSiteOrigin, isCanonicalSiteUrl } from '@/config/seo-routes';
 import { buildAlternates } from '@/shared/lib/hreflang';
 
-// get metadata for page component
+const OG_LOCALE_MAP: Record<string, string> = {
+  en: 'en_US',
+  zh: 'zh_CN',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  it: 'it_IT',
+  el: 'el_GR',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  de: 'de_DE',
+  ru: 'ru_RU',
+};
+
+export function toOpenGraphLocale(locale: string): string {
+  return OG_LOCALE_MAP[locale] ?? 'en_US';
+}
+
 export function getMetadata(
   options: {
     title?: string;
     description?: string;
     keywords?: string;
     metadataKey?: string;
-    canonicalUrl?: string; // relative path or full url
+    canonicalUrl?: string;
     imageUrl?: string;
     appName?: string;
     noIndex?: boolean;
@@ -28,20 +44,17 @@ export function getMetadata(
     const { locale } = await params;
     setRequestLocale(locale);
 
-    // passed metadata
     const passedMetadata = {
       title: options.title,
       description: options.description,
       keywords: options.keywords,
     };
 
-    // default metadata
     const defaultMetadata = await getTranslatedMetadata(
       defaultMetadataKey,
       locale
     );
 
-    // translated metadata
     let translatedMetadata: any = {};
     if (options.metadataKey) {
       translatedMetadata = await getTranslatedMetadata(
@@ -50,13 +63,11 @@ export function getMetadata(
       );
     }
 
-    // canonical url
     const canonicalUrl = await getCanonicalUrl(
       options.canonicalUrl || '',
       locale || ''
     );
 
-    // per-page hreflang：基于页面 path 生成各 locale 对应 URL（含 x-default）
     const alternatesPath =
       options.canonicalUrl && !options.canonicalUrl.startsWith('http')
         ? options.canonicalUrl
@@ -82,26 +93,17 @@ export function getMetadata(
       translatedMetadata.description ||
       defaultMetadata.description;
 
-    // image url
+    const appUrl = (envConfigs.app_url || canonicalSiteOrigin).replace(
+      /\/+$/,
+      ''
+    );
+
     let imageUrl = options.imageUrl || envConfigs.app_preview_image;
-    if (imageUrl.startsWith('http')) {
-      imageUrl = imageUrl;
-    } else {
-      imageUrl = `${envConfigs.app_url}${imageUrl}`;
+    if (!imageUrl.startsWith('http')) {
+      imageUrl = `${appUrl}${imageUrl}`;
     }
 
-    // app name
-    let appName = options.appName;
-    if (!appName) {
-      appName = envConfigs.app_name || '';
-    }
-
-    const appUrl = envConfigs.app_url || '';
-    const favicon = envConfigs.app_favicon ?? '/favicon.ico';
-    const faviconPath = cacheBustedPublicPath(favicon);
-    const iconUrl = faviconPath.startsWith('http')
-      ? faviconPath
-      : `${appUrl}${faviconPath}`;
+    const appName = options.appName || envConfigs.app_name || 'TranslatePDFOnline';
 
     const ogImageW = parseInt(envConfigs.app_preview_image_width, 10);
     const ogImageH = parseInt(envConfigs.app_preview_image_height, 10);
@@ -118,15 +120,16 @@ export function getMetadata(
       ...ogImageDims,
     };
 
+    const activeLocales = alternateLocales ?? locales;
+    const ogLocale = toOpenGraphLocale(locale || defaultLocale);
+    const ogAlternateLocales = activeLocales
+      .filter((loc) => loc !== (locale || defaultLocale))
+      .map(toOpenGraphLocale);
+
     return {
-      title:
-        passedMetadata.title ||
-        translatedMetadata.title ||
-        defaultMetadata.title,
-      description:
-        passedMetadata.description ||
-        translatedMetadata.description ||
-        defaultMetadata.description,
+      metadataBase: new URL(appUrl),
+      title,
+      description,
       keywords:
         passedMetadata.keywords ||
         translatedMetadata.keywords ||
@@ -136,28 +139,43 @@ export function getMetadata(
         languages: alternatesLanguages,
       },
       icons: {
-        icon: iconUrl,
-        apple: `${appUrl}${cacheBustedPublicPath('/brand/tpdf.svg')}`,
+        icon: [
+          {
+            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-32.png')}`,
+            sizes: '32x32',
+            type: 'image/png',
+          },
+          {
+            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-64.png')}`,
+            sizes: '64x64',
+            type: 'image/png',
+          },
+        ],
+        apple: [
+          {
+            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-180.png')}`,
+            sizes: '180x180',
+            type: 'image/png',
+          },
+        ],
       },
-
       openGraph: {
         type: 'website',
-        locale: locale,
+        locale: ogLocale,
+        alternateLocale: ogAlternateLocales,
         url: canonicalUrl,
         title,
         description,
         siteName: appName,
         images: [ogImageEntry],
       },
-
       twitter: {
         card: 'summary_large_image',
         title,
         description,
         images: [ogImageEntry],
-        site: envConfigs.app_url,
+        site: '@translatep73025',
       },
-
       robots: {
         index: shouldIndex,
         follow: true,
@@ -192,11 +210,7 @@ async function getCanonicalUrl(canonicalUrl: string, locale: string) {
     canonicalUrl = '/';
   }
 
-  if (canonicalUrl.startsWith('http')) {
-    // full url
-    canonicalUrl = canonicalUrl;
-  } else {
-    // relative path
+  if (!canonicalUrl.startsWith('http')) {
     if (!canonicalUrl.startsWith('/')) {
       canonicalUrl = `/${canonicalUrl}`;
     }

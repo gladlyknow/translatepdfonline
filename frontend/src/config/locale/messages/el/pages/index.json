@@ -76,7 +76,7 @@
             "description": "Η ροή προσπαθεί να ανακατασκευάσει πολυστήλικο κείμενο, πίνακες, εικόνες και επικεφαλίδες. Το αποτέλεσμα εξαρτάται από το PDF, τις γραμματοσειρές, την ποιότητα σάρωσης και την πολυπλοκότητα της σελίδας.",
             "icon": "RiLayoutLine",
             "image": {
-              "src": "/imgs/features/1.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -85,7 +85,7 @@
             "description": "Επιλέξτε γλώσσα πηγής και προορισμού από τις 10 γλώσσες που εμφανίζονται τώρα για ακαδημαϊκά, τεχνικά και επαγγελματικά έγγραφα.",
             "icon": "RiTranslate2",
             "image": {
-              "src": "/imgs/features/2.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -94,7 +94,7 @@
             "description": "Τα αρχεία μεταφέρονται μέσω HTTPS. Τα ανεβασμένα και παραγόμενα αντικείμενα προγραμματίζονται συνήθως για διαγραφή μετά από περίπου επτά ημέρες, σύμφωνα με τη δημοσιευμένη πολιτική και τις νομικές απαιτήσεις.",
             "icon": "RiShieldCheckLine",
             "image": {
-              "src": "/imgs/features/3.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -103,7 +103,7 @@
             "description": "Το πάνελ Ιστορικού παραθέτει κάθε PDF που μεταφράζετε στο διαδίκτυο, ώστε να ανοίξετε ξανά μια εργασία χωρίς να ξανανεβάσετε το ίδιο αρχείο όσο ακόμα διατηρείται.",
             "icon": "RiHistoryLine",
             "image": {
-              "src": "/imgs/features/4.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           }
@@ -328,21 +328,6 @@
             "icon": "BookOpenText"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Εγγραφή στο newsletter",
-        "description": "Λάβετε ενημερώσεις από το Translate PDF Online.",
-        "submit": {
-          "input": {
-            "placeholder": "Εισάγετε το email σας"
-          },
-          "button": {
-            "title": "Εγγραφή"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

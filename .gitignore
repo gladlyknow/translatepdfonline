@@ -47,41 +47,29 @@ Thumbs.db
 
 # Logs and local
 *.log
+nohup.out
+frontend/dev.log
+frontend/nohup.out
 .cache/
+.pnpm-store/
 .vscode/*
 # .cursor：默认忽略，但保留项目级 Skill 存档
 .cursor/*
 !.cursor/skills/
 !.cursor/skills/**
 docs/*
-# doc/ 根目录为项目技术存档（见 doc/ARCHIVE_INDEX.md），不再忽略
-tmp/babeldoc_output
-tmp/lumina-pdf-translator
-tmp/MinerU-master
-tmp/OCRmyPDF
-tmp/PDFMathTranslate-main
-tmp/staging
-tmp/test-sample.pdf
-tmp/onlinepdftranslator
-tmp/src_bak
-tmp/images
+tmp/
+frontend/tmp/
+frontend/tranlate_tmp/
+frontend/src/core/db_bak/
 node_modules/
 frontend/node_modules/
 frontend/.next/
+frontend/.open-next/
 frontend/.git/
-frontend/.env.example/
 frontend_old/
 frontend/db_bak/
-/.github/
-# 仅忽略仓库根目录的 backend，避免把 BabelDOC 的 document_il/backend 也忽略掉（FC 镜像依赖）
 /backend/
 
 **/__pycache__/
-*.md
-!/android/claude/translatepdfonline/README.md
-!frontend/docs/project-seo-gsc-remediation-plan.md
-!frontend/docs/remediation-execution-log.md
-!frontend/docs/gsc-console-operation-guide.md
-!frontend/docs/seo-geo-multilingual-audit-plan.md
-!frontend/docs/product-facts.md
 scripts/.env.r2

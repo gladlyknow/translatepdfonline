@@ -10,8 +10,15 @@ import {
 
 import { envConfigs } from '@/config';
 import { defaultLocale } from '@/config/locale';
+import { canonicalSiteOrigin, isCanonicalSiteUrl } from '@/config/seo-routes';
 import { source } from '@/core/docs/source';
+import {
+  BreadcrumbJsonLd,
+  safeJsonLdStringify,
+} from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
 import { buildAlternates } from '@/shared/lib/hreflang';
+import { toOpenGraphLocale } from '@/shared/lib/seo';
 
 export const revalidate = 86400;
 export const dynamic = 'force-static';
@@ -26,26 +33,67 @@ export default async function DocsContentPage(props: {
   if (!page) notFound();
 
   const MDXContent = page.data.body;
+  const locale = params.locale || defaultLocale;
+  const localePrefix = locale !== defaultLocale ? `/${locale}` : '';
+  const slugPath = params.slug?.length ? `/${params.slug.join('/')}` : '';
+  const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
+  const homeUrl = localePrefix ? `${base}${localePrefix}` : base;
+  const docsHubUrl = `${base}${localePrefix}/docs`;
+  const pageUrl = `${docsHubUrl}${slugPath}`;
+
+  const breadcrumbs = slugPath
+    ? [
+        { name: 'TranslatePDFOnline', url: homeUrl },
+        { name: 'Documentation', url: docsHubUrl },
+        { name: page.data.title, url: pageUrl },
+      ]
+    : [
+        { name: 'TranslatePDFOnline', url: homeUrl },
+        { name: page.data.title, url: docsHubUrl },
+      ];
+
+  const techArticleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: page.data.title,
+    description: page.data.description,
+    url: pageUrl,
+    inLanguage: locale,
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+    },
+  };
 
   return (
-    <DocsPage
-      toc={page.data.toc}
-      full={page.data.full}
-      tableOfContent={{
-        style: 'clerk',
-      }}
-    >
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
-      <DocsBody>
-        <MDXContent
-          components={getMDXComponents({
-            // this allows you to link to other pages with relative file paths
-            a: createRelativeLink(source, page),
-          })}
-        />
-      </DocsBody>
-    </DocsPage>
+    <>
+      <BreadcrumbJsonLd items={breadcrumbs} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLdStringify(techArticleJsonLd),
+        }}
+      />
+      <DocsPage
+        toc={page.data.toc}
+        full={page.data.full}
+        tableOfContent={{
+          style: 'clerk',
+        }}
+      >
+        <DocsTitle>{page.data.title}</DocsTitle>
+        <DocsDescription>{page.data.description}</DocsDescription>
+        <DocsBody>
+          <MDXContent
+            components={getMDXComponents({
+              a: createRelativeLink(source, page),
+            })}
+          />
+        </DocsBody>
+      </DocsPage>
+    </>
   );
 }
 
@@ -60,16 +108,40 @@ export async function generateMetadata(props: {
   const page = source.getPage(params.slug, params.locale);
   if (!page) notFound();
 
+  const locale = params.locale || defaultLocale;
   const slugPath = params.slug?.length ? `/${params.slug.join('/')}` : '';
   const docsPath = `/docs${slugPath}`;
-  const localePrefix = params.locale && params.locale !== defaultLocale ? `/${params.locale}` : '';
-  const base = envConfigs.app_url?.replace(/\/+$/, '') || '';
-  const canonical = base ? `${base}${localePrefix}/docs${slugPath}` : undefined;
-  const { languages } = buildAlternates(docsPath, params.locale || defaultLocale);
+  const localePrefix = locale !== defaultLocale ? `/${locale}` : '';
+  const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
+  const canonical = `${base}${localePrefix}/docs${slugPath}`;
+  const { languages } = buildAlternates(docsPath, locale);
+  const previewImage = envConfigs.app_preview_image.startsWith('http')
+    ? envConfigs.app_preview_image
+    : `${base}${envConfigs.app_preview_image}`;
 
   return {
     title: page.data.title,
     description: page.data.description,
-    ...(canonical ? { alternates: { canonical, languages } } : {}),
+    alternates: { canonical, languages },
+    openGraph: {
+      type: 'article',
+      locale: toOpenGraphLocale(locale),
+      url: canonical,
+      title: page.data.title,
+      description: page.data.description,
+      siteName: envConfigs.app_name || 'TranslatePDFOnline',
+      images: [{ url: previewImage }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: page.data.title,
+      description: page.data.description,
+      images: [previewImage],
+      site: '@translatep73025',
+    },
+    robots: {
+      index: isCanonicalSiteUrl(envConfigs.app_url),
+      follow: true,
+    },
   };
 }

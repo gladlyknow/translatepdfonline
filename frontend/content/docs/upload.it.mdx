@@ -1,20 +1,39 @@
 ---
-title: Flusso di upload
-description: Carica PDF, seleziona lingue e avvia Translate oppure OCR.
+title: Guida al caricamento e alla preparazione dei PDF
+description: Come caricare PDF nel traduttore OCR, impostare lingue e intervalli di pagine, preparare scansioni e verificare limiti di dimensione e conservazione.
 ---
 
-## Carica e avvia task
+## Dove caricare i file PDF
 
-In `/translate/upload`:
+Tutti i flussi di traduzione PDF su server sono riuniti nel **[Traduttore PDF OCR](/it/ocrtranslator)**. Gli indirizzi precedenti `/translate` reindirizzano in modo permanente a `/it/ocrtranslator`.
 
-1. Carica un file PDF.
-2. Seleziona lingua sorgente e lingua target.
-3. Avvia:
-   - **PDF Translate** per PDF con testo.
-   - **PDF OCR** per PDF scansionati o immagini.
+## Prima di caricare
 
-## Note
+- **Accesso richiesto:** È necessario accedere all'account prima di caricare un PDF e avviare la traduzione.
+- **Dimensione massima:** Fino a **100 MB** per file PDF nel flusso di traduzione.
+- **Lingue supportate:** 10 lingue bidirezionali — inglese, cinese, spagnolo, francese, italiano, greco, giapponese, coreano, tedesco e russo.
+- **Crediti:** Prima di avviare l'attività, l'interfaccia mostra la tariffa corrente e il saldo residuo.
 
-- La cronologia mostra task recenti e file caricati.
-- Se il file e rilevato come PDF scansionato ad alta confidenza, Translate viene bloccato e si consiglia OCR.
-- I pulsanti ridondanti dopo upload sono stati rimossi per mantenere un unico flusso.
+## Procedura passo passo
+
+1. Apri il [Traduttore PDF OCR](/it/ocrtranslator) ed effettua l'accesso.
+2. Trascina un PDF digitale o scansionato nell'area di caricamento oppure selezionalo dal dispositivo.
+3. Scegli la **lingua di origine** e la **lingua di destinazione**.
+4. *(Facoltativo)* Imposta un **intervallo di pagine** (ad esempio `1-10` o `5`) per elaborare solo le pagine necessarie.
+5. Avvia il processo, verifica il testo riconosciuto nell'area di lavoro ed esporta in PDF, Markdown o HTML.
+
+## Consigli per scansioni e PDF complessi
+
+- **Qualità di scansione:** Scansioni diritte e nitide (200–300 DPI) offrono un riconoscimento OCR molto più affidabile rispetto a foto sfocate o inclinate.
+- **File protetti da password:** I PDF cifrati vanno sbloccati prima del caricamento da chi ne ha autorizzazione.
+- **Controllo manuale:** La conservazione della struttura avviene nei limiti tecnici del documento; controlla sempre tabelle, numeri, note e timbri prima dell'uso.
+
+## Cronologia e conservazione
+
+- Le attività sono isolate per account e gestibili dal pannello cronologia.
+- I file caricati e gli output vengono normalmente eliminati automaticamente dopo circa **7 giorni**, secondo la [Politica sulla privacy](/it/privacy-policy).
+
+## Guide correlate
+
+- [Guida all'area OCR](/it/docs/ocr-workbench)
+- [Centro documentazione](/it/docs)

@@ -87,6 +87,44 @@
       },
       "url": "/"
     },
+    "nav": {
+      "items": [
+        {
+          "title": "Local PDF Tools",
+          "children": [
+            { "title": "Merge PDF", "url": "/merge-pdf" },
+            { "title": "Compress PDF", "url": "/compress-pdf" },
+            { "title": "Split PDF", "url": "/split-pdf" },
+            { "title": "Organize PDF", "url": "/organize-pdf" }
+          ]
+        },
+        {
+          "title": "Translation, OCR & Convert",
+          "children": [
+            { "title": "OCR PDF Translator", "url": "/ocrtranslator" },
+            { "title": "Document Comparison", "url": "/contract-comparison" },
+            { "title": "PDF to Word", "url": "/pdf-to-word-doc" },
+            { "title": "PDF to Excel", "url": "/pdf-to-excel" },
+            { "title": "PDF to Text", "url": "/pdf-to-text" },
+            { "title": "PDF to Markdown", "url": "/pdf-to-md" },
+            { "title": "Image to Text", "url": "/image-to-text" },
+            { "title": "JPG to Word", "url": "/jpg-to-word" },
+            { "title": "Photo to Word", "url": "/photo-to-word" }
+          ]
+        },
+        {
+          "title": "Resources & Trust",
+          "children": [
+            { "title": "Documentation", "url": "/docs" },
+            { "title": "API Documentation", "url": "/docs/api" },
+            { "title": "Pricing", "url": "/pricing" },
+            { "title": "Blog", "url": "/blog" },
+            { "title": "About", "url": "/about" },
+            { "title": "Security & Data Handling", "url": "/security" }
+          ]
+        }
+      ]
+    },
     "support_label": "Support:",
     "support_email": "hello@translatepdfonline.com",
     "payments_statement": "Payments securely processed by Creem.",

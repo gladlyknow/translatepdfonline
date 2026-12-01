@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "PDFを翻訳",
-          "url": "/upload",
+          "url": "/ocrtranslator",
           "icon": "FileText"
         },
         {
@@ -64,11 +64,6 @@
           "icon": "GitCompare"
         },
         {
-          "title": "ブログ",
-          "url": "/blog",
-          "icon": "BookOpen"
-        },
-        {
           "title": "料金",
           "url": "/pricing",
           "icon": "DollarSign"
@@ -113,7 +108,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "レイアウトを保ったままブラウザで PDF を翻訳。多数の言語ペア。通信は暗号化され、ファイルは定められた保持期間に従い削除されます。",
+      "description": "10言語対応のOCR PDF翻訳、文書変換、契約書比較ワークスペース。レイアウト保持は可能な範囲で再現し、暗号化通信と約7日後の自動削除ポリシーで管理します。",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",
@@ -161,6 +156,77 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true
+    "show_locale": true,
+    "nav": {
+      "items": [
+        {
+          "title": "翻訳・文書比較",
+          "children": [
+            {
+              "title": "OCR PDF翻訳",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "契約書・文書比較",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "PDFテキスト抽出",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "画像文字抽出",
+              "url": "/image-to-text"
+            }
+          ]
+        },
+        {
+          "title": "文書フォーマット変換",
+          "children": [
+            {
+              "title": "PDFをWordに変換",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDFをExcelに変換",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDFをMarkdownに変換",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "JPGをWordに変換",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "写真をWordに変換",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "ガイド・料金",
+          "children": [
+            {
+              "title": "ドキュメント",
+              "url": "/docs"
+            },
+            {
+              "title": "OCRガイド",
+              "url": "/docs/ocr-workbench"
+            },
+            {
+              "title": "アップロード手順",
+              "url": "/docs/upload"
+            },
+            {
+              "title": "料金プラン",
+              "url": "/pricing"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

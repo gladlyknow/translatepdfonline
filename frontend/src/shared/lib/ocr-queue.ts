@@ -13,7 +13,7 @@ import { languagesNeedTranslation } from '@/shared/lib/ocr-lang';
 import { translateAndPersistParseResultTarget } from '@/shared/lib/ocr-parse-result-target-translate';
 import { mirrorBaiduImagesIntoParseResult } from '@/shared/lib/ocr-parse-result-image-proxy';
 import { ocrParseResultSourceKey } from '@/shared/lib/ocr-parse-result-r2-keys';
-import { isCloudflareWorker } from '@/shared/lib/env';
+import { isWorkersRuntime } from '@/shared/lib/env';
 import { tryGetAlsCfEnv } from '@/shared/lib/worker-runtime-env';
 import { runOcrStage } from '@/shared/lib/ocr-step-runner';
 import { ocrMetricLog, ocrWorkLog } from '@/shared/lib/ocr-work-log';
@@ -78,7 +78,7 @@ export function scheduleOcrDispatchInBackground(
   work: () => Promise<unknown>
 ): void {
   const running = work();
-  if (isCloudflareWorker) {
+  if (isWorkersRuntime()) {
     try {
       const ctx = getCloudflareContext() as unknown as {
         ctx?: { waitUntil?: (p: Promise<unknown>) => void };

@@ -25,10 +25,6 @@ const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
   // Monorepo: use frontend as tracing root so Next does not pick repo root lockfile (silences "multiple lockfiles" on Cloudflare).
   outputFileTracingRoot: path.join(__dirname),
-  // OpenNext Cloudflare will copy full packages listed here into the workerd bundle
-  // when they expose a "workerd" export condition. `@libsql/client` does, and without
-  // this the OpenNext bundler can fail to resolve it.
-  serverExternalPackages: ['@libsql/client', '@libsql/isomorphic-ws'],
   images: {
     // OpenNext on Cloudflare Workers: `/_next/image` expects env.IMAGES (Cloudflare Images).
     // Without that binding, requests log "env.IMAGES binding is not defined". Unoptimized serves

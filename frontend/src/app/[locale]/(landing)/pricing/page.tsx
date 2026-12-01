@@ -1,8 +1,11 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { getThemePage } from '@/core/theme';
+import { envConfigs } from '@/config';
 import { defaultLocale } from '@/config/locale';
-import { currentPricingLocales } from '@/config/seo-routes';
+import { canonicalSiteOrigin, currentPricingLocales } from '@/config/seo-routes';
+import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
+import { getThemePage } from '@/core/theme';
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
 import { getTranslateCreditsPerPage } from '@/shared/lib/translate-billing';
 import { getCurrentSubscription } from '@/shared/models/subscription';
@@ -90,6 +93,19 @@ export default async function PricingPage({
 
   // load page component
   const Page = await getThemePage('dynamic-page');
+  const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
+  const homeUrl = locale === defaultLocale ? base : `${base}/${locale}`;
+  const pricingUrl = `${homeUrl}/pricing`;
 
-  return <Page locale={locale} page={page} />;
+  return (
+    <ScopedIntlProvider namespaces={['pages.pricing']}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: homeUrl },
+          { name: String(t.raw('page.title') || 'Pricing'), url: pricingUrl },
+        ]}
+      />
+      <Page locale={locale} page={page} />
+    </ScopedIntlProvider>
+  );
 }

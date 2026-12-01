@@ -1,25 +1,37 @@
 import { envConfigs } from '@/config';
 
-/** Prevent `</script>`-style breaks inside inline JSON-LD. */
-function safeJsonLdStringify(payload: unknown): string {
-  return JSON.stringify(payload).replace(/</g, '\\u003c');
-}
+import { safeJsonLdStringify } from './breadcrumb-json-ld';
 
-/** 与 canonical/hreflang/sitemap 保持同一域名（统一为 apex），避免结构化数据域名冲突。 */
-const siteUrl = (envConfigs.app_url || '').replace(/\/$/, '');
+const siteUrl = (envConfigs.app_url || 'https://translatepdfonline.com').replace(
+  /\/$/,
+  ''
+);
+export const ORGANIZATION_ID = `${siteUrl}/#organization`;
+export const WEBSITE_ID = `${siteUrl}/#website`;
 
 export function OrganizationJsonLd() {
   const payload = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: 'TranslatePDFOnline',
     url: siteUrl,
-    logo: `${siteUrl}/brand/logo.webp`,
+    logo: `${siteUrl}/brand/logo-512.png`,
+    email: 'hello@translatepdfonline.com',
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'hello@translatepdfonline.com',
+        url: `${siteUrl}/docs`,
+      },
+    ],
     description:
-      'PDF workspace for translation, OCR, conversion, comparison, and browser-local merge and compression tools.',
+      'PDF workspace for translation, OCR, document conversion, comparison, and browser-local merge, compression, split, and page organization tools.',
     sameAs: [
       'https://x.com/translatep73025',
       'https://github.com/translatepdfonline',
+      'https://discord.gg/cJnmgtMEZd',
     ],
   };
 
@@ -34,13 +46,15 @@ export function OrganizationJsonLd() {
 }
 
 export function WebSiteJsonLd() {
-  // 注意：不输出 SearchAction —— 站点不存在 /search 页面，指向 404 的
-  // 结构化数据会被 GSC 判为错误（曾列入问题清单）
   const payload = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: 'TranslatePDFOnline',
     url: siteUrl,
+    publisher: {
+      '@id': ORGANIZATION_ID,
+    },
   };
 
   return (

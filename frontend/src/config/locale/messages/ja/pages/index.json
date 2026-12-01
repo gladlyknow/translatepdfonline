@@ -76,7 +76,7 @@
             "description": "段組み、表、画像、見出しの再構成を試みます。結果は元の PDF、フォント、スキャン品質、ページの複雑さによって異なります。",
             "icon": "RiLayoutLine",
             "image": {
-              "src": "/imgs/features/1.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -85,7 +85,7 @@
             "description": "現在の選択画面に表示される10言語から原文と訳文の言語を選択し、論文、技術資料、業務文書を処理できます。",
             "icon": "RiTranslate2",
             "image": {
-              "src": "/imgs/features/2.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -94,7 +94,7 @@
             "description": "ファイルは HTTPS で転送されます。アップロード物と生成物は通常約7日後の削除対象となりますが、公開ポリシーと法的要件が優先されます。",
             "icon": "RiShieldCheckLine",
             "image": {
-              "src": "/imgs/features/3.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -103,7 +103,7 @@
             "description": "履歴パネルにオンライン翻訳した PDF がすべて一覧表示され、保持期間中は同じファイルを再アップロードせずにタスクを開き直せます。",
             "icon": "RiHistoryLine",
             "image": {
-              "src": "/imgs/features/4.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           }
@@ -328,21 +328,6 @@
             "icon": "BookOpenText"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "ニュースレターに登録",
-        "description": "Translate PDF Online のアップデート情報をお届けします。",
-        "submit": {
-          "input": {
-            "placeholder": "メールアドレスを入力"
-          },
-          "button": {
-            "title": "登録する"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

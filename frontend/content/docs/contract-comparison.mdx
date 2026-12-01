@@ -1,39 +1,41 @@
 ---
-title: Contract Comparison
-description: Compare two documents side by side — AI-powered diff detection for contracts, legal documents, and PDFs.
+title: Document & Contract Comparison Guide
+description: Compare an original and revised document side by side across PDF, Word, WPS, and supported images — formats, account isolation, and verification limits.
 ---
 
-## What is Contract Comparison?
+## What Document Comparison Does
 
-**Contract Comparison** is an AI-powered tool that analyzes two versions of a document and highlights every difference — added, deleted, or modified text — so you can review changes without manually scanning pages line by line.
+**Document Comparison** analyzes two versions of a file—an original draft and a revised copy—and highlights detected text additions, deletions, and modifications side by side.
 
-It works on contracts, legal agreements, policy drafts, terms of service, and any text-based PDF. Upload an original and a revised copy; the tool returns a structured diff with similarity scoring and categorized change items.
+It is designed for reviewing text changes in contracts, policies, proposals, and revision drafts. It is a **document difference utility**, not legal advice or a full contract lifecycle management (CLM) system.
 
-## How it works
+## Supported Formats & Limits
 
-1. **Upload** the original document and the modified version (both must be PDF).
-2. The system extracts text from both files and runs an AI comparison pass.
-3. Results show a **similarity percentage**, a **diff summary** (total items, added, deleted, modified), and structured change details.
+- **Supported inputs:** `PDF`, `DOC`, `DOCX`, `WPS`, `PNG`, `JPG` / `JPEG`, `BMP`, and `TIFF`
+- **File size limit:** Up to **50 MB per file**
+- **Account requirement:** Sign-in is required before uploading and starting a comparison
+- **Output:** Interactive side-by-side diff view with similarity summary and categorized change list
 
-Comparison happens server-side. Large documents may take longer; the tool shows progress while the job runs.
+## Step-by-Step Workflow
 
-## Features
+1. Open [Document Comparison](/contract-comparison) and sign in to your account.
+2. Upload the **Original File** and the **Modified File** (each up to 50 MB).
+3. Start the comparison and wait while the server extracts text and calculates differences.
+4. Review added, deleted, and modified entries side by side, and verify critical clauses against the source files.
 
-- **Side-by-side comparison** — view original and revised text in parallel.
-- **Similarity score** — a percentage indicating how close the two documents are.
-- **Categorized diffs** — changes grouped as added, deleted, or modified.
-- **Job history** — past comparisons are saved and can be reopened from the History panel.
-- **Shareable results** — each comparison gets a unique URL you can share with colleagues.
+## Privacy, Access Control & Retention
 
-## Supported formats
+- **Account-scoped access:** Every comparison job belongs strictly to the signed-in account that created it; results are **not** publicly shareable by URL.
+- **Manual deletion:** You can delete past comparison tasks from your History panel at any time.
+- **Scheduled retention:** Uploaded files and derived outputs follow our published retention policy (normally scheduled for automatic deletion after approximately 7 days, subject to our [Privacy Policy](/privacy-policy)).
 
-- **Input:** PDF (text-based; scanned PDFs should go through OCR first — see [OCR Workbench](/docs/ocr-workbench)).
-- **Output:** Interactive diff view in the browser; raw diff data accessible via the comparison result page.
+## Important Verification Boundaries
 
-## Notes
+- Recognition accuracy depends on source text clarity and scan quality. Low-resolution scans, dense multi-column tables, handwriting, and skewed camera photos may reduce extraction accuracy.
+- Always cross-check financial figures, dates, defined terms, tables, signatures, stamps, and formatting changes against the original documents before signing or making legal decisions.
 
-- Comparison quality depends on text extraction accuracy. Heavily scanned or image-heavy PDFs may produce incomplete results.
-- The tool is optimized for text-level diffs in contracts and legal documents; it does not compare visual layout, signatures, or stamps.
-- Uploaded files follow the same [retention policy](/docs#data-security-and-retention) as other documents on the platform.
+## Related Guides & Tools
 
-For the full interactive tool, visit [Contract Comparison](/contract-comparison).
+- [OCR Workbench Guide](/docs/ocr-workbench) — translate scanned or digital PDFs across 10 languages
+- [Documentation Hub](/docs) — full overview of local vs. cloud PDF tools
+- [Security & Data Handling](/security) — encryption, retention, and storage details

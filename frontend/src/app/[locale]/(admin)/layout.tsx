@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
 import { requireAdminAccess } from '@/core/rbac/permission';
 import { LocaleDetector } from '@/shared/blocks/common';
 import { DashboardLayout } from '@/shared/blocks/dashboard/layout';
@@ -46,9 +47,11 @@ export default async function AdminLayout({
   }
 
   return (
-    <DashboardLayout sidebar={sidebar}>
-      <LocaleDetector />
-      {children}
-    </DashboardLayout>
+    <ScopedIntlProvider namespaces={['admin']}>
+      <DashboardLayout sidebar={sidebar}>
+        <LocaleDetector />
+        {children}
+      </DashboardLayout>
+    </ScopedIntlProvider>
   );
 }

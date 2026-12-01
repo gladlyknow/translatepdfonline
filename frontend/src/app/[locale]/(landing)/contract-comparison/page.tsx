@@ -2,7 +2,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
 import { locales } from '@/config/locale';
+import { canonicalSiteOrigin } from '@/config/seo-routes';
+import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
 import DocumentCompareClient from '@/shared/blocks/document-compare';
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
 
@@ -29,31 +32,39 @@ export default async function ContractComparisonPage({
     namespace: 'pages.contract-comparison',
   });
 
+  const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
+  const homeUrl = locale === envConfigs.locale ? base : `${base}/${locale}`;
   const canonical =
     locale === envConfigs.locale
-      ? `${envConfigs.app_url}/contract-comparison`
-      : `${envConfigs.app_url}/${locale}/contract-comparison`;
+      ? `${base}/contract-comparison`
+      : `${base}/${locale}/contract-comparison`;
 
   return (
-    <>
+    <ScopedIntlProvider namespaces={['pages.contract-comparison']}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: homeUrl },
+          { name: t('heroTitle'), url: canonical },
+        ]}
+      />
       <SoftwareApplicationJsonLd
         name={t('heroTitle')}
         description={t('metaDescription')}
+        applicationCategory="BusinessApplication"
+        isAccessibleForFree={false}
         url={canonical}
       />
       <div className="bg-background min-h-dvh w-full pt-16 lg:pt-20">
         <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          {/* Hero */}
-          <section className="pb-6 text-center">
+          <section className="px-4 pb-6 text-center">
             <h1 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-              {t('metaTitle')}
+              {t('heroTitle')}
             </h1>
             <p className="text-muted-foreground mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">
               {t('heroText')}
             </p>
           </section>
 
-          {/* Compare Tool */}
           <section className="w-full px-4 pb-8">
             <DocumentCompareClient />
           </section>
@@ -77,6 +88,6 @@ export default async function ContractComparisonPage({
           </section>
         </div>
       </div>
-    </>
+    </ScopedIntlProvider>
   );
 }

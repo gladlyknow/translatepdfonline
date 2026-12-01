@@ -23,9 +23,9 @@ export function ExploreMoreLinks({
 }) {
   return (
     <section className="mx-auto max-w-5xl px-4 border-t pt-8 pb-16">
-      <h3 className="text-lg font-semibold text-center mb-6 text-foreground">
+      <h2 className="text-lg font-semibold text-center mb-6 text-foreground">
         {heading}
-      </h3>
+      </h2>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {links.map((link) => (
           <Link

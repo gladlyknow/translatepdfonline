@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "Traducir PDF",
-          "url": "/upload",
+          "url": "/ocrtranslator",
           "icon": "FileText"
         },
         {
@@ -64,11 +64,6 @@
           "icon": "GitCompare"
         },
         {
-          "title": "Blog",
-          "url": "/blog",
-          "icon": "BookOpen"
-        },
-        {
           "title": "Precios",
           "url": "/pricing",
           "icon": "DollarSign"
@@ -113,7 +108,7 @@
     "id": "footer",
     "brand": {
       "title": "Translate PDF Online",
-      "description": "Traducción de PDF en el navegador con diseño preservado. Múltiples pares de idiomas; tráfico cifrado y eliminación de archivos según una política de retención definida.",
+      "description": "Traducción de PDF con OCR, conversión y comparación de documentos en 10 idiomas. Conservación de diseño según la complejidad del documento; transferencia cifrada y eliminación programada tras unos 7 días.",
       "logo": {
         "src": "/brand/tpdf.svg",
         "alt": "Translate PDF Online",
@@ -161,6 +156,77 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true
+    "show_locale": true,
+    "nav": {
+      "items": [
+        {
+          "title": "Traducción y comparación",
+          "children": [
+            {
+              "title": "Traductor PDF OCR",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "Comparación de documentos",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "PDF a Texto",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "Imagen a Texto",
+              "url": "/image-to-text"
+            }
+          ]
+        },
+        {
+          "title": "Conversión de documentos",
+          "children": [
+            {
+              "title": "PDF a Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF a Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF a Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "JPG a Word",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "Foto a Word",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "Documentación y precios",
+          "children": [
+            {
+              "title": "Documentación",
+              "url": "/docs"
+            },
+            {
+              "title": "Guía OCR",
+              "url": "/docs/ocr-workbench"
+            },
+            {
+              "title": "Guía de carga",
+              "url": "/docs/upload"
+            },
+            {
+              "title": "Precios",
+              "url": "/pricing"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -6,9 +6,12 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 
+import {
+  BASE_CLIENT_MESSAGE_NAMESPACES,
+  pickClientMessages,
+} from '@/core/i18n/client-messages';
 import { routing } from '@/core/i18n/config';
 import { ThemeProvider } from '@/core/theme/provider';
-import { cacheBustedPublicPath, envConfigs } from '@/config';
 import NextTopLoaderClient from '@/shared/blocks/common/next-top-loader-client';
 import {
   ThirdPartyConfigTag,
@@ -59,7 +62,11 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages({ locale });
+  const allMessages = await getMessages({ locale });
+  const clientMessages = pickClientMessages(
+    allMessages as Record<string, any>,
+    BASE_CLIENT_MESSAGE_NAMESPACES
+  );
 
   let publicConfigs: Record<string, string> = {};
   try {
@@ -88,20 +95,6 @@ export default async function LocaleLayout({
               "try{if(document.cookie.split('; ').some(function(v){return v.indexOf('top_banner_dismissed=')===0}))document.documentElement.classList.add('top-banner-dismissed')}catch(e){}",
           }}
         />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="64x64"
-          href={cacheBustedPublicPath('/brand/logo.webp')}
-        />
-        <link
-          rel="shortcut icon"
-          href={cacheBustedPublicPath(envConfigs.app_favicon)}
-        />
-        <link
-          rel="apple-touch-icon"
-          href={cacheBustedPublicPath('/brand/tpdf.svg')}
-        />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="msvalidate.01" content="6EBFE9DC98D628BCDAB6A9BBCF26C8D0" />
         {adsenseCode ? (
@@ -114,7 +107,7 @@ export default async function LocaleLayout({
           <NextTopLoaderClient />
         </Suspense>
         <UtmCapture />
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ThemeProvider>
             <AppContextProvider>
               {children}

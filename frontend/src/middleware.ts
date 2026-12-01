@@ -4,13 +4,13 @@ import { getSessionCookie } from 'better-auth/cookies';
 import createIntlMiddleware from 'next-intl/middleware';
 
 import { routing } from '@/core/i18n/config';
-import { isCloudflareWorker } from '@/shared/lib/env';
+import { isWorkersRuntime } from '@/shared/lib/env';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
 export async function middleware(request: NextRequest) {
   // Cloudflare Workers：将 Dashboard 的 Variables/Secrets 合并进 process.env，使全站只生效控制台配置
-  if (isCloudflareWorker) {
+  if (isWorkersRuntime()) {
     try {
       const ctx = getCloudflareContext() as unknown as { env?: Record<string, unknown> };
       const env = ctx?.env;
@@ -52,10 +52,20 @@ export async function middleware(request: NextRequest) {
     segments.length > 0 && routing.locales.includes(segments[0])
       ? segments[1]
       : segments[0];
-  if (headPath === 'showcases' || headPath === 'updates') {
+  if (
+    headPath === 'showcases' ||
+    headPath === 'updates' ||
+    headPath === 'chat'
+  ) {
     return new NextResponse(
       '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 Gone</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed.</p></body></html>',
-      { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+      {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      }
     );
   }
 
@@ -112,26 +122,32 @@ export async function middleware(request: NextRequest) {
   intlResponse.headers.set('x-pathname', request.nextUrl.pathname);
   intlResponse.headers.set('x-url', request.url);
 
-  // Remove Set-Cookie from public pages to allow caching
-  // We exclude admin, settings, activity, and auth pages from this behavior
-  // Preserve NEXT_LOCALE cookie so locale detection works across page navigations
-  if (
-    !pathWithoutLocale.startsWith('/admin') &&
-    !pathWithoutLocale.startsWith('/settings') &&
-    !pathWithoutLocale.startsWith('/activity') &&
-    !pathWithoutLocale.startsWith('/sign-') &&
-    !pathWithoutLocale.startsWith('/auth')
-  ) {
-    const setCookieHeaders = intlResponse.headers.getSetCookie();
-    intlResponse.headers.delete('Set-Cookie');
-    for (const cookie of setCookieHeaders) {
-      if (cookie.startsWith('NEXT_LOCALE=')) {
-        intlResponse.headers.append('Set-Cookie', cookie);
-      }
-    }
+  // Remove Set-Cookie from anonymous public pages to allow safe CDN caching.
+  // Exclude private/auth/personalized routes (including /pricing which reads current subscription)
+  // and skip shared CDN caching if a user session cookie is present.
+  const isPrivateOrPersonalized =
+    pathWithoutLocale.startsWith('/admin') ||
+    pathWithoutLocale.startsWith('/settings') ||
+    pathWithoutLocale.startsWith('/activity') ||
+    pathWithoutLocale.startsWith('/sign-') ||
+    pathWithoutLocale.startsWith('/auth') ||
+    pathWithoutLocale.startsWith('/pricing') ||
+    pathWithoutLocale.startsWith('/contract-comparison/');
 
-    // Cache-Control header for public pages
-    // Landing page (root) ISR 1h, CDN 24h; other public pages: CDN 24h
+  if (
+    pathWithoutLocale.startsWith('/admin') ||
+    pathWithoutLocale.startsWith('/settings') ||
+    pathWithoutLocale.startsWith('/activity') ||
+    pathWithoutLocale.startsWith('/sign-') ||
+    pathWithoutLocale.startsWith('/auth')
+  ) {
+    intlResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+
+  const hasSession = Boolean(getSessionCookie(request));
+  if (!isPrivateOrPersonalized && !hasSession) {
+    intlResponse.headers.delete('Set-Cookie');
+
     const isRoot =
       pathWithoutLocale === '' || pathWithoutLocale === '/';
     const cacheControl = isRoot

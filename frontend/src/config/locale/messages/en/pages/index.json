@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "PDF Tools for Translation, OCR, Merge, Split & Organize",
-    "description": "Translate, merge, compress, split and organize PDFs. Browser-local utilities are free and private; server-based tools explain sign-in, credits and retention before use.",
-    "keywords": "PDF tools, PDF translator, merge PDF, compress PDF, split PDF, organize PDF pages, OCR PDF"
+    "title": "TranslatePDFOnline — Translate PDF, OCR, Merge, Compress & Split PDF",
+    "description": "Translate PDFs across 10 languages with OCR review, convert or compare documents, or merge, compress, split and organize PDFs locally in your browser.",
+    "keywords": "translate pdf, pdf translator, translate pdf online, ocr pdf translator, merge pdf, compress pdf, split pdf, organize pdf pages"
   },
   "page": {
     "show_sections": ["hero", "tools", "workflow", "features", "faq", "cta"],
@@ -10,8 +10,8 @@
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "One practical workspace for everyday PDF tasks",
-        "highlight_text": "PDF tasks",
+        "title": "Translate PDFs & Handle Everyday PDF Tasks in One Workspace",
+        "highlight_text": "Translate PDFs",
         "description": "Translate and review complex documents, or merge, compress, split and organize pages directly in your browser. Each tool explains what it changes, where processing happens and when an account or credits are required.",
         "buttons": [
           {

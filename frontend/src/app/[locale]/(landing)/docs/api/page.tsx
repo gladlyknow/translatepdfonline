@@ -1,8 +1,10 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { defaultLocale, locales } from '@/config/locale';
-import { getMetadata } from '@/shared/lib/seo';
+import { canonicalSiteOrigin } from '@/config/seo-routes';
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { getMetadata } from '@/shared/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -82,6 +84,13 @@ console.log(data); // { task_id: "...", status: "queued" }`;
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: canonicalSiteOrigin },
+          { name: 'Documentation', url: `${canonicalSiteOrigin}/docs` },
+          { name: t('heroTitle'), url: `${canonicalSiteOrigin}/docs/api` },
+        ]}
+      />
       <HomeFaqJsonLd items={faqItems} />
       <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
         <div className="mx-auto max-w-4xl px-4 py-12">
@@ -123,24 +132,38 @@ console.log(data); // { task_id: "...", status: "queued" }`;
           </section>
 
           {/* Code Examples */}
-          <section className="mt-10 grid gap-8 lg:grid-cols-3">
-            <div className="rounded-2xl border-2 border bg-card p-6">
-              <h3 className="text-base font-semibold text-foreground mb-3">{t('curlExample')}</h3>
-              <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
-                {curlCode}
-              </pre>
-            </div>
-            <div className="rounded-2xl border-2 border bg-card p-6">
-              <h3 className="text-base font-semibold text-foreground mb-3">{t('pythonExample')}</h3>
-              <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
-                {pythonCode}
-              </pre>
-            </div>
-            <div className="rounded-2xl border-2 border bg-card p-6">
-              <h3 className="text-base font-semibold text-foreground mb-3">{t('nodeExample')}</h3>
-              <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
-                {nodeCode}
-              </pre>
+          <section className="mt-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4">
+              Code Examples
+            </h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Machine-readable OpenAPI 3.0 schema:{' '}
+              <a
+                href="/.well-known/openapi.json"
+                className="text-primary underline underline-offset-4"
+              >
+                /.well-known/openapi.json
+              </a>
+            </p>
+            <div className="grid gap-8 lg:grid-cols-3">
+              <div className="rounded-2xl border-2 border bg-card p-6">
+                <h3 className="text-base font-semibold text-foreground mb-3">{t('curlExample')}</h3>
+                <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
+                  {curlCode}
+                </pre>
+              </div>
+              <div className="rounded-2xl border-2 border bg-card p-6">
+                <h3 className="text-base font-semibold text-foreground mb-3">{t('pythonExample')}</h3>
+                <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
+                  {pythonCode}
+                </pre>
+              </div>
+              <div className="rounded-2xl border-2 border bg-card p-6">
+                <h3 className="text-base font-semibold text-foreground mb-3">{t('nodeExample')}</h3>
+                <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
+                  {nodeCode}
+                </pre>
+              </div>
             </div>
           </section>
 

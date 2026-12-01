@@ -13,8 +13,8 @@
   "workflow": {
     "title": "How the OCR translation workflow works",
     "intro": "Use this workflow when the page is an image and ordinary PDF text extraction cannot produce reliable, selectable text.",
-    "step1Title": "Upload the scanned PDF",
-    "step1Description": "Sign in, choose the image-based PDF, and select the source and target languages. Use the regular translator instead when the document already contains clean selectable text.",
+    "step1Title": "Upload the PDF",
+    "step1Description": "Sign in, upload your digital or scanned PDF (up to 100 MB), select the source and target languages, and optionally set a page range.",
     "step2Title": "Recognize text and layout",
     "step2Description": "OCR detects text blocks, reading order, tables, and page regions. Scan quality and document structure affect what can be recognized.",
     "step3Title": "Review the detected blocks",
@@ -36,8 +36,8 @@
   },
   "faq": {
     "title": "OCR PDF translation questions",
-    "q1": "When should I use OCR instead of the regular PDF translator?",
-    "a1": "Use OCR when text cannot be selected or copied because each page is a scan or image. For a digital PDF with embedded text, start with the regular translator.",
+    "q1": "Does the OCR translator work for both digital and scanned PDFs?",
+    "a1": "Yes. Both digital PDFs and scanned image-based PDFs are handled through this unified OCR translation workbench so you can inspect recognized blocks, review reading order, and export translated files.",
     "q2": "Can OCR accurately read handwriting and complex tables?",
     "a2": "Results vary with image quality, handwriting style, table borders, and reading order. Treat these areas as review points rather than assuming they were reproduced perfectly.",
     "q3": "Which formats can I download from the OCR workbench?",

@@ -599,3 +599,73 @@ test('local blog sources do not duplicate the page template H1', () => {
     assert.doesNotMatch(body, /^#\s+/m, path.relative(ROOT, file));
   }
 });
+
+test('all 10 locales expose SSR footer navigation and direct /ocrtranslator links', () => {
+  for (const locale of locales) {
+    const landing = readJson(
+      `src/config/locale/messages/${locale}/landing.json`
+    );
+    const navItems = landing.header?.nav?.items ?? [];
+    assert.ok(
+      navItems.some((item: any) => item.url === '/ocrtranslator'),
+      `${locale} header must link directly to /ocrtranslator`
+    );
+    assert.equal(
+      navItems.some((item: any) => item.url === '/upload'),
+      false,
+      `${locale} header must not point to noindex /upload`
+    );
+    const footerGroups = landing.footer?.nav?.items ?? [];
+    assert.ok(
+      footerGroups.length >= 3,
+      `${locale} footer must publish structured navigation columns`
+    );
+  }
+});
+
+test('SSR header and home FAQ render crawlable content without client-only gates', () => {
+  const headerSource = fs.readFileSync(
+    path.join(ROOT, 'src/themes/default/blocks/header.tsx'),
+    'utf8'
+  );
+  assert.doesNotMatch(headerSource, /\{isLarge && <NavMenu \/>\}/);
+  assert.doesNotMatch(headerSource, /if \(!mounted\) return null/);
+
+  const faqSource = fs.readFileSync(
+    path.join(ROOT, 'src/themes/default/blocks/faq.tsx'),
+    'utf8'
+  );
+  assert.match(faqSource, /<details[\s>]/);
+  assert.match(faqSource, /<summary[\s>]/);
+});
+
+test('.well-known specs, legal pages, and GEO endpoints use canonical apex domain and current product facts', () => {
+  for (const rel of [
+    'public/.well-known/ai-plugin.json',
+    'public/.well-known/openapi.json',
+    'content/pages/privacy-policy.mdx',
+    'content/pages/terms-of-service.mdx',
+  ]) {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.doesNotMatch(text, /www\.translatepdfonline\.com/i, `${rel} apex only`);
+    assert.doesNotMatch(text, /support@translatepdfonline\.com/i, `${rel} hello@ email`);
+    assert.doesNotMatch(text, /Retain legal review/i, `${rel} no draft notes`);
+  }
+
+  const llmsFull = fs.readFileSync(
+    path.join(ROOT, 'src/app/llms-full.txt/route.ts'),
+    'utf8'
+  );
+  assert.match(llmsFull, /Browser-local/i);
+  assert.match(llmsFull, /\/api\/v1\/translate/);
+
+  const uploadDocs = collectFiles(
+    path.join(CONTENT_ROOT, 'docs'),
+    new Set(['.mdx'])
+  ).filter((f) => path.basename(f).startsWith('upload'));
+  for (const file of uploadDocs) {
+    const text = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, /\/translate\/upload/, path.relative(ROOT, file));
+    assert.ok(text.length > 700, `${path.relative(ROOT, file)} substantive guide`);
+  }
+});

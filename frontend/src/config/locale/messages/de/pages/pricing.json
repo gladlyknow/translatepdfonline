@@ -1,121 +1,159 @@
 {
   "metadata": {
-    "title": "Preise — PDF Online Übersetzer",
-    "description": "Preise und Tarife des PDF-Online-Übersetzers mit Credits sowie Monats-, Quartals- und Jahresabos."
+    "title": "Preise & Credit-Pakete — TranslatePDFOnline",
+    "description": "Transparente Credit-Pakete und Abonnements für Cloud-PDF-Übersetzung, OCR, Konvertierung und Dokumentenvergleich. Zahlung sicher über Creem."
   },
   "page": {
-    "title": "PDF Online Übersetzer — Preise"
-  },
-  "sections": {
-    "pricing": {
-      "title": "Preise",
-      "description": "Zahlung mit Creem. {creditsPerPage} Credits pro übersetzter PDF-Seite. Jederzeit $5 / 500 Credits aufladen."
+    "title": "TranslatePDFOnline — Preise",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "Preise & Credit-Pakete",
+        "description": "Sichere Zahlung über Creem. {creditsPerPage} Credits pro übersetzter PDF-Seite. Einmaliges Guthaben ab 5 $ / 500 Credits jederzeit aufladbar.",
+        "footnote_usd": "Alle Preise sind in USD angegeben.",
+        "footnote_summary": "Abonnements können jederzeit gekündigt werden. Verbrauchte Credits sind von einer Erstattung ausgeschlossen.",
+        "terms_link_text": "Vollständige Bedingungen: Nutzungsbedingungen",
+        "terms_path": "/terms-of-service",
+        "groups": [
+          { "name": "one-time", "title": "Aufladen" },
+          { "name": "monthly", "title": "Monatlich", "is_featured": true },
+          { "name": "quarterly", "title": "Vierteljährlich" },
+          { "name": "semi-annual", "title": "6 Monate" },
+          { "name": "yearly", "title": "Jährlich" }
+        ],
+        "items": [
+          {
+            "title": "500 Credits",
+            "description": "Einmalpaket — 5 $ für 500 Credits. Nach Bedarf jederzeit erneut aufladen.",
+            "features_title": "Enthalten",
+            "features": [
+              "500 Übersetzungs-Credits",
+              "{creditsPerPage} Credits pro übersetzter Seite",
+              "Einmal-Credits verfallen nicht"
+            ],
+            "interval": "one-time",
+            "amount": 500,
+            "currency": "USD",
+            "price": "$5",
+            "unit": "",
+            "is_featured": false,
+            "tip": "Ideal bei gelegentlichem Bedarf.",
+            "button": { "title": "Credits kaufen", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-topup",
+            "product_name": "Translate PDF — 500 Credits (Aufladung)",
+            "credits": 500,
+            "valid_days": 0,
+            "group": "one-time",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "550 Credits / Monat",
+            "description": "Monatsabo — 550 Credits pro Abrechnungszeitraum (5 $/Monat). Jederzeit kündbar.",
+            "features_title": "Enthalten",
+            "features": [
+              "550 Credits pro Abrechnungszyklus",
+              "{creditsPerPage} Credits pro übersetzter Seite",
+              "Abo-Credits gelten für die laufende Periode; Aufladungen verfallen nicht"
+            ],
+            "interval": "month",
+            "amount": 500,
+            "currency": "USD",
+            "price": "$5",
+            "unit": "/ Monat",
+            "is_featured": true,
+            "tip": "Gute Wahl für regelmäßige Übersetzungen.",
+            "button": { "title": "Monatlich abonnieren", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-monthly",
+            "product_name": "Translate PDF — Monatlich (550 Credits)",
+            "credits": 550,
+            "valid_days": 0,
+            "group": "monthly",
+            "plan_name": "Monatlich",
+            "payment_providers": ["creem"],
+            "trial_subscription": true
+          },
+          {
+            "title": "1600 Credits / Quartal",
+            "description": "Quartalsabo — 13 $ alle 3 Monate, 1600 Credits pro Zyklus.",
+            "features_title": "Enthalten",
+            "features": [
+              "1600 Credits pro Abrechnungszyklus",
+              "{creditsPerPage} Credits pro übersetzter Seite",
+              "Jederzeit in der Abrechnung kündbar"
+            ],
+            "interval": "quarter",
+            "amount": 1300,
+            "currency": "USD",
+            "price": "$13",
+            "unit": "/ Quartal",
+            "is_featured": false,
+            "tip": "Weniger Verwaltungsaufwand als monatlich.",
+            "button": { "title": "Vierteljährlich abonnieren", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-quarterly",
+            "product_name": "Translate PDF — Vierteljährlich (1600 Credits)",
+            "credits": 1600,
+            "valid_days": 0,
+            "group": "quarterly",
+            "plan_name": "Vierteljährlich",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "3300 Credits / 6 Monate",
+            "description": "Halbjahresabo — 25 $ alle 6 Monate, 3300 Credits pro Zyklus.",
+            "features_title": "Enthalten",
+            "features": [
+              "3300 Credits pro Abrechnungszyklus",
+              "{creditsPerPage} Credits pro übersetzter Seite",
+              "Jederzeit in der Abrechnung kündbar"
+            ],
+            "interval": "six-months",
+            "amount": 2500,
+            "currency": "USD",
+            "price": "$25",
+            "unit": "/ 6 Monate",
+            "is_featured": false,
+            "tip": "Ausgewogenes Preis-Leistungs-Verhältnis.",
+            "button": { "title": "6 Monate abonnieren", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-semiannual",
+            "product_name": "Translate PDF — Halbjährlich (3300 Credits)",
+            "credits": 3300,
+            "valid_days": 0,
+            "group": "semi-annual",
+            "plan_name": "6 Monate",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "6500 Credits / Jahr",
+            "description": "Jahresabo — 45 $/Jahr, 6500 Credits pro Jahr.",
+            "features_title": "Enthalten",
+            "features": [
+              "6500 Credits pro Jahr",
+              "{creditsPerPage} Credits pro übersetzter Seite",
+              "Jederzeit in der Abrechnung kündbar"
+            ],
+            "interval": "year",
+            "amount": 4500,
+            "currency": "USD",
+            "price": "$45",
+            "unit": "/ Jahr",
+            "is_featured": false,
+            "label": "25 % Ersparnis gegenüber Monatlich",
+            "tip": "Niedrigster Preis pro Credit im Jahresvergleich.",
+            "button": { "title": "Jährlich abonnieren", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-yearly",
+            "product_name": "Translate PDF — Jährlich (6500 Credits)",
+            "credits": 6500,
+            "valid_days": 0,
+            "group": "yearly",
+            "plan_name": "Jährlich",
+            "payment_providers": ["creem"]
+          }
+        ]
+      }
     }
   },
-  "groups": [
-    {
-      "name": "one-time",
-      "title": "Aufladen"
-    },
-    {
-      "name": "monthly",
-      "title": "Monatlich"
-    },
-    {
-      "name": "quarterly",
-      "title": "Quartalsweise"
-    },
-    {
-      "name": "semi-annual",
-      "title": "6 Monate"
-    },
-    {
-      "name": "yearly",
-      "title": "Jährlich"
-    }
-  ],
-  "items": [
-    {
-      "title": "500 Credits",
-      "description": "Prepaid, kein Abo nötig",
-      "price": "$5",
-      "button": {
-        "title": "Credits kaufen"
-      },
-      "features": [
-        "500 Übersetzungs-Credits",
-        "{creditsPerPage} Credits pro übersetzter Seite",
-        "Kein Abo — nur das bezahlen, was Sie nutzen",
-        "Credits verfallen nicht"
-      ]
-    },
-    {
-      "title": "550 Credits / Monat",
-      "description": "Am flexibelsten",
-      "price": "$5 / Monat",
-      "button": {
-        "title": "Abonnieren"
-      },
-      "features": [
-        "550 Übersetzungs-Credits pro Monat",
-        "{creditsPerPage} Credits pro übersetzter Seite",
-        "Abo-Credits: verfallen am Periodenende",
-        "Jederzeit kündbar"
-      ]
-    },
-    {
-      "title": "600 Credits / Monat",
-      "description": "Mehr Ersparnis",
-      "price": "$13,50 / Quartal",
-      "button": {
-        "title": "Quartalsabo"
-      },
-      "features": [
-        "600 Übersetzungs-Credits pro Monat",
-        "{creditsPerPage} Credits pro übersetzter Seite",
-        "Abo-Credits: verfallen am Periodenende",
-        "10 % Ersparnis gegenüber Monatsabo"
-      ]
-    },
-    {
-      "title": "650 Credits / Monat",
-      "description": "Bestes Preis-Leistungs-Verhältnis",
-      "price": "$24 / 6 Monate",
-      "button": {
-        "title": "Halbjahresabo"
-      },
-      "features": [
-        "650 Übersetzungs-Credits pro Monat",
-        "{creditsPerPage} Credits pro übersetzter Seite",
-        "Abo-Credits: verfallen am Periodenende",
-        "20 % Ersparnis gegenüber Monatsabo"
-      ]
-    },
-    {
-      "title": "700 Credits / Monat",
-      "description": "Maximale Ersparnis",
-      "price": "$42 / Jahr",
-      "button": {
-        "title": "Jahresabo"
-      },
-      "features": [
-        "700 Übersetzungs-Credits pro Monat",
-        "{creditsPerPage} Credits pro übersetzter Seite",
-        "Abo-Credits: verfallen am Periodenende",
-        "30 % Ersparnis gegenüber Monatsabo"
-      ]
-    }
-  ],
   "messages": {
-    "current_plan": "Aktuelles Abo",
-    "processing": "Wird bearbeitet"
-  },
-  "terms_link": {
-    "text": "Nutzungsbedingungen",
-    "url": "/terms-of-service"
-  },
-  "footnotes": [
-    "Preise können variieren. Aufgeladene Credits verfallen nicht.",
-    "Abo-Credits: Erneuern sich jede Periode; nicht genutzte Credits verfallen am Periodenende."
-  ]
+    "current_plan": "Aktueller Tarif",
+    "processing": "Wird verarbeitet"
+  }
 }

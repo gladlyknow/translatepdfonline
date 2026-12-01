@@ -1,121 +1,159 @@
 {
   "metadata": {
-    "title": "Precios — Traductor de PDF Online",
-    "description": "Planes y precios del traductor de PDF online con créditos y suscripciones mensuales, trimestrales y anuales."
+    "title": "Precios y planes de créditos — TranslatePDFOnline",
+    "description": "Paquetes de créditos y suscripciones para traducción de PDF en la nube, OCR, conversión de documentos y comparación. Pagos procesados de forma segura con Creem."
   },
   "page": {
-    "title": "Traductor de PDF Online — Precios"
-  },
-  "sections": {
-    "pricing": {
-      "title": "Precios",
-      "description": "Paga con Creem. {creditsPerPage} créditos por página PDF traducida. Recarga $5 / 500 créditos cuando quieras."
+    "title": "TranslatePDFOnline — Precios",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "Precios y planes de créditos",
+        "description": "Pago seguro con Creem. {creditsPerPage} créditos por página PDF traducida. Recarga 500 créditos por 5 $ cuando lo necesites.",
+        "footnote_usd": "Todos los precios se muestran en USD.",
+        "footnote_summary": "Las suscripciones se pueden cancelar en cualquier momento. Los créditos ya utilizados no son reembolsables.",
+        "terms_link_text": "Política completa: Términos de servicio",
+        "terms_path": "/terms-of-service",
+        "groups": [
+          { "name": "one-time", "title": "Recarga" },
+          { "name": "monthly", "title": "Mensual", "is_featured": true },
+          { "name": "quarterly", "title": "Trimestral" },
+          { "name": "semi-annual", "title": "6 meses" },
+          { "name": "yearly", "title": "Anual" }
+        ],
+        "items": [
+          {
+            "title": "500 créditos",
+            "description": "Paquete único — 5 $ por 500 créditos. Compra otra recarga cuando la necesites.",
+            "features_title": "Incluye",
+            "features": [
+              "500 créditos de traducción",
+              "{creditsPerPage} créditos por página traducida",
+              "Los créditos de recarga no caducan"
+            ],
+            "interval": "one-time",
+            "amount": 500,
+            "currency": "USD",
+            "price": "$5",
+            "unit": "",
+            "is_featured": false,
+            "tip": "Recarga puntual sin compromiso mensual.",
+            "button": { "title": "Comprar créditos", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-topup",
+            "product_name": "Translate PDF — 500 créditos (recarga)",
+            "credits": 500,
+            "valid_days": 0,
+            "group": "one-time",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "550 créditos / mes",
+            "description": "Suscripción mensual — 550 créditos en cada ciclo de facturación (5 $/mes). Cancela cuando quieras.",
+            "features_title": "Incluye",
+            "features": [
+              "550 créditos en cada ciclo",
+              "{creditsPerPage} créditos por página traducida",
+              "Los créditos del plan vencen al final del ciclo; las recargas no caducan"
+            ],
+            "interval": "month",
+            "amount": 500,
+            "currency": "USD",
+            "price": "$5",
+            "unit": "/ mes",
+            "is_featured": true,
+            "tip": "Opción equilibrada si traduces con frecuencia.",
+            "button": { "title": "Suscribirse", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-monthly",
+            "product_name": "Translate PDF — Mensual (550 créditos)",
+            "credits": 550,
+            "valid_days": 0,
+            "group": "monthly",
+            "plan_name": "Mensual",
+            "payment_providers": ["creem"],
+            "trial_subscription": true
+          },
+          {
+            "title": "1600 créditos / trimestre",
+            "description": "Plan trimestral — 13 $ cada 3 meses, 1600 créditos por ciclo.",
+            "features_title": "Incluye",
+            "features": [
+              "1600 créditos en cada ciclo",
+              "{creditsPerPage} créditos por página traducida",
+              "Cancela en cualquier momento desde facturación"
+            ],
+            "interval": "quarter",
+            "amount": 1300,
+            "currency": "USD",
+            "price": "$13",
+            "unit": "/ trimestre",
+            "is_featured": false,
+            "tip": "Menor coste por crédito que el plan mensual.",
+            "button": { "title": "Suscripción trimestral", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-quarterly",
+            "product_name": "Translate PDF — Trimestral (1600 créditos)",
+            "credits": 1600,
+            "valid_days": 0,
+            "group": "quarterly",
+            "plan_name": "Trimestral",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "3300 créditos / 6 meses",
+            "description": "Plan semestral — 25 $ cada 6 meses, 3300 créditos por ciclo.",
+            "features_title": "Incluye",
+            "features": [
+              "3300 créditos en cada ciclo",
+              "{creditsPerPage} créditos por página traducida",
+              "Cancela en cualquier momento desde facturación"
+            ],
+            "interval": "six-months",
+            "amount": 2500,
+            "currency": "USD",
+            "price": "$25",
+            "unit": "/ 6 meses",
+            "is_featured": false,
+            "tip": "Buen equilibrio entre precio y volumen.",
+            "button": { "title": "Suscripción 6 meses", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-semiannual",
+            "product_name": "Translate PDF — Semestral (3300 créditos)",
+            "credits": 3300,
+            "valid_days": 0,
+            "group": "semi-annual",
+            "plan_name": "6 meses",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "6500 créditos / año",
+            "description": "Plan anual — 45 $/año, 6500 créditos al año.",
+            "features_title": "Incluye",
+            "features": [
+              "6500 créditos cada año",
+              "{creditsPerPage} créditos por página traducida",
+              "Cancela en cualquier momento desde facturación"
+            ],
+            "interval": "year",
+            "amount": 4500,
+            "currency": "USD",
+            "price": "$45",
+            "unit": "/ año",
+            "is_featured": false,
+            "label": "Ahorra 25 % frente al plan mensual",
+            "tip": "El coste por crédito más bajo durante todo el año.",
+            "button": { "title": "Suscripción anual", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-yearly",
+            "product_name": "Translate PDF — Anual (6500 créditos)",
+            "credits": 6500,
+            "valid_days": 0,
+            "group": "yearly",
+            "plan_name": "Anual",
+            "payment_providers": ["creem"]
+          }
+        ]
+      }
     }
   },
-  "groups": [
-    {
-      "name": "one-time",
-      "title": "Recarga"
-    },
-    {
-      "name": "monthly",
-      "title": "Mensual"
-    },
-    {
-      "name": "quarterly",
-      "title": "Trimestral"
-    },
-    {
-      "name": "semi-annual",
-      "title": "6 meses"
-    },
-    {
-      "name": "yearly",
-      "title": "Anual"
-    }
-  ],
-  "items": [
-    {
-      "title": "500 créditos",
-      "description": "Paga por uso, sin suscripción",
-      "price": "$5",
-      "button": {
-        "title": "Comprar créditos"
-      },
-      "features": [
-        "500 créditos de traducción",
-        "{creditsPerPage} créditos por página traducida",
-        "Sin suscripción — pagas lo que usas",
-        "Los créditos no caducan"
-      ]
-    },
-    {
-      "title": "550 créditos / mes",
-      "description": "Lo más flexible",
-      "price": "$5 / mes",
-      "button": {
-        "title": "Suscribirse"
-      },
-      "features": [
-        "550 créditos de traducción al mes",
-        "{creditsPerPage} créditos por página traducida",
-        "Créditos de suscripción: caducan al final del período",
-        "Cancela cuando quieras"
-      ]
-    },
-    {
-      "title": "600 créditos / mes",
-      "description": "Más ahorro",
-      "price": "$13.5 / trimestre",
-      "button": {
-        "title": "Suscribirse trimestral"
-      },
-      "features": [
-        "600 créditos de traducción al mes",
-        "{creditsPerPage} créditos por página traducida",
-        "Créditos de suscripción: caducan al final del período",
-        "Ahorra un 10% frente al plan mensual"
-      ]
-    },
-    {
-      "title": "650 créditos / mes",
-      "description": "La mejor relación calidad-precio",
-      "price": "$24 / 6 meses",
-      "button": {
-        "title": "Suscribirse semestral"
-      },
-      "features": [
-        "650 créditos de traducción al mes",
-        "{creditsPerPage} créditos por página traducida",
-        "Créditos de suscripción: caducan al final del período",
-        "Ahorra un 20% frente al plan mensual"
-      ]
-    },
-    {
-      "title": "700 créditos / mes",
-      "description": "Máximo ahorro",
-      "price": "$42 / año",
-      "button": {
-        "title": "Suscribirse anual"
-      },
-      "features": [
-        "700 créditos de traducción al mes",
-        "{creditsPerPage} créditos por página traducida",
-        "Créditos de suscripción: caducan al final del período",
-        "Ahorra un 30% frente al plan mensual"
-      ]
-    }
-  ],
   "messages": {
     "current_plan": "Plan actual",
     "processing": "Procesando"
-  },
-  "terms_link": {
-    "text": "Términos del servicio",
-    "url": "/terms-of-service"
-  },
-  "footnotes": [
-    "Los precios pueden variar. Los créditos de recarga no caducan.",
-    "Créditos de suscripción: se renuevan cada período; los no usados caducan al final del período."
-  ]
+  }
 }

@@ -1,9 +1,14 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { locales } from '@/config/locale';
-import { getMetadata } from '@/shared/lib/seo';
-import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { defaultLocale, locales } from '@/config/locale';
+import { canonicalSiteOrigin } from '@/config/seo-routes';
+import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
 import { ExploreMoreLinks } from '@/shared/blocks/explore-more-links';
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
+import { ToolSpecsCard } from '@/shared/blocks/seo/tool-specs-card';
+import { getMetadata } from '@/shared/lib/seo';
 
 import { JpgToWordClient } from './JpgToWordClient';
 
@@ -52,12 +57,53 @@ export default async function JpgToWordPage({
     }))
     .filter((w) => w.title);
 
+  const homeUrl =
+    locale === defaultLocale
+      ? canonicalSiteOrigin
+      : `${canonicalSiteOrigin}/${locale}`;
+  const pageUrl = `${homeUrl}/jpg-to-word`;
+  const isZh = locale === 'zh';
+
+  const localCrossLinks =
+    locale === 'en' || locale === 'zh'
+      ? [
+          {
+            href: '/merge-pdf',
+            icon: 'pdf.png',
+            label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
+            desc: isZh
+              ? '在浏览器本地组合多个 PDF，无需登录'
+              : 'Combine PDFs locally in your browser without upload',
+          },
+          {
+            href: '/compress-pdf',
+            icon: 'pdf.png',
+            label: isZh ? '压缩 PDF（本地）' : 'Compress PDF (Local)',
+            desc: isZh
+              ? '按清晰画质取舍在本地减小 PDF 体积'
+              : 'Reduce PDF size locally with explicit quality modes',
+          },
+        ]
+      : [];
+
   return (
-    <>
+    <ScopedIntlProvider namespaces={['pages.jpg-to-word']}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: homeUrl },
+          { name: heroTitle, url: pageUrl },
+        ]}
+      />
+      <SoftwareApplicationJsonLd
+        name={heroTitle}
+        description={t('metaDescription')}
+        applicationCategory="UtilitiesApplication"
+        isAccessibleForFree={false}
+        url={pageUrl}
+      />
       <HomeFaqJsonLd items={faqItems} />
       <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
         <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          {/* Hero + Upload Area */}
           <JpgToWordClient>
             <section className="text-center pb-2">
               <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
@@ -67,7 +113,7 @@ export default async function JpgToWordPage({
                 {heroText}
               </p>
               {geoDescription ? (
-                <p className="mx-auto mt-2 max-w-2xl text-xs text-muted-foreground/60 leading-relaxed">
+                <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
                   {geoDescription}
                 </p>
               ) : null}
@@ -87,16 +133,44 @@ export default async function JpgToWordPage({
           </JpgToWordClient>
         </div>
 
-        {/* How It Works */}
+        <ToolSpecsCard
+          locale={locale}
+          spec={{
+            inputFormats: 'JPG / JPEG (scanned pages, screenshots, document images)',
+            outputFormats: 'Editable Microsoft Word (.docx)',
+            sizeLimit: 'Up to 50 MB per image',
+            processing: 'server',
+            accountModel: 'account-credits',
+            retention: isZh
+              ? '通常约 7 天自动清理（可随时手动删除）'
+              : 'Typically scheduled for deletion after ~7 days (manual delete supported)',
+          }}
+        />
+
         <section className="mx-auto w-full max-w-5xl mt-10 px-4">
           <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
             {howItWorksTitle}
           </h2>
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc'), img: '/imgs/features/upload-photo.png' },
-              { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc'), img: '/imgs/features/convert-to-word.png' },
-              { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc'), img: '/imgs/features/download-word.png' },
+              {
+                step: '1',
+                title: t('howStep1Title'),
+                desc: t('howStep1Desc'),
+                img: '/imgs/features/upload-photo.png',
+              },
+              {
+                step: '2',
+                title: t('howStep2Title'),
+                desc: t('howStep2Desc'),
+                img: '/imgs/features/convert-to-word.png',
+              },
+              {
+                step: '3',
+                title: t('howStep3Title'),
+                desc: t('howStep3Desc'),
+                img: '/imgs/features/download-word.png',
+              },
             ].map((s) => (
               <div
                 key={s.step}
@@ -122,7 +196,6 @@ export default async function JpgToWordPage({
           </div>
         </section>
 
-        {/* Why */}
         {whyItems.length > 0 ? (
           <section className="mx-auto w-full max-w-5xl mt-10 px-4">
             <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
@@ -146,7 +219,6 @@ export default async function JpgToWordPage({
           </section>
         ) : null}
 
-        {/* FAQ */}
         {faqItems.length > 0 ? (
           <section className="mx-auto max-w-5xl px-4 mt-10 border-t pt-8 pb-8">
             <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
@@ -167,7 +239,6 @@ export default async function JpgToWordPage({
           </section>
         ) : null}
 
-        {/* Explore More */}
         <ExploreMoreLinks
           heading={exploreHeading}
           links={[
@@ -202,7 +273,7 @@ export default async function JpgToWordPage({
               desc: t('explorePhotoToWordDesc'),
             },
             {
-              href: '/translate',
+              href: '/ocrtranslator',
               icon: 'pdf.png',
               label: t('exploreTranslateLabel') || 'PDF Translation',
               desc: t('exploreTranslateDesc'),
@@ -210,12 +281,14 @@ export default async function JpgToWordPage({
             {
               href: '/contract-comparison',
               icon: 'pdf.png',
-              label: t('exploreContractCompareLabel') || 'AI Contract Comparison',
+              label:
+                t('exploreContractCompareLabel') || 'Document Comparison',
               desc: t('exploreContractCompareDesc'),
             },
+            ...localCrossLinks,
           ]}
         />
       </div>
-    </>
+    </ScopedIntlProvider>
   );
 }

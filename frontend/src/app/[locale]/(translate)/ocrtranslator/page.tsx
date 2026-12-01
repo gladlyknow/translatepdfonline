@@ -1,7 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { envConfigs } from '@/config';
+import { defaultLocale } from '@/config/locale';
+import { canonicalSiteOrigin } from '@/config/seo-routes';
 import { Link } from '@/core/i18n/navigation';
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import {
   isOcrWorkbenchMode,
   type OcrWorkbenchSearchParams,
@@ -61,10 +66,27 @@ export default async function OcrTranslatorPage({
     answer: t(`faq.a${item}` as any),
   }));
 
+  const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
+  const homeUrl = locale === defaultLocale ? base : `${base}/${locale}`;
+  const pageUrl = `${homeUrl}/ocrtranslator`;
+
   return (
     <>
       {showLandingContent ? (
         <>
+          <BreadcrumbJsonLd
+            items={[
+              { name: 'TranslatePDFOnline', url: homeUrl },
+              { name: t('h1'), url: pageUrl },
+            ]}
+          />
+          <SoftwareApplicationJsonLd
+            name={t('h1')}
+            description={t('metadata.description')}
+            applicationCategory="UtilitiesApplication"
+            isAccessibleForFree={false}
+            url={pageUrl}
+          />
           <HomeFaqJsonLd items={faqItems} />
           <section className="border-border bg-background border-b px-4 py-8 sm:px-6">
             <div className="mx-auto max-w-5xl">

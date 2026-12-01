@@ -76,7 +76,7 @@
             "description": "El proceso intenta reconstruir texto en columnas, tablas, imágenes y títulos. El resultado depende del PDF, las fuentes, la calidad del escaneo y la complejidad de la página.",
             "icon": "RiLayoutLine",
             "image": {
-              "src": "/imgs/features/1.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -85,7 +85,7 @@
             "description": "Elige origen y destino entre los 10 idiomas disponibles actualmente para documentos académicos, técnicos y profesionales.",
             "icon": "RiTranslate2",
             "image": {
-              "src": "/imgs/features/2.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -94,7 +94,7 @@
             "description": "Los archivos se transfieren por HTTPS. Los objetos subidos y generados suelen programarse para su eliminación tras unos siete días, sujetos a la política publicada y a requisitos legales.",
             "icon": "RiShieldCheckLine",
             "image": {
-              "src": "/imgs/features/3.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           },
@@ -103,7 +103,7 @@
             "description": "El panel Historial lista cada PDF que traduces en línea, para reabrir una tarea sin volver a subir el mismo archivo mientras siga disponible.",
             "icon": "RiHistoryLine",
             "image": {
-              "src": "/imgs/features/4.webp",
+              "src": "/imgs/features/landing-page_new.webp",
               "alt": "introduce"
             }
           }
@@ -328,21 +328,6 @@
             "icon": "BookOpenText"
           }
         ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Boletín",
-        "description": "Novedades de Translate PDF Online.",
-        "submit": {
-          "input": {
-            "placeholder": "Su correo"
-          },
-          "button": {
-            "title": "Suscribirse"
-          },
-          "action": "/api/subscribe"
-        },
         "className": "bg-muted"
       }
     }

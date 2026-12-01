@@ -1,121 +1,159 @@
 {
   "metadata": {
-    "title": "Цены — Перевод PDF Онлайн",
-    "description": "Тарифы и цены на онлайн-перевод PDF: кредиты, ежемесячные, квартальные и годовые подписки."
+    "title": "Тарифы и пакеты кредитов — TranslatePDFOnline",
+    "description": "Прозрачные пакеты кредитов и подписки для облачного перевода PDF, OCR, конвертации и сравнения документов. Оплата через Creem."
   },
   "page": {
-    "title": "Перевод PDF Онлайн — Цены"
-  },
-  "sections": {
-    "pricing": {
-      "title": "Цены",
-      "description": "Оплата через Creem. {creditsPerPage} кредитов за переведённую страницу PDF. Пополнение $5 / 500 кредитов в любое время."
+    "title": "TranslatePDFOnline — Тарифы",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "Тарифы и кредиты",
+        "description": "Оплата через Creem. {creditsPerPage} кредитов за переведённую страницу PDF. Разовое пополнение 500 кредитов за 5 $ в любое время.",
+        "footnote_usd": "Все цены указаны в долларах США (USD).",
+        "footnote_summary": "Подписку можно отменить в любой момент. Израсходованные кредиты возврату не подлежат.",
+        "terms_link_text": "Полные правила: Условия использования",
+        "terms_path": "/terms-of-service",
+        "groups": [
+          { "name": "one-time", "title": "Пополнение" },
+          { "name": "monthly", "title": "Месяц", "is_featured": true },
+          { "name": "quarterly", "title": "Квартал" },
+          { "name": "semi-annual", "title": "6 месяцев" },
+          { "name": "yearly", "title": "Год" }
+        ],
+        "items": [
+          {
+            "title": "500 кредитов",
+            "description": "Разовый пакет — 5 $ за 500 кредитов. Покупайте снова по мере необходимости.",
+            "features_title": "Включено",
+            "features": [
+              "500 кредитов на перевод",
+              "{creditsPerPage} кредитов за переведённую страницу",
+              "Разовые кредиты не сгорают"
+            ],
+            "interval": "one-time",
+            "amount": 500,
+            "currency": "USD",
+            "price": "$5",
+            "unit": "",
+            "is_featured": false,
+            "tip": "Удобно для разовых задач без подписки.",
+            "button": { "title": "Купить кредиты", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-topup",
+            "product_name": "Translate PDF — 500 кредитов (пополнение)",
+            "credits": 500,
+            "valid_days": 0,
+            "group": "one-time",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "550 кредитов / месяц",
+            "description": "Ежемесячная подписка — 550 кредитов за период (5 $/мес). Отмена в любой момент.",
+            "features_title": "Включено",
+            "features": [
+              "550 кредитов каждый расчётный цикл",
+              "{creditsPerPage} кредитов за переведённую страницу",
+              "Кредиты подписки действуют до конца периода; пополнения не сгорают"
+            ],
+            "interval": "month",
+            "amount": 500,
+            "currency": "USD",
+            "price": "$5",
+            "unit": "/ месяц",
+            "is_featured": true,
+            "tip": "Оптимально при регулярной работе с PDF.",
+            "button": { "title": "Оформить подписку", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-monthly",
+            "product_name": "Translate PDF — Месячная (550 кредитов)",
+            "credits": 550,
+            "valid_days": 0,
+            "group": "monthly",
+            "plan_name": "Месяц",
+            "payment_providers": ["creem"],
+            "trial_subscription": true
+          },
+          {
+            "title": "1600 кредитов / квартал",
+            "description": "Квартальный план — 13 $ каждые 3 месяца, 1600 кредитов за цикл.",
+            "features_title": "Включено",
+            "features": [
+              "1600 кредитов каждый расчётный цикл",
+              "{creditsPerPage} кредитов за переведённую страницу",
+              "Отмена в любой момент в разделе оплаты"
+            ],
+            "interval": "quarter",
+            "amount": 1300,
+            "currency": "USD",
+            "price": "$13",
+            "unit": "/ квартал",
+            "is_featured": false,
+            "tip": "Выгоднее помесячной оплаты.",
+            "button": { "title": "Подписка на квартал", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-quarterly",
+            "product_name": "Translate PDF — Квартальная (1600 кредитов)",
+            "credits": 1600,
+            "valid_days": 0,
+            "group": "quarterly",
+            "plan_name": "Квартал",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "3300 кредитов / 6 месяцев",
+            "description": "Полугодовой план — 25 $ каждые 6 месяцев, 3300 кредитов за цикл.",
+            "features_title": "Включено",
+            "features": [
+              "3300 кредитов каждый расчётный цикл",
+              "{creditsPerPage} кредитов за переведённую страницу",
+              "Отмена в любой момент в разделе оплаты"
+            ],
+            "interval": "six-months",
+            "amount": 2500,
+            "currency": "USD",
+            "price": "$25",
+            "unit": "/ 6 месяцев",
+            "is_featured": false,
+            "tip": "Сбалансированный вариант по цене и объёму.",
+            "button": { "title": "Подписка на 6 мес.", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-semiannual",
+            "product_name": "Translate PDF — Полугодовая (3300 кредитов)",
+            "credits": 3300,
+            "valid_days": 0,
+            "group": "semi-annual",
+            "plan_name": "6 месяцев",
+            "payment_providers": ["creem"]
+          },
+          {
+            "title": "6500 кредитов / год",
+            "description": "Годовой план — 45 $/год, 6500 кредитов в год.",
+            "features_title": "Включено",
+            "features": [
+              "6500 кредитов каждый год",
+              "{creditsPerPage} кредитов за переведённую страницу",
+              "Отмена в любой момент в разделе оплаты"
+            ],
+            "interval": "year",
+            "amount": 4500,
+            "currency": "USD",
+            "price": "$45",
+            "unit": "/ год",
+            "is_featured": false,
+            "label": "Экономия 25 % по сравнению с месячным",
+            "tip": "Минимальная стоимость одного кредита за год.",
+            "button": { "title": "Годовая подписка", "url": "/pricing", "icon": "FileText" },
+            "product_id": "translate-credits-yearly",
+            "product_name": "Translate PDF — Годовая (6500 кредитов)",
+            "credits": 6500,
+            "valid_days": 0,
+            "group": "yearly",
+            "plan_name": "Год",
+            "payment_providers": ["creem"]
+          }
+        ]
+      }
     }
   },
-  "groups": [
-    {
-      "name": "one-time",
-      "title": "Пополнение"
-    },
-    {
-      "name": "monthly",
-      "title": "Ежемесячно"
-    },
-    {
-      "name": "quarterly",
-      "title": "Квартально"
-    },
-    {
-      "name": "semi-annual",
-      "title": "6 месяцев"
-    },
-    {
-      "name": "yearly",
-      "title": "Годовой"
-    }
-  ],
-  "items": [
-    {
-      "title": "500 кредитов",
-      "description": "Предоплата, без подписки",
-      "price": "$5",
-      "button": {
-        "title": "Купить кредиты"
-      },
-      "features": [
-        "500 кредитов на перевод",
-        "{creditsPerPage} кредитов за переведённую страницу",
-        "Без подписки — платите только за использование",
-        "Кредиты не сгорают"
-      ]
-    },
-    {
-      "title": "550 кредитов / мес",
-      "description": "Максимальная гибкость",
-      "price": "$5 / мес",
-      "button": {
-        "title": "Подписаться"
-      },
-      "features": [
-        "550 кредитов на перевод в месяц",
-        "{creditsPerPage} кредитов за переведённую страницу",
-        "Кредиты подписки: сгорают в конце периода",
-        "Отмена в любое время"
-      ]
-    },
-    {
-      "title": "600 кредитов / мес",
-      "description": "Больше экономии",
-      "price": "$13.5 / квартал",
-      "button": {
-        "title": "Квартальная подписка"
-      },
-      "features": [
-        "600 кредитов на перевод в месяц",
-        "{creditsPerPage} кредитов за переведённую страницу",
-        "Кредиты подписки: сгорают в конце периода",
-        "Экономия 10% по сравнению с месячным планом"
-      ]
-    },
-    {
-      "title": "650 кредитов / мес",
-      "description": "Лучшее соотношение",
-      "price": "$24 / 6 мес",
-      "button": {
-        "title": "Полугодовая подписка"
-      },
-      "features": [
-        "650 кредитов на перевод в месяц",
-        "{creditsPerPage} кредитов за переведённую страницу",
-        "Кредиты подписки: сгорают в конце периода",
-        "Экономия 20% по сравнению с месячным планом"
-      ]
-    },
-    {
-      "title": "700 кредитов / мес",
-      "description": "Максимальная экономия",
-      "price": "$42 / год",
-      "button": {
-        "title": "Годовая подписка"
-      },
-      "features": [
-        "700 кредитов на перевод в месяц",
-        "{creditsPerPage} кредитов за переведённую страницу",
-        "Кредиты подписки: сгорают в конце периода",
-        "Экономия 30% по сравнению с месячным планом"
-      ]
-    }
-  ],
   "messages": {
-    "current_plan": "Текущий план",
+    "current_plan": "Текущий тариф",
     "processing": "Обработка"
-  },
-  "terms_link": {
-    "text": "Условия использования",
-    "url": "/terms-of-service"
-  },
-  "footnotes": [
-    "Цены могут меняться. Купленные кредиты не сгорают.",
-    "Кредиты подписки: обновляются каждый период; неиспользованные сгорают в конце периода."
-  ]
+  }
 }

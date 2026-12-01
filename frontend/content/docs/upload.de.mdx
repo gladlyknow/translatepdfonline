@@ -1,20 +1,39 @@
 ---
-title: Upload-Ablauf
-description: PDF hochladen, Sprachen wählen und Translate- oder OCR-Task starten.
+title: Leitfaden zum Hochladen und Vorbereiten von PDFs
+description: PDF-Dateien im OCR-Übersetzer hochladen, Sprachpaare und Seitenbereiche festlegen, Scans vorbereiten sowie Größen- und Aufbewahrungsgrenzen prüfen.
 ---
 
-## Upload und Task-Start
+## Einstiegspunkt für den Upload
 
-Auf `/translate/upload`:
+Alle cloudbasierten PDF-Übersetzungen laufen über die einheitliche **[OCR-PDF-Übersetzung](/de/ocrtranslator)**. Frühere `/translate`-Pfade leiten dauerhaft auf `/de/ocrtranslator` weiter.
 
-1. PDF-Datei hochladen.
-2. Quell- und Zielsprache wählen.
-3. Starten:
-   - **PDF Translate** für textbasierte PDFs.
-   - **PDF OCR** für gescannte/bildbasierte PDFs.
+## Voraussetzungen vor dem Upload
 
-## Hinweise
+- **Anmeldung erforderlich:** Vor dem Hochladen und Verarbeiten ist eine Anmeldung notwendig.
+- **Dateigröße:** Bis zu **100 MB** pro PDF im Übersetzungs-Workflow.
+- **Unterstützte Sprachen:** 10 Sprachen in beide Richtungen — Englisch, Chinesisch, Spanisch, Französisch, Italienisch, Griechisch, Japanisch, Koreanisch, Deutsch und Russisch.
+- **Credits:** Der aktuelle Credit-Bedarf und das Kontoguthaben werden vor dem Start eines Auftrags angezeigt.
 
-- Der Verlauf zeigt letzte Tasks und hochgeladene Dateien.
-- Bei hochsicher erkannter Scan-PDF wird Translate blockiert und OCR empfohlen.
-- Redundante Buttons nach dem Upload wurden entfernt, damit der Startfluss eindeutig bleibt.
+## Ablauf Schritt für Schritt
+
+1. Öffnen Sie den [OCR-PDF-Übersetzer](/de/ocrtranslator) und melden Sie sich an.
+2. Ziehen Sie eine digitale oder gescannte PDF-Datei in den Upload-Bereich oder wählen Sie sie manuell aus.
+3. Wählen Sie **Ausgangssprache** und **Zielsprache**.
+4. *(Optional)* Geben Sie einen **Seitenbereich** an (z. B. `1-10` oder `5`), um nur relevante Seiten zu übersetzen.
+5. Starten Sie die Verarbeitung, prüfen Sie den erkannten Text im Arbeitsbereich und exportieren Sie PDF, Markdown oder HTML.
+
+## Tipps für gescannte oder komplexe PDFs
+
+- **Scanqualität:** Gerade, kontrastreiche Scans (200–300 DPI) liefern deutlich zuverlässigere OCR-Ergebnisse als schiefe Fotos oder unscharfe Kopien.
+- **Passwortschutz:** Verschlüsselte PDFs müssen vorab von berechtigten Personen entsperrt werden.
+- **Manuelle Kontrolle:** Die Layout-Übernahme erfolgt nach bestem technischen Vermögen; prüfen Sie Tabellen, Zahlen, Fußnoten, Stempel und Fachbegriffe stets am Original.
+
+## Verlauf und Aufbewahrung
+
+- Laufende und abgeschlossene Aufträge sind kontogebunden im Verlauf abrufbar.
+- Hochgeladene Dateien und erzeugte Ausgaben werden in der Regel nach etwa **7 Tagen** automatisch gelöscht (Details siehe [Datenschutzerklärung](/de/privacy-policy)).
+
+## Weiterführende Leitfäden
+
+- [OCR-Workbench im Detail](/de/docs/ocr-workbench)
+- [Dokumentationsübersicht](/de/docs)

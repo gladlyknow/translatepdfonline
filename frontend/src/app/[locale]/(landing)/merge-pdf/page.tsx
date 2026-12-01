@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
@@ -41,14 +42,24 @@ export default async function MergePdfPage({
   if (!isPdfToolLocale(locale)) notFound();
   setRequestLocale(locale);
   const content = PDF_TOOL_CONTENT.merge[locale];
-  const url = `https://translatepdfonline.com${locale === 'en' ? '' : `/${locale}`}/merge-pdf`;
+  const homeUrl = `https://translatepdfonline.com${locale === 'en' ? '' : `/${locale}`}`;
+  const url = `${homeUrl}/merge-pdf`;
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: homeUrl },
+          { name: content.title, url },
+        ]}
+      />
       <SoftwareApplicationJsonLd
         name={content.title}
         description={content.metadata.description}
         applicationCategory="UtilitiesApplication"
+        price="0"
+        priceCurrency="USD"
+        isAccessibleForFree
         url={url}
       />
       <HomeFaqJsonLd items={content.faq} />

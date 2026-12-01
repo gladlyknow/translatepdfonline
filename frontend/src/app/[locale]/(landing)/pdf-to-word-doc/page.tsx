@@ -1,9 +1,14 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { locales } from '@/config/locale';
-import { getMetadata } from '@/shared/lib/seo';
-import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { defaultLocale, locales } from '@/config/locale';
+import { canonicalSiteOrigin } from '@/config/seo-routes';
+import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
 import { ExploreMoreLinks } from '@/shared/blocks/explore-more-links';
+import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
+import { ToolSpecsCard } from '@/shared/blocks/seo/tool-specs-card';
+import { getMetadata } from '@/shared/lib/seo';
 
 import { PdfToWordClient } from './PdfToWordClient';
 
@@ -34,7 +39,6 @@ export default async function PdfToWordDocPage({
     .map((n) => t(`seoFeature${n}` as any))
     .filter((f: string) => f);
   const howItWorksTitle = t('howItWorks');
-  const whyHeading = t('whyHeading');
   const exploreHeading = t('exploreMoreHeading');
 
   const faqItems = [1, 2, 3, 4, 5]
@@ -52,12 +56,53 @@ export default async function PdfToWordDocPage({
     }))
     .filter((w) => w.title);
 
+  const homeUrl =
+    locale === defaultLocale
+      ? canonicalSiteOrigin
+      : `${canonicalSiteOrigin}/${locale}`;
+  const pageUrl = `${homeUrl}/pdf-to-word-doc`;
+  const isZh = locale === 'zh';
+
+  const localCrossLinks =
+    locale === 'en' || locale === 'zh'
+      ? [
+          {
+            href: '/merge-pdf',
+            icon: 'pdf.png',
+            label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
+            desc: isZh
+              ? '在浏览器本地组合多个 PDF，无需登录'
+              : 'Combine PDFs locally in your browser without upload',
+          },
+          {
+            href: '/compress-pdf',
+            icon: 'pdf.png',
+            label: isZh ? '压缩 PDF（本地）' : 'Compress PDF (Local)',
+            desc: isZh
+              ? '按清晰画质取舍在本地减小 PDF 体积'
+              : 'Reduce PDF size locally with explicit quality modes',
+          },
+        ]
+      : [];
+
   return (
-    <>
+    <ScopedIntlProvider namespaces={['pages.pdf-to-word-doc']}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: homeUrl },
+          { name: heroTitle, url: pageUrl },
+        ]}
+      />
+      <SoftwareApplicationJsonLd
+        name={heroTitle}
+        description={t('metaDescription')}
+        applicationCategory="UtilitiesApplication"
+        isAccessibleForFree={false}
+        url={pageUrl}
+      />
       <HomeFaqJsonLd items={faqItems} />
       <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
         <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          {/* Hero + Upload Area */}
           <PdfToWordClient>
             <section className="text-center pb-2">
               <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
@@ -67,7 +112,7 @@ export default async function PdfToWordDocPage({
                 {heroText}
               </p>
               {geoDescription ? (
-                <p className="mx-auto mt-2 max-w-2xl text-xs text-muted-foreground/60 leading-relaxed">
+                <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
                   {geoDescription}
                 </p>
               ) : null}
@@ -87,7 +132,20 @@ export default async function PdfToWordDocPage({
           </PdfToWordClient>
         </div>
 
-        {/* Key Features — structured list for AI extractability */}
+        <ToolSpecsCard
+          locale={locale}
+          spec={{
+            inputFormats: 'PDF (text-based & scanned documents)',
+            outputFormats: 'Editable Microsoft Word (.docx)',
+            sizeLimit: 'Up to 100 MB per upload (per active runtime policy)',
+            processing: 'server',
+            accountModel: 'account-credits',
+            retention: isZh
+              ? '通常约 7 天自动清理（可随时手动删除）'
+              : 'Typically scheduled for deletion after ~7 days (manual delete supported)',
+          }}
+        />
+
         <section className="mx-auto w-full max-w-5xl mt-10 px-4">
           <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
             {t('whyHeading')}
@@ -109,7 +167,6 @@ export default async function PdfToWordDocPage({
           </ul>
         </section>
 
-        {/* How It Works — ordered list for AI extractability */}
         <section className="mx-auto w-full max-w-5xl mt-10 px-4">
           <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
             {howItWorksTitle}
@@ -138,7 +195,6 @@ export default async function PdfToWordDocPage({
           </ol>
         </section>
 
-        {/* FAQ */}
         {faqItems.length > 0 ? (
           <section className="mx-auto max-w-5xl px-4 mt-10 border-t pt-8 pb-8">
             <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
@@ -159,7 +215,6 @@ export default async function PdfToWordDocPage({
           </section>
         ) : null}
 
-        {/* Explore More AI Tools */}
         <ExploreMoreLinks
           heading={exploreHeading}
           links={[
@@ -200,7 +255,7 @@ export default async function PdfToWordDocPage({
               desc: t('explorePhotoToWordDesc'),
             },
             {
-              href: '/translate',
+              href: '/ocrtranslator',
               icon: 'pdf.png',
               label: t('exploreTranslateLabel') || 'PDF Translation',
               desc: t('exploreTranslateDesc'),
@@ -208,12 +263,14 @@ export default async function PdfToWordDocPage({
             {
               href: '/contract-comparison',
               icon: 'pdf.png',
-              label: t('exploreContractCompareLabel') || 'AI Contract Comparison',
+              label:
+                t('exploreContractCompareLabel') || 'Document Comparison',
               desc: t('exploreContractCompareDesc'),
             },
+            ...localCrossLinks,
           ]}
         />
       </div>
-    </>
+    </ScopedIntlProvider>
   );
 }

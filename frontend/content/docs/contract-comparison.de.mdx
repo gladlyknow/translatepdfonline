@@ -1,39 +1,41 @@
 ---
-title: Vertragsvergleich
-description: Vergleichen Sie zwei PDF-Dokumente Seite an Seite — KI-gestützte Differenzerkennung für Verträge und juristische Dokumente.
+title: Dokumenten- und Vertragsvergleich
+description: Zwei Dokumentversionen (PDF, Word, WPS oder Bilder) nebeneinander auf Textänderungen prüfen — Formate, Kontotrennung und Prüfhinweise.
 ---
 
-## Was ist der Vertragsvergleich?
+## Wofür der Dokumentenvergleich gedacht ist
 
-Der **Vertragsvergleich** ist ein KI-gestütztes Werkzeug, das zwei Versionen eines Dokuments analysiert und jede Abweichung markiert — hinzugefügter, gelöschter oder geänderter Text — damit Sie Änderungen prüfen können, ohne Seiten manuell Zeile für Zeile durchzugehen.
+Der **Dokumenten- und Vertragsvergleich** analysiert eine Originaldatei und eine überarbeitete Fassung und markiert erkannte Textänderungen (Hinzufügungen, Löschungen und Anpassungen) nebeneinander.
 
-Er funktioniert für Verträge, rechtliche Vereinbarungen, Richtlinienentwürfe, AGB und jedes textbasierte PDF. Laden Sie ein Original und eine geänderte Fassung hoch; das Werkzeug liefert ein strukturiertes Diff mit Ähnlichkeitsbewertung und kategorisierten Änderungseinträgen.
+Das Werkzeug unterstützt den schnellen Textabgleich bei Verträgen, Richtlinien und Entwürfen. Es ersetzt **keine Rechtsberatung** und kein vollständiges Contract-Lifecycle-Management-System (CLM).
 
-## Funktionsweise
+## Unterstützte Formate und Grenzen
 
-1. **Laden Sie** das Originaldokument und die geänderte Version hoch (beide müssen PDF sein).
-2. Das System extrahiert den Text aus beiden Dateien und führt einen KI-Vergleich durch.
-3. Die Ergebnisse zeigen einen **Ähnlichkeitsprozentsatz**, eine **Diff-Zusammenfassung** (Gesamteinträge, hinzugefügt, gelöscht, geändert) und strukturierte Details zu jeder Änderung.
+- **Eingabeformate:** `PDF`, `DOC`, `DOCX`, `WPS`, `PNG`, `JPG` / `JPEG`, `BMP`, `TIFF`
+- **Dateigröße:** maximal **50 MB pro Datei**
+- **Anmeldung:** Für Upload und Vergleich ist ein Konto erforderlich
+- **Ausgabe:** Interaktive Gegenüberstellung mit Änderungsübersicht und Ähnlichkeitswert
 
-Der Vergleich findet serverseitig statt. Große Dokumente können länger dauern; das Werkzeug zeigt den Fortschritt während der Ausführung an.
+## Ablauf in vier Schritten
 
-## Funktionen
+1. Öffnen Sie den [Dokumentenvergleich](/de/contract-comparison) und melden Sie sich an.
+2. Laden Sie die **Originaldatei** und die **geänderte Datei** hoch (je bis zu 50 MB).
+3. Starten Sie den Vergleich und warten Sie auf die serverseitige Textextraktion und Auswertung.
+4. Prüfen Sie alle markierten Änderungen direkt anhand der Originaldokumente.
 
-- **Seite-an-Seite-Vergleich** — Original- und geänderter Text werden parallel angezeigt.
-- **Ähnlichkeitswert** — ein Prozentwert, der angibt, wie nahe sich die beiden Dokumente sind.
-- **Kategorisierte Unterschiede** — Änderungen gruppiert nach hinzugefügt, gelöscht oder geändert.
-- **Auftragsverlauf** — frühere Vergleiche werden gespeichert und können über das Verlaufsfenster wieder geöffnet werden.
-- **Teilbare Ergebnisse** — jeder Vergleich erhält eine eindeutige URL, die Sie mit Kollegen teilen können.
+## Datenschutz, Kontotrennung und Aufbewahrung
 
-## Unterstützte Formate
+- **Kontogebundener Zugriff:** Vergleichsergebnisse sind ausschließlich im eigenen angemeldeten Konto sichtbar und **nicht über öffentliche Links teilbar**.
+- **Manuelles Löschen:** Vergangene Vergleiche lassen sich jederzeit aus dem Verlauf löschen.
+- **Aufbewahrungsfrist:** Hochgeladene Dateien und Ergebnisse werden in der Regel nach etwa **7 Tagen** automatisch gelöscht (Details siehe [Datenschutzerklärung](/de/privacy-policy)).
 
-- **Eingabe:** PDF (textbasiert; gescannte PDFs sollten zuerst durch OCR — siehe [OCR-Werkbank](/de/docs/ocr-workbench)).
-- **Ausgabe:** Interaktive Diff-Ansicht im Browser; Rohdaten des Diffs sind über die Ergebnisseite zugänglich.
+## Wichtige Grenzen bei der Prüfung
 
-## Hinweise
+- Die Erkennungsqualität hängt von der Text- und Scanqualität ab. Unscharfe Scans, Handschrift, komplexe Tabellen und schiefe Fotos können unvollständige Ergebnisse liefern.
+- Prüfen Sie Klauseln, Zahlen, Fristen, Tabellen, Unterschriften, Stempel und Formatänderungen vor verbindlichen Entscheidungen stets am Original.
 
-- Die Vergleichsqualität hängt von der Genauigkeit der Textextraktion ab. Stark gescannte oder bildlastige PDFs können unvollständige Ergebnisse liefern.
-- Das Werkzeug ist für textuelle Unterschiede in Verträgen und juristischen Dokumenten optimiert; es vergleicht kein visuelles Layout, keine Unterschriften oder Stempel.
-- Hochgeladene Dateien unterliegen derselben [Aufbewahrungsrichtlinie](/de/docs#datensicherheit-und-aufbewahrung) wie andere Dokumente auf der Plattform.
+## Weiterführende Links
 
-Das vollständige interaktive Werkzeug finden Sie unter [Vertragsvergleich](/de/contract-comparison).
+- [Leitfaden OCR-Workbench](/de/docs/ocr-workbench)
+- [Dokumentationsübersicht](/de/docs)
+- [Zum Dokumentenvergleich](/de/contract-comparison)

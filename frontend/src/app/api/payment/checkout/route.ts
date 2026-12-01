@@ -345,9 +345,9 @@ export async function POST(req: Request) {
 
       return respData(result.checkoutInfo);
     } catch (e: any) {
-      // update order status to completed, means checkout failed
+      // update order status to failed when checkout creation throws
       await updateOrderByOrderNo(orderNo, {
-        status: OrderStatus.COMPLETED, // means checkout failed
+        status: OrderStatus.FAILED,
         checkoutInfo: JSON.stringify(checkoutOrder),
       });
 
