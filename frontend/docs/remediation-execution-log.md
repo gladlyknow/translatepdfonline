@@ -368,7 +368,7 @@
 - 日期：2026-11-30
 - 执行人：Codex
 - 关联任务：PROD-001、CNT-001、CNT-002、GEO-001、SEO-003
-- 状态：dev 已完成，等待生产
+- 状态：生产已验证，等待 Google 首次抓取
 - 本次范围：英文、中文首页与导航；PDF 合并、PDF 压缩真实功能；英文、中文 PDF 转文字、图片转文字、JPG/照片转 Word、PDF 转 Word/Excel/Markdown 的主要内容事实整改；sitemap、结构化数据、`llms.txt` 与自动测试。
 - 明确不包含：其他八种语言重构；拆分/页面整理/JPG↔PDF；生产部署；GSC 请求收录；品牌 About/Methodology/Security 页面；签名法律能力。
 - 修改前证据：首页仍按单一翻译工具组织；导航无基础 PDF 工具；七类转换页出现“任意文件、免费、秒级、完整保留版式、印章/手写全部保留”等与登录、积分、服务器处理和 OCR 边界冲突的陈述；Wave 1 压缩/合并仍为待执行。
@@ -381,18 +381,18 @@
 - 真实浏览器回归：两份测试 PDF 合并后为 3 页，结果 Blob 和 `merged-document.pdf` 下载属性有效；保留文字压缩完成并在无收益时返回原文件；首次强力图像压缩发现 1.1 KB 源文件生成 22 KB 候选文件，随后增加所有模式“不交付更大文件”保护并重新部署；复测显示 1.1 KB → 1.1 KB、返回原文件、下载文件名有效，浏览器控制台无错误或警告。
 - 分支 / 提交：`develop`；实现提交 `75210a9b`，验证文档提交 `2db05cde`，压缩回退修复提交 `6bda7361`。
 - Cloudflare 部署证据：`6bda7361` 的 dev Web Build `80c9ff9d-e445-445d-8e6e-dbea4b387f64` 与队列 Build `4c6f8e19-52e0-429d-8e5b-ffb7bcf2a13b` 均为 `completed/success`；dev 页面已出现最新输出保护文案并通过功能回归。
-- 生产验证：未执行。
-- GSC 验证：新 URL 尚未上线，不请求收录。
-- 验收结论：代码、内容、本地页面、Cloudflare dev 构建和真实浏览器功能回归均通过；当前只等待用户决定生产合入。
+- 生产验证：已随 `64f74b5c` 进入 `master`；合并/压缩英文、中文四个 URL 的 200、canonical、robots、单 H1、结构化数据、sitemap 与真实功能验证通过，详见 EXEC-025。
+- GSC 验证：合并/压缩英文、中文四个 URL 均为 `URL is unknown to Google`、无 `lastCrawlTime`；sitemap 已重提交，等待控制台实时测试和首次抓取。
+- 验收结论：代码、内容、dev、生产技术输出和功能闭环均通过；Google 层仍等待首次抓取，不宣称已收录。
 - 回滚方式：回滚本批独立提交；新 URL 将退出 sitemap，既有 OCR/翻译功能代码不受影响。
-- 下一动作：用户验收 dev 后合入生产；生产发布后核对四个新 URL 的状态、canonical、robots、单 H1、结构化数据与功能闭环，再在 GSC 对四个 URL 执行实时测试并各请求一次收录；下一产品波次启动拆分 PDF 与页面整理。
+- 下一动作：站点所有者在 GSC 对四个 URL 逐一执行实时测试并各请求一次收录；按 D1/D3/D7/D14 记录 `lastCrawlTime`。
 
 ### EXEC-024 — 全局工具注册表、PDF 拆分与页面整理
 
 - 日期：2026-11-30
 - 执行人：Codex
 - 关联任务：PROD-001、CNT-001、SEO-003、GEO-001、产品 Wave 0 / Wave 1B
-- 状态：dev 已完成，等待生产
+- 状态：生产已验证，等待 Google 首次抓取
 - 本次范围：英文、中文全局导航与首页入口；全局 PDF 工具注册表；PDF 拆分、PDF 页面整理真实功能；sitemap、`llms.txt`、结构化数据、相关工具内链和自动测试。
 - 明确不包含：其他八种语言；`/pdf-tools` 聚合页；JPG↔PDF、水印、页码、保护/解锁；生产分支；GSC 写操作；Cloudflare 控制台变量变更。
 - 修改前证据：英文、中文顶部同时存在只有两个入口的 PDF Tools 与七个入口的 Convert & OCR，中等桌面宽度导航拥挤；首页首屏公告、工具网格和底部 CTA 重复展示合并/压缩；工具路径散落在 locale JSON、SEO 路由、页头实心页列表、`llms.txt` 和测试；拆分与页面整理尚无功能闭环。
@@ -408,26 +408,47 @@
 - 分支 / 提交：`develop` / `b7699a37`（`feat: add local PDF split and page organizer`），已推送 `origin/develop`；用户未跟踪的根目录 `translatepdfonline.sh` 未修改、未提交。
 - Cloudflare 部署证据：dev Web Build `c287c298-e17e-4ca0-bb68-7c3efb177d22` 与 dev Queue Build `5db50339-6de6-42c1-b239-08fd0fa3b9f6` 均为 `completed/success`，完成时间分别为 2026-11-30 09:57:15 UTC 与 09:56:34 UTC。
 - dev 现场验证：英文/中文首页和四个新 URL 均为 200；`/fr/split-pdf` 为 404；dev 按预期输出 `noindex, follow`、dev 自引用 canonical 和单 H1；sitemap 只发布英文、中文的拆分/整理 URL。真实浏览器在 Cloudflare dev 上重复 `1-2, 4` 拆分，得到 2 个 PDF 的 2.4 KB ZIP；页面整理完成 4 页预览、旋转/复制至 6 页、提取 2 页、继续编辑、移动/删除后保存 4 页，两个下载文件名均有效；首页单一 Tools 菜单按“Local PDF tools / Convert & OCR”分组显示。
-- 生产验证：未执行。
-- GSC 验证：未进入生产，不请求收录；生产后需要新增检查四个 URL，并与已有合并/压缩组成八个本地工具 URL 清单。
-- 验收结论：代码、内容、SEO 合同、生产构建、Cloudflare dev Web/Queue 和 dev 真实浏览器功能均通过；尚未进入生产，当前状态为“dev 已完成，等待生产”。
+- 生产验证：已随 `64f74b5c` 进入 `master`；拆分/整理英文、中文四个 URL 的 200、canonical、robots、单 H1、结构化数据、sitemap 与真实功能验证通过，详见 EXEC-025。
+- GSC 验证：拆分/整理英文、中文四个 URL 均为 `URL is unknown to Google`、无 `lastCrawlTime`；sitemap 已重提交，等待控制台实时测试和首次抓取。
+- 验收结论：代码、内容、SEO 合同、dev、生产技术输出和功能闭环均通过；Google 层仍等待首次抓取。
 - 回滚方式：独立回滚本批提交；拆分与页面整理会退出导航、首页、sitemap 和 `llms.txt`，既有合并、压缩、OCR 与翻译任务数据不受影响。
-- 下一动作：用户确认 dev 后合入生产；生产部署后核对八个本地工具 URL 的状态、canonical、robots、H1、结构化数据、sitemap 与功能闭环，再在 GSC 对四个新增 URL 做实时测试并各请求一次收录；下一产品波次评审 JPG↔PDF。
+- 下一动作：站点所有者在 GSC 对四个拆分/整理 URL 逐一执行实时测试并各请求一次收录；下一产品波次评审 JPG↔PDF。
+
+### EXEC-025 — PDF 工具生产发布、八页验收与 GSC 官方 API 复查
+
+- 日期：2026-12-01
+- 执行人：Codex
+- 关联任务：PROD-DEP、PROD-001、SEO-001、SEO-003、SEO-005、GEO-001、PERF-001
+- 状态：代码/生产已完成；GSC 等待已登录控制台操作和 Google 外部刷新
+- 本次范围：核对 `develop` 与生产 `master` 差异；发布已通过 dev 验收的中英文页面重构、合并/压缩/拆分/页面整理、全局工具注册表；Cloudflare 生产构建；八个工具 URL 现场验收；GSC 180 URL 全量只读审计与 sitemap 重提交。
+- 明确不包含：其他八种语言工具页；JPG↔PDF、水印、页码、保护/解锁；GSC 页面索引报告 CSV 导出；用 Google Indexing API 提交普通网页；未登录情况下代替站点所有者点击“请求编入索引”。
+- 分支证据：`origin/master` 的 `29bafa9f` 是 `origin/develop` 的直接祖先；待发布范围为 `75210a9b`、`2db05cde`、`6bda7361`、`2b27a221`、`b7699a37`、`64f74b5c` 六个连续提交，无其他分支提交。`master` 使用 `--ff-only` 快进到 `64f74b5c` 并推送 `origin/master`；用户未跟踪的根目录 `translatepdfonline.sh` 未修改、未提交。
+- Cloudflare 生产部署证据：Web Build `e4005ee3-b907-4778-9822-32fb5cbd2d74` 于 `2026-12-01T01:12:42Z` 完成；队列 Build `4425c6f5-e4d3-46e3-8971-83932647233e` 于 `2026-12-01T01:11:46Z` 完成；两者均为 `success`。
+- 八页生产技术验证：`/merge-pdf`、`/zh/merge-pdf`、`/compress-pdf`、`/zh/compress-pdf`、`/split-pdf`、`/zh/split-pdf`、`/organize-pdf`、`/zh/organize-pdf` 全部为 HTTP 200、`index, follow`、单 H1、正确 `lang`、自引用 apex canonical、无 `X-Robots-Tag: noindex`、输出 `SoftwareApplication` 与 `FAQPage`，且精确位于 sitemap。`/fr/split-pdf` 按预期为 404。`http://translatepdfonline.com/split-pdf?probe=1` 单跳 301 到 HTTPS 并保留路径/查询。
+- 生产功能验证：合并工具读取两个 PDF、支持重排并生成 3 页 `merged-document.pdf`；压缩工具对 1.7 KB 已优化四页 PDF 返回同尺寸结果，明确不交付更大候选文件；拆分工具用 `1-2, 4` 生成 2 个 PDF 的 2.4 KB ZIP；整理工具生成 4 个缩略图，旋转/复制两页后为 6 页，提取第 1/3 页生成 2 页 PDF，继续编辑、移动、删除后保存为 4 页 PDF。所有结果均有当前生产域的 Blob URL 和明确下载文件名。
+- GSC 官方 API 结果：报告生成时间 `2026-12-01T01:23:32.543Z`；属性 `sc-domain:translatepdfonline.com`；权限 `siteFullUser`；180 URL / 180 Inspection；137 PASS；43 非 PASS；0 API 错误。43 个问题由 35 个 `Crawled - currently not indexed` 和 8 个 `URL is unknown to Google` 组成。在相同 172 旧 URL 口径下，11 个恢复为 PASS，2 个回退，净改善 9 个；新回退为 `/it/contract-comparison` 和 `/ru/docs/contract-comparison`。
+- GSC 与现场关联：43/43 当前非 PASS URL 实时返回 200、`index, follow`、单 H1、正确语言/hreflang、自引用 canonical 并位于 sitemap；所以八个新页选择“恢复/争取索引并等待首次抓取”，35 个旧问题选择“不再做技术代码修改，按内容和集群整改或等待重抓”。
+- sitemap 写操作：已通过官方 Search Console API 对现有 `https://translatepdfonline.com/sitemap.xml` 执行重提交，返回 HTTP 204；`lastSubmitted` 更新为 `2026-12-01T01:27:29.416Z`。`lastDownloaded` 仍为 `2026-11-26T06:48:06.978Z`，因此接口暂时仍显示旧的 `submitted=172`，记为等待 Google 重新下载，不是提交失败。
+- 审计产物：`/tmp/translatepdfonline-gsc-2026-12-01-after-prod-64f74b5c`；`raw.json`、`urls.json`、`issues.csv`、`PLAN_ZH.md` 均为 0600；验证为 180 URL = 180 Inspection，无敏感值。报告位于仓库外，不提交 Git。
+- 控制台限制：官方 API 不支持普通网页“请求编入索引”。内置浏览器未登录 Google；Chrome 可控配置受桌面应用网络策略/扩展配置限制，无法安全接管已登录 GSC。本次没有绕过登录；八个 URL 已逐项写入 `gsc-console-operation-guide.md`，状态为“需站点所有者操作”。
+- 验收结论：产品、代码、Cloudflare 生产部署、八页 SEO 输出和四类功能闭环已完成；GSC 的站点地图重提交已完成；八个 URL 尚未首次抓取，不宣称已收录或 GSC 已完全解决。
+- 回滚方式：如生产功能出现回归，使用新的 revert 提交撤销对应功能批次，不重写历史；新 URL 同步退出导航、sitemap 和 `llms.txt`。sitemap 重提交无需回滚，不应删除成功记录。
+- 下一动作：（1）站点所有者按操作手册对八个新 URL 逐一实时测试并各请求一次收录；（2）D1/D3/D7/D14 复跑官方 API，只在 `lastCrawlTime` 推进后判断结果；（3）优先评审两个新回退合同对比页；（4）生产首页重复 3 次移动 PSI；（5）下一产品波次评审 JPG↔PDF。
 
 ## 待执行队列
 
-| 顺序 | 任务 ID  | 下一步                                    | 状态              | 负责人 | 目标时间      |
-| ---: | -------- | ----------------------------------------- | ----------------- | ------ | ------------- |
-|    1 | SEC-001  | 文件所有者改为 0600 并撤销旧 GCP 密钥     | 需站点所有者操作  | 待指定 | 立即          |
-|    2 | PROD-DEP | 将已通过 dev 的当前功能批次合入生产       | 待用户决定        | 待指定 | D0–D1         |
-|    3 | PERF-001 | 生产后 3 次移动 PSI并继续拆分未使用 JS    | 等待生产          | Codex  | D0–D1         |
-|    4 | SEO-001  | 对变更代表 URL 实时测试、请求一次收录     | 需站点所有者操作  | 待指定 | 部署后        |
-|    5 | SEO-001  | 导出 GSC 页面索引 CSV 并补充 API 审计     | 需站点所有者操作  | 待指定 | D0–D1         |
-|    6 | EDGE-001 | 将 HTTP+www 两跳收敛为 Cloudflare 单跳    | 待执行            | 待指定 | 第 1 周       |
-|    7 | I18N-001 | 完成德/西/俄 pricing 现行 schema 本地化   | 执行中            | 待指定 | 第 1 周       |
-|    8 | GEO-003  | 以真实证据建设方法、安全、样例内容        | 计划中            | 待指定 | 第 2–3 周     |
-|    9 | ENG-003  | 分批清理 309 个 warning 并接入 CI         | 执行中            | 待指定 | 第 1–2 周     |
-|   10 | PROD-001 | 验证拆分/页面整理 dev；下一轮启动 JPG↔PDF | 等待部署 / 下一轮 | Codex  | 本轮 / 下一轮 |
+| 顺序 | 任务 ID  | 下一步                                      | 状态             | 负责人     | 目标时间   |
+| ---: | -------- | ------------------------------------------- | ---------------- | ---------- | ---------- |
+|    1 | SEC-001  | 文件所有者改为 0600 并撤销旧 GCP 密钥       | 需站点所有者操作 | 待指定     | 立即       |
+|    2 | PROD-DEP | 将已通过 dev 的当前功能批次合入生产         | 已完成           | Codex      | 2026-12-01 |
+|    3 | PERF-001 | 生产首页 3 次移动 PSI并继续拆分未使用 JS    | 待执行           | Codex      | D0–D1      |
+|    4 | SEO-001  | 对八个新工具 URL 逐一实时测试、请求一次收录 | 需站点所有者操作 | 站点所有者 | 立即       |
+|    5 | SEO-001  | 导出 GSC 页面索引 CSV 并补充 API 审计       | 需站点所有者操作 | 待指定     | D0–D1      |
+|    6 | EDGE-001 | 将 HTTP+www 两跳收敛为 Cloudflare 单跳      | 待执行           | 待指定     | 第 1 周    |
+|    7 | I18N-001 | 完成德/西/俄 pricing 现行 schema 本地化     | 执行中           | 待指定     | 第 1 周    |
+|    8 | GEO-003  | 以真实证据建设方法、安全、样例内容          | 计划中           | 待指定     | 第 2–3 周  |
+|    9 | ENG-003  | 分批清理 309 个 warning 并接入 CI           | 执行中           | 待指定     | 第 1–2 周  |
+|   10 | PROD-001 | Wave 1 生产已完成；下一轮评审并启动 JPG↔PDF | 下一轮           | Codex      | 下一轮     |
 
 ## 新记录模板
 

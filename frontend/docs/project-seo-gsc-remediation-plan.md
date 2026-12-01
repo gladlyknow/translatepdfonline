@@ -2,65 +2,64 @@
 
 > 文档性质：长期维护的整改事实源（Living Document）  
 > 首次建立：2026-10-21  
-> 最后更新：2026-11-30
-> 当前生产提交：`6ef2b1c8`（`master`）
-> 当前整改候选：`develop` 提交 `b7699a37`；全局工具注册表、PDF 拆分与页面整理已通过 dev Web/Queue 构建和真实浏览器回归
+> 最后更新：2026-12-01
+> 当前生产功能基线：`64f74b5c`（`master`）
+> 当前整改状态：中英文页面重构、四个本地 PDF 工具与全局工具注册表已进入生产并完成功能/SEO/GSC 验证
 > 生产分支：`master`（仓库当前没有 `main` 远端分支）  
 > 开发分支：`develop`  
 > 逐步执行记录：[remediation-execution-log.md](./remediation-execution-log.md)
 > GSC 控制台操作：[gsc-console-operation-guide.md](./gsc-console-operation-guide.md)  
 > SEO/GEO/多语言专项计划：[seo-geo-multilingual-audit-plan.md](./seo-geo-multilingual-audit-plan.md)
 
-## 0. 2026-11-24 最新状态（覆盖下方历史基线）
+## 0. 2026-12-01 最新状态（覆盖下方历史基线）
 
 ### 0.1 GSC 官方 API 基线
 
-| 指标                     | 2026-11-02 | 2026-11-24 | 变化 |
-| ------------------------ | ---------: | ---------: | ---: |
-| sitemap URL / Inspection |        172 |        172 |    0 |
-| PASS                     |        153 |        128 |  -25 |
-| 非 PASS                  |         19 |         44 |  +25 |
-| API 错误                 |          0 |          0 |    0 |
-| sitemap error / warning  |      0 / 0 |      0 / 0 |    0 |
+| 指标                      | 2026-11-24 | 2026-12-01 | 变化 |
+| ------------------------- | ---------: | ---------: | ---: |
+| sitemap URL / Inspection  |        172 |        180 |   +8 |
+| PASS                      |        128 |        137 |   +9 |
+| 非 PASS                   |         44 |         43 |   -1 |
+| 其中：已抓取但尚未收录    |         44 |         35 |   -9 |
+| 其中：Google 尚不知道 URL |          0 |          8 |   +8 |
+| API 错误                  |          0 |          0 |    0 |
+| sitemap error / warning   |      0 / 0 |      0 / 0 |    0 |
 
-- 44 个非 PASS 全部为 Google 原文 `Crawled - currently not indexed`，没有新的 canonical、robots、404、重定向或服务器错误类型。
-- 30 个 URL 从 PASS 变为非 PASS：其中 19 个有新的抓取时间，属于抓取后重新评估；11 个没有新的抓取时间，只能标记为 Google 存储状态波动，不能据此立即改代码。
-- 5 个旧问题已恢复：`/docs/ocr-workbench`、`/es/pdf-to-md`、`/fr/pdf-to-text`、`/it`、`/it/pdf-to-word-doc`。
-- 44 个 URL 的生产现场检查最终全部通过：HTTP 200、可索引、自引用 canonical、单 H1、位于 sitemap。一次 `/es/docs/pdf-to-text` 并发检查发生瞬时网络失败，单独复核后为 200、单 H1、canonical 正确。
-- Sitemap API 为 `submitted=172`、0 error、0 warning，最近下载时间为 `2026-11-15T00:16:25.665Z`。弃用的 `indexed=0` 仍不得解释为全站 0 收录。
-- Search Analytics 最近完整 28 天（2026-10-25 至 2026-11-21）为 28 点击、2,155 展示、1.30% CTR；最近完整 90 天为 69 点击、6,815 展示、1.01% CTR。时间窗不同，不把它与旧窗口直接归因为本次代码效果。
-- 脱敏报告：`/tmp/translatepdfonline-gsc-2026-11-24-current`；完整性校验通过，172 URL = 172 Inspection，无敏感值。
+- 在相同的 172 个旧 URL 口径下，11 个页面从非 PASS 恢复为 PASS，2 个页面从 PASS 变为 `Crawled - currently not indexed`，净改善 9 个。新回退是 `/it/contract-comparison` 与 `/ru/docs/contract-comparison`，均已于 2026-11-25 被 Google 重新抓取。
+- 新增的合并、压缩、拆分、页面整理英文/中文共 8 个 URL 全部为 Google 原文 `URL is unknown to Google`，无 `lastCrawlTime`，这是新页尚未首次抓取，不是部署错误。
+- 43 个当前非 PASS URL 的生产现场检查全部通过：HTTP 200、`index, follow`、自引用 canonical、单 H1、正确语言/hreflang、位于 sitemap。未发现新的 canonical、robots、404、重定向或服务器错误类型。
+- 线上 sitemap 已是 180 个 URL；GSC Sitemap API 仍显示上次下载的 `submitted=172`、0 error、0 warning。已于 `2026-12-01T01:27:29.416Z` 通过官方 API 重新提交同一 sitemap（HTTP 204），等待 Google 下次下载后刷新计数。
+- Search Analytics 最近完整 28 天（2026-11-01 至 2026-11-28）为 36 点击、2,442 展示、1.47% CTR；最近完整 90 天为 71 点击、6,249 展示、1.14% CTR。时间窗不同，不直接归因于单次部署。
+- 脱敏报告：`/tmp/translatepdfonline-gsc-2026-12-01-after-prod-64f74b5c`；完整性校验通过，180 URL = 180 Inspection，所有文件权限为 0600，无敏感值。
 
-### 0.2 本批执行范围
+### 0.2 本批生产执行范围
 
-1. 修复 27 份本地化指南中的 117 个无 locale 内链，并增加自动合同，避免非英语文档返回默认语言集群。
-2. 移除顶部促销条和语言建议在 hydration 后插入高度、移动全局 header 的逻辑；促销条首屏稳定渲染，语言建议改为不占文档流的右下浮层。
-3. 收紧 `llms.txt`：把绝对版式保留改为 layout-aware / best effort，并公开登录、复杂文档、保留期等产品边界。
-4. 增加 ESLint 9 flat config，修复条件调用 Hooks 等正确性问题；历史 `any` 不在本批一次性重构，但不再阻止 lint 工具运行。
-5. 当前不批量扩写 44 页，也不反复请求索引；先部署可验证的结构修复，再以新抓取时间和语言集群表现决定下一批内容。
-
-部署进度：`f2aae3ae` 已推送 `develop`；首次 dev Web Worker 成功而队列 Worker 失败，相同配置的本地 dry-run 可完整打包。随后文档提交 `982ed963` 触发全新构建，Web Build `09ed8856-7612-4a60-a511-36789440e50e` 与队列 Build `2c15c431-f126-4b36-832e-c3bdd9ffc48b` 均成功，确认第一次队列失败为偶发构建，不需要修改 Worker 代码。dev 移动 PSI 两次 CLS 分别为 0.096 和 0.048，较整改前 0.298 明显改善。
+1. 将已通过 dev 验收的六个连续提交快进到生产 `master`；范围包括中英文页面重构、合并/压缩/拆分/页面整理与验收记录。
+2. Cloudflare 生产 Web Build `e4005ee3-b907-4778-9822-32fb5cbd2d74` 与队列 Build `4425c6f5-e4d3-46e3-8971-83932647233e` 均为 `completed/success`。
+3. 八个本地工具 URL 的状态码、canonical、robots、H1、语言、hreflang、SoftwareApplication/FAQPage 和 sitemap 均通过；四类英文工具完成真实文件处理回归。
+4. 使用官方 GSC API 审计 180 个 sitemap URL，并将官方索引状态与生产 HTTP 证据分开记录。
+5. 通过官方 API 重新提交现有 sitemap；普通网页的“请求编入索引”无 API，保留为已登录控制台中的人工操作。
 
 ### 0.3 当前 GSC 处置原则
 
-- 有新抓取且仍未收录的 19 个 URL：进入内容/集群整改候选；部署本批后再做一次实时测试和请求收录。
-- 状态变化但没有新抓取的 11 个 URL：不改代码，等待新抓取或 GSC 页面索引导出补证。
-- 其余长期未收录 URL：确认未重复提交后仅请求一次，并按 D1/D3/D7/D14 记录 `lastCrawlTime`。
+- 八个新工具 URL：在 GSC 控制台逐一“测试实际网址 → 请求编入索引”，每个只请求一次，按 D1/D3/D7/D14 记录首次 `lastCrawlTime`。
+- 35 个 `Crawled - currently not indexed` URL：不重复改 robots/canonical，按 locale × 页面模板 × 搜索意图聚类，用内容差异化和真实需求决定下一批。
+- `/it/contract-comparison` 与 `/ru/docs/contract-comparison`：作为新回退页优先比较本地化内容、内部链接和搜索展示，不仅更新日期。
 - 官方 API 不能枚举“网页索引”界面的所有历史 URL；仍需从 GSC 导出 CSV 后补充审计。
 
 ## 1. 当前结论
 
 ### 1.1 一句话结论
 
-上一批技术与内容修复已经进入生产。2026-11-24 的 GSC 官方 API 显示当前 sitemap 仍为 172 个 URL、0 error、0 warning，但 PASS 从 2026-11-02 的 153 降至 128，非 PASS 从 19 增至 44。**Google Search Console 问题尚未完全解决**：44 个问题全部是“已抓取但尚未编入索引”，现场技术条件全部通过；因此当前重点是语言集群、内容差异化、真实搜索需求和 Google 重抓验证，而不是再次改 canonical/robots。本轮结构修复已推送 `develop`，dev Web 与队列均成功，代表页面与移动 CLS 已验证。
+中英文页面重构和合并/压缩/拆分/页面整理已进入生产。2026-12-01 的 GSC 官方 API 对线上 180 个 sitemap URL 全量检查，返回 137 PASS、35 个 `Crawled - currently not indexed` 和 8 个 `URL is unknown to Google`，API 错误为 0。**Google Search Console 问题仍未完全解决，但当前没有证据支持继续修改 robots/canonical**：43 个非 PASS URL 的生产技术条件全部通过，新工具页等待首次抓取，旧问题转入内容差异化、语言集群和真实搜索意图整改。
 
 ### 1.2 三层状态必须分开判断
 
-| 证据层    | 当前状态                                                                                       | 结论                                      |
-| --------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 代码层    | 生产为 `6ef2b1c8`；`develop` 当前功能批次的 dev Web 与队列构建均成功                           | 新批次完成 dev 技术验收，等待生产合入决定 |
-| 生产站层  | 44 个当前非 PASS URL 全部返回 200、`index,follow`、单 H1、自引用 canonical；sitemap 为 172 URL | 未发现新的技术索引故障                    |
-| Google 层 | GSC URL Inspection：128 PASS、44 非 PASS；30 个页面转为非 PASS，其中 19 个确认发生了新抓取     | 索引表现回落；按抓取和模板分组继续整改    |
+| 证据层    | 当前状态                                                                                        | 结论                                            |
+| --------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 代码层    | 生产功能基线为 `64f74b5c`；六个已验收提交从 `develop` 快进到 `master`                           | 中英文页面重构和 Wave 1 四个本地工具已进入生产  |
+| 生产站层  | 43/43 当前非 PASS URL 技术检查通过；八个新工具 URL 完成 SEO 与功能闭环；在线 sitemap 为 180 URL | 未发现新的技术索引故障                          |
+| Google 层 | GSC URL Inspection：137 PASS、35 个已抓取未收录、8 个新 URL 尚未首次抓取；sitemap 已重提交      | 索引未完全解决；新页等抓取，旧页按内容/集群整改 |
 
 ### 1.3 本轮基线
 
@@ -73,14 +72,14 @@
 | Sitemap submitted |               213 |               213 |             172 | GSC 已在 2026-10-21 重新读取新 sitemap                       |
 | 线上技术检查      |        未作为基线 |      172/172 通过 |      38/38 通过 | 当前非 PASS 页没有状态码、robots、canonical 或 H1 技术故障   |
 
-本次 GSC Sitemap API 返回 `submitted=172`、`indexed=0`、0 error、0 warning，`lastDownloaded=2026-10-21T06:59:18.394Z`。Google 官方已把 `contents[].indexed` 标记为 deprecated / do not use，因此 `indexed=0` 仍不能解释为“站点 0 个页面被索引”。后续继续以当前 sitemap、URL Inspection 明细和 GSC Pages 导出为判断依据。参考：[Search Console Sitemap API 字段定义](https://developers.google.com/webmaster-tools/v1/sitemaps)。
+最新 GSC Sitemap API 快照返回 `submitted=172`、`indexed=0`、0 error、0 warning，`lastDownloaded=2026-11-26T06:48:06.978Z`；此时线上 XML 已为 180 URL，重提交后等待重新下载。Google 官方已把 `contents[].indexed` 标记为 deprecated / do not use，因此 `indexed=0` 仍不能解释为“站点 0 个页面被索引”。后续继续以当前 sitemap、URL Inspection 明细和 GSC Pages 导出为判断依据。参考：[Search Console Sitemap API 字段定义](https://developers.google.com/webmaster-tools/v1/sitemaps)。
 
 ### 1.4 Search Analytics 现状
 
 | 时间窗                                     | 点击 |  展示 |   CTR | 备注            |
 | ------------------------------------------ | ---: | ----: | ----: | --------------- |
-| 最近完整 28 天（2026-09-27 至 2026-10-24） |   17 | 1,187 | 1.43% | 页面维度 59 行  |
-| 最近完整 90 天（2026-07-27 至 2026-10-24） |   57 | 9,734 | 0.59% | 页面维度 135 行 |
+| 最近完整 28 天（2026-11-01 至 2026-11-28） |   36 | 2,442 | 1.47% | 页面维度 60 行  |
+| 最近完整 90 天（2026-08-31 至 2026-11-28） |   71 | 6,249 | 1.14% | 页面维度 122 行 |
 
 主要机会词仍处于较低排名：`translate pdf`、`jpg to word`、`convert jpg to word`、`pdf translator`、`translate pdf to english` 等。历史数据中仍存在 `www` URL 的展示，应观察 canonical/重定向修复后是否持续衰减，不应删除历史数据或把它当成当前线上输出。
 
@@ -93,46 +92,47 @@
 3. 生产 HTTP：重定向、状态码、robots、canonical、`hreflang`、HTML `lang`、站点地图、安全配置泄露检查。
 4. GSC 官方 API：站点权限、Sitemap、URL Inspection 和 Search Analytics。
 
-本次只执行了 GSC 读取和诊断，没有代替站点所有者执行“重新提交站点地图”“请求编入索引”或“验证修复”等控制台写操作。
+本次完成 GSC 只读全量审计，并通过官方 API 重新提交现有 sitemap；没有使用 Google Indexing API 提交普通网页。八个新 URL 的“测试实际网址 / 请求编入索引”仍需站点所有者在已登录 GSC 界面逐一完成。
 
 临时审计产物（不提交仓库，机器重启后可能失效）：
 
 - 修复前：`/tmp/translatepdfonline-gsc-2026-10-21-live-api`
 - 生产部署后：`/tmp/translatepdfonline-gsc-2026-10-21-after-main-bf2a3192`
 - 2026-10-27 复查：`/tmp/translatepdfonline-gsc-2026-10-27-after-production-c49263ef-retry`
-- 最新报告完整性验证：通过，172 个 URL、172 条 Inspection、无敏感值写入报告。
+- 2026-11-24 复查：`/tmp/translatepdfonline-gsc-2026-11-24-current`
+- 2026-12-01 生产后复查：`/tmp/translatepdfonline-gsc-2026-12-01-after-prod-64f74b5c`；完整性验证通过，180 个 URL、180 条 Inspection、无敏感值。
 
 ## 3. 已确认问题总表
 
 状态定义：`已完成`、`执行中`、`待执行`、`等待外部刷新`、`需站点所有者操作`、`待验证`。
 
-| ID       | 优先级 | 问题                                                    | 证据与影响                                                                                                          | 处理要求 / 验收标准                                                                                   | 状态                 |
-| -------- | ------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------- |
-| SEC-001  | P0     | GSC 服务账号密钥需要轮换且本地密钥文件权限过宽          | `glmusr.env` 未进入 Git，但当前为 `0644 root:root`；本次进程无权改为 0600；旧密钥是否已撤销也无法由可读 API 证明    | 文件所有者执行 `chmod 600`；在 Google Cloud 撤销旧密钥、创建新密钥并更新安全存储；确认 Git 历史无密钥 | 需站点所有者操作     |
-| SEO-001  | P0     | GSC 当前有 44 个非 PASS URL                             | 2026-11-24 为 128 PASS / 44 个 `Crawled - currently not indexed`；44 页现场技术条件通过                             | 先部署本批内链/性能/事实边界修复；按新抓取与状态波动分组，D1/D3/D7/D14 复查                           | 执行中               |
-| CNT-001  | P0     | 多语言营销口径存在过时或未经验证的声明                  | 多语言内容曾包含“No sign-up”、固定赠送、语言数量、Norwegian 和产品能力冲突，可能造成失实、转化损失和 GEO 可信度下降 | 建立功能事实表；所有语言逐项对齐实际产品；自动测试阻止免登录、固定赠送、不支持语言和 `www` 内链回归   | 已完成；持续合同测试 |
-| CNT-005  | P0     | 动态积分和费率被静态文案写死                            | 顶部横幅固定承诺注册送 30 积分，pricing/API docs/FAQ 固定写 10 积分/页，但实际由后台和运行时配置决定                | 横幅只在赠送开启且数量有效时显示；费率从运行时配置注入；静态内容不再保证固定值                        | 已完成               |
-| SEO-002  | P0     | 9 个非英语首页缺少页面级 metadata                       | 非英语 `pages/index.json` 原先缺 `metadata.title`、`description`，依赖通用回退，搜索意图不够精准                    | 9 个语言补齐独立、自然、本地化 metadata；构建和页面检查通过；不得机械直译或堆词                       | 已完成               |
-| SEO-006  | P0     | OCR Translator 缺独立 metadata 和服务端 H1              | 独立 metadata/H1 与扩充内容已进入生产，10 个页面和 10 份指南现场验证通过；西/日/俄仍是旧抓取状态                    | 对四个代表 URL 做 GSC 实时测试和一次请求收录；按 D1/D3/D7/D14 比较 `lastCrawlTime`                    | 等待外部刷新         |
-| CNT-004  | P0     | 合同对比页超出真实产品能力定位                          | 原内容使用完整 CLM、企业认证、Top 10 和未经证实的效率承诺                                                           | 聚焦两份文档差异对比；移除未经证实能力；明确人工复核边界                                              | 已完成               |
-| I18N-001 | P1     | 德/西/俄 pricing 文案仍是旧数据结构                     | 当前通过英文现行结构回退并 noindex/退出站点地图避免错误曝光；本批已将所有 locale 的每页费率改为运行时注入           | 继续重写三种语言 pricing 结构；通过键集合自动校验；页面内容、价格、功能与实际系统一致后才允许 index   | 执行中               |
-| SEO-003  | P1     | 44 个未收录页存在语言集群和模板同质化风险               | 30 个页面从 PASS 转为非 PASS；19 个确认发生新抓取，11 个仅状态变化；德/法/日集群受影响较多                          | 修复 117 个跨语言内链；按模板和 locale 分批评估，不再平均扩写 172 页                                  | 执行中               |
-| SEO-004  | P1     | 历史 canonical 类型问题已清零                           | 2026-11-24 的 44 个问题全部为 `Crawled - currently not indexed`，没有 canonical 类型问题                            | 保持 canonical、hreflang 和 sitemap 合同；如类型重新出现再单独处置                                    | 已完成；持续监测     |
-| SEO-005  | P1     | GSC Sitemap 快照曾显示 213 个 URL                       | 2026-10-27 API 已显示 `submitted=172`、0 error、0 warning                                                           | 保持现有 sitemap；只有内容/路由变更后重新提交，不删除成功记录                                         | 已完成               |
-| SEO-007  | P1     | docs/blog 标签和结构不完整                              | 4 个 docs description、博客双 H1 与 OG/BlogPosting 已修复并进入生产                                                 | 保持合同测试；新文档发布时强制 description 与单 H1                                                    | 已完成               |
-| SEO-008  | P1     | 公开内容曾包含 `www` 绝对内链                           | 已归一化为 apex，并有自动测试防止回归                                                                               | 持续执行内容合同                                                                                      | 已完成               |
-| EDGE-001 | P2     | HTTP+`www` 组合仍产生两次 301                           | `http://www.../docs/upload?probe=...` 依次跳到 HTTPS `www` 和 HTTPS apex；路径/查询保留且最终 200                   | 在 Cloudflare 用一条组合 Redirect Rule 直接跳到 HTTPS apex；变更前记录现有规则并测试回滚              | 待执行               |
-| I18N-002 | P1     | 非英语合同对比页曾有英文残留                            | 关联内容已本地化并进入生产                                                                                          | 继续母语抽样复核                                                                                      | 已完成；待母语复核   |
-| CNT-002  | P1     | 多语言 docs/工具页存在模板化和价值不足风险              | OCR 内容已进入生产；旧 docs 首页有错误入口、未来承诺、游客暗示和不稳定技术栈描述                                    | docs 首页已按任务/步骤/限制/隐私重构并通过 dev；生产后继续处理仍未收录的工具模板                      | 执行中               |
-| PROD-001 | P1     | PDF 工具覆盖面不足                                      | 英文、中文合并、压缩、拆分与页面整理已通过 Cloudflare dev 和真实浏览器验收；仍缺图片互转、水印/页码等高频需求       | 合入生产并验证八个本地工具 URL；下一批评审 JPG↔PDF，继续禁止空壳 SEO 页面                             | dev 已验证，待生产   |
-| GEO-001  | P1     | GEO 内容缺少稳定的事实、实体和出处体系                  | 首页与 Organization 事实口径已在 dev 修正，但仍缺少 About/Team/Methodology/Security 与原创测试证据                  | 先用真实组织资料和可复现实验建设品牌/方法/安全/样例页；结构化数据必须与可见内容一致，禁止虚构权威信号 | 执行中               |
-| MEAS-001 | P1     | SEO 流量尚未形成“落地页 → 上传 → 完成 → 付费”的统一漏斗 | GSC 只有搜索曝光/点击，不能解释业务结果                                                                             | 定义并核对分析事件；按 landing page、locale、query cluster 形成周报；明确转化率而非只看收录数         | 待验证               |
-| ENG-001  | P2     | GSC 审计尚未形成定期回归                                | 已有 CLI，但当前主要依赖人工触发                                                                                    | 每周只读全量审计并保存脱敏摘要；新增异常数、canonical 漂移、站点地图差异触发告警                      | 待执行               |
-| ENG-002  | P2     | “main / master”口径不一致                               | 用户操作描述为 main，但远端实际生产分支是 `master`，容易推错或误判部署                                              | Cloudflare、README、交付文档统一写明生产分支；若迁移到 main，需一次性同步仓库默认分支和 CF 构建配置   | 待执行               |
-| ENG-003  | P2     | ESLint 9 缺少可执行配置                                 | 已增加 flat config；当前 lint 0 error，仍有 309 个历史 warning，需要分批清理并纳入 CI                               | 维持 Hooks 等正确性规则为 error；按模板清理 warning，不用一次性大改掩盖风险                           | 部分完成             |
-| PERF-001 | P2     | 首页移动端 CLS 与首屏资源偏大                           | 整改前 PSI 移动端 CLS 0.298；dev 部署后两次 Lab CLS 为 0.096 / 0.048，仍有约 113 KiB 未使用 JavaScript 机会         | CLS 修复通过 dev；生产后复测真实 URL，再拆消息包、上下文和第三方脚本                                  | dev 已验证，待生产   |
-| I18N-003 | P1     | 本地化指南存在 117 个无 locale 内链                     | 27 份德/希/西/法/意/日/韩/俄/中文指南把用户送回默认语言页面，削弱语言内容集群                                       | 全部改为当前 locale 路径；SEO 合同扫描所有本地化 MDX，错误数必须为 0                                  | dev 已验证，待生产   |
-| GEO-005  | P1     | `llms.txt` 使用绝对版式保留表述                         | 原文使用 preserving original layout / preserved formatting，强于可验证产品边界                                      | 改为 layout-aware、best effort，并列出登录、复杂文档、输出和保留期边界；合同测试防回归                | dev 已验证，待生产   |
+| ID       | 优先级 | 问题                                                    | 证据与影响                                                                                                                 | 处理要求 / 验收标准                                                                                   | 状态                    |
+| -------- | ------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------- |
+| SEC-001  | P0     | GSC 服务账号密钥需要轮换且本地密钥文件权限过宽          | `glmusr.env` 未进入 Git，但当前为 `0644 root:root`；本次进程无权改为 0600；旧密钥是否已撤销也无法由可读 API 证明           | 文件所有者执行 `chmod 600`；在 Google Cloud 撤销旧密钥、创建新密钥并更新安全存储；确认 Git 历史无密钥 | 需站点所有者操作        |
+| SEO-001  | P0     | GSC 当前有 43 个非 PASS URL                             | 2026-12-01 为 137 PASS / 35 个 `Crawled - currently not indexed` / 8 个 `URL is unknown to Google`；43/43 现场技术条件通过 | 八个新工具 URL 各做一次实时测试与请求收录；35 个旧问题按内容/集群整改；D1/D3/D7/D14 复查              | 等待控制台操作/外部刷新 |
+| CNT-001  | P0     | 多语言营销口径存在过时或未经验证的声明                  | 多语言内容曾包含“No sign-up”、固定赠送、语言数量、Norwegian 和产品能力冲突，可能造成失实、转化损失和 GEO 可信度下降        | 建立功能事实表；所有语言逐项对齐实际产品；自动测试阻止免登录、固定赠送、不支持语言和 `www` 内链回归   | 已完成；持续合同测试    |
+| CNT-005  | P0     | 动态积分和费率被静态文案写死                            | 顶部横幅固定承诺注册送 30 积分，pricing/API docs/FAQ 固定写 10 积分/页，但实际由后台和运行时配置决定                       | 横幅只在赠送开启且数量有效时显示；费率从运行时配置注入；静态内容不再保证固定值                        | 已完成                  |
+| SEO-002  | P0     | 9 个非英语首页缺少页面级 metadata                       | 非英语 `pages/index.json` 原先缺 `metadata.title`、`description`，依赖通用回退，搜索意图不够精准                           | 9 个语言补齐独立、自然、本地化 metadata；构建和页面检查通过；不得机械直译或堆词                       | 已完成                  |
+| SEO-006  | P0     | OCR Translator 缺独立 metadata 和服务端 H1              | 独立 metadata/H1 与扩充内容已进入生产，10 个页面和 10 份指南现场验证通过；西/日/俄仍是旧抓取状态                           | 对四个代表 URL 做 GSC 实时测试和一次请求收录；按 D1/D3/D7/D14 比较 `lastCrawlTime`                    | 等待外部刷新            |
+| CNT-004  | P0     | 合同对比页超出真实产品能力定位                          | 原内容使用完整 CLM、企业认证、Top 10 和未经证实的效率承诺                                                                  | 聚焦两份文档差异对比；移除未经证实能力；明确人工复核边界                                              | 已完成                  |
+| I18N-001 | P1     | 德/西/俄 pricing 文案仍是旧数据结构                     | 当前通过英文现行结构回退并 noindex/退出站点地图避免错误曝光；本批已将所有 locale 的每页费率改为运行时注入                  | 继续重写三种语言 pricing 结构；通过键集合自动校验；页面内容、价格、功能与实际系统一致后才允许 index   | 执行中                  |
+| SEO-003  | P1     | 35 个已抓取未收录页存在语言集群和模板同质化风险         | 相同 172 URL 口径下 11 个恢复、2 个回退；`/it/contract-comparison` 与 `/ru/docs/contract-comparison` 是新回退页            | 按 locale × 模板 × 搜索意图分批评估；优先处理新回退页和已有展示/高价值页                              | 执行中                  |
+| SEO-004  | P1     | 历史 canonical 类型问题已清零                           | 2026-11-24 的 44 个问题全部为 `Crawled - currently not indexed`，没有 canonical 类型问题                                   | 保持 canonical、hreflang 和 sitemap 合同；如类型重新出现再单独处置                                    | 已完成；持续监测        |
+| SEO-005  | P1     | GSC Sitemap 读取口径滞后于线上 XML                      | 线上已有 180 URL；API 仍为上次下载的 `submitted=172`、0 error、0 warning；2026-12-01 重提交返回 204                        | 不删除成功记录；等待 `lastDownloaded` 更新后确认 submitted 接近 180                                   | 等待外部刷新            |
+| SEO-007  | P1     | docs/blog 标签和结构不完整                              | 4 个 docs description、博客双 H1 与 OG/BlogPosting 已修复并进入生产                                                        | 保持合同测试；新文档发布时强制 description 与单 H1                                                    | 已完成                  |
+| SEO-008  | P1     | 公开内容曾包含 `www` 绝对内链                           | 已归一化为 apex，并有自动测试防止回归                                                                                      | 持续执行内容合同                                                                                      | 已完成                  |
+| EDGE-001 | P2     | HTTP+`www` 组合仍产生两次 301                           | `http://www.../docs/upload?probe=...` 依次跳到 HTTPS `www` 和 HTTPS apex；路径/查询保留且最终 200                          | 在 Cloudflare 用一条组合 Redirect Rule 直接跳到 HTTPS apex；变更前记录现有规则并测试回滚              | 待执行                  |
+| I18N-002 | P1     | 非英语合同对比页曾有英文残留                            | 关联内容已本地化并进入生产                                                                                                 | 继续母语抽样复核                                                                                      | 已完成；待母语复核      |
+| CNT-002  | P1     | 多语言 docs/工具页存在模板化和价值不足风险              | OCR 内容已进入生产；旧 docs 首页有错误入口、未来承诺、游客暗示和不稳定技术栈描述                                           | docs 首页已按任务/步骤/限制/隐私重构并通过 dev；生产后继续处理仍未收录的工具模板                      | 执行中                  |
+| PROD-001 | P1     | PDF 工具覆盖面仍需扩充                                  | 英文、中文合并、压缩、拆分与页面整理已进生产；八个 URL 和四类功能闭环验证通过；仍缺图片互转、水印/页码等高频需求           | 下一批评审 JPG↔PDF，继续先实现真实功能再发布可索引内容                                                | Wave 1 生产已完成       |
+| GEO-001  | P1     | GEO 内容缺少稳定的事实、实体和出处体系                  | 首页与 Organization 事实口径已在 dev 修正，但仍缺少 About/Team/Methodology/Security 与原创测试证据                         | 先用真实组织资料和可复现实验建设品牌/方法/安全/样例页；结构化数据必须与可见内容一致，禁止虚构权威信号 | 执行中                  |
+| MEAS-001 | P1     | SEO 流量尚未形成“落地页 → 上传 → 完成 → 付费”的统一漏斗 | GSC 只有搜索曝光/点击，不能解释业务结果                                                                                    | 定义并核对分析事件；按 landing page、locale、query cluster 形成周报；明确转化率而非只看收录数         | 待验证                  |
+| ENG-001  | P2     | GSC 审计尚未形成定期回归                                | 已有 CLI，但当前主要依赖人工触发                                                                                           | 每周只读全量审计并保存脱敏摘要；新增异常数、canonical 漂移、站点地图差异触发告警                      | 待执行                  |
+| ENG-002  | P2     | “main / master”口径不一致                               | 用户操作描述为 main，但远端实际生产分支是 `master`，容易推错或误判部署                                                     | Cloudflare、README、交付文档统一写明生产分支；若迁移到 main，需一次性同步仓库默认分支和 CF 构建配置   | 待执行                  |
+| ENG-003  | P2     | ESLint 9 缺少可执行配置                                 | 已增加 flat config；当前 lint 0 error，仍有 309 个历史 warning，需要分批清理并纳入 CI                                      | 维持 Hooks 等正确性规则为 error；按模板清理 warning，不用一次性大改掩盖风险                           | 部分完成                |
+| PERF-001 | P2     | 首页移动端 CLS 与首屏资源偏大                           | CLS 修复已进生产；dev 两次 Lab CLS 为 0.096 / 0.048，仍有约 113 KiB 未使用 JavaScript 机会                                 | 对生产首页重复 3 次移动 PSI 并取中位数，再拆消息包、上下文和第三方脚本                                | 生产已发布，待 PSI 复测 |
+| I18N-003 | P1     | 本地化指南曾存在 117 个无 locale 内链                   | 27 份本地化指南已改为当前 locale 路径，合同扫描为 0，已进生产                                                              | 持续执行 SEO 合同；新文档不得回归无 locale 内链                                                       | 已完成；持续合同测试    |
+| GEO-005  | P1     | `llms.txt` 曾使用绝对版式保留表述                       | 已改为 layout-aware、best effort，并列出登录、复杂文档、输出和保留期边界，已进生产                                         | 合同测试防回归；如产品能力变更同步更新                                                                | 已完成；持续合同测试    |
 
 ## 4. 已完成的技术修复
 
@@ -148,8 +148,8 @@
 
 生产验收结果：
 
-- 当前站点地图 `<loc>`：172。
-- 172/172 页面：HTTP 200、`index, follow`、HTML 语言正确、自引用 canonical 正确。
+- 当前站点地图 `<loc>`：180。
+- 历史 172 URL 技术基线通过；本次 43 个非 PASS URL 与八个新工具 URL 全部为 HTTP 200、`index, follow`、正确 HTML 语言、自引用 canonical、单 H1 且位于 sitemap。
 - 双重 locale alternate：0。
 - 页面公开输出中的敏感配置命中：0。
 - HTTP apex 与 HTTPS `www` 深层 URL 各自单跳 301 到 HTTPS apex，路径与查询参数均保留；HTTP+`www` 组合两跳问题另见 EDGE-001。
@@ -163,11 +163,11 @@
 
 ### 5.1 产品波次
 
-| 波次   | 建议工具                                                            | 选择原因                                                       | 上线前置条件                                                            |
-| ------ | ------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Wave 1 | PDF 压缩、PDF 合并、PDF 拆分、旋转/重排/删除/提取页面（dev 已完成） | 三家头部产品共同覆盖；任务明确、可形成内部工具链和高意图落地页 | 真实处理能力、文件大小/页数限制、失败恢复、删除策略、安全说明、质量测试 |
-| Wave 2 | PDF 转 JPG、JPG 转 PDF、加水印、添加页码、保护/解锁 PDF             | 补齐格式转换和文档交付场景；可与现有 OCR/Word/Excel 页互链     | 密码与加密边界、版权/隐私文案、输出一致性、多语言帮助内容               |
-| Wave 3 | 填写/签名、编辑/批注、裁剪/脱敏、扫描/OCR                           | 复杂度和合规风险更高，但能提升用户留存与商业价值               | 明确是否本地/云处理、签名法律边界、审计与日志策略、浏览器兼容性         |
+| 波次   | 建议工具                                                            | 选择原因                                                       | 上线前置条件                                                    |
+| ------ | ------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------- |
+| Wave 1 | PDF 压缩、PDF 合并、PDF 拆分、旋转/重排/删除/提取页面（生产已完成） | 三家头部产品共同覆盖；任务明确、可形成内部工具链和高意图落地页 | 持续积累真实文件兼容性样本、失败原因和质量测试证据              |
+| Wave 2 | PDF 转 JPG、JPG 转 PDF、加水印、添加页码、保护/解锁 PDF             | 补齐格式转换和文档交付场景；可与现有 OCR/Word/Excel 页互链     | 密码与加密边界、版权/隐私文案、输出一致性、多语言帮助内容       |
+| Wave 3 | 填写/签名、编辑/批注、裁剪/脱敏、扫描/OCR                           | 复杂度和合规风险更高，但能提升用户留存与商业价值               | 明确是否本地/云处理、签名法律边界、审计与日志策略、浏览器兼容性 |
 
 ### 5.2 新页面发布闸门
 
@@ -357,7 +357,7 @@ GSC 关闭标准：不能只看部署成功。必须至少满足：
 
 ## 9. 已从当前 sitemap 移除的 18 个历史非 PASS URL
 
-这些 URL 不再属于当前 172 个提交集合，不应与“当前仍需争取索引”的 41 个 URL 混为一谈：
+这些 URL 不再属于当前 180 个提交集合，不应与“当前仍需争取索引”的 43 个 URL 混为一谈：
 
 - `/de/blog`、`/de/docs/api`、`/de/privacy-policy`
 - `/es/pricing`、`/es/privacy-policy`、`/es/terms-of-service`

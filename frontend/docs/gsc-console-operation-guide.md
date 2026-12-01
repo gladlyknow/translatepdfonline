@@ -3,6 +3,7 @@
 > 适用站点：`translatepdfonline.com`  
 > 目标属性：`sc-domain:translatepdfonline.com`  
 > 建立日期：2026-10-21  
+> 最后更新：2026-12-01
 > 配套总表：[project-seo-gsc-remediation-plan.md](./project-seo-gsc-remediation-plan.md)  
 > 执行日志：[remediation-execution-log.md](./remediation-execution-log.md)
 
@@ -12,14 +13,14 @@
 
 当前基线：
 
-- 生产提交：`bf2a3192`。
+- 生产功能提交：`64f74b5c`。
 - 实际生产分支：`master`。
-- 生产部署时间：约 2026-10-21 05:49 UTC。
-- 在线 sitemap：172 个 URL。
-- 生产 HTTP 审计：172/172 返回 200、允许索引、HTML 语言正确、自引用 canonical 正确。
-- GSC URL Inspection API：131 PASS、41 非 PASS、0 API 错误。
-- 41 个非 PASS：37 个 `Crawled - currently not indexed`，4 个 `Alternate page with proper canonical tag`。
-- 172 个 URL 的 `lastCrawlTime` 均早于本次部署，所以 GSC 尚未验证当前页面版本。
+- 本次生产部署时间：2026-12-01 01:07–01:12 UTC。
+- 在线 sitemap：180 个 URL。
+- 本次生产检查：43 个当前非 PASS URL 及八个新工具 URL 均返回 200、`index, follow`、单 H1、正确语言和自引用 canonical，且位于 sitemap。
+- GSC URL Inspection API：137 PASS、43 非 PASS、0 API 错误。
+- 43 个非 PASS：35 个 `Crawled - currently not indexed`，8 个新工具 URL 为 `URL is unknown to Google`。
+- 已于 2026-12-01 01:27:29 UTC 通过官方 API 重新提交现有 sitemap，接口返回 204；Google 尚未重新下载，所以控制台暂时仍显示旧的 172。
 
 Google 官方说明，抓取可能需要几天到几周，重复提交同一 URL 不会加速抓取，请求抓取也不保证收录。参考：[Ask Google to recrawl your URLs](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)。
 
@@ -52,13 +53,15 @@ Google 官方说明，抓取可能需要几天到几周，重复提交同一 URL
 
 ## 3. 第一步：重新提交当前 sitemap
 
+> 2026-12-01 本次已通过官方 API 重新提交，返回 HTTP 204，`lastSubmitted=2026-12-01T01:27:29.416Z`。现在先在控制台确认该记录，不要因为“上次读取”尚未更新而连续重复提交。
+
 ### 3.1 控制台点击路径
 
 1. 左侧导航点击“编入索引 → 站点地图”（英文界面为 `Indexing → Sitemaps`）。
-2. 在“添加新的站点地图”输入框中填写 `sitemap.xml`。
-3. 确认预览的完整地址为 `https://translatepdfonline.com/sitemap.xml`。
-4. 点击“提交”。
-5. 不要先删除已有 sitemap。重新提交同一个地址即可让 Google 重新读取。
+2. 在已提交列表找到 `https://translatepdfonline.com/sitemap.xml`。
+3. 确认状态为“成功”，并记录“上次提交”和“上次读取”。
+4. 本次 API 已提交成功，不再点击“提交”；只有控制台没有该记录或下次路由发布后才重新提交一次。
+5. 不要删除已有 sitemap 成功记录。
 
 ### 3.2 提交后应看到什么
 
@@ -67,7 +70,7 @@ Google 官方说明，抓取可能需要几天到几周，重复提交同一 URL
 - 状态为“成功”。
 - 类型为 Sitemap。
 - “上次读取时间”更新，或进入待处理状态后稍后更新。
-- 已发现网页数量最终接近在线 sitemap 的 172；短期内保留旧数字属于刷新延迟。
+- 已发现网页数量最终接近在线 sitemap 的 180；短期内保留旧的 172 属于刷新延迟。
 - 错误数和警告数为 0。
 
 注意：Search Console API 的 `contents[].indexed` 已被 Google 标记为 deprecated / do not use。即使接口显示 `indexed=0`，也不能解释为整个站点 0 个页面被索引。参考：[Sitemap API 字段定义](https://developers.google.com/webmaster-tools/v1/sitemaps)。
@@ -78,23 +81,30 @@ Google 官方说明，抓取可能需要几天到几周，重复提交同一 URL
 | ----------------------- | --------------------------------------------------------------------------------------- |
 | 无法获取                | 先在无登录浏览器打开 sitemap，确认 200 和 XML；再检查 Cloudflare、防火墙、robots 和超时 |
 | 格式错误                | 不要重复提交；保存具体错误，回到 sitemap 生成逻辑修复并重新部署                         |
-| 仍显示 213              | 记录“等待刷新”；D1/D3 复查，不删除 sitemap                                              |
-| 已发现 URL 明显少于 172 | 下载当前 XML，与控制台读取时间比较；确认不是缓存或读取旧版本                            |
-| 已发现 URL 多于 172     | 检查是否还有旧 sitemap、sitemap index 或历史子 sitemap                                  |
+| 仍显示 172              | 记录“等待刷新”；D1/D3 复查，不删除 sitemap，不重复提交                                  |
+| 已发现 URL 明显少于 180 | 下载当前 XML，与控制台读取时间比较；确认不是缓存或读取旧版本                            |
+| 已发现 URL 多于 180     | 检查是否还有旧 sitemap、sitemap index 或历史子 sitemap                                  |
 
 ## 4. 第二步：URL Inspection 实时测试
 
 ### 4.1 本轮 URL 分组
 
-#### A 组：现在可以实时测试，通过后请求一次索引
+#### A 组：本次逐一实时测试，通过后各请求一次索引
 
-这些 URL 的主要问题是历史 canonical 信号，当前生产输出已经通过现场验证：
+2026-12-01 的官方 API 对下列八个 URL 均返回 `URL is unknown to Google`、无 `lastCrawlTime`。生产现场已确认 200、可索引、自引用 canonical、单 H1、正确语言、正确 hreflang 且位于 sitemap：
 
-1. `https://translatepdfonline.com/docs/upload`
-2. `https://translatepdfonline.com/docs/ocr-workbench`
-3. `https://translatepdfonline.com/ko/docs`
+| 顺序 | URL                                              | 存储结果                   | 实时测试通过后         |
+| ---: | ------------------------------------------------ | -------------------------- | ---------------------- |
+|    1 | `https://translatepdfonline.com/merge-pdf`       | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    2 | `https://translatepdfonline.com/zh/merge-pdf`    | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    3 | `https://translatepdfonline.com/compress-pdf`    | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    4 | `https://translatepdfonline.com/zh/compress-pdf` | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    5 | `https://translatepdfonline.com/split-pdf`       | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    6 | `https://translatepdfonline.com/zh/split-pdf`    | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    7 | `https://translatepdfonline.com/organize-pdf`    | `URL is unknown to Google` | 点击一次“请求编入索引” |
+|    8 | `https://translatepdfonline.com/zh/organize-pdf` | `URL is unknown to Google` | 点击一次“请求编入索引” |
 
-#### B 组：现在可以实时测试，但内容修复前暂不请求索引
+#### B 组：内容聚类整改后再决定是否请求索引
 
 1. `https://translatepdfonline.com/contract-comparison`
 2. `https://translatepdfonline.com/es/jpg-to-word`
@@ -128,7 +138,7 @@ B 组存在内容质量、metadata 或场景化不足。先保存实时测试证
    - robots.txt 允许抓取。
    - 未检测到 noindex。
    - 用户 canonical 为当前 apex URL。
-7. 如果 A 组实时测试全部通过，点击一次“请求编入索引”。
+7. 如果当前 A 组 URL 的实时测试通过，立即对该 URL 点击一次“请求编入索引”；某个 URL 失败不影响其他已通过 URL。
 8. 记录请求日期和控制台返回结果。
 9. 如果实时测试失败，不要点击请求索引；保存失败详情，先修生产页面。
 
@@ -154,11 +164,11 @@ Google 官方将 `lastCrawlTime` 定义为主抓取工具最后一次抓取该 U
 3. 向下进入“网页未编入索引的原因”。
 4. 点击 `Crawled - currently not indexed` 原因组。
 5. 点击右上角“导出”，优先选择 CSV；若选择 Excel，需要后续另行转为 CSV。
-6. 返回原因列表，打开 `Alternate page with proper canonical tag` 并导出。
+6. 返回原因列表；如果当前仍存在 `Alternate page with proper canonical tag`，再打开并导出，没有该类型则记录为 0。
 7. 如果出现新的 `Duplicate`、`Excluded by noindex`、`Redirect`、`Not found`、`Soft 404`、`Blocked by robots` 或 `Server error`，每组分别导出。
 8. 将文件保存在仓库外的私有审计目录，不提交 Git。
 
-控制台导出的通常是示例 URL，不保证代表全部历史 URL。后续要把导出文件与当前 172 个 sitemap URL 做交集和差集，不能只看报告顶部总数。
+控制台导出的通常是示例 URL，不保证代表全部历史 URL。后续要把导出文件与当前 180 个 sitemap URL 做交集和差集，不能只看报告顶部总数。
 
 ### 5.2 导出后的分类
 
@@ -234,12 +244,12 @@ GSC CWV 是真实用户汇总数据，不能用一次 Lighthouse 测试直接替
 
 ## 9. D1 / D3 / D7 / D14 复查表
 
-| 检查日 | 必做项                                                    | 通过标准                                           |
-| ------ | --------------------------------------------------------- | -------------------------------------------------- |
-| D1     | sitemap 读取时间、A 组 URL stored/live 结果、API 全量审计 | 无新技术错误；至少记录 Google 是否开始重抓         |
-| D3     | 重跑 172 URL API，对比 PASS 和 `lastCrawlTime`            | 部分 URL 抓取时间晚于部署；canonical 类开始下降    |
-| D7     | 导出 Pages 原因组，按页面模板聚类                         | 技术问题为 0；剩余项可以归因到内容或预期合并       |
-| D14    | 稳定期结论、Search Analytics 对比                         | 每个非 PASS URL 都有明确处置；不存在无人负责的 URL |
+| 检查日 | 必做项                                                    | 通过标准                                            |
+| ------ | --------------------------------------------------------- | --------------------------------------------------- |
+| D1     | sitemap 读取时间、A 组 URL stored/live 结果、API 全量审计 | 无新技术错误；至少记录 Google 是否开始重抓          |
+| D3     | 重跑 180 URL API，对比 PASS 和 `lastCrawlTime`            | 部分 URL 抓取时间晚于部署；新工具页开始出现抓取记录 |
+| D7     | 导出 Pages 原因组，按页面模板聚类                         | 技术问题为 0；剩余项可以归因到内容或预期合并        |
+| D14    | 稳定期结论、Search Analytics 对比                         | 每个非 PASS URL 都有明确处置；不存在无人负责的 URL  |
 
 每次复查都创建新的报告目录，不覆盖上一次结果。
 
@@ -252,15 +262,15 @@ GSC CWV 是真实用户汇总数据，不能用一次 Lighthouse 测试直接替
 - 不把实时测试通过当成已经收录。
 - 不把 GSC 历史 `www` 展示直接视为当前 canonical 仍错误。
 - 不使用“临时移除”处理正常 canonical、重复页面或长期下线；临时移除不是永久删除方案。
-- 不在内容尚未修正时请求 Google 重抓所有 37 个未收录页面。
+- 不在内容尚未修正时请求 Google 重抓所有 35 个“已抓取但尚未收录”页面。
 
 ## 11. GSC 问题关闭标准
 
 同时满足以下条件后，才能将本轮 GSC 技术问题标记为“已解决”：
 
-1. 代表 URL 的 `lastCrawlTime` 晚于 2026-10-21 05:49 UTC。
+1. 八个新工具 URL 的 `lastCrawlTime` 不再为空，且晚于 2026-12-01 01:12 UTC。
 2. sitemap 已重新读取，0 error、0 warning，提交规模与当前 XML 可解释地一致。
 3. 错误 canonical、双 locale、noindex 冲突、重定向链、抓取失败、5xx 均为 0。
-4. 4 个历史 canonical 备用页已消失，或 Google/user canonical 一致且该备用关系是明确接受的。
-5. 37 个未收录 URL 都已分配到“内容增强、canonical 合并、noindex、删除或继续观察”之一。
+4. 不再出现新的 canonical、robots、noindex、重定向或 5xx 技术类型。
+5. 35 个已抓取但未收录 URL 都已分配到“内容增强、canonical 合并、noindex、删除或继续观察”之一。
 6. 执行日志具有提交、部署、生产和 GSC 四层证据。
