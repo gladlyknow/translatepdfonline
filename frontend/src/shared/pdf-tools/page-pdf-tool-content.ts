@@ -1,6 +1,10 @@
 import type { PdfToolLocale } from '@/config/pdf-tool-registry';
 
 import type { PdfToolPageContent } from './pdf-tool-content';
+import {
+  ORGANIZE_EXTRA_LOCALES,
+  SPLIT_EXTRA_LOCALES,
+} from './page-pdf-tool-content-extra';
 
 type SharedUploadCopy = {
   dropTitle: string;
@@ -298,6 +302,7 @@ export const PAGE_PDF_TOOL_CONTENT: {
         },
       ],
     },
+    ...SPLIT_EXTRA_LOCALES,
   },
   organize: {
     en: {
@@ -561,5 +566,6 @@ export const PAGE_PDF_TOOL_CONTENT: {
         },
       ],
     },
+    ...ORGANIZE_EXTRA_LOCALES,
   },
 };

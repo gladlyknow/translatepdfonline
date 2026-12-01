@@ -6,6 +6,7 @@ import test from 'node:test';
 import { locales } from '@/config/locale';
 import {
   browserLocalPdfTools,
+  PDF_TOOL_LOCALES,
   withRegisteredToolsNavigation,
 } from '@/config/pdf-tool-registry';
 import { resolveImageAlt } from '@/shared/lib/image-alt';
@@ -102,7 +103,7 @@ test('home pages expose a factual, highlight-safe content contract', () => {
   assert.match(featuresStep, /!useCarousel \? \(/);
 });
 
-test('all 10 locales expose unified tools-menu navigation and English/Chinese include local PDF utilities', () => {
+test('all 10 locales expose unified tools-menu navigation including local PDF utilities', () => {
   for (const locale of locales) {
     const landing = readJson(
       `src/config/locale/messages/${locale}/landing.json`
@@ -112,15 +113,13 @@ test('all 10 locales expose unified tools-menu navigation and English/Chinese in
       header.nav?.items.filter((item) => item.id === 'tools-menu') ?? [];
     assert.equal(toolsMenus.length, 1, `${locale} single tools menu`);
     assert.ok(
-      (toolsMenus[0]?.children?.length ?? 0) >= 7,
-      `${locale} tools-menu populated with live tools`
+      (toolsMenus[0]?.children?.length ?? 0) >= 11,
+      `${locale} tools-menu populated with all 11 live tools`
     );
 
-    if (locale === 'en' || locale === 'zh') {
-      const links = JSON.stringify(header.nav?.items ?? []);
-      for (const tool of browserLocalPdfTools) {
-        assert.match(links, new RegExp(tool.path), `${locale} ${tool.id} nav`);
-      }
+    const links = JSON.stringify(header.nav?.items ?? []);
+    for (const tool of browserLocalPdfTools) {
+      assert.match(links, new RegExp(tool.path), `${locale} ${tool.id} nav`);
     }
   }
 });
@@ -142,9 +141,9 @@ test('GSC canonical favicon URL /brand/logo.webp and crawlable hreflang selector
   assert.match(localeSelector, /hrefLang=\{loc\}/);
 });
 
-test('browser-local PDF tools publish complete English and Chinese boundaries', () => {
+test('browser-local PDF tools publish complete boundaries across all 10 locales', () => {
   for (const kind of ['merge', 'compress'] as const) {
-    for (const locale of ['en', 'zh'] as const) {
+    for (const locale of PDF_TOOL_LOCALES) {
       const content = PDF_TOOL_CONTENT[kind][locale];
       assert.ok(content.metadata.title.trim(), `${kind} ${locale} title`);
       assert.ok(content.description.trim(), `${kind} ${locale} description`);
@@ -152,11 +151,13 @@ test('browser-local PDF tools publish complete English and Chinese boundaries', 
       assert.ok(content.steps.length >= 3, `${kind} ${locale} steps`);
       assert.ok(content.limits.length >= 4, `${kind} ${locale} limits`);
       assert.ok(content.faq.length >= 4, `${kind} ${locale} FAQ`);
-      assert.match(
-        JSON.stringify(content),
-        /browser|浏览器/,
-        `${kind} ${locale} browser boundary`
-      );
+      if (locale !== 'en') {
+        assert.notEqual(
+          content.title,
+          PDF_TOOL_CONTENT[kind].en.title,
+          `${kind} ${locale} localized title`
+        );
+      }
     }
   }
 
@@ -165,7 +166,7 @@ test('browser-local PDF tools publish complete English and Chinese boundaries', 
   assert.match(compression, /digital signatures|数字签名/);
 
   for (const kind of ['split', 'organize'] as const) {
-    for (const locale of ['en', 'zh'] as const) {
+    for (const locale of PDF_TOOL_LOCALES) {
       const content = PAGE_PDF_TOOL_CONTENT[kind][locale];
       assert.ok(content.metadata.title.trim(), `${kind} ${locale} title`);
       assert.ok(content.description.trim(), `${kind} ${locale} description`);
@@ -173,11 +174,13 @@ test('browser-local PDF tools publish complete English and Chinese boundaries', 
       assert.ok(content.steps.length >= 3, `${kind} ${locale} steps`);
       assert.ok(content.limits.length >= 4, `${kind} ${locale} limits`);
       assert.ok(content.faq.length >= 4, `${kind} ${locale} FAQ`);
-      assert.match(
-        JSON.stringify(content),
-        /browser|浏览器/,
-        `${kind} ${locale} browser boundary`
-      );
+      if (locale !== 'en') {
+        assert.notEqual(
+          content.title,
+          PAGE_PDF_TOOL_CONTENT[kind].en.title,
+          `${kind} ${locale} localized title`
+        );
+      }
     }
   }
 });

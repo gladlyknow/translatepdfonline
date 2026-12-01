@@ -62,7 +62,7 @@ export default async function OrganizePdfPage({
         url={url}
       />
       <HomeFaqJsonLd items={content.faq} />
-      <LocalPdfToolPage content={content}>
+      <LocalPdfToolPage locale={locale} content={content}>
         <OrganizePdfToolClient
           content={content.tool}
           privacyNote={content.privacyNote}

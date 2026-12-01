@@ -90,6 +90,7 @@ export interface TranslateResponse {
 
 export interface OcrTaskCreatedResponse {
   task_id: string;
+  output_format?: 'pdf' | 'docx';
   page_range_effective?: string | null;
   page_range_adjusted?: boolean;
   page_range_user_input?: string | null;
@@ -155,11 +156,14 @@ export interface TaskView {
   task: TaskDetail;
   document_filename: string;
   document_size_bytes?: number;
+  output_format?: 'pdf' | 'docx';
   outputs: TaskOutputFile[];
   primary_file_url?: string | null;
-  /** 与 GET view 响应字段一致（源 PDF 预签名） */
+  /** 译文 PDF 同源内联预览地址 */
+  translated_preview_url?: string | null;
+  /** 与 GET view 响应字段一致（源 PDF 预览地址） */
   source_pdf_url?: string | null;
-  /** OCR 任务完成后的 parse JSON presigned GET */
+  /** 兼容保留字段 */
   ocr_parse_result_url?: string | null;
   can_download?: boolean;
   exports?: Array<{
@@ -299,6 +303,7 @@ export const translateApi = {
     options?: {
       page_range?: string | null;
       source_slice_object_key?: string | null;
+      output_format?: 'pdf' | 'docx';
     }
   ) =>
     fetchTranslateApi<OcrTaskCreatedResponse>('/api/ocr/tasks', {
@@ -309,6 +314,7 @@ export const translateApi = {
         target_lang: targetLang,
         page_range: options?.page_range ?? null,
         source_slice_object_key: options?.source_slice_object_key ?? null,
+        output_format: options?.output_format ?? 'pdf',
       }),
     }),
 

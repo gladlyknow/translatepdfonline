@@ -8,6 +8,10 @@ import {
   ConversionToolPageShell,
 } from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  getLocalCrossLinks,
+  getSecondaryToolMeta,
+} from '@/shared/blocks/seo/converter-specs-i18n';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
@@ -63,29 +67,11 @@ export default async function PdfToWordDocPage({
       ? canonicalSiteOrigin
       : `${canonicalSiteOrigin}/${locale}`;
   const pageUrl = `${homeUrl}/pdf-to-word-doc`;
-  const isZh = locale === 'zh';
-
-  const localCrossLinks =
-    locale === 'en' || locale === 'zh'
-      ? [
-          {
-            href: '/split-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '拆分 PDF（本地）' : 'Split PDF (Local)',
-            desc: isZh
-              ? '转换前先在浏览器本地拆出所需页码'
-              : 'Extract specific page ranges locally before converting',
-          },
-          {
-            href: '/compress-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '压缩 PDF（本地）' : 'Compress PDF (Local)',
-            desc: isZh
-              ? '按清晰画质取舍在本地减小 PDF 体积'
-              : 'Reduce PDF size locally with explicit quality modes',
-          },
-        ]
-      : [];
+  const toolMeta = getSecondaryToolMeta('pdf-to-word-doc', locale);
+  const localCrossLinks = getLocalCrossLinks(locale, [
+    'split-pdf',
+    'compress-pdf',
+  ]);
 
   return (
     <ScopedIntlProvider namespaces={['pages.pdf-to-word-doc']}>
@@ -106,51 +92,7 @@ export default async function PdfToWordDocPage({
 
       <ConversionToolPageShell
         locale={locale}
-        spec={{
-          inputFormats: isZh ? 'PDF（文字版与扫描文档）' : 'PDF (text-based & scanned documents)',
-          outputFormats: 'Microsoft Word (.docx)',
-          sizeLimit: isZh ? '单文件上限 50 MB（支持指定页码范围）' : 'Up to 50 MB per PDF (page-range selection supported)',
-          processing: 'server',
-          accountModel: 'account-credits',
-          retention: isZh
-            ? '通常约 7 天自动清理（支持手动删除）'
-            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
-          comparisonRows: isZh
-            ? [
-                {
-                  scenario: '标准单栏报告 / 合同 PDF',
-                  behavior: '重建标题层级、段落与可编辑表格框线',
-                  note: '重点检查分页符与条款编号连续性',
-                },
-                {
-                  scenario: '扫描件 PDF（无内嵌文字层）',
-                  behavior: '通过 OCR 识别文字并生成可编辑 DOCX 段落',
-                  note: '低清晰度或倾斜扫描页需人工核对专有名词',
-                },
-                {
-                  scenario: '多栏排版 / 嵌入式特殊字体',
-                  behavior: '按版面结构尽力还原（Best-effort 重建）',
-                  note: '导出后建议在 Word 中微调行距与跨栏图表位置',
-                },
-              ]
-            : [
-                {
-                  scenario: 'Single-column reports & contracts',
-                  behavior: 'Reconstructs headings, body paragraphs & editable Word tables',
-                  note: 'Verify page breaks and numbered clause continuity',
-                },
-                {
-                  scenario: 'Scanned PDFs (no embedded text)',
-                  behavior: 'Applies OCR before generating editable DOCX paragraphs',
-                  note: 'Proofread proper nouns and low-contrast stamped regions',
-                },
-                {
-                  scenario: 'Multi-column layouts & custom fonts',
-                  behavior: 'Best-effort structural layout reconstruction',
-                  note: 'Fine-tune column spacing and floating figures in Word',
-                },
-              ],
-        }}
+        spec={toolMeta.spec}
         howItWorksTitle={howItWorksTitle}
         steps={[
           { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
@@ -204,7 +146,7 @@ export default async function PdfToWordDocPage({
       >
         <PdfToWordClient>
           <ConversionToolHeroHeader
-            eyebrow="PDF to DOCX"
+            eyebrow={toolMeta.eyebrow}
             heroTitle={heroTitle}
             heroText={heroText}
             geoDescription={geoDescription}

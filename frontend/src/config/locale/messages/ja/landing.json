@@ -176,6 +176,27 @@
           ]
         },
         {
+          "title": "ローカル PDF ツール",
+          "children": [
+            {
+              "title": "PDF 結合",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "PDF 圧縮",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "PDF 分割",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "PDF ページ整理",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
           "title": "ガイド・料金",
           "children": [
             {

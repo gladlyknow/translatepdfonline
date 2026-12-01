@@ -1,19 +1,23 @@
 import type { Header } from '@/shared/types/blocks/landing';
 
-export const PDF_TOOL_LOCALES = ['en', 'zh'] as const;
+export const ALL_LOCALES = [
+  'en',
+  'zh',
+  'es',
+  'fr',
+  'it',
+  'el',
+  'ja',
+  'ko',
+  'de',
+  'ru',
+] as const;
 
-export type PdfToolLocale = (typeof PDF_TOOL_LOCALES)[number];
-export type SupportedLocale =
-  | 'en'
-  | 'zh'
-  | 'es'
-  | 'fr'
-  | 'it'
-  | 'el'
-  | 'ja'
-  | 'ko'
-  | 'de'
-  | 'ru';
+export type SupportedLocale = (typeof ALL_LOCALES)[number];
+
+/** 全站 10 种语言均完整支持合并、拆分、压缩、整理本地 PDF 工具 */
+export const PDF_TOOL_LOCALES = ALL_LOCALES;
+export type PdfToolLocale = SupportedLocale;
 
 export type PdfToolProcessing = 'browser-local' | 'server';
 export type PdfToolAccess = 'free-no-account' | 'credits' | 'mixed';
@@ -42,22 +46,21 @@ export type PdfToolDefinition = {
   llmsVisible: boolean;
   limits?: string;
   outputRisks?: string;
-  navigation: Partial<Record<SupportedLocale, LocalizedToolCopy>> &
-    Record<PdfToolLocale, LocalizedToolCopy>;
+  navigation: Record<SupportedLocale, LocalizedToolCopy>;
 };
 
-export const ALL_LOCALES: readonly SupportedLocale[] = [
-  'en',
-  'zh',
-  'es',
-  'fr',
-  'it',
-  'el',
-  'ja',
-  'ko',
-  'de',
-  'ru',
-] as const;
+const LOCAL_GROUP_LABELS: Record<SupportedLocale, string> = {
+  en: 'Local PDF tools',
+  zh: '本地 PDF 工具',
+  es: 'Herramientas PDF locales',
+  fr: 'Outils PDF locaux',
+  it: 'Strumenti PDF locali',
+  el: 'Τοπικά εργαλεία PDF',
+  ja: 'ローカル PDF ツール',
+  ko: '로컬 PDF 도구',
+  de: 'Lokale PDF-Werkzeuge',
+  ru: 'Локальные PDF-инструменты',
+};
 
 const CONVERT_GROUP_LABELS: Record<SupportedLocale, string> = {
   en: 'Convert & OCR',
@@ -70,6 +73,60 @@ const CONVERT_GROUP_LABELS: Record<SupportedLocale, string> = {
   ko: '변환 및 OCR',
   de: 'Konvertierung & OCR',
   ru: 'Конвертация и OCR',
+};
+
+const LOCAL_TOOL_TRANSLATIONS: Record<
+  'merge-pdf' | 'compress-pdf' | 'split-pdf' | 'organize-pdf',
+  Record<SupportedLocale, { title: string; description: string }>
+> = {
+  'merge-pdf': {
+    en: { title: 'Merge PDF', description: 'Combine PDFs locally in your browser' },
+    zh: { title: '合并 PDF', description: '在浏览器本地组合多个 PDF' },
+    es: { title: 'Unir PDF', description: 'Combina archivos PDF localmente en tu navegador' },
+    fr: { title: 'Fusionner PDF', description: 'Combinez des PDF localement dans le navigateur' },
+    it: { title: 'Unisci PDF', description: 'Combina più PDF localmente nel browser' },
+    el: { title: 'Συγχώνευση PDF', description: 'Συνδυάστε PDF τοπικά στον περιηγητή σας' },
+    ja: { title: 'PDF 結合', description: 'ブラウザ内で複数 PDF をローカル結合' },
+    ko: { title: 'PDF 병합', description: '브라우저에서 여러 PDF를 로컬로 병합' },
+    de: { title: 'PDF zusammenfügen', description: 'PDFs direkt im Browser zusammenführen' },
+    ru: { title: 'Объединить PDF', description: 'Объединяйте PDF локально в браузере' },
+  },
+  'compress-pdf': {
+    en: { title: 'Compress PDF', description: 'Reduce size with explicit quality choices' },
+    zh: { title: '压缩 PDF', description: '按明确的画质取舍减小文件' },
+    es: { title: 'Comprimir PDF', description: 'Reduce el tamaño con modos claros de calidad' },
+    fr: { title: 'Compresser PDF', description: 'Réduisez la taille avec des modes de qualité clairs' },
+    it: { title: 'Comprimi PDF', description: 'Riduci il peso con scelte di qualità trasparenti' },
+    el: { title: 'Συμπίεση PDF', description: 'Μειώστε το μέγεθος με σαφείς επιλογές ποιότητας' },
+    ja: { title: 'PDF 圧縮', description: '画質モードを選んでファイル容量を削減' },
+    ko: { title: 'PDF 압축', description: '명확한 품질 옵션으로 PDF 용량 축소' },
+    de: { title: 'PDF komprimieren', description: 'Dateigröße mit klaren Qualitätsstufen reduzieren' },
+    ru: { title: 'Сжать PDF', description: 'Уменьшите размер с понятным выбором качества' },
+  },
+  'split-pdf': {
+    en: { title: 'Split PDF', description: 'Export page ranges or every page as a ZIP' },
+    zh: { title: '拆分 PDF', description: '按页码范围或逐页导出 ZIP' },
+    es: { title: 'Dividir PDF', description: 'Exporta rangos o cada página en un ZIP' },
+    fr: { title: 'Diviser PDF', description: 'Exportez des plages ou chaque page en ZIP' },
+    it: { title: 'Dividi PDF', description: 'Esporta intervalli o singole pagine in ZIP' },
+    el: { title: 'Διαχωρισμός PDF', description: 'Εξαγωγή εύρους ή κάθε σελίδας σε ZIP' },
+    ja: { title: 'PDF 分割', description: 'ページ範囲指定または全ページ分割で ZIP 出力' },
+    ko: { title: 'PDF 분할', description: '페이지 범위 또는 개별 페이지를 ZIP으로 내보내기' },
+    de: { title: 'PDF teilen', description: 'Seitenbereiche oder Einzelseiten als ZIP exportieren' },
+    ru: { title: 'Разделить PDF', description: 'Экспорт диапазонов или каждой страницы в ZIP' },
+  },
+  'organize-pdf': {
+    en: { title: 'Organize PDF', description: 'Reorder, rotate, delete, duplicate or extract pages' },
+    zh: { title: '整理 PDF 页面', description: '排序、旋转、删除、复制或提取页面' },
+    es: { title: 'Organizar PDF', description: 'Reordena, rota, elimina, duplica o extrae páginas' },
+    fr: { title: 'Organiser PDF', description: 'Réorganisez, pivotez, supprimez ou extrayez des pages' },
+    it: { title: 'Organizza PDF', description: 'Riordina, ruota, elimina, duplica o estrai pagine' },
+    el: { title: 'Οργάνωση PDF', description: 'Αναδιάταξη, περιστροφή, διαγραφή ή εξαγωγή σελίδων' },
+    ja: { title: 'PDF ページ整理', description: 'ページの並べ替え・回転・削除・複製・抽出' },
+    ko: { title: 'PDF 페이지 정리', description: '페이지 순서 변경, 회전, 삭제, 복제 및 추출' },
+    de: { title: 'PDF organisieren', description: 'Seiten sortieren, drehen, löschen oder extrahieren' },
+    ru: { title: 'Организовать PDF', description: 'Сортировка, поворот, удаление и извлечение страниц' },
+  },
 };
 
 const CONVERT_TOOL_TRANSLATIONS: Record<
@@ -162,6 +219,21 @@ const CONVERT_TOOL_TRANSLATIONS: Record<
   },
 };
 
+function buildLocalNavigation(
+  id: 'merge-pdf' | 'compress-pdf' | 'split-pdf' | 'organize-pdf'
+): Record<SupportedLocale, LocalizedToolCopy> {
+  const entries = {} as Record<SupportedLocale, LocalizedToolCopy>;
+  for (const loc of ALL_LOCALES) {
+    const copy = LOCAL_TOOL_TRANSLATIONS[id][loc];
+    entries[loc] = {
+      title: copy.title,
+      description: copy.description,
+      group: LOCAL_GROUP_LABELS[loc],
+    };
+  }
+  return entries;
+}
+
 function buildConvertNavigation(
   id: string
 ): Record<SupportedLocale, LocalizedToolCopy> {
@@ -194,18 +266,7 @@ export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
     llmsVisible: true,
     limits: '2–20 PDFs, 100 MB total',
     outputRisks: 'Bookmarks, forms, attachments and signatures may change.',
-    navigation: {
-      en: {
-        title: 'Merge PDF',
-        description: 'Combine PDFs locally in your browser',
-        group: 'Local PDF tools',
-      },
-      zh: {
-        title: '合并 PDF',
-        description: '在浏览器本地组合多个 PDF',
-        group: '本地 PDF 工具',
-      },
-    },
+    navigation: buildLocalNavigation('merge-pdf'),
   },
   {
     id: 'compress-pdf',
@@ -223,18 +284,7 @@ export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
     llmsVisible: true,
     limits: 'One PDF, 50 MB, 100 pages',
     outputRisks: 'Visual modes flatten pages and remove interactive content.',
-    navigation: {
-      en: {
-        title: 'Compress PDF',
-        description: 'Reduce size with explicit quality choices',
-        group: 'Local PDF tools',
-      },
-      zh: {
-        title: '压缩 PDF',
-        description: '按明确的画质取舍减小文件',
-        group: '本地 PDF 工具',
-      },
-    },
+    navigation: buildLocalNavigation('compress-pdf'),
   },
   {
     id: 'split-pdf',
@@ -252,18 +302,7 @@ export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
     llmsVisible: true,
     limits: 'One PDF, 50 MB, 100 pages',
     outputRisks: 'Bookmarks, forms, attachments and signatures may change.',
-    navigation: {
-      en: {
-        title: 'Split PDF',
-        description: 'Export page ranges or every page as a ZIP',
-        group: 'Local PDF tools',
-      },
-      zh: {
-        title: '拆分 PDF',
-        description: '按页码范围或逐页导出 ZIP',
-        group: '本地 PDF 工具',
-      },
-    },
+    navigation: buildLocalNavigation('split-pdf'),
   },
   {
     id: 'organize-pdf',
@@ -281,18 +320,7 @@ export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
     llmsVisible: true,
     limits: 'One PDF, 50 MB, 100 pages',
     outputRisks: 'Bookmarks, forms, attachments and signatures may change.',
-    navigation: {
-      en: {
-        title: 'Organize PDF',
-        description: 'Reorder, rotate, delete, duplicate or extract pages',
-        group: 'Local PDF tools',
-      },
-      zh: {
-        title: '整理 PDF 页面',
-        description: '排序、旋转、删除、复制或提取页面',
-        group: '本地 PDF 工具',
-      },
-    },
+    navigation: buildLocalNavigation('organize-pdf'),
   },
   ...(
     [

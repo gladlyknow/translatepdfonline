@@ -8,6 +8,10 @@ import {
   ConversionToolPageShell,
 } from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  getLocalCrossLinks,
+  getSecondaryToolMeta,
+} from '@/shared/blocks/seo/converter-specs-i18n';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
@@ -56,7 +60,8 @@ export default async function ImageToTextPage({
       ? canonicalSiteOrigin
       : `${canonicalSiteOrigin}/${locale}`;
   const pageUrl = `${homeUrl}/image-to-text`;
-  const isZh = locale === 'zh';
+  const toolMeta = getSecondaryToolMeta('image-to-text', locale);
+  const localCrossLinks = getLocalCrossLinks(locale, ['merge-pdf', 'split-pdf']);
 
   return (
     <ScopedIntlProvider namespaces={['pages.image-to-text']}>
@@ -77,41 +82,7 @@ export default async function ImageToTextPage({
 
       <ConversionToolPageShell
         locale={locale}
-        spec={{
-          inputFormats: 'PNG, JPG / JPEG, BMP, WebP',
-          outputFormats: isZh ? '可复制纯文本 / 多语种 OCR 结果' : 'Copyable plain text & optional translated OCR output',
-          sizeLimit: isZh ? '支持高清截图与单张扫描图像' : 'Supports high-DPI screenshots & single-page scans',
-          processing: 'server',
-          accountModel: 'account-credits',
-          retention: isZh
-            ? '通常约 7 天自动清理（支持手动删除）'
-            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
-          comparisonRows: isZh
-            ? [
-                {
-                  scenario: '电脑/手机高清屏幕截图（PNG / WebP）',
-                  behavior: '高精度提取界面文字、报错日志或网页段落',
-                  note: '避免过度有损压缩导致小字号边缘发虚',
-                },
-                {
-                  scenario: '外文商品标签 / 扫描图提取并翻译',
-                  behavior: '支持选择目标语言，在提取文字同时输出对照译文',
-                  note: '如需导出带样式的 Word 文档请使用 JPG 转 Word',
-                },
-              ]
-            : [
-                {
-                  scenario: 'UI screenshots & digital captures (PNG / WebP)',
-                  behavior: 'Extracts crisp printed text, logs, and slide copy',
-                  note: 'Avoid heavy compression on small font sizes (<10px)',
-                },
-                {
-                  scenario: 'Multilingual image text recognition',
-                  behavior: 'Recognizes source text and optionally translates into 10 languages',
-                  note: 'Switch to JPG to Word if you need a formatted .docx file',
-                },
-              ],
-        }}
+        spec={toolMeta.spec}
         howItWorksTitle={howItWorksTitle}
         steps={[
           { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
@@ -146,11 +117,12 @@ export default async function ImageToTextPage({
             label: t('exploreTranslateLabel') || 'PDF Translate',
             desc: t('exploreTranslateDesc'),
           },
+          ...localCrossLinks,
         ]}
       >
         <ImageToTextClient>
           <ConversionToolHeroHeader
-            eyebrow="Image OCR"
+            eyebrow={toolMeta.eyebrow}
             heroTitle={heroTitle}
             heroText={heroText}
             geoDescription={geoDescription}

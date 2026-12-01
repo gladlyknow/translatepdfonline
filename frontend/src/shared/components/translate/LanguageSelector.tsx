@@ -56,8 +56,8 @@ export function LanguageSelector({
                   : 'min-h-[44px] rounded-lg px-3 py-2 text-base'
               )
             : compact
-              ? 'min-h-[36px] rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-800'
-              : 'min-h-[44px] rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base dark:border-zinc-600 dark:bg-zinc-800'
+              ? 'h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none'
+              : 'h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none'
         }
       >
         <option value="">

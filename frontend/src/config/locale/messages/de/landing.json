@@ -136,6 +136,27 @@
           ]
         },
         {
+          "title": "Lokale PDF-Werkzeuge",
+          "children": [
+            {
+              "title": "PDF zusammenfügen",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "PDF komprimieren",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "PDF teilen",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "PDF organisieren",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
           "title": "Hilfe & Preise",
           "children": [
             {

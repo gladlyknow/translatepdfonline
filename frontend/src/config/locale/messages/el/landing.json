@@ -176,6 +176,27 @@
           ]
         },
         {
+          "title": "Τοπικά εργαλεία PDF",
+          "children": [
+            {
+              "title": "Συγχώνευση PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "Συμπίεση PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "Διαχωρισμός PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "Οργάνωση PDF",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
           "title": "Τεκμηρίωση και τιμές",
           "children": [
             {

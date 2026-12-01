@@ -3,16 +3,67 @@ import { ArrowUpRight, Check, ChevronDown, Languages, ShieldCheck } from 'lucide
 
 import { Link } from '@/core/i18n/navigation';
 
+import type { SupportedLocale } from '@/config/pdf-tool-registry';
+
 import type { PdfToolPageContent } from './pdf-tool-content';
 
+const HANDOFF_COPY: Record<
+  SupportedLocale,
+  { text: string; cta: string }
+> = {
+  en: {
+    text: 'Prepared your pages locally and need multilingual output? Continue in the 10-language PDF Translator.',
+    cta: 'Open PDF Translator',
+  },
+  zh: {
+    text: '完成本地拆分、合并或整理后需要翻译外文页面？可将处理后的 PDF 送入多语种 PDF 翻译工作台。',
+    cta: '前往 PDF 翻译',
+  },
+  es: {
+    text: '¿Ya preparaste tus páginas localmente y necesitas traducirlas? Continúa en el traductor de PDF en 10 idiomas.',
+    cta: 'Abrir traductor PDF',
+  },
+  fr: {
+    text: 'Vos pages sont prêtes et vous devez les traduire ? Poursuivez dans le traducteur PDF en 10 langues.',
+    cta: 'Ouvrir le traducteur PDF',
+  },
+  it: {
+    text: 'Hai preparato le pagine localmente e devi tradurle? Continua nel traduttore PDF in 10 lingue.',
+    cta: 'Apri traduttore PDF',
+  },
+  el: {
+    text: 'Ετοιμάσατε τις σελίδες σας τοπικά και χρειάζεστε μετάφραση; Συνεχίστε στον μεταφραστή PDF 10 γλωσσών.',
+    cta: 'Άνοιγμα μεταφραστή PDF',
+  },
+  ja: {
+    text: 'ローカルで PDF を整理したあとに翻訳が必要ですか？10 言語対応の PDF 翻訳ワークベンチへ進めます。',
+    cta: 'PDF 翻訳を開く',
+  },
+  ko: {
+    text: '로컬에서 PDF를 정리한 뒤 번역이 필요하신가요? 10개 언어 PDF 번역 작업대에서 이어서 진행하세요.',
+    cta: 'PDF 번역 열기',
+  },
+  de: {
+    text: 'Seiten lokal vorbereitet und eine Übersetzung nötig? Wechseln Sie direkt zum 10-Sprachen-PDF-Übersetzer.',
+    cta: 'PDF-Übersetzer öffnen',
+  },
+  ru: {
+    text: 'Подготовили страницы локально и нужен перевод? Перейдите в переводчик PDF на 10 языков.',
+    cta: 'Открыть переводчик PDF',
+  },
+};
+
 export function LocalPdfToolPage({
+  locale = 'en',
   content,
   children,
 }: {
+  locale?: string;
   content: PdfToolPageContent;
   children: ReactNode;
 }) {
-  const isZh = /[\u4e00-\u9fa5]/.test(content.title);
+  const handoff =
+    HANDOFF_COPY[locale as SupportedLocale] ?? HANDOFF_COPY.en;
 
   return (
     <div className="min-h-dvh bg-background">
@@ -37,19 +88,13 @@ export function LocalPdfToolPage({
           <div className="mx-auto mt-6 flex max-w-5xl flex-col items-start justify-between gap-3 rounded-xl border border-border/80 bg-muted/40 px-5 py-3.5 text-xs sm:flex-row sm:items-center">
             <div className="flex items-center gap-2.5 text-muted-foreground">
               <Languages className="size-4 shrink-0 text-primary" aria-hidden />
-              <span>
-                {isZh
-                  ? '完成本地拆分、合并或整理后需要翻译外文页面？可将处理后的 PDF 送入多语种 OCR 翻译工作台。'
-                  : 'Prepared your pages locally and need multilingual output? Continue in the 10-language OCR PDF Translator.'}
-              </span>
+              <span>{handoff.text}</span>
             </div>
             <Link
               href="/ocrtranslator"
               className="inline-flex shrink-0 items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
             >
-              <span>
-                {isZh ? '前往 OCR PDF 翻译' : 'Open OCR PDF Translator'}
-              </span>
+              <span>{handoff.cta}</span>
               <ArrowUpRight className="size-3.5" aria-hidden />
             </Link>
           </div>

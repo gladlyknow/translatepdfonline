@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { CloudUpload } from 'lucide-react';
 import { useSession } from '@/core/auth/client';
 import { translateApi } from '@/shared/lib/translate-api';
+import { normalizeImageFileForPdfWrap } from '@/shared/lib/client-image-normalize';
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024; // 100 MB, must match server
 const PENDING_PICK_AFTER_LOGIN_KEY = 'translate_pending_pick_after_login';
@@ -155,14 +156,17 @@ export function UploadDropzone({
         setUploadProgress((p) => Math.min(p + 12, 85));
       }, 200);
       try {
+        const uploadTarget = await normalizeImageFileForPdfWrap(file);
         const presigned = await translateApi.createPresignedUpload(
-          file.name,
-          file.size
+          uploadTarget.name,
+          uploadTarget.size
         );
         const putRes = await fetch(presigned.upload_url, {
           method: 'PUT',
-          body: file,
-          headers: { 'Content-Type': file.type || 'application/octet-stream' },
+          body: uploadTarget,
+          headers: {
+            'Content-Type': uploadTarget.type || 'application/octet-stream',
+          },
         });
         if (!putRes.ok) {
           throw new Error('Upload to storage failed');
@@ -171,11 +175,15 @@ export function UploadDropzone({
         setUploadProgress(100);
         const { document_id } = await translateApi.completePresignedUpload(
           presigned.object_key,
-          file.name,
-          file.size
+          uploadTarget.name,
+          uploadTarget.size
         );
-        onUploaded(document_id, file.name, file.size, file);
-        setUploadedInfo({ name: file.name, size: file.size, status: 'uploaded' });
+        onUploaded(document_id, uploadTarget.name, uploadTarget.size, uploadTarget);
+        setUploadedInfo({
+          name: uploadTarget.name,
+          size: uploadTarget.size,
+          status: 'uploaded',
+        });
       } catch (e) {
         clearInterval(progressInterval);
         const err = e as Error & { status?: number };

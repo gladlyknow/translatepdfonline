@@ -62,7 +62,7 @@ export default async function SplitPdfPage({
         url={url}
       />
       <HomeFaqJsonLd items={content.faq} />
-      <LocalPdfToolPage content={content}>
+      <LocalPdfToolPage locale={locale} content={content}>
         <SplitPdfToolClient
           content={content.tool}
           privacyNote={content.privacyNote}

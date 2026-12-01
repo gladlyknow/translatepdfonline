@@ -96,7 +96,7 @@ test('indexable route registry excludes legal pages and limits duplicate shells'
     '/organize-pdf',
   ]) {
     const tool = indexableLandingRoutes.find((route) => route.path === path);
-    assert.deepEqual(tool?.locales, ['en', 'zh']);
+    assert.deepEqual(tool?.locales, locales);
   }
 });
 

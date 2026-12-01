@@ -1,8 +1,14 @@
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 
-import { ExploreMoreLinks, type ExploreLink } from '@/shared/blocks/explore-more-links';
-import { ToolSpecsCard, type ConverterToolSpec } from '@/shared/blocks/seo/tool-specs-card';
+import {
+  ExploreMoreLinks,
+  type ExploreLink,
+} from '@/shared/blocks/explore-more-links';
+import {
+  ToolSpecsCard,
+  type ConverterToolSpec,
+} from '@/shared/blocks/seo/tool-specs-card';
 
 export type ToolStepItem = {
   step: string;
@@ -41,14 +47,14 @@ export function ConversionToolHeroHeader({
           {eyebrow}
         </p>
       ) : null}
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+      <h1 className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
         {heroTitle}
       </h1>
       <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
         {heroText}
       </p>
       {geoDescription ? (
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-muted-foreground/90">
+        <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-6 text-muted-foreground/85">
           {geoDescription}
         </p>
       ) : null}
@@ -57,7 +63,7 @@ export function ConversionToolHeroHeader({
           {features.map((f) => (
             <span
               key={f}
-              className="inline-flex items-center rounded-md border border-border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground"
+              className="inline-flex items-center rounded-md border border-border bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground"
             >
               {f}
             </span>
@@ -103,128 +109,131 @@ export function ConversionToolPageShell({
     steps.length >= 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3';
 
   return (
-    <div className="min-h-dvh w-full bg-background pt-10 sm:pt-14">
-      <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden pb-10">
-        {children}
+    <div className="min-h-dvh w-full bg-background">
+      {/* Studio Workspace Band */}
+      <div className="border-b border-border/70 pt-10 pb-12 sm:pt-14 sm:pb-16">
+        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
+          {children}
+        </div>
       </div>
 
-      <ToolSpecsCard locale={locale} spec={spec} />
-
-      {introLead ? (
-        <section className="mx-auto mt-10 w-full max-w-5xl px-4 sm:px-6">
-          <div className="rounded-xl border border-border bg-muted/25 p-5 sm:p-6">
-            <p className="text-sm leading-7 text-muted-foreground sm:text-base">
-              {introLead}
-            </p>
-          </div>
-        </section>
-      ) : null}
+      {/* Technical Specs & Processing Boundaries */}
+      <div className="border-b border-border/70 py-12 sm:py-14">
+        <ToolSpecsCard locale={locale} spec={spec} className="mt-0" />
+        {introLead ? (
+          <section className="mx-auto mt-8 w-full max-w-5xl px-4 sm:px-6">
+            <div className="rounded-xl border border-border bg-muted/25 p-5 sm:p-6">
+              <p className="text-sm leading-7 text-muted-foreground sm:text-base">
+                {introLead}
+              </p>
+            </div>
+          </section>
+        ) : null}
+      </div>
 
       {/* Editorial 01 / 02 / 03 Steps */}
-      <section className="mx-auto mt-12 w-full max-w-5xl px-4 sm:px-6">
-        <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-          {howItWorksTitle}
-        </h2>
-        <ol className={`mt-7 grid list-none gap-6 ${stepColsClass}`}>
-          {steps.map((s, idx) => (
-            <li
-              key={s.step || idx}
-              className="border-t border-border pt-5"
-            >
-              {s.img ? (
-                <div className="mb-4 overflow-hidden rounded-lg border border-border bg-muted/30">
-                  <img
-                    src={s.img}
-                    alt={s.title}
-                    loading="lazy"
-                    className="h-36 w-full object-cover"
-                  />
-                </div>
-              ) : null}
-              <span className="font-mono text-xs font-medium text-muted-foreground">
-                0{idx + 1}
-              </span>
-              <h3 className="mt-2 text-base font-semibold text-foreground">
-                {s.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {s.desc}
-              </p>
-            </li>
-          ))}
-        </ol>
+      <section className="border-b border-border/70 bg-muted/20 py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {howItWorksTitle}
+          </h2>
+          <ol className={`mt-8 grid list-none gap-6 ${stepColsClass}`}>
+            {steps.map((s, idx) => (
+              <li
+                key={s.step || idx}
+                className="border-t border-border pt-5"
+              >
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-2.5 text-base font-semibold text-foreground">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {s.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {whyHeading && whyItems.length > 0 ? (
-        <section className="mx-auto mt-12 w-full max-w-5xl px-4 sm:px-6">
-          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-            {whyHeading}
-          </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {whyItems.map((w, i) => (
-              <article
-                key={i}
-                className="rounded-xl border border-border bg-card p-5"
-              >
-                <h3 className="text-sm font-semibold text-foreground">
-                  {w.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {w.desc}
-                </p>
-              </article>
-            ))}
+        <section className="border-b border-border/70 py-12 sm:py-16">
+          <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              {whyHeading}
+            </h2>
+            <div className="mt-7 grid gap-4 md:grid-cols-3">
+              {whyItems.map((w, i) => (
+                <article
+                  key={i}
+                  className="rounded-xl border border-border bg-card p-5"
+                >
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {w.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {w.desc}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
 
       {useCasesHeading && useCaseItems.length > 0 ? (
-        <section className="mx-auto mt-12 w-full max-w-5xl px-4 sm:px-6">
-          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-            {useCasesHeading}
-          </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {useCaseItems.map((u, i) => (
-              <article
-                key={i}
-                className="rounded-xl border border-border bg-muted/20 p-5"
-              >
-                <h3 className="text-sm font-semibold text-foreground">
-                  {u.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {u.desc}
-                </p>
-              </article>
-            ))}
+        <section className="border-b border-border/70 bg-muted/20 py-12 sm:py-16">
+          <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              {useCasesHeading}
+            </h2>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {useCaseItems.map((u, i) => (
+                <article
+                  key={i}
+                  className="rounded-xl border border-border bg-card p-5"
+                >
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {u.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {u.desc}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
 
       {faqItems.length > 0 ? (
-        <section className="mx-auto mt-12 w-full max-w-3xl px-4 pb-10 sm:px-6">
-          {faqHeading ? (
-            <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-              {faqHeading}
-            </h2>
-          ) : null}
-          <div className="mt-6 divide-y divide-border border-y border-border">
-            {faqItems.map((item, idx) => (
-              <details key={idx} open={idx === 0} className="group py-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium text-foreground select-none sm:text-[15px] [&::-webkit-details-marker]:hidden">
-                  <span>{item.question}</span>
-                  <ChevronDown
-                    aria-hidden
-                    className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180"
-                  />
-                </summary>
-                <div className="pb-4 pr-6">
-                  <p className="text-sm leading-6 text-muted-foreground">
-                    {item.answer}
-                  </p>
-                </div>
-              </details>
-            ))}
+        <section className="border-b border-border/70 py-12 sm:py-16">
+          <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+            {faqHeading ? (
+              <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                {faqHeading}
+              </h2>
+            ) : null}
+            <div className="mt-6 divide-y divide-border border-y border-border">
+              {faqItems.map((item, idx) => (
+                <details key={idx} open={idx === 0} className="group py-1">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium text-foreground select-none sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                    <span>{item.question}</span>
+                    <ChevronDown
+                      aria-hidden
+                      className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180"
+                    />
+                  </summary>
+                  <div className="pb-4 pr-6">
+                    <p className="text-sm leading-6 text-muted-foreground">
+                      {item.answer}
+                    </p>
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}

@@ -8,6 +8,10 @@ import {
   ConversionToolPageShell,
 } from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  getLocalCrossLinks,
+  getSecondaryToolMeta,
+} from '@/shared/blocks/seo/converter-specs-i18n';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
@@ -73,7 +77,8 @@ export default async function PhotoToWordPage({
       ? canonicalSiteOrigin
       : `${canonicalSiteOrigin}/${locale}`;
   const pageUrl = `${homeUrl}/photo-to-word`;
-  const isZh = locale === 'zh';
+  const toolMeta = getSecondaryToolMeta('photo-to-word', locale);
+  const localCrossLinks = getLocalCrossLinks(locale, ['merge-pdf', 'split-pdf']);
 
   return (
     <ScopedIntlProvider namespaces={['pages.photo-to-word']}>
@@ -94,80 +99,14 @@ export default async function PhotoToWordPage({
 
       <ConversionToolPageShell
         locale={locale}
-        spec={{
-          inputFormats: isZh
-            ? '手机相机实拍照片（纸质讲义、书页、通知单、白板打印件 JPG）'
-            : 'Camera photos (printed handouts, book spreads, notices & paper forms in JPG)',
-          outputFormats: 'Microsoft Word (.docx)',
-          sizeLimit: isZh ? '单张实拍照片上限 50 MB（建议垂直俯拍、光线均匀）' : 'Up to 50 MB per photo (overhead framing & even lighting recommended)',
-          processing: 'server',
-          accountModel: 'account-credits',
-          retention: isZh
-            ? '通常约 7 天自动清理（支持手动删除）'
-            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
-          comparisonRows: isZh
-            ? [
-                {
-                  scenario: '垂直俯拍的印刷纸质文件 / 课堂讲义',
-                  behavior: 'OCR 提取正文段落并输出可编辑 Word 文稿',
-                  note: '拍摄时尽量避开手指遮挡与强反光阴影',
-                },
-                {
-                  scenario: '翻开书籍双页（装订线弯曲）',
-                  behavior: '尽力识别弯曲行文字，可能出现行尾断句偏差',
-                  note: '建议单页压平拍摄，提升奇偶页分栏准确度',
-                },
-                {
-                  scenario: '手写批注 / 连笔笔记照片',
-                  behavior: '印刷体识别率高，潦草手写识别存在明显局限',
-                  note: '导出后务必对照原图逐段校对手写内容',
-                },
-              ]
-            : [
-                {
-                  scenario: 'Overhead camera photos of printed handouts',
-                  behavior: 'Extracts printed text blocks into editable DOCX paragraphs',
-                  note: 'Hold camera parallel to page and avoid harsh shadow edges',
-                },
-                {
-                  scenario: 'Open book spreads with curved spine',
-                  behavior: 'Best-effort line tracking across curved inner margins',
-                  note: 'Capture one page at a time for cleaner paragraph flow',
-                },
-                {
-                  scenario: 'Handwritten margin notes & cursive script',
-                  behavior: 'Printed text converts reliably; cursive handwriting is limited',
-                  note: 'Proofread handwritten annotations manually in Word',
-                },
-              ],
-        }}
+        spec={toolMeta.spec}
         introLead={introLead}
         howItWorksTitle={howItWorksTitle}
         steps={[
-          {
-            step: '1',
-            title: t('howStep1Title'),
-            desc: t('howStep1Desc'),
-            img: '/imgs/features/drop-photo.png',
-          },
-          {
-            step: '2',
-            title: t('howStep2Title'),
-            desc: t('howStep2Desc'),
-            img: '/imgs/features/upload-convert.png',
-          },
-          {
-            step: '3',
-            title: t('howStep3Title'),
-            desc: t('howStep3Desc'),
-            img: '/imgs/features/converting-word.png',
-          },
-          {
-            step: '4',
-            title: t('howStep4Title'),
-            desc: t('howStep4Desc'),
-            img: '/imgs/features/download-word-photo.png',
-          },
+          { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
+          { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
+          { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
+          { step: '4', title: t('howStep4Title'), desc: t('howStep4Desc') },
         ]}
         whyHeading={whyHeading}
         whyItems={whyItems}
@@ -201,11 +140,12 @@ export default async function PhotoToWordPage({
             label: t('exploreTranslateLabel') || 'PDF Translation',
             desc: t('exploreTranslateDesc'),
           },
+          ...localCrossLinks,
         ]}
       >
         <JpgToWordClient namespace="pages.photo-to-word">
           <ConversionToolHeroHeader
-            eyebrow="Camera Photo OCR to DOCX"
+            eyebrow={toolMeta.eyebrow}
             heroTitle={heroTitle}
             heroText={heroText}
             geoDescription={geoDescription}

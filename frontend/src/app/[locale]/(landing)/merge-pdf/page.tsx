@@ -63,7 +63,7 @@ export default async function MergePdfPage({
         url={url}
       />
       <HomeFaqJsonLd items={content.faq} />
-      <LocalPdfToolPage content={content}>
+      <LocalPdfToolPage locale={locale} content={content}>
         <LocalPdfToolClient
           kind="merge"
           content={content.tool}

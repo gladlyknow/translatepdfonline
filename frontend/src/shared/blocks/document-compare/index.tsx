@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import {
   Clock,
   FileText,
@@ -15,7 +14,6 @@ import { toast } from 'sonner';
 
 import { useRouter } from '@/core/i18n/navigation';
 import { TRANSLATE_PRIMARY_CTA_CLASSNAME } from '@/config/translate-ui';
-import { SeoCarouselSection } from '@/shared/blocks/seo/seo-carousel-section';
 import { Button } from '@/shared/components/ui/button';
 import {
   Sheet,
@@ -24,8 +22,6 @@ import {
   SheetTitle,
 } from '@/shared/components/ui/sheet';
 import { cn } from '@/shared/lib/utils';
-
-import RelatedCompareLinks from './related-compare-links';
 
 type HistoryJob = {
   id: string;
@@ -766,51 +762,6 @@ export default function DocumentCompareClient() {
         <div className="border-border bg-muted/30 text-muted-foreground rounded-xl border px-4 py-3 text-center text-xs leading-relaxed">
           {pt('trustText')}
         </div>
-      </div>
-
-      {/* How It Works — carousel with full-width screenshots + SEO keywords */}
-      <SeoCarouselSection
-        title={pt('howItWorks')}
-        variant="image"
-        className="mt-10"
-        items={[
-          {
-            img: '/imgs/features/Contract_Comparison_upload.png',
-            title: pt('howStep1Title'),
-            desc: pt('howStep1Desc'),
-          },
-          {
-            img: '/imgs/features/Start_AI_Comparison.png',
-            title: pt('howStep2Title'),
-            desc: pt('howStep2Desc'),
-          },
-          {
-            img: '/imgs/features/contract-comparison-preview.png',
-            title: pt('howStep3Title'),
-            desc: pt('howStep3Desc'),
-          },
-        ].map((s, i) => (
-          <div key={i}>
-            <Image
-              src={s.img}
-              alt={s.title}
-              width={1200}
-              height={630}
-              className="border-border w-full rounded-xl border"
-            />
-            <h3 className="text-foreground mt-4 mb-2 text-lg font-semibold">
-              {s.title}
-            </h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              {s.desc}
-            </p>
-          </div>
-        ))}
-      />
-
-      {/* SEO Internal Links */}
-      <div className="mx-auto w-full max-w-5xl">
-        <RelatedCompareLinks />
       </div>
     </div>
   );

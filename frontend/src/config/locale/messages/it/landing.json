@@ -176,6 +176,27 @@
           ]
         },
         {
+          "title": "Strumenti PDF locali",
+          "children": [
+            {
+              "title": "Unisci PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "Comprimi PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "Dividi PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "Organizza PDF",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
           "title": "Documentazione e prezzi",
           "children": [
             {

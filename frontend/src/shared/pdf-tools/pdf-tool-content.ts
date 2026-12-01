@@ -4,6 +4,11 @@ import {
   type PdfToolLocale,
 } from '@/config/pdf-tool-registry';
 
+import {
+  COMPRESS_EXTRA_LOCALES,
+  MERGE_EXTRA_LOCALES,
+} from './pdf-tool-content-extra';
+
 export { isPdfToolLocale, PDF_TOOL_LOCALES };
 export type PdfToolKind = 'merge' | 'compress';
 
@@ -309,6 +314,7 @@ export const PDF_TOOL_CONTENT: Record<
         },
       ],
     },
+    ...MERGE_EXTRA_LOCALES,
   },
   compress: {
     en: {
@@ -605,5 +611,6 @@ export const PDF_TOOL_CONTENT: Record<
         },
       ],
     },
+    ...COMPRESS_EXTRA_LOCALES,
   },
 };

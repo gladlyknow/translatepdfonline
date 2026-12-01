@@ -1,28 +1,28 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { and, asc, eq, isNull, lte, ne, or } from 'drizzle-orm';
+import { PDFDocument } from 'pdf-lib';
 
 import { db } from '@/core/db';
 import { documents, translationTasks } from '@/config/db/schema';
-import { runOcrAndPersistParse } from '@/shared/lib/ocr-translate';
 import {
-  processOcrTaskExport,
-} from '@/shared/lib/ocr-export-queue';
+  BaiduDocTranslateError,
+  createBaiduLlmDocTranslation,
+  hasBaiduDocTranslateCredentials,
+  normalizeBaiduOutputFormat,
+  queryBaiduLlmDocTranslation,
+  type BaiduDocOutputFormat,
+} from '@/shared/lib/baidu-llm-doc-translate';
 import { processDocConvertJob } from '@/shared/lib/doc-convert-process';
-import { getObjectBody, putObject } from '@/shared/lib/translate-r2';
-import { languagesNeedTranslation } from '@/shared/lib/ocr-lang';
-import { translateAndPersistParseResultTarget } from '@/shared/lib/ocr-parse-result-target-translate';
-import { mirrorBaiduImagesIntoParseResult } from '@/shared/lib/ocr-parse-result-image-proxy';
-import { ocrParseResultSourceKey } from '@/shared/lib/ocr-parse-result-r2-keys';
 import { isWorkersRuntime } from '@/shared/lib/env';
-import { tryGetAlsCfEnv } from '@/shared/lib/worker-runtime-env';
-import { runOcrStage } from '@/shared/lib/ocr-step-runner';
-import { ocrMetricLog, ocrWorkLog } from '@/shared/lib/ocr-work-log';
+import { processOcrTaskExport } from '@/shared/lib/ocr-export-queue';
 import { toPublicOcrErrorMessage } from '@/shared/lib/ocr-public-error';
-import { parseParseResultJson } from '@/shared/ocr-workbench/translator-parse-result';
 import {
+  estimateTranslatedPages,
   getTranslateCreditsPerPage,
   isTranslateCreditsEnabled,
 } from '@/shared/lib/translate-billing';
+import { getObjectBody, putObject } from '@/shared/lib/translate-r2';
+import { tryGetAlsCfEnv } from '@/shared/lib/worker-runtime-env';
 import {
   consumeCredits,
   CreditTransactionScene,
@@ -44,27 +44,60 @@ export type OcrPipelineQueueBody =
       type: 'doc_convert_poll';
       taskId: string;
     };
-type OcrStage =
-  | 'ocr_submit_poll'
-  | 'mirror_baidu_images'
-  | 'ocr_parse_persisted'
-  | 'translate_parse_result'
-  | 'export_outputs'
-  | 'completed';
+
+export type OcrStage = 'baidu_doc_submit' | 'baidu_doc_poll' | 'completed';
 
 const DEFAULT_OCR_BATCH_SIZE = Math.min(
   2,
   Math.max(1, Number(process.env.OCR_DISPATCH_BATCH_SIZE || '2') || 2)
 );
 const OCR_TASK_TIMEOUT_MS = 20 * 60 * 1000;
-const OCR_ACCOUNT_MAX_CONCURRENCY = Math.max(
-  1,
-  Number(process.env.OCR_ACCOUNT_MAX_CONCURRENCY || '2') || 2
-);
 const DEFAULT_MAX_ATTEMPTS = Math.max(
   1,
-  Number(process.env.OCR_PIPELINE_MAX_ATTEMPTS || '3') || 3
+  Number(process.env.OCR_PIPELINE_MAX_ATTEMPTS || '4') || 4
 );
+const TASK_LEASE_MS = 25_000;
+const POLL_THROTTLE_MS = 4_500;
+
+const BAIDU_DOC_HANDLE_PREFIX = 'baidu_doc:';
+const BAIDU_DOC_CFG_PREFIX = 'baidu_doc_cfg:';
+
+export function encodeBaiduDocConfig(format: BaiduDocOutputFormat): string {
+  return `${BAIDU_DOC_CFG_PREFIX}${normalizeBaiduOutputFormat(format)}`;
+}
+
+export function encodeBaiduDocHandle(
+  baiduTaskId: string,
+  format: BaiduDocOutputFormat
+): string {
+  return `${BAIDU_DOC_HANDLE_PREFIX}${baiduTaskId}:${normalizeBaiduOutputFormat(format)}`;
+}
+
+export function parseBaiduDocHandle(raw: string | null | undefined): {
+  baiduTaskId: string | null;
+  outputFormat: BaiduDocOutputFormat;
+  isInternalMarker: boolean;
+} {
+  const s = (raw ?? '').trim();
+  if (s.startsWith(BAIDU_DOC_HANDLE_PREFIX)) {
+    const rest = s.slice(BAIDU_DOC_HANDLE_PREFIX.length);
+    const parts = rest.split(':');
+    const baiduTaskId = parts[0]?.trim() || null;
+    const outputFormat = normalizeBaiduOutputFormat(parts[1]);
+    return { baiduTaskId, outputFormat, isInternalMarker: true };
+  }
+  if (s.startsWith(BAIDU_DOC_CFG_PREFIX)) {
+    const fmt = normalizeBaiduOutputFormat(
+      s.slice(BAIDU_DOC_CFG_PREFIX.length)
+    );
+    return { baiduTaskId: null, outputFormat: fmt, isInternalMarker: true };
+  }
+  return { baiduTaskId: null, outputFormat: 'pdf', isInternalMarker: false };
+}
+
+export function isInternalBaiduDocMarker(raw: string | null | undefined): boolean {
+  return parseBaiduDocHandle(raw).isInternalMarker;
+}
 
 export function ocrDispatchBatchSize(): number {
   return Math.min(
@@ -73,7 +106,61 @@ export function ocrDispatchBatchSize(): number {
   );
 }
 
-/** 队列 producer 不可用时，在后台 invoke 派发（与创建 OCR 任务回退一致）。 */
+function nowIso(): string {
+  return new Date().toISOString();
+}
+
+type QueueBinding = {
+  send: (message: unknown, options?: { delaySeconds?: number }) => Promise<void>;
+};
+
+type QueueSendResult = {
+  ok: boolean;
+  reason?: string;
+  errorName?: string;
+  errorMessage?: string;
+};
+
+function getQueueBindingFromContext(): QueueBinding | null {
+  try {
+    const alsEnv = tryGetAlsCfEnv();
+    const qAls = alsEnv?.OCR_PIPELINE_QUEUE as QueueBinding | undefined;
+    if (qAls && typeof qAls.send === 'function') return qAls;
+  } catch {
+    // ignore
+  }
+  try {
+    const ctx = getCloudflareContext() as unknown as {
+      env?: { OCR_PIPELINE_QUEUE?: QueueBinding };
+    };
+    const q = ctx?.env?.OCR_PIPELINE_QUEUE;
+    if (q && typeof q.send === 'function') return q;
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function classifyEnqueueError(err: unknown): string {
+  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+  if (msg.includes('rate') || msg.includes('429')) return 'enqueue_rate_limited';
+  if (msg.includes('timeout')) return 'enqueue_timeout';
+  return 'enqueue_runtime_error';
+}
+
+function sanitizeErrorForLog(err: unknown): {
+  errorName?: string;
+  errorMessage?: string;
+} {
+  if (!(err instanceof Error)) {
+    return { errorMessage: String(err).slice(0, 300) };
+  }
+  return {
+    errorName: err.name?.slice(0, 80),
+    errorMessage: err.message?.slice(0, 300),
+  };
+}
+
 export function scheduleOcrDispatchInBackground(
   work: () => Promise<unknown>
 ): void {
@@ -93,470 +180,53 @@ export function scheduleOcrDispatchInBackground(
   }
   void running.catch((e) =>
     console.error(
-      '[ocr/pipeline] background_dispatch_failed',
+      '[baidu-doc/pipeline] background_dispatch_failed',
       e instanceof Error ? e.message : String(e)
     )
   );
 }
 
-/**
- * `mirror_baidu_images` 阶段配置：异步队列中下载百度签名图片到 R2，并改写 source ParseResult JSON。
- * 单图下载并发与每次重试细节由 `rewriteExternalImagesToR2` 内部处理。
- */
-function clampInt(
-  v: number,
-  min: number,
-  max: number,
-  fallback: number
-): number {
-  const n = Math.floor(Number(v));
-  if (!Number.isFinite(n)) return fallback;
-  return Math.max(min, Math.min(max, n));
-}
-const OCR_IMAGE_MIRROR_CONCURRENCY = clampInt(
-  Number(process.env.OCR_IMAGE_MIRROR_CONCURRENCY || '5'),
-  1,
-  16,
-  5
-);
-const OCR_IMAGE_MIRROR_STAGE_TIMEOUT_MS = clampInt(
-  Number(process.env.OCR_IMAGE_MIRROR_STAGE_TIMEOUT_MS || '480000'),
-  30_000,
-  3_600_000,
-  480_000
-);
-const OCR_IMAGE_MIRROR_FAIL_RATIO_MAX = (() => {
-  const raw = Number(process.env.OCR_IMAGE_MIRROR_FAIL_RATIO_MAX || '0.5');
-  if (!Number.isFinite(raw)) return 0.5;
-  return Math.max(0, Math.min(1, raw));
-})();
-
-function nowIso() {
-  return new Date().toISOString();
-}
-
-/**
- * 阶段级 wall-clock 超时：仅给 `mirror_baidu_images` 用，单图 fetch 内部已有 90s 超时。
- * 超时后抛错让队列重试整阶段，不会回滚上一个阶段（source JSON 已落 R2）。
- */
-function withMirrorStageTimeout<T>(
-  fn: () => Promise<T>,
-  timeoutMs: number
-): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => {
-      reject(
-        new Error(`ocr stage timeout (mirror_baidu_images) after ${timeoutMs}ms`)
-      );
-    }, timeoutMs);
-    fn()
-      .then((v) => {
-        clearTimeout(timer);
-        resolve(v);
-      })
-      .catch((e) => {
-        clearTimeout(timer);
-        reject(e);
-      });
-  });
-}
-
-function stagePercent(stage: OcrStage): number {
-  if (stage === 'ocr_submit_poll') return 20;
-  if (stage === 'mirror_baidu_images') return 35;
-  if (stage === 'ocr_parse_persisted') return 45;
-  if (stage === 'translate_parse_result') return 65;
-  if (stage === 'export_outputs') return 90;
-  return 100;
-}
-
-function normalizeStage(raw: string | null | undefined): OcrStage {
-  const s = String(raw || '').trim().toLowerCase();
-  if (s === 'ocr_submit_poll') return 'ocr_submit_poll';
-  if (s === 'mirror_baidu_images') return 'mirror_baidu_images';
-  if (s === 'ocr_parse_persisted') return 'ocr_parse_persisted';
-  /** 旧队列/DB 可能仍存 translate_markdown，归并到 translate_parse_result */
-  if (s === 'translate_markdown') return 'translate_parse_result';
-  if (s === 'translate_parse_result') return 'translate_parse_result';
-  if (s === 'export_outputs') return 'export_outputs';
-  if (s === 'completed') return 'completed';
-  return 'ocr_submit_poll';
-}
-
-function normalizeErrorCodeForStage(stage: OcrStage): string {
-  return `ocr_stage_${stage}_failed`;
-}
-
-function isTransientOcrError(err: unknown): boolean {
-  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
-  return (
-    msg.includes('timeout') ||
-    msg.includes('timed out') ||
-    msg.includes('network') ||
-    msg.includes('fetch failed') ||
-    msg.includes('temporarily') ||
-    msg.includes('429') ||
-    msg.includes('503')
-  );
-}
-
-function outputKeys(taskId: string) {
-  return {
-    outputPdfObjectKey: `translations/${taskId}/ocr-output.pdf`,
-    outputMdObjectKey: `translations/${taskId}/ocr-output.md`,
-    outputParseResultObjectKey: `translations/${taskId}/ocr-parse-result.json`,
-    sourceMarkdownObjectKey: `translations/${taskId}/ocr-source.md`,
-    translatedMarkdownObjectKey: `translations/${taskId}/ocr-translated.md`,
-  };
-}
-
-type EnqueueResult = 'enqueue_ok' | 'fallback_dispatcher';
-type EnqueueFailureReason =
-  | 'binding_unavailable'
-  | 'enqueue_rate_limited'
-  | 'enqueue_runtime_error';
-type QueueSendResult =
-  | { ok: true }
-  | {
-      ok: false;
-      reason: EnqueueFailureReason;
-      errorName?: string;
-      errorMessage?: string;
-      stackHead?: string;
-    };
-
-class OcrTaskCancelledError extends Error {
-  constructor() {
-    super('ocr_task_cancelled');
-    this.name = 'OcrTaskCancelledError';
-  }
-}
-
-function classifyEnqueueError(err: unknown): EnqueueFailureReason {
-  const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
-  if (msg.includes('429') || msg.includes('too many requests') || msg.includes('rate')) {
-    return 'enqueue_rate_limited';
-  }
-  return 'enqueue_runtime_error';
-}
-
-function sanitizeErrorForLog(err: unknown): {
-  errorName?: string;
-  errorMessage?: string;
-  stackHead?: string;
-} {
-  if (!(err instanceof Error)) {
-    return { errorMessage: String(err).slice(0, 300) };
-  }
-  return {
-    errorName: err.name?.slice(0, 80),
-    errorMessage: err.message?.slice(0, 300),
-    stackHead: err.stack?.split('\n').slice(0, 2).join(' | ').slice(0, 500),
-  };
-}
-
-async function enqueueNextStage(taskId: string, nextStage: OcrStage): Promise<EnqueueResult> {
-  const sendResult = await sendOcrPipelineQueueMessage(taskId);
-  if (sendResult.ok) return 'enqueue_ok';
-  const fallbackDelayMs = sendResult.reason === 'enqueue_rate_limited' ? 5_000 : 3_000;
+export async function enqueueOcrTask(taskId: string): Promise<void> {
   await db()
     .update(translationTasks)
     .set({
       status: 'queued',
-      progressStage: nextStage,
-      progressPercent: stagePercent(nextStage),
-      fcNextAttemptAt: new Date(Date.now() + fallbackDelayMs),
-      fcInvokeLeaseUntil: null,
-      updatedAt: new Date(),
-    })
-    .where(eq(translationTasks.id, taskId));
-  console.warn(
-    '[ocr/stage] enqueue_failed',
-    JSON.stringify({
-      task_id: taskId,
-      next_stage: nextStage,
-      fallback: 'dispatcher',
-      fallback_reason: sendResult.reason,
-      fallback_delay_ms: fallbackDelayMs,
-    })
-  );
-  return 'fallback_dispatcher';
-}
-
-function needTranslateForTask(sourceLang: string, targetLang: string): boolean {
-  return languagesNeedTranslation(sourceLang, targetLang);
-}
-
-async function markStageQueued(taskId: string, stage: OcrStage, percent: number): Promise<void> {
-  await db()
-    .update(translationTasks)
-    .set({
-      status: 'queued',
-      progressStage: stage,
-      progressPercent: percent,
+      progressStage: 'baidu_doc_submit',
+      progressPercent: 10,
       fcNextAttemptAt: new Date(),
       fcInvokeLeaseUntil: null,
-      fcDispatchAttemptCount: 0,
-      errorCode: null,
-      errorMessage: null,
       updatedAt: new Date(),
     })
-    .where(and(eq(translationTasks.id, taskId), ne(translationTasks.status, 'cancelled')));
+    .where(
+      and(
+        eq(translationTasks.id, taskId),
+        ne(translationTasks.status, 'cancelled')
+      )
+    );
 }
 
-async function runOneStage(params: {
-  taskId: string;
-  stage: OcrStage;
-  sourcePdfObjectKey: string;
-  sourceFilename: string;
-  sourceLang: string;
-  targetLang: string;
-}): Promise<OcrStage> {
-  const keys = outputKeys(params.taskId);
-  if (params.stage === 'ocr_submit_poll') {
-    await runOcrAndPersistParse({
-      sourcePdfObjectKey: params.sourcePdfObjectKey,
-      sourceFilename: params.sourceFilename,
-      outputParseResultObjectKey: keys.outputParseResultObjectKey,
-      outputMarkdownObjectKey: keys.sourceMarkdownObjectKey,
-    });
-    return 'mirror_baidu_images';
-  }
-
-  if (params.stage === 'mirror_baidu_images') {
-    const startedAt = Date.now();
-    console.log(
-      '[ocr/stage] start',
-      JSON.stringify({
-        stage: 'mirror_baidu_images',
-        task_id: params.taskId,
-        concurrency: OCR_IMAGE_MIRROR_CONCURRENCY,
-        timeout_ms: OCR_IMAGE_MIRROR_STAGE_TIMEOUT_MS,
-        fail_ratio_max: OCR_IMAGE_MIRROR_FAIL_RATIO_MAX,
-      })
-    );
-    const result = await withMirrorStageTimeout(
-      () =>
-        mirrorBaiduImagesIntoParseResult({
-          taskId: params.taskId,
-          parseResultKey: keys.outputParseResultObjectKey,
-          maxConcurrent: OCR_IMAGE_MIRROR_CONCURRENCY,
-        }),
-      OCR_IMAGE_MIRROR_STAGE_TIMEOUT_MS
-    );
-    const failRatio = result.total === 0 ? 0 : result.failed / result.total;
-    const partial = result.failed > 0;
-    console.log(
-      '[ocr/parse_image_mirror] done',
-      JSON.stringify({
-        task_id: params.taskId,
-        replaced: result.replaced,
-        failed: result.failed,
-        total: result.total,
-        written: result.written,
-        fail_ratio: Number(failRatio.toFixed(3)),
-        mirror_partial: partial,
-        elapsed_ms: Date.now() - startedAt,
-      })
-    );
-    if (
-      result.total > 0 &&
-      result.failed > 0 &&
-      failRatio > OCR_IMAGE_MIRROR_FAIL_RATIO_MAX
-    ) {
-      throw new Error(
-        `mirror_baidu_images failure ratio ${failRatio.toFixed(3)} > ${OCR_IMAGE_MIRROR_FAIL_RATIO_MAX} (failed=${result.failed}/${result.total})`
-      );
-    }
-    return 'ocr_parse_persisted';
-  }
-
-  if (params.stage === 'ocr_parse_persisted') {
-    return needTranslateForTask(params.sourceLang, params.targetLang)
-      ? 'translate_parse_result'
-      : 'export_outputs';
-  }
-
-  if (params.stage === 'translate_parse_result') {
-    console.log(
-      '[ocr/stage] translate_parse_result_enter',
-      JSON.stringify({
-        task_id: params.taskId,
-        source_lang: params.sourceLang,
-        target_lang: params.targetLang,
-      })
-    );
-    await translateAndPersistParseResultTarget({
-      taskId: params.taskId,
-      sourceLang: params.sourceLang,
-      targetLang: params.targetLang,
-    });
-    return 'export_outputs';
-  }
-
-  if (params.stage === 'export_outputs') {
-    // 与 onlinepdftranslator 对齐：export_outputs 只负责投递异步导出任务，
-    // 不在 OCR 主流水线中执行 PDF 渲染，避免 CPU 峰值。
-    return 'completed';
-  }
-
-  return 'completed';
-}
-
-async function settleOcrBillingOnCompleted(params: {
-  taskId: string;
-  userId: string | null;
-  creditConsumeId: string | null;
-  creditsEstimated: number | null;
-}): Promise<{
-  creditConsumeId: string | null;
-  creditsCharged: number | null;
-  billingError: string | null;
-  skipReason: string | null;
-}> {
-  if (!isTranslateCreditsEnabled()) {
-    return {
-      creditConsumeId: params.creditConsumeId,
-      creditsCharged: null,
-      billingError: null,
-      skipReason: 'credits_disabled',
-    };
-  }
-  if (!params.userId) {
-    return {
-      creditConsumeId: params.creditConsumeId,
-      creditsCharged: null,
-      billingError: null,
-      skipReason: 'missing_user_id',
-    };
-  }
-  if (params.creditConsumeId) {
-    return {
-      creditConsumeId: params.creditConsumeId,
-      creditsCharged: params.creditsEstimated ?? null,
-      billingError: null,
-      skipReason: 'already_charged',
-    };
-  }
-
-  let pageCountFromParse: number | null = null;
-  try {
-    const parseBody = await getObjectBody(ocrParseResultSourceKey(params.taskId));
-    const parseJson = JSON.parse(new TextDecoder().decode(parseBody));
-    const parsed = parseParseResultJson(parseJson);
-    if (parsed.ok) {
-      pageCountFromParse = parsed.data.pages.length;
-    }
-  } catch {
-    pageCountFromParse = null;
-  }
-
-  const pageCount = pageCountFromParse ?? 0;
-  if (pageCount < 1) {
-    return {
-      creditConsumeId: null,
-      creditsCharged: null,
-      billingError: 'ocr_billing_skipped_parse_pages_unknown',
-      skipReason: 'parse_pages_unknown',
-    };
-  }
-  const creditsPerPage = getTranslateCreditsPerPage();
-  const creditsToCharge = pageCount * creditsPerPage;
-  if (creditsToCharge < 1) {
-    return {
-      creditConsumeId: null,
-      creditsCharged: null,
-      billingError: null,
-      skipReason: 'credits_to_charge_lt_1',
-    };
-  }
-  try {
-    const consumed = await consumeCredits({
-      userId: params.userId,
-      credits: creditsToCharge,
-      scene: CreditTransactionScene.TRANSLATE,
-      description: `OCR task ${params.taskId} completed`,
-      metadata: JSON.stringify({
-        task_id: params.taskId,
-        page_count: pageCount,
-        page_count_source: 'ocr_parse_result',
-        credits_per_page: creditsPerPage,
-        mode: 'ocr',
-      }),
-    });
-    return {
-      creditConsumeId: consumed.id,
-      creditsCharged: creditsToCharge,
-      billingError: null,
-      skipReason: null,
-    };
-  } catch (error) {
-    return {
-      creditConsumeId: null,
-      creditsCharged: null,
-      billingError:
-        error instanceof Error
-          ? `ocr_billing_failed:${error.message}`
-          : 'ocr_billing_failed',
-      skipReason: 'consume_credits_failed',
-    };
-  }
-}
-
-function getQueueBindingFromContext():
-  | { send: (b: OcrPipelineQueueBody) => Promise<void> }
-  | undefined {
-  const fromAls = tryGetAlsCfEnv();
-  const qAls = fromAls?.OCR_PIPELINE_QUEUE as
-    | { send?: (b: OcrPipelineQueueBody) => Promise<void> }
-    | undefined;
-  if (qAls?.send) {
-    // Return the original binding object to preserve method `this`.
-    return qAls as { send: (b: OcrPipelineQueueBody) => Promise<void> };
-  }
-
-  try {
-    const wrapped = getCloudflareContext() as unknown as {
-      env?: { OCR_PIPELINE_QUEUE?: { send: (b: OcrPipelineQueueBody) => Promise<void> } };
-    };
-    return wrapped?.env?.OCR_PIPELINE_QUEUE;
-  } catch {
-    return undefined;
-  }
-}
-
-/**
- * 向 Cloudflare Queues 投递 OCR 任务。Consumer Worker 的 `wrangler.consumer*.jsonc` 须为同名队列配置
- * `queues.producers` → `OCR_PIPELINE_QUEUE`，否则此处会得到 `binding_unavailable`。
- * 非 Worker 或未配置绑定时返回 false，由调用方回退到 dispatchPendingOcrJobs（invoke）。
- */
-export async function sendOcrPipelineQueueMessage(taskId: string): Promise<QueueSendResult> {
+export async function sendOcrPipelineQueueMessage(
+  taskId: string,
+  opts?: { delaySeconds?: number }
+): Promise<QueueSendResult> {
   try {
     const q = getQueueBindingFromContext();
     if (!q || typeof q.send !== 'function') {
-      console.warn(
-        '[ocr/queue] binding_unavailable',
-        JSON.stringify({ task_id: taskId })
-      );
       return { ok: false, reason: 'binding_unavailable' };
     }
-    await q.send({ type: 'ocr_pipeline', taskId });
-    console.log('[ocr/queue] enqueued', JSON.stringify({ task_id: taskId, at: nowIso() }));
+    const payload: OcrPipelineQueueBody = { type: 'ocr_pipeline', taskId };
+    if (opts?.delaySeconds && opts.delaySeconds > 0) {
+      await q.send(payload, { delaySeconds: Math.min(300, Math.ceil(opts.delaySeconds)) });
+    } else {
+      await q.send(payload);
+    }
     return { ok: true };
   } catch (e) {
     const reason = classifyEnqueueError(e);
     const sanitized = sanitizeErrorForLog(e);
-    const tag =
-      reason === 'enqueue_rate_limited'
-        ? '[ocr/queue] enqueue_rate_limited'
-        : '[ocr/queue] enqueue_runtime_error';
     console.warn(
-      tag,
-      JSON.stringify({
-        task_id: taskId,
-        reason,
-        ...sanitized,
-      })
+      '[baidu-doc/queue] enqueue_failed',
+      JSON.stringify({ task_id: taskId, reason, ...sanitized })
     );
     return { ok: false, reason, ...sanitized };
   }
@@ -580,31 +250,10 @@ export async function sendOcrExportQueueMessage(params: {
       format: params.format,
       pdfMode: params.pdfMode,
     });
-    console.log(
-      '[ocr/export-queue] enqueued',
-      JSON.stringify({
-        task_id: params.taskId,
-        export_id: params.exportId,
-        format: params.format,
-        pdf_mode: params.pdfMode,
-        at: nowIso(),
-      })
-    );
     return { ok: true };
   } catch (e) {
     const reason = classifyEnqueueError(e);
     const sanitized = sanitizeErrorForLog(e);
-    console.warn(
-      '[ocr/export-queue] enqueue_failed',
-      JSON.stringify({
-        task_id: params.taskId,
-        export_id: params.exportId,
-        format: params.format,
-        pdf_mode: params.pdfMode,
-        reason,
-        ...sanitized,
-      })
-    );
     return { ok: false, reason, ...sanitized };
   }
 }
@@ -615,501 +264,603 @@ export async function sendDocConvertPollQueueMessage(
   try {
     const q = getQueueBindingFromContext();
     if (!q || typeof q.send !== 'function') {
-      console.warn(
-        '[doc-convert/queue] binding_unavailable',
-        JSON.stringify({ task_id: taskId })
-      );
       return { ok: false, reason: 'binding_unavailable' };
     }
     await q.send({ type: 'doc_convert_poll', taskId });
-    console.log(
-      '[doc-convert/queue] enqueued',
-      JSON.stringify({ task_id: taskId, at: nowIso() })
-    );
     return { ok: true };
   } catch (e) {
     const reason = classifyEnqueueError(e);
     const sanitized = sanitizeErrorForLog(e);
-    console.warn(
-      '[doc-convert/queue] enqueue_failed',
-      JSON.stringify({ task_id: taskId, reason, ...sanitized })
-    );
     return { ok: false, reason, ...sanitized };
   }
 }
 
-async function isTaskCancelled(taskId: string): Promise<boolean> {
-  const rows = await db()
-    .select({ status: translationTasks.status })
-    .from(translationTasks)
-    .where(eq(translationTasks.id, taskId))
-    .limit(1);
-  return rows[0]?.status === 'cancelled';
-}
-
-async function ensureTaskNotCancelled(taskId: string): Promise<void> {
-  if (await isTaskCancelled(taskId)) {
-    throw new OcrTaskCancelledError();
-  }
-}
-
-async function deferTaskForConcurrency(
+async function acquireTaskAdvanceLease(
   taskId: string,
-  reason: string
-): Promise<void> {
-  await db()
-    .update(translationTasks)
-    .set({
-      status: 'queued',
-      fcNextAttemptAt: new Date(Date.now() + 8_000),
-      fcInvokeLeaseUntil: null,
-      updatedAt: new Date(),
-    })
-    .where(eq(translationTasks.id, taskId));
-  console.log(
-    '[ocr/stage] deferred',
-    JSON.stringify({ task_id: taskId, reason })
-  );
-}
-
-type OcrQueueExecutionContext = {
-  waitUntil?: (promise: Promise<unknown>) => void;
-};
-
-function _ocrDeferRequeueDelayMs(): number {
-  return Math.max(
-    1_000,
-    Math.min(
-      120_000,
-      Number(process.env.OCR_DEFER_REQUEUE_DELAY_MS || '8000') || 8_000
-    )
-  );
-}
-
-/**
- * 并发让路后：当前队列消息已 ack，若不再投递则任务会卡在 fcNextAttemptAt 之后仍无人拾取。
- * 用 waitUntil 延迟重新 send 到 OCR 队列（与 defer 写入的 fcNextAttemptAt 对齐）。
- */
-function scheduleOcrDeferredRequeue(
-  taskId: string,
-  executionCtx: OcrQueueExecutionContext | undefined
-): void {
-  const delayMs = _ocrDeferRequeueDelayMs();
-  const run = async () => {
-    await new Promise((r) => setTimeout(r, delayMs));
-    const res = await sendOcrPipelineQueueMessage(taskId);
-    console.log(
-      '[ocr/stage] deferred_requeue',
-      JSON.stringify({
-        task_id: taskId,
-        delay_ms: delayMs,
-        ok: res.ok,
-        reason: res.ok ? undefined : res.reason,
-      })
-    );
-  };
-  const p = run();
-  if (executionCtx?.waitUntil) {
-    executionCtx.waitUntil(p);
-  } else {
-    void p.catch((e) =>
-      console.error(
-        '[ocr/stage] deferred_requeue_no_waitUntil',
-        JSON.stringify({
-          task_id: taskId,
-          error: e instanceof Error ? e.message : String(e),
-        })
+  options?: { respectNextAttemptAt?: boolean }
+): Promise<boolean> {
+  const now = new Date();
+  const leaseUntil = new Date(now.getTime() + TASK_LEASE_MS);
+  const conditions = [
+    eq(translationTasks.id, taskId),
+    or(
+      eq(translationTasks.status, 'queued'),
+      eq(translationTasks.status, 'processing')
+    ),
+    or(
+      isNull(translationTasks.fcInvokeLeaseUntil),
+      lte(translationTasks.fcInvokeLeaseUntil, now)
+    ),
+  ];
+  if (options?.respectNextAttemptAt) {
+    conditions.push(
+      or(
+        isNull(translationTasks.fcNextAttemptAt),
+        lte(translationTasks.fcNextAttemptAt, now)
       )
     );
   }
+  const updated = await db()
+    .update(translationTasks)
+    .set({
+      fcInvokeLeaseUntil: leaseUntil,
+      fcLastInvokedAt: now,
+      updatedAt: now,
+    })
+    .where(and(...conditions))
+    .returning({ id: translationTasks.id });
+  return updated.length > 0;
 }
 
-/**
- * Queues consumer 入口：与 OpenNext 默认 `fetch` 导出合并为 `export default { fetch, queue }` 时调用。
- * batch 建议 max_batch_size=1，避免长任务并行占满 CPU。
- */
-export async function handleOcrPipelineQueueBatch(batch: {
-  messages: Array<{ body: OcrPipelineQueueBody }>;
-  executionCtx?: OcrQueueExecutionContext;
-}): Promise<void> {
-  for (const msg of batch.messages) {
-    const body = msg.body;
-    if (!body || typeof body !== 'object') continue;
-    if (body.type === 'ocr_pipeline' || !('type' in body)) {
-      const taskId = (body as { taskId?: string }).taskId;
-      if (!taskId || typeof taskId !== 'string') continue;
-      await invokeOcrPipelineForTask(taskId, {
-        executionCtx: batch.executionCtx,
-      });
-      continue;
-    }
-    if (body.type === 'ocr_export_generate') {
-      if (!body.exportId || typeof body.exportId !== 'string') continue;
-      await processOcrTaskExport(body.exportId, {
-        pdfMode: body.pdfMode,
-      });
-      continue;
-    }
-    if (body.type === 'doc_convert_poll') {
-      const taskId = (body as { taskId?: string }).taskId;
-      if (!taskId || typeof taskId !== 'string') continue;
-      await processDocConvertJob(taskId);
-      continue;
-    }
-  }
-}
-
-export async function enqueueOcrTask(taskId: string): Promise<void> {
+async function releaseTaskLease(taskId: string): Promise<void> {
   await db()
     .update(translationTasks)
     .set({
-      status: 'queued',
-      progressStage: 'ocr_submit_poll',
-      progressPercent: 8,
-      fcNextAttemptAt: new Date(),
       fcInvokeLeaseUntil: null,
       updatedAt: new Date(),
     })
-    .where(and(eq(translationTasks.id, taskId), eq(translationTasks.preprocessWithOcr, true)));
+    .where(eq(translationTasks.id, taskId))
+    .catch(() => {});
 }
 
-export async function invokeOcrPipelineForTask(
-  taskId: string,
-  options?: { executionCtx?: OcrQueueExecutionContext }
-): Promise<void> {
-  const now = new Date();
-  const leaseUntil = new Date(Date.now() + 180_000);
-  const claimed = await db()
+async function resolveBilledPageCount(params: {
+  pageRange: string | null;
+  documentPageCount: number | null;
+  filename: string;
+  sourceObjectKey: string;
+}): Promise<number> {
+  if (/\.(png|jpe?g|bmp|webp)$/i.test(params.filename)) {
+    return 1;
+  }
+  let docPages =
+    typeof params.documentPageCount === 'number' && params.documentPageCount > 0
+      ? params.documentPageCount
+      : null;
+
+  if (docPages == null) {
+    try {
+      const pdfBytes = await getObjectBody(params.sourceObjectKey);
+      const parsed = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+      const count = parsed.getPageCount();
+      if (count > 0) docPages = count;
+    } catch {
+      // fallback to 1
+    }
+  }
+  return Math.max(1, estimateTranslatedPages(params.pageRange, docPages ?? 1));
+}
+
+async function settleOcrBillingOnCompleted(params: {
+  taskId: string;
+  userId: string | null;
+  creditConsumeId: string | null;
+  creditsEstimated: number | null;
+  pageRange: string | null;
+  documentPageCount: number | null;
+  filename: string;
+  sourceObjectKey: string;
+}): Promise<{
+  creditConsumeId: string | null;
+  creditsCharged: number | null;
+  billingError: string | null;
+  skipReason?: string;
+}> {
+  if (!isTranslateCreditsEnabled()) {
+    return {
+      creditConsumeId: params.creditConsumeId,
+      creditsCharged: null,
+      billingError: null,
+      skipReason: 'billing_disabled',
+    };
+  }
+  if (!params.userId) {
+    return {
+      creditConsumeId: params.creditConsumeId,
+      creditsCharged: null,
+      billingError: null,
+      skipReason: 'anonymous_task',
+    };
+  }
+  if (params.creditConsumeId) {
+    return {
+      creditConsumeId: params.creditConsumeId,
+      creditsCharged: params.creditsEstimated,
+      billingError: null,
+      skipReason: 'already_charged',
+    };
+  }
+
+  const billedPages = await resolveBilledPageCount({
+    pageRange: params.pageRange,
+    documentPageCount: params.documentPageCount,
+    filename: params.filename,
+    sourceObjectKey: params.sourceObjectKey,
+  });
+  const creditsPerPage = getTranslateCreditsPerPage();
+  const amount = Math.max(0, billedPages * creditsPerPage);
+  if (amount <= 0) {
+    return {
+      creditConsumeId: null,
+      creditsCharged: 0,
+      billingError: null,
+      skipReason: 'zero_amount',
+    };
+  }
+
+  try {
+    const consumeRecord = await consumeCredits({
+      userId: params.userId,
+      credits: amount,
+      scene: CreditTransactionScene.TRANSLATE,
+      description: `Document translation (${billedPages}p) task ${params.taskId}`,
+      metadata: JSON.stringify({
+        taskId: params.taskId,
+        billedPages,
+        creditsPerPage,
+        engine: 'baidu_llm_doc_translation',
+      }),
+    });
+    return {
+      creditConsumeId: consumeRecord?.id ?? null,
+      creditsCharged: amount,
+      billingError: null,
+    };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return {
+      creditConsumeId: null,
+      creditsCharged: null,
+      billingError: msg.slice(0, 500),
+    };
+  }
+}
+
+async function markTaskFailed(params: {
+  taskId: string;
+  stage: OcrStage;
+  errorCode: string;
+  errorMessage: string;
+  attempts: number;
+}): Promise<void> {
+  await db()
     .update(translationTasks)
-    .set({ fcInvokeLeaseUntil: leaseUntil, updatedAt: new Date() })
+    .set({
+      status: 'failed',
+      progressStage: params.stage,
+      errorCode: params.errorCode,
+      errorMessage: toPublicOcrErrorMessage(params.errorMessage).slice(0, 500),
+      fcDispatchAttemptCount: params.attempts,
+      fcNextAttemptAt: null,
+      fcInvokeLeaseUntil: null,
+      updatedAt: new Date(),
+    })
     .where(
       and(
-        eq(translationTasks.id, taskId),
-        eq(translationTasks.preprocessWithOcr, true),
-        eq(translationTasks.status, 'queued'),
-        or(isNull(translationTasks.fcNextAttemptAt), lte(translationTasks.fcNextAttemptAt, now)),
-        or(
-          isNull(translationTasks.fcInvokeLeaseUntil),
-          lte(translationTasks.fcInvokeLeaseUntil, now)
-        )
+        eq(translationTasks.id, params.taskId),
+        ne(translationTasks.status, 'cancelled')
       )
-    )
-    .returning();
-  if (!claimed.length) {
-    const peek = await db()
-      .select({
-        status: translationTasks.status,
-        progressStage: translationTasks.progressStage,
-        fcNextAttemptAt: translationTasks.fcNextAttemptAt,
-        fcInvokeLeaseUntil: translationTasks.fcInvokeLeaseUntil,
-        preprocessWithOcr: translationTasks.preprocessWithOcr,
-      })
+    );
+}
+
+/**
+ * 推进单个百度大模型文档翻译任务（幂等、带原子租约锁）：
+ * - 阶段 1 (`baidu_doc_submit`): 从 R2 读取源 PDF（或页切片 / 图片自动转单页 PDF）并提交百度 mt/v3/doc-translation/create
+ * - 阶段 2 (`baidu_doc_poll`): 轮询 query；若 Succeeded 立即回源下载持久化到 R2 并结算积分完成任务
+ */
+export async function advanceBaiduDocTranslationTask(
+  taskId: string,
+  options?: {
+    respectNextAttemptAt?: boolean;
+    requeueOnPending?: boolean;
+  }
+): Promise<{
+  advanced: boolean;
+  status?: string;
+  stage?: string;
+  deferred?: boolean;
+}> {
+  const locked = await acquireTaskAdvanceLease(taskId, {
+    respectNextAttemptAt: options?.respectNextAttemptAt,
+  });
+  if (!locked) {
+    return { advanced: false };
+  }
+
+  let currentStage: OcrStage = 'baidu_doc_submit';
+  let currentAttempt = 1;
+
+  try {
+    const [row] = await db()
+      .select()
       .from(translationTasks)
       .where(eq(translationTasks.id, taskId))
       .limit(1);
-    const r = peek[0];
-    console.warn(
-      '[ocr/pipeline] claim_skipped',
-      JSON.stringify({
-        task_id: taskId,
-        row: r
-          ? {
-              status: r.status,
-              progress_stage: r.progressStage,
-              fc_next_attempt_at: r.fcNextAttemptAt?.toISOString?.() ?? r.fcNextAttemptAt,
-              fc_invoke_lease_until:
-                r.fcInvokeLeaseUntil?.toISOString?.() ?? r.fcInvokeLeaseUntil,
-              preprocess_with_ocr: r.preprocessWithOcr,
-            }
-          : null,
-        at: nowIso(),
-      })
-    );
-    return;
-  }
 
-  const row = claimed[0];
-  const ownerWhere = row.userId
-    ? eq(translationTasks.userId, row.userId)
-    : eq(translationTasks.anonId, row.anonId ?? '');
-  const ownerProcessingRows = await db()
-    .select({ id: translationTasks.id })
-    .from(translationTasks)
-    .where(
-      and(
-        eq(translationTasks.preprocessWithOcr, true),
-        eq(translationTasks.status, 'processing'),
-        ownerWhere,
-        ne(translationTasks.id, taskId)
-      )
-    )
-    .limit(OCR_ACCOUNT_MAX_CONCURRENCY);
-  if (ownerProcessingRows.length >= OCR_ACCOUNT_MAX_CONCURRENCY) {
-    console.warn(
-      '[ocr/pipeline] deferred_owner_concurrency',
-      JSON.stringify({
-        task_id: taskId,
-        limit: OCR_ACCOUNT_MAX_CONCURRENCY,
-        processing_peer_count: ownerProcessingRows.length,
-      })
-    );
-    await deferTaskForConcurrency(taskId, 'owner_concurrency_limit');
-    scheduleOcrDeferredRequeue(taskId, options?.executionCtx);
-    return;
-  }
-  const stage = normalizeStage(row.progressStage);
-  /** 仅首轮 OCR 轮询用任务创建时间判超时；后续阶段 / 用户重试的旧任务不因 createdAt 过长被立即拒绝 */
-  if (stage === 'ocr_submit_poll') {
-    const createdAtMs = row.createdAt ? new Date(row.createdAt).getTime() : NaN;
-    if (Number.isFinite(createdAtMs) && Date.now() - createdAtMs > OCR_TASK_TIMEOUT_MS) {
-      await db()
-        .update(translationTasks)
-        .set({
-          status: 'failed',
-          progressStage: stage,
-          errorCode: 'ocr_task_timeout_20m',
-          errorMessage: 'OCR task exceeded 20 minutes timeout window',
-          fcNextAttemptAt: null,
-          fcInvokeLeaseUntil: null,
-          updatedAt: new Date(),
-        })
-        .where(eq(translationTasks.id, taskId));
-      console.warn('[ocr/stage] timeout', JSON.stringify({ task_id: taskId }));
-      return;
+    if (!row || row.status === 'completed' || row.status === 'failed' || row.status === 'cancelled') {
+      await releaseTaskLease(taskId);
+      return { advanced: false, status: row?.status };
     }
-  }
-  const [doc] = await db()
-    .select()
-    .from(documents)
-    .where(eq(documents.id, row.documentId))
-    .limit(1);
-  if (!doc) {
-    await db()
-      .update(translationTasks)
-      .set({
-        status: 'failed',
-        progressStage: 'ocr_submit_poll',
-        errorCode: 'document_missing',
-        errorMessage: 'Document not found for OCR task',
-        fcInvokeLeaseUntil: null,
-        updatedAt: new Date(),
-      })
-      .where(eq(translationTasks.id, taskId));
-    return;
-  }
 
-  const startedAt = Date.now();
-  const prevAttempts = row.fcDispatchAttemptCount ?? 0;
-  const thisAttempt = prevAttempts + 1;
-  console.log(
-    '[ocr/stage] start',
-    JSON.stringify({ task_id: taskId, stage, attempt: thisAttempt, at: nowIso() })
-  );
-  ocrWorkLog(taskId, `stage_start:${stage}`, { attempt: thisAttempt });
-
-  await db()
-    .update(translationTasks)
-    .set({
-      status: 'processing',
-      progressStage: stage,
-      progressPercent: stagePercent(stage),
-      fcInvokeLeaseUntil: null,
-      updatedAt: new Date(),
-    })
-    .where(eq(translationTasks.id, taskId));
-
-  try {
-    await ensureTaskNotCancelled(taskId);
-    const nextStage = await runOcrStage({
-      taskId,
-      stage,
-      fn: () =>
-        runOneStage({
-          taskId,
-          stage,
-          sourcePdfObjectKey: row.sourceSliceObjectKey || doc.objectKey,
-          sourceFilename: doc.filename,
-          sourceLang: row.sourceLang,
-          targetLang: row.targetLang,
-        }),
-      onStart: () => {
-        ocrWorkLog(taskId, `run_stage:${stage}`);
-      },
-      onSuccess: (out) => {
-        ocrMetricLog('ocr_stage_succeeded', {
-          taskId,
-          stage,
-          nextStage: out,
-          attempt: thisAttempt,
-        });
-      },
-      onError: (error) => {
-        ocrMetricLog('ocr_stage_failed', {
-          taskId,
-          stage,
-          attempt: thisAttempt,
-          error: error instanceof Error ? error.message : String(error),
-        });
-      },
-    });
-    await ensureTaskNotCancelled(taskId);
-
-    if (nextStage === 'completed') {
-      const billing = await settleOcrBillingOnCompleted({
+    // 超时保护（20 分钟）
+    if (
+      row.createdAt &&
+      Date.now() - new Date(row.createdAt).getTime() > OCR_TASK_TIMEOUT_MS
+    ) {
+      await markTaskFailed({
         taskId,
-        userId: row.userId ?? null,
-        creditConsumeId: row.creditConsumeId ?? null,
-        creditsEstimated: row.creditsEstimated ?? null,
+        stage: currentStage,
+        errorCode: 'baidu_doc_timeout_20m',
+        errorMessage: 'Document translation timed out after 20 minutes.',
+        attempts: row.fcDispatchAttemptCount ?? 0,
       });
-      const creditsPerPage = getTranslateCreditsPerPage();
-      const billedPageCount =
-        billing.creditsCharged != null && creditsPerPage > 0
-          ? Math.floor(billing.creditsCharged / creditsPerPage)
-          : null;
-      console.log(
-        '[ocr/billing] settle_on_completed',
-        JSON.stringify({
-          task_id: taskId,
-          recognized_pages: billedPageCount,
-          credits_per_page: creditsPerPage,
-          credits_to_charge:
-            billedPageCount != null ? billedPageCount * creditsPerPage : null,
-          credits_charged: billing.creditsCharged,
-          charge_result: billing.creditConsumeId
-            ? 'charged'
-            : billing.billingError
-              ? 'failed_or_skipped'
-              : 'skipped',
-          skip_reason: billing.skipReason,
-          task_user_id: row.userId ?? null,
-          credit_consume_id: billing.creditConsumeId,
-          billing_error: billing.billingError,
-        })
+      return { advanced: true, status: 'failed' };
+    }
+
+    // 独立队列 Consumer 若未绑定百度密钥，则优雅让渡给 Web Worker（不误判任务失败）
+    const isStandaloneConsumer = Boolean(tryGetAlsCfEnv());
+    const hasCreds = await hasBaiduDocTranslateCredentials();
+    if (!hasCreds) {
+      if (isStandaloneConsumer) {
+        console.warn(
+          '[baidu-doc/consumer] credentials_missing_defer_to_web',
+          JSON.stringify({ task_id: taskId, at: nowIso() })
+        );
+        await db()
+          .update(translationTasks)
+          .set({
+            fcInvokeLeaseUntil: null,
+            fcNextAttemptAt: new Date(Date.now() + 2_000),
+            updatedAt: new Date(),
+          })
+          .where(eq(translationTasks.id, taskId));
+        return { advanced: false, deferred: true };
+      }
+      await markTaskFailed({
+        taskId,
+        stage: 'baidu_doc_submit',
+        errorCode: 'baidu_credentials_missing',
+        errorMessage:
+          'Baidu Document Translation credentials (BAIDU_CLIENT_ID / BAIDU_CLIENT_SECRET) are not configured.',
+        attempts: (row.fcDispatchAttemptCount ?? 0) + 1,
+      });
+      return { advanced: true, status: 'failed' };
+    }
+
+    const [doc] = await db()
+      .select()
+      .from(documents)
+      .where(eq(documents.id, row.documentId))
+      .limit(1);
+    if (!doc) {
+      await markTaskFailed({
+        taskId,
+        stage: 'baidu_doc_submit',
+        errorCode: 'document_not_found',
+        errorMessage: 'Source document no longer exists.',
+        attempts: (row.fcDispatchAttemptCount ?? 0) + 1,
+      });
+      return { advanced: true, status: 'failed' };
+    }
+
+    const parsedHandle = parseBaiduDocHandle(row.outputPrimaryPath);
+    const sourceKey = row.sourceSliceObjectKey ?? doc.objectKey;
+    currentAttempt = (row.fcDispatchAttemptCount ?? 0) + 1;
+
+    // ── 阶段 1：提交百度大模型文档翻译 ──────────────────────────
+    if (!parsedHandle.baiduTaskId) {
+      currentStage = 'baidu_doc_submit';
+      const sourceBytes = await getObjectBody(sourceKey);
+      const created = await createBaiduLlmDocTranslation({
+        bytes: sourceBytes,
+        filename: doc.filename || 'document.pdf',
+        sourceLang: row.sourceLang || 'auto',
+        targetLang: row.targetLang,
+        outputFormat: parsedHandle.outputFormat,
+        transImage: 1,
+      });
+
+      const handle = encodeBaiduDocHandle(
+        created.baiduTaskId,
+        parsedHandle.outputFormat
       );
-      // Export is now strictly user-triggered from OCR workbench.
-      // Do not auto-create/auto-enqueue exports when OCR pipeline completes.
       await db()
         .update(translationTasks)
         .set({
-          status: 'completed',
-          progressStage: 'completed',
-          progressPercent: 100,
-          outputObjectKey: null,
-          outputPrimaryPath: null,
+          status: 'processing',
+          progressStage: 'baidu_doc_poll',
+          progressPercent: 25,
+          outputPrimaryPath: handle,
           errorCode: null,
           errorMessage: null,
-          creditConsumeId: billing.creditConsumeId,
-          creditsCharged: billing.creditsCharged,
-          billingError: billing.billingError,
-          fcNextAttemptAt: null,
           fcDispatchAttemptCount: 0,
+          fcNextAttemptAt: new Date(Date.now() + POLL_THROTTLE_MS),
           fcInvokeLeaseUntil: null,
           updatedAt: new Date(),
         })
-        .where(and(eq(translationTasks.id, taskId), ne(translationTasks.status, 'cancelled')));
+        .where(
+          and(
+            eq(translationTasks.id, taskId),
+            ne(translationTasks.status, 'cancelled')
+          )
+        );
+
       console.log(
-        '[ocr/stage] done',
+        '[baidu-doc/submit] ok',
         JSON.stringify({
           task_id: taskId,
-          stage,
-          next_stage: 'completed',
-          elapsed_ms: Date.now() - startedAt,
+          baidu_task_id: created.baiduTaskId,
+          input_format: created.inputFormat,
+          output_format: parsedHandle.outputFormat,
+          from: row.sourceLang || 'auto',
+          to: row.targetLang,
         })
       );
-      return;
+
+      if (options?.requeueOnPending) {
+        await sendOcrPipelineQueueMessage(taskId, { delaySeconds: 5 });
+      }
+      return { advanced: true, status: 'processing', stage: 'baidu_doc_poll' };
     }
 
-    await markStageQueued(taskId, nextStage, stagePercent(nextStage));
-    await ensureTaskNotCancelled(taskId);
-    const enqueueResult = await enqueueNextStage(taskId, nextStage);
-    console.log(
-      '[ocr/stage] done',
-      JSON.stringify({
-        task_id: taskId,
-        stage,
-        next_stage: nextStage,
-        enqueue_result: enqueueResult,
-        elapsed_ms: Date.now() - startedAt,
-      })
-    );
-  } catch (e) {
-    if (e instanceof OcrTaskCancelledError) {
+    // ── 阶段 2：轮询百度翻译状态并持久化译文至 R2 ────────────────
+    currentStage = 'baidu_doc_poll';
+    const queryData = await queryBaiduLlmDocTranslation({
+      baiduTaskId: parsedHandle.baiduTaskId,
+    });
+
+    if (queryData.status === 'NotStarted' || queryData.status === 'Running') {
+      const nextPercent =
+        queryData.status === 'NotStarted'
+          ? Math.max(28, Math.min(40, (row.progressPercent ?? 25) + 3))
+          : Math.max(42, Math.min(88, (row.progressPercent ?? 40) + 7));
       await db()
         .update(translationTasks)
         .set({
-          status: 'cancelled',
-          fcNextAttemptAt: null,
+          status: 'processing',
+          progressStage: 'baidu_doc_poll',
+          progressPercent: nextPercent,
+          fcNextAttemptAt: new Date(Date.now() + POLL_THROTTLE_MS),
           fcInvokeLeaseUntil: null,
           updatedAt: new Date(),
         })
-        .where(eq(translationTasks.id, taskId));
-      console.warn('[ocr/stage] cancelled', JSON.stringify({ task_id: taskId, stage }));
-      return;
+        .where(
+          and(
+            eq(translationTasks.id, taskId),
+            ne(translationTasks.status, 'cancelled')
+          )
+        );
+
+      if (options?.requeueOnPending) {
+        await sendOcrPipelineQueueMessage(taskId, { delaySeconds: 6 });
+      }
+      return { advanced: true, status: 'processing', stage: 'baidu_doc_poll' };
     }
-    const transient = isTransientOcrError(e);
-    if (transient && thisAttempt < DEFAULT_MAX_ATTEMPTS) {
-      await db()
-        .update(translationTasks)
-        .set({
-          status: 'queued',
-          progressStage: stage,
-          progressPercent: stagePercent(stage),
-          errorCode: normalizeErrorCodeForStage(stage),
-          errorMessage: toPublicOcrErrorMessage(
-            `Stage retry (${stage}): ${e instanceof Error ? e.message : String(e)}`
-          ).slice(0, 500),
-          fcDispatchAttemptCount: thisAttempt,
-          fcNextAttemptAt: new Date(),
-          fcInvokeLeaseUntil: null,
-          updatedAt: new Date(),
-        })
-        .where(eq(translationTasks.id, taskId));
-      let enqueueResult = await enqueueNextStage(taskId, stage);
-      console.warn(
-        '[ocr/stage] retry',
-        JSON.stringify({
-          task_id: taskId,
-          stage,
-          attempt: thisAttempt,
-          enqueue_result: enqueueResult,
-          error: e instanceof Error ? e.message : String(e),
-        })
+
+    if (queryData.status === 'Failed' || queryData.status === 'Expired') {
+      await markTaskFailed({
+        taskId,
+        stage: 'baidu_doc_poll',
+        errorCode:
+          queryData.status === 'Expired'
+            ? 'baidu_doc_expired'
+            : 'baidu_doc_failed',
+        errorMessage:
+          queryData.reason?.trim() ||
+          (queryData.status === 'Expired'
+            ? 'Baidu translation result expired before download.'
+            : 'Baidu document translation failed.'),
+        attempts: currentAttempt,
+      });
+      return { advanced: true, status: 'failed', stage: 'baidu_doc_poll' };
+    }
+
+    // status === 'Succeeded' -> 立即拉取译文并落 R2
+    const files = queryData.output?.files ?? [];
+    const targetFile =
+      files.find(
+        (f) => f.format?.toLowerCase() === parsedHandle.outputFormat
+      ) ?? files[0];
+
+    if (!targetFile?.url) {
+      await markTaskFailed({
+        taskId,
+        stage: 'baidu_doc_poll',
+        errorCode: 'baidu_doc_empty_output',
+        errorMessage: 'Translation completed without an output file URL.',
+        attempts: currentAttempt,
+      });
+      return { advanced: true, status: 'failed', stage: 'baidu_doc_poll' };
+    }
+
+    const downloadRes = await fetch(targetFile.url);
+    if (!downloadRes.ok) {
+      throw new BaiduDocTranslateError(
+        `Failed to download translated file from Baidu (HTTP ${downloadRes.status})`,
+        { code: downloadRes.status, retryable: downloadRes.status >= 500 || downloadRes.status === 429 }
       );
-      return;
     }
+    const translatedBytes = new Uint8Array(await downloadRes.arrayBuffer());
+    if (translatedBytes.byteLength === 0) {
+      throw new BaiduDocTranslateError('Downloaded translated file is empty', {
+        code: 10000,
+        retryable: true,
+      });
+    }
+
+    const actualExt =
+      targetFile.format?.toLowerCase() === 'docx' ||
+      parsedHandle.outputFormat === 'docx'
+        ? 'docx'
+        : 'pdf';
+    const contentType =
+      actualExt === 'docx'
+        ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        : 'application/pdf';
+    const outputKey = `translations/${taskId}/translated.${actualExt}`;
+
+    await putObject(outputKey, translatedBytes, contentType);
+
+    const billing = await settleOcrBillingOnCompleted({
+      taskId,
+      userId: row.userId ?? null,
+      creditConsumeId: row.creditConsumeId ?? null,
+      creditsEstimated: row.creditsEstimated ?? null,
+      pageRange: row.pageRange ?? null,
+      documentPageCount: doc.pageCount ?? null,
+      filename: doc.filename ?? '',
+      sourceObjectKey: sourceKey,
+    });
 
     await db()
       .update(translationTasks)
       .set({
-        status: 'failed',
-        progressStage: stage,
-        progressPercent: stagePercent(stage),
-        errorCode: normalizeErrorCodeForStage(stage),
-          errorMessage: toPublicOcrErrorMessage(
-            e instanceof Error ? e.message : String(e)
-          ).slice(0, 500),
+        status: 'completed',
+        progressStage: 'completed',
+        progressPercent: 100,
+        outputObjectKey: outputKey,
+        outputPrimaryPath: null,
+        errorCode: null,
+        errorMessage: null,
+        creditConsumeId: billing.creditConsumeId,
+        creditsCharged: billing.creditsCharged,
+        billingError: billing.billingError,
         fcNextAttemptAt: null,
-        fcDispatchAttemptCount: thisAttempt,
+        fcDispatchAttemptCount: 0,
         fcInvokeLeaseUntil: null,
         updatedAt: new Date(),
       })
-      .where(eq(translationTasks.id, taskId));
-    console.error(
-      '[ocr/stage] failed',
+      .where(
+        and(
+          eq(translationTasks.id, taskId),
+          ne(translationTasks.status, 'cancelled')
+        )
+      );
+
+    console.log(
+      '[baidu-doc/complete] ok',
       JSON.stringify({
         task_id: taskId,
-        stage,
-        attempt: thisAttempt,
-        error: e instanceof Error ? e.message : String(e),
+        baidu_task_id: parsedHandle.baiduTaskId,
+        output_key: outputKey,
+        output_bytes: translatedBytes.byteLength,
+        credits_charged: billing.creditsCharged,
+        billing_error: billing.billingError,
       })
     );
+    return { advanced: true, status: 'completed', stage: 'completed' };
+  } catch (e) {
+    const isRetryable =
+      e instanceof BaiduDocTranslateError
+        ? e.retryable
+        : /timeout|network|fetch|502|503|504|429/i.test(
+            e instanceof Error ? e.message : String(e)
+          );
+    const errMsg = e instanceof Error ? e.message : String(e);
+    const errCode =
+      e instanceof BaiduDocTranslateError && e.code != null
+        ? `baidu_doc_${e.code}`
+        : `${currentStage}_error`;
+
+    if (isRetryable && currentAttempt < DEFAULT_MAX_ATTEMPTS) {
+      const backoffMs = Math.min(30_000, 5_000 * currentAttempt);
+      await db()
+        .update(translationTasks)
+        .set({
+          status: currentStage === 'baidu_doc_poll' ? 'processing' : 'queued',
+          progressStage: currentStage,
+          fcDispatchAttemptCount: currentAttempt,
+          fcNextAttemptAt: new Date(Date.now() + backoffMs),
+          fcInvokeLeaseUntil: null,
+          updatedAt: new Date(),
+        })
+        .where(eq(translationTasks.id, taskId));
+      if (options?.requeueOnPending) {
+        await sendOcrPipelineQueueMessage(taskId, {
+          delaySeconds: Math.ceil(backoffMs / 1000),
+        });
+      }
+      console.warn(
+        '[baidu-doc/retry]',
+        JSON.stringify({
+          task_id: taskId,
+          stage: currentStage,
+          attempt: currentAttempt,
+          error: errMsg.slice(0, 240),
+        })
+      );
+      return { advanced: true, status: 'processing', stage: currentStage };
+    }
+
+    await markTaskFailed({
+      taskId,
+      stage: currentStage,
+      errorCode: errCode,
+      errorMessage: errMsg,
+      attempts: currentAttempt,
+    });
+    console.error(
+      '[baidu-doc/failed]',
+      JSON.stringify({
+        task_id: taskId,
+        stage: currentStage,
+        attempt: currentAttempt,
+        error: errMsg.slice(0, 300),
+      })
+    );
+    return { advanced: true, status: 'failed', stage: currentStage };
+  }
+}
+
+export async function handleOcrPipelineQueueBatch(params: {
+  messages: Array<{ body: OcrPipelineQueueBody }>;
+  executionCtx?: { waitUntil?: (promise: Promise<unknown>) => void };
+}): Promise<void> {
+  for (const msg of params.messages) {
+    const body = msg.body;
+    if (!body || typeof body !== 'object') continue;
+
+    if (body.type === 'doc_convert_poll' && body.taskId) {
+      await processDocConvertJob(body.taskId);
+      continue;
+    }
+
+    if (body.type === 'ocr_export_generate' && body.taskId && body.exportId) {
+      await processOcrTaskExport(body.exportId, { pdfMode: body.pdfMode });
+      continue;
+    }
+
+    if ((body.type === 'ocr_pipeline' || !body.type) && body.taskId) {
+      await advanceBaiduDocTranslationTask(body.taskId, {
+        respectNextAttemptAt: false,
+        requeueOnPending: true,
+      });
+    }
   }
 }
 
 export async function retryOcrTaskFromFailedStage(taskId: string): Promise<{
   ok: boolean;
   resumeStage?: OcrStage;
-  /** 队列 send 失败；调用方应 schedule dispatchPendingOcrJobs */
   needsDispatchFallback?: boolean;
 }> {
   const [row] = await db()
@@ -1117,11 +868,13 @@ export async function retryOcrTaskFromFailedStage(taskId: string): Promise<{
       id: translationTasks.id,
       status: translationTasks.status,
       preprocessWithOcr: translationTasks.preprocessWithOcr,
-      progressStage: translationTasks.progressStage,
+      outputPrimaryPath: translationTasks.outputPrimaryPath,
+      errorCode: translationTasks.errorCode,
     })
     .from(translationTasks)
     .where(eq(translationTasks.id, taskId))
     .limit(1);
+
   if (
     !row ||
     !row.preprocessWithOcr ||
@@ -1129,13 +882,25 @@ export async function retryOcrTaskFromFailedStage(taskId: string): Promise<{
   ) {
     return { ok: false };
   }
-  const stage = normalizeStage(row.progressStage);
+
+  const handle = parseBaiduDocHandle(row.outputPrimaryPath);
+  const canResumePoll =
+    Boolean(handle.baiduTaskId) &&
+    row.errorCode !== 'baidu_doc_expired' &&
+    row.errorCode !== 'baidu_doc_failed';
+  const resumeStage: OcrStage = canResumePoll
+    ? 'baidu_doc_poll'
+    : 'baidu_doc_submit';
+
   await db()
     .update(translationTasks)
     .set({
       status: 'queued',
-      progressStage: stage,
-      progressPercent: stagePercent(stage),
+      progressStage: resumeStage,
+      progressPercent: resumeStage === 'baidu_doc_poll' ? 25 : 10,
+      outputPrimaryPath: canResumePoll
+        ? row.outputPrimaryPath
+        : encodeBaiduDocConfig(handle.outputFormat),
       errorCode: null,
       errorMessage: null,
       fcDispatchAttemptCount: 0,
@@ -1145,60 +910,19 @@ export async function retryOcrTaskFromFailedStage(taskId: string): Promise<{
     })
     .where(eq(translationTasks.id, taskId));
 
-  const sendResult = await sendOcrPipelineQueueMessage(taskId);
-  if (sendResult.ok) {
-    return { ok: true, resumeStage: stage };
-  }
-
-  console.warn(
-    '[ocr/retry] enqueue_failed',
-    JSON.stringify({
-      task_id: taskId,
-      resume_stage: stage,
-      reason: sendResult.reason,
+  scheduleOcrDispatchInBackground(() =>
+    advanceBaiduDocTranslationTask(taskId, {
+      respectNextAttemptAt: false,
+      requeueOnPending: false,
     })
   );
-  return { ok: true, resumeStage: stage, needsDispatchFallback: true };
-}
 
-export async function failTimedOutOcrTasks(limit = 20): Promise<number> {
-  const deadline = new Date(Date.now() - OCR_TASK_TIMEOUT_MS);
-  const rows = await db()
-    .select({
-      id: translationTasks.id,
-      progressStage: translationTasks.progressStage,
-    })
-    .from(translationTasks)
-    .where(
-      and(
-        eq(translationTasks.preprocessWithOcr, true),
-        lte(translationTasks.createdAt, deadline),
-        or(
-          eq(translationTasks.status, 'queued'),
-          eq(translationTasks.status, 'processing')
-        )
-      )
-    )
-    .orderBy(asc(translationTasks.createdAt))
-    .limit(Math.max(1, limit));
-  for (const row of rows) {
-    await db()
-      .update(translationTasks)
-      .set({
-        status: 'failed',
-        progressStage: normalizeStage(row.progressStage),
-        errorCode: 'ocr_task_timeout_20m',
-        errorMessage: 'OCR task exceeded 20 minutes timeout window',
-        fcNextAttemptAt: null,
-        fcInvokeLeaseUntil: null,
-        updatedAt: new Date(),
-      })
-      .where(eq(translationTasks.id, row.id));
-  }
-  if (rows.length > 0) {
-    console.warn('[ocr/stage] timeout_sweep', JSON.stringify({ count: rows.length }));
-  }
-  return rows.length;
+  const sendResult = await sendOcrPipelineQueueMessage(taskId);
+  return {
+    ok: true,
+    resumeStage,
+    needsDispatchFallback: !sendResult.ok,
+  };
 }
 
 export async function dispatchPendingOcrJobs(
@@ -1212,43 +936,46 @@ export async function dispatchPendingOcrJobs(
   const now = new Date();
   const taskIds: string[] = [];
   const enqueueOnly = options?.enqueueOnly === true;
-  for (let i = 0; i < limit; i += 1) {
-    const rows = await db()
-      .select({ id: translationTasks.id })
-      .from(translationTasks)
-      .where(
-        and(
-          eq(translationTasks.preprocessWithOcr, true),
+
+  const rows = await db()
+    .select({ id: translationTasks.id })
+    .from(translationTasks)
+    .where(
+      and(
+        eq(translationTasks.preprocessWithOcr, true),
+        or(
           eq(translationTasks.status, 'queued'),
-          or(isNull(translationTasks.fcNextAttemptAt), lte(translationTasks.fcNextAttemptAt, now)),
-          or(
-            isNull(translationTasks.fcInvokeLeaseUntil),
-            lte(translationTasks.fcInvokeLeaseUntil, now)
-          )
+          eq(translationTasks.status, 'processing')
+        ),
+        or(
+          isNull(translationTasks.fcNextAttemptAt),
+          lte(translationTasks.fcNextAttemptAt, now)
+        ),
+        or(
+          isNull(translationTasks.fcInvokeLeaseUntil),
+          lte(translationTasks.fcInvokeLeaseUntil, now)
         )
       )
-      .orderBy(asc(translationTasks.createdAt))
-      .limit(1);
-    const id = rows[0]?.id;
-    if (!id) break;
+    )
+    .orderBy(asc(translationTasks.createdAt))
+    .limit(Math.max(1, limit));
+
+  for (const row of rows) {
     if (enqueueOnly) {
-      const queued = await sendOcrPipelineQueueMessage(id);
-      if (!queued.ok) {
-        console.warn(
-          '[ocr/dispatch] enqueue_only_failed',
-          JSON.stringify({ task_id: id, reason: queued.reason })
-        );
-        continue;
-      }
+      const queued = await sendOcrPipelineQueueMessage(row.id);
+      if (queued.ok) taskIds.push(row.id);
     } else {
-      await invokeOcrPipelineForTask(id);
+      await advanceBaiduDocTranslationTask(row.id, {
+        respectNextAttemptAt: true,
+        requeueOnPending: false,
+      });
+      taskIds.push(row.id);
     }
-    taskIds.push(id);
   }
+
   return {
     processed: taskIds.length,
     task_ids: taskIds,
     mode: enqueueOnly ? 'enqueue_only' : 'invoke',
   };
 }
-

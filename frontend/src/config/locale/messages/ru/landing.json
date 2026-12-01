@@ -176,6 +176,27 @@
           ]
         },
         {
+          "title": "Локальные PDF-инструменты",
+          "children": [
+            {
+              "title": "Объединить PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "Сжать PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "Разделить PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "Организовать PDF",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
           "title": "Справка и тарифы",
           "children": [
             {

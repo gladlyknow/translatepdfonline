@@ -221,9 +221,11 @@ const LABELS: Record<string, SpecLabels> = {
 export function ToolSpecsCard({
   locale,
   spec,
+  className,
 }: {
   locale: string;
   spec: ConverterToolSpec;
+  className?: string;
 }) {
   const l = LABELS[locale] ?? LABELS.en;
   const rows = [
@@ -247,7 +249,7 @@ export function ToolSpecsCard({
   return (
     <section
       aria-label={l.heading}
-      className="mx-auto mt-12 w-full max-w-5xl px-4 sm:px-6"
+      className={className ? `mx-auto w-full max-w-5xl px-4 sm:px-6 ${className}` : 'mx-auto mt-12 w-full max-w-5xl px-4 sm:px-6'}
     >
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-5 py-3.5">

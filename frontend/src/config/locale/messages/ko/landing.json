@@ -176,6 +176,27 @@
           ]
         },
         {
+          "title": "로컬 PDF 도구",
+          "children": [
+            {
+              "title": "PDF 병합",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "PDF 압축",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "PDF 분할",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "PDF 페이지 정리",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
           "title": "문서 및 요금",
           "children": [
             {

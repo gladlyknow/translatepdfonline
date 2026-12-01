@@ -98,6 +98,8 @@ function InsufficientCreditsDialog({
 
 export function PdfToTextClient({ children }: { children?: ReactNode }) {
   const t = useTranslations('pages.pdf-to-text');
+  const tHistory = useTranslations('translate.historyDrawer');
+  const tUpload = useTranslations('translate.upload');
   const tHome = useTranslations('translate.home');
   const router = useRouter();
   const { user, setIsShowSignModal, fetchUserCredits } = useAppContext();
@@ -212,12 +214,12 @@ export function PdfToTextClient({ children }: { children?: ReactNode }) {
       {/* Upload + Controls */}
       <div className="mx-auto mt-8 w-full max-w-3xl px-4">
         <div className="rounded-xl border border-border bg-card p-6 shadow-2xs sm:p-7">
-          <div className="flex justify-end mb-2">
+          <div className="mb-3 flex justify-end">
             <Link
               href="/upload#translate-history"
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
-              <Clock className="h-4 w-4" /> History
+              <Clock className="h-3.5 w-3.5" /> {tHistory('openHistory')}
             </Link>
           </div>
           <UploadDropzone
@@ -232,21 +234,26 @@ export function PdfToTextClient({ children }: { children?: ReactNode }) {
           />
 
           {documentId && lastUploadedFile ? (
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
-                <FileText size={20} />
+            <div className="mt-4 flex items-center gap-3 rounded-lg border border-border bg-muted/40 px-4 py-3">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-primary">
+                <FileText size={18} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-zinc-800">{lastUploadedFile.name}</p>
-                <p className="text-xs text-zinc-500">{(lastUploadedFile.size / 1024 / 1024).toFixed(2)} MB · Ready</p>
+                <p className="truncate text-sm font-medium text-foreground">
+                  {lastUploadedFile.name}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {(lastUploadedFile.size / 1024 / 1024).toFixed(2)} MB ·{' '}
+                  {tUpload('success')}
+                </p>
               </div>
             </div>
           ) : null}
 
           {/* Language + Start */}
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end">
-            <div className="min-w-0 sm:w-2/3">
-              <label className="mb-1.5 block text-sm font-semibold text-foreground">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="min-w-0 sm:flex-1">
+              <label className="mb-1.5 block text-xs font-medium text-muted-foreground">
                 {t('selectTargetLang')}
               </label>
               <LanguageSelector
@@ -261,30 +268,30 @@ export function PdfToTextClient({ children }: { children?: ReactNode }) {
               onClick={handleStart}
               disabled={!canStart || launching}
               className={cn(
-                'flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-base font-bold transition-all sm:w-1/3 sm:px-4',
+                'flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium sm:w-auto sm:min-w-[180px]',
                 TRANSLATE_PRIMARY_CTA_CLASSNAME,
                 (!canStart || launching) && 'cursor-not-allowed opacity-50'
               )}
             >
               {launching ? (
                 <>
-                  <Loader2 size={20} className="animate-spin" />
+                  <Loader2 size={16} className="animate-spin" />
                   {t('starting')}
                 </>
               ) : (
                 <>
-                  <CloudUpload size={20} />
+                  <CloudUpload size={16} />
                   {t('startOcrPdf')}
                 </>
               )}
             </button>
-
-            {error ? (
-              <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-center text-sm text-rose-700">
-                {error}
-              </p>
-            ) : null}
           </div>
+
+          {error ? (
+            <p className="mt-3 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-2.5 text-center text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
         </div>
       </div>
     </>

@@ -58,6 +58,7 @@
     "brand:sync-from-tmp": "node scripts/sync-brand-from-tmp.js",
     "test:seo": "tsx --test src/shared/lib/sitemap.test.ts src/shared/lib/seo-content.test.ts src/shared/blocks/common/third-party-scripts.test.ts",
     "test:pdf-tools": "tsx --test src/shared/lib/local-pdf-tools.test.ts",
+    "test:baidu-doc-translate": "tsx --test src/shared/lib/baidu-llm-doc-translate.test.ts",
     "perf:test": "bash scripts/perf-test.sh",
     "perf:test:prod": "URL=https://translatepdfonline.com bash scripts/perf-test.sh",
     "perf:test:dev": "URL=https://translatepdfonline-dev.gladlyknow.workers.dev bash scripts/perf-test.sh",

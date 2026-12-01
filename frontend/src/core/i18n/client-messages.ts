@@ -40,4 +40,6 @@ export const BASE_CLIENT_MESSAGE_NAMESPACES = [
   'translate.home',
   'translate.upload',
   'translate.historyDrawer',
+  'translate.translate',
+  'translate.languages',
 ] as const;

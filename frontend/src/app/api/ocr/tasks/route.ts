@@ -1,16 +1,16 @@
 import { and, eq } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
+
 import { db } from '@/core/db';
 import { documents, translationTasks } from '@/config/db/schema';
-import { getTranslateAuth } from '../../translate/auth';
+import { normalizeBaiduOutputFormat } from '@/shared/lib/baidu-llm-doc-translate';
+import { ensureDocumentPageCount } from '@/shared/lib/document-page-count';
 import {
-  dispatchPendingOcrJobs,
-  enqueueOcrTask,
-  ocrDispatchBatchSize,
+  advanceBaiduDocTranslationTask,
+  encodeBaiduDocConfig,
   scheduleOcrDispatchInBackground,
   sendOcrPipelineQueueMessage,
 } from '@/shared/lib/ocr-queue';
-import { isSupportedUiLang } from '@/shared/lib/translate-langs';
 import {
   estimateTranslatedPages,
   getTranslateCreditsPerPage,
@@ -19,8 +19,10 @@ import {
   normalizePageRangeInput,
   parseTranslatePageRange,
 } from '@/shared/lib/translate-billing';
+import { isSupportedUiLang } from '@/shared/lib/translate-langs';
 import { getRemainingCredits } from '@/shared/models/credit';
-import { ensureDocumentPageCount } from '@/shared/lib/document-page-count';
+
+import { getTranslateAuth } from '../../translate/auth';
 
 export async function POST(req: Request) {
   try {
@@ -30,13 +32,14 @@ export async function POST(req: Request) {
     let sourceLang = String(body.source_lang || '')
       .trim()
       .toLowerCase();
-    // 'auto' means auto-detect — normalize to empty string for downstream
     if (sourceLang === 'auto') {
       sourceLang = '';
     }
     const targetLang = String(body.target_lang || '')
       .trim()
       .toLowerCase();
+    const outputFormat = normalizeBaiduOutputFormat(body.output_format);
+
     if (!documentId) {
       return Response.json({ detail: 'document_id required' }, { status: 400 });
     }
@@ -55,6 +58,16 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+    if (sourceLang && sourceLang === targetLang) {
+      return Response.json(
+        {
+          detail: 'Source language and target language must be different.',
+          code: 'same_source_target_lang',
+        },
+        { status: 400 }
+      );
+    }
+
     const where = userId
       ? eq(documents.userId, userId)
       : eq(documents.anonId, anonId);
@@ -119,18 +132,16 @@ export async function POST(req: Request) {
     const needResolvedPages = billingOn || Boolean(pageRange);
 
     let resolvedPageCount: number | null = doc.pageCount ?? null;
-    // 图片文件：固定 1 页，无需调用 ensureDocumentPageCount
     const isImageFile = /\.(png|jpe?g|bmp|webp)$/i.test(doc.filename);
     if (isImageFile) {
       resolvedPageCount = 1;
     }
-    let pageCountMeta: {
-      source: string;
-      latencyMs: number;
-      attempts: number;
-    } | null = null;
 
-    if (!isImageFile && needResolvedPages && (resolvedPageCount == null || resolvedPageCount < 1)) {
+    if (
+      !isImageFile &&
+      needResolvedPages &&
+      (resolvedPageCount == null || resolvedPageCount < 1)
+    ) {
       const pageCountResult = await ensureDocumentPageCount({
         documentId: doc.id,
         objectKey: doc.objectKey,
@@ -138,11 +149,6 @@ export async function POST(req: Request) {
         reason: pageRange ? 'ocr_page_range' : 'ocr_precheck',
       });
       resolvedPageCount = pageCountResult.pageCount;
-      pageCountMeta = {
-        source: pageCountResult.source,
-        latencyMs: pageCountResult.latencyMs,
-        attempts: pageCountResult.attempts,
-      };
     }
 
     if (pageRange) {
@@ -172,25 +178,13 @@ export async function POST(req: Request) {
       pageRangeAdjusted = hit.adjusted;
     }
 
-    console.log(
-      '[ocr/precheck] page_count',
-      JSON.stringify({
-        document_id: doc.id,
-        page_count_value: resolvedPageCount,
-        page_count_ready: resolvedPageCount != null && resolvedPageCount > 0,
-        page_count_source: pageCountMeta?.source ?? 'document_row',
-        page_count_fill_latency_ms: pageCountMeta?.latencyMs ?? 0,
-        page_count_attempts: pageCountMeta?.attempts ?? 0,
-        page_range: pageRange,
-      })
-    );
-
     let creditsEstimated: number | null = null;
     if (billingOn) {
       if (!userId) {
         return Response.json(
           {
-            detail: 'Sign in is required to start OCR when credits billing is enabled.',
+            detail:
+              'Sign in is required to start document translation when credits billing is enabled.',
             code: 'translate_login_required',
           },
           { status: 401 }
@@ -213,17 +207,6 @@ export async function POST(req: Request) {
       creditsEstimated = estimatedPages * creditsPerPage;
       const balance = await getRemainingCredits(userId);
       if (balance < creditsEstimated) {
-        console.warn(
-          '[ocr/precheck] blocked_insufficient_credits',
-          JSON.stringify({
-            document_id: doc.id,
-            estimated_pages: estimatedPages,
-            credits_per_page: creditsPerPage,
-            need: creditsEstimated,
-            have: balance,
-            reason: 'insufficient_credits',
-          })
-        );
         return Response.json(
           {
             detail: `Insufficient credits: need ${creditsEstimated}, have ${balance}.`,
@@ -237,6 +220,7 @@ export async function POST(req: Request) {
         );
       }
     }
+
     const taskId = nanoid(21);
     await db().insert(translationTasks).values({
       id: taskId,
@@ -248,41 +232,28 @@ export async function POST(req: Request) {
       pageRange,
       pageRangeUserInput: pageRangeUserInputDb,
       sourceSliceObjectKey: sourceSliceObjectKey ?? undefined,
+      outputPrimaryPath: encodeBaiduDocConfig(outputFormat),
       status: 'queued',
       preprocessWithOcr: true,
-      progressPercent: 5,
-      progressStage: 'ocr_submit_created',
+      progressPercent: 10,
+      progressStage: 'baidu_doc_submit',
       fcNextAttemptAt: new Date(),
       fcDispatchAttemptCount: 0,
       creditsEstimated,
     });
-    await enqueueOcrTask(taskId);
-    console.log(
-      '[ocr] submit_and_enqueue_ok',
-      JSON.stringify({
-        task_id: taskId,
-        document_id: doc.id,
-        source_lang: sourceLang,
-        target_lang: targetLang,
-        document_page_count: resolvedPageCount,
-        page_range: pageRange,
-        page_range_user_input: pageRangeUserInputDb,
-        page_range_adjusted: pageRangeAdjusted,
-        has_slice: Boolean(sourceSliceObjectKey),
-        source_slice_object_key: sourceSliceObjectKey ?? null,
-        credits_estimated: creditsEstimated,
+
+    // 立即在 Web Worker 后台触发首次提交，并同步入队保障断网/关页后台续跑
+    scheduleOcrDispatchInBackground(() =>
+      advanceBaiduDocTranslationTask(taskId, {
+        respectNextAttemptAt: false,
+        requeueOnPending: false,
       })
     );
-
-    const queuedOnCf = await sendOcrPipelineQueueMessage(taskId);
-    if (!queuedOnCf.ok) {
-      scheduleOcrDispatchInBackground(() =>
-        dispatchPendingOcrJobs(ocrDispatchBatchSize())
-      );
-    }
+    void sendOcrPipelineQueueMessage(taskId, { delaySeconds: 6 });
 
     return Response.json({
       task_id: taskId,
+      output_format: outputFormat,
       page_range_effective: pageRange,
       page_range_adjusted: pageRangeAdjusted,
       page_range_user_input: pageRangeUserInputDb,
@@ -290,7 +261,7 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     return Response.json(
-      { detail: e instanceof Error ? e.message : 'Create OCR task failed' },
+      { detail: e instanceof Error ? e.message : 'Create translation task failed' },
       { status: 500 }
     );
   }

@@ -8,6 +8,10 @@ import {
   ConversionToolPageShell,
 } from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  getLocalCrossLinks,
+  getSecondaryToolMeta,
+} from '@/shared/blocks/seo/converter-specs-i18n';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
@@ -64,7 +68,8 @@ export default async function JpgToWordPage({
       ? canonicalSiteOrigin
       : `${canonicalSiteOrigin}/${locale}`;
   const pageUrl = `${homeUrl}/jpg-to-word`;
-  const isZh = locale === 'zh';
+  const toolMeta = getSecondaryToolMeta('jpg-to-word', locale);
+  const localCrossLinks = getLocalCrossLinks(locale, ['merge-pdf', 'compress-pdf']);
 
   return (
     <ScopedIntlProvider namespaces={['pages.jpg-to-word']}>
@@ -85,61 +90,12 @@ export default async function JpgToWordPage({
 
       <ConversionToolPageShell
         locale={locale}
-        spec={{
-          inputFormats: isZh ? 'JPG / JPEG（平板扫描仪图像、文档导出图）' : 'JPG / JPEG (flatbed document scans & exported page images)',
-          outputFormats: 'Microsoft Word (.docx)',
-          sizeLimit: isZh ? '单张图像上限 50 MB' : 'Up to 50 MB per JPG image',
-          processing: 'server',
-          accountModel: 'account-credits',
-          retention: isZh
-            ? '通常约 7 天自动清理（支持手动删除）'
-            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
-          comparisonRows: isZh
-            ? [
-                {
-                  scenario: '扫描仪导出的平整文档页（JPG）',
-                  behavior: '识别标题、正文段落与基础表格，生成标准 DOCX',
-                  note: '适合档案数字化、盖章扫描页重排成可编辑文稿',
-                },
-                {
-                  scenario: '手机倾斜实拍纸质讲义或书页',
-                  behavior: '受透视畸变与局部阴影影响较大',
-                  note: '手机拍照场景请使用专门针对实拍指南优化的「照片转 Word」页面',
-                },
-              ]
-            : [
-                {
-                  scenario: 'Flatbed scanner exports & archival JPG pages',
-                  behavior: 'Detects headings, paragraphs, and ruled tables into editable DOCX',
-                  note: 'Ideal for digitized office forms, certificates, and flat page exports',
-                },
-                {
-                  scenario: 'Handheld smartphone camera captures',
-                  behavior: 'Sensitive to perspective skew, shadows, and curved spines',
-                  note: 'For mobile camera captures, see our dedicated Photo to Word workflow',
-                },
-              ],
-        }}
+        spec={toolMeta.spec}
         howItWorksTitle={howItWorksTitle}
         steps={[
-          {
-            step: '1',
-            title: t('howStep1Title'),
-            desc: t('howStep1Desc'),
-            img: '/imgs/features/upload-photo.png',
-          },
-          {
-            step: '2',
-            title: t('howStep2Title'),
-            desc: t('howStep2Desc'),
-            img: '/imgs/features/convert-to-word.png',
-          },
-          {
-            step: '3',
-            title: t('howStep3Title'),
-            desc: t('howStep3Desc'),
-            img: '/imgs/features/download-word.png',
-          },
+          { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
+          { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
+          { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
         ]}
         whyHeading={whyHeading}
         whyItems={whyItems}
@@ -171,11 +127,12 @@ export default async function JpgToWordPage({
             label: t('exploreTranslateLabel') || 'PDF Translation',
             desc: t('exploreTranslateDesc'),
           },
+          ...localCrossLinks,
         ]}
       >
         <JpgToWordClient>
           <ConversionToolHeroHeader
-            eyebrow="Scanned JPG to DOCX"
+            eyebrow={toolMeta.eyebrow}
             heroTitle={heroTitle}
             heroText={heroText}
             geoDescription={geoDescription}

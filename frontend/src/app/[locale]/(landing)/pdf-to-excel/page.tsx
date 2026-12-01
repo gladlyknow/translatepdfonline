@@ -8,6 +8,10 @@ import {
   ConversionToolPageShell,
 } from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  getLocalCrossLinks,
+  getSecondaryToolMeta,
+} from '@/shared/blocks/seo/converter-specs-i18n';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
@@ -73,29 +77,8 @@ export default async function PdfToExcelPage({
       ? canonicalSiteOrigin
       : `${canonicalSiteOrigin}/${locale}`;
   const pageUrl = `${homeUrl}/pdf-to-excel`;
-  const isZh = locale === 'zh';
-
-  const localCrossLinks =
-    locale === 'en' || locale === 'zh'
-      ? [
-          {
-            href: '/split-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '拆分 PDF（本地）' : 'Split PDF (Local)',
-            desc: isZh
-              ? '仅拆出包含财务报表的页码再转换'
-              : 'Extract only table pages locally before spreadsheet export',
-          },
-          {
-            href: '/merge-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
-            desc: isZh
-              ? '在浏览器本地组合多个 PDF'
-              : 'Combine PDFs locally in your browser without upload',
-          },
-        ]
-      : [];
+  const toolMeta = getSecondaryToolMeta('pdf-to-excel', locale);
+  const localCrossLinks = getLocalCrossLinks(locale, ['split-pdf', 'merge-pdf']);
 
   return (
     <ScopedIntlProvider namespaces={['pages.pdf-to-excel']}>
@@ -116,51 +99,7 @@ export default async function PdfToExcelPage({
 
       <ConversionToolPageShell
         locale={locale}
-        spec={{
-          inputFormats: isZh ? '含电子表格或扫描表格的 PDF' : 'PDF with digital or scanned tables',
-          outputFormats: 'Microsoft Excel (.xlsx)',
-          sizeLimit: isZh ? '单文件上限 50 MB（支持按页码范围提取）' : 'Up to 50 MB per PDF (page-range filter supported)',
-          processing: 'server',
-          accountModel: 'account-credits',
-          retention: isZh
-            ? '通常约 7 天自动清理（支持手动删除）'
-            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
-          comparisonRows: isZh
-            ? [
-                {
-                  scenario: '带清晰网格线的财务/对账报表',
-                  behavior: '自动检测行列边界并映射为独立 XLSX 单元格',
-                  note: '导出后请校验金额合计与小数位精度',
-                },
-                {
-                  scenario: '无边框留白对齐表格（Borderless Tables）',
-                  behavior: '基于列坐标与空白间距推断列结构',
-                  note: '核对跨行长文本是否被拆分到相邻行',
-                },
-                {
-                  scenario: '扫描件发票与纸质清单 PDF',
-                  behavior: '先执行表格区域检测与 OCR，再写入工作表',
-                  note: '模糊数字（如 0/8、1/7）需人工二次核验',
-                },
-              ]
-            : [
-                {
-                  scenario: 'Ruled financial schedules & statements',
-                  behavior: 'Detects gridlines and maps cells into structured XLSX rows',
-                  note: 'Reconcile column totals and decimal formatting before filing',
-                },
-                {
-                  scenario: 'Borderless whitespace-aligned tables',
-                  behavior: 'Infers columns from horizontal alignment coordinates',
-                  note: 'Check wrapped multi-line descriptions and merged headers',
-                },
-                {
-                  scenario: 'Scanned invoices & paper ledgers',
-                  behavior: 'Combines table region detection with character OCR',
-                  note: 'Verify low-contrast digits (e.g., 0/8, 1/7) against original PDF',
-                },
-              ],
-        }}
+        spec={toolMeta.spec}
         introLead={introLead}
         howItWorksTitle={howItWorksTitle}
         steps={[
@@ -211,7 +150,7 @@ export default async function PdfToExcelPage({
       >
         <PdfToWordClient namespace="pages.pdf-to-excel" targetFormat="excel">
           <ConversionToolHeroHeader
-            eyebrow="PDF Table to XLSX"
+            eyebrow={toolMeta.eyebrow}
             heroTitle={heroTitle}
             heroText={heroText}
             geoDescription={geoDescription}

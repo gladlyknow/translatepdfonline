@@ -1,6 +1,9 @@
-import { eq, and } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
+
 import { db } from '@/core/db';
-import { translationTasks, documents } from '@/config/db/schema';
+import { translationTasks } from '@/config/db/schema';
+import { advanceBaiduDocTranslationTask } from '@/shared/lib/ocr-queue';
+
 import { getTranslateAuth } from '../../translate/auth';
 
 export async function GET(
@@ -13,13 +16,32 @@ export async function GET(
     const where = userId
       ? eq(translationTasks.userId, userId)
       : eq(translationTasks.anonId, anonId);
-    const [task] = await db()
+    let [task] = await db()
       .select()
       .from(translationTasks)
       .where(and(eq(translationTasks.id, taskId), where));
     if (!task) {
       return Response.json({ detail: 'Task not found' }, { status: 404 });
     }
+
+    // 节流懒推进：当任务处于 queued/processing 且到达轮询窗口时，在当前 Web Worker 推进一步
+    if (
+      task.preprocessWithOcr &&
+      (task.status === 'queued' || task.status === 'processing')
+    ) {
+      const result = await advanceBaiduDocTranslationTask(taskId, {
+        respectNextAttemptAt: true,
+        requeueOnPending: false,
+      });
+      if (result.advanced) {
+        const [refreshed] = await db()
+          .select()
+          .from(translationTasks)
+          .where(and(eq(translationTasks.id, taskId), where));
+        if (refreshed) task = refreshed;
+      }
+    }
+
     return Response.json({
       id: task.id,
       document_id: task.documentId,
