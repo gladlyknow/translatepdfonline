@@ -1,9 +1,14 @@
+import { ChevronDown } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { defaultLocale, locales } from '@/config/locale';
 import { canonicalSiteOrigin } from '@/config/seo-routes';
-import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  BreadcrumbJsonLd,
+  safeJsonLdStringify,
+} from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
+import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
 
 export const dynamic = 'force-static';
@@ -82,6 +87,17 @@ print(response.json())  # {"task_id": "...", "status": "queued"}`;
 const data = await response.json();
 console.log(data); // { task_id: "...", status: "queued" }`;
 
+  const techArticleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: t('heroTitle'),
+    description: t('heroText'),
+    url: `${canonicalSiteOrigin}/docs/api`,
+    inLanguage: locale,
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+
   return (
     <>
       <BreadcrumbJsonLd
@@ -91,106 +107,139 @@ console.log(data); // { task_id: "...", status: "queued" }`;
           { name: t('heroTitle'), url: `${canonicalSiteOrigin}/docs/api` },
         ]}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLdStringify(techArticleJsonLd),
+        }}
+      />
       <HomeFaqJsonLd items={faqItems} />
-      <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
-        <div className="mx-auto max-w-4xl px-4 py-12">
-          {/* Hero */}
-          <section className="text-center pb-8">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+
+      <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <header className="border-b border-border/80 pb-8">
+            <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              REST API v1 Reference
+            </p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {t('heroTitle')}
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
               {t('heroText')}
+            </p>
+          </header>
+
+          <section className="mt-10">
+            <h2 className="text-xl font-semibold text-foreground">
+              {t('authentication')}
+            </h2>
+            <p className="mt-2.5 text-sm leading-7 text-muted-foreground sm:text-base">
+              {t('authenticationDesc')}
             </p>
           </section>
 
-          {/* Authentication */}
           <section className="mt-10">
-            <h2 className="text-2xl font-bold text-foreground mb-3">{t('authentication')}</h2>
-            <p className="text-muted-foreground leading-relaxed">{t('authenticationDesc')}</p>
-          </section>
-
-          {/* Endpoint */}
-          <section className="mt-10">
-            <h2 className="text-2xl font-bold text-foreground mb-3">{t('endpoint')}</h2>
-            <div className="rounded-2xl border-2 border bg-card p-6">
-              <span className="inline-flex items-center rounded-md bg-primary/10 px-3 py-1 text-sm font-mono font-semibold text-primary">
-                POST /api/v1/translate
-              </span>
-              <p className="mt-3 text-sm text-muted-foreground">https://translatepdfonline.com/api/v1/translate</p>
-
-              <h3 className="mt-6 text-base font-semibold text-foreground">{t('requestBody')}</h3>
-              <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-4 text-sm font-mono text-foreground">
+            <h2 className="text-xl font-semibold text-foreground">
+              {t('endpoint')}
+            </h2>
+            <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
+              <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/40 px-5 py-3">
+                <span className="rounded bg-primary px-2 py-0.5 font-mono text-xs font-semibold text-primary-foreground">
+                  POST
+                </span>
+                <code className="font-mono text-xs text-foreground sm:text-sm">
+                  https://translatepdfonline.com/api/v1/translate
+                </code>
+              </div>
+              <div className="p-5">
+                <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  {t('requestBody')}
+                </h3>
+                <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-muted/50 p-4 font-mono text-xs leading-6 text-foreground">
 {`{
   "document_id": "string (required)",
   "source_lang": "string (required) — en|zh|es|fr|it|el|ja|ko|de|ru",
   "target_lang": "string (required) — en|zh|es|fr|it|el|ja|ko|de|ru",
   "page_range": "string (optional) — e.g. '1-10' or '5'"
 }`}
-              </pre>
+                </pre>
+              </div>
             </div>
           </section>
 
-          {/* Code Examples */}
           <section className="mt-10">
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              Code Examples
-            </h2>
-            <p className="text-sm text-muted-foreground mb-4">
-              Machine-readable OpenAPI 3.0 schema:{' '}
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xl font-semibold text-foreground">
+                Code Examples
+              </h2>
               <a
                 href="/.well-known/openapi.json"
-                className="text-primary underline underline-offset-4"
+                className="font-mono text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
               >
-                /.well-known/openapi.json
+                OpenAPI 3.0 (/.well-known/openapi.json)
               </a>
-            </p>
-            <div className="grid gap-8 lg:grid-cols-3">
-              <div className="rounded-2xl border-2 border bg-card p-6">
-                <h3 className="text-base font-semibold text-foreground mb-3">{t('curlExample')}</h3>
-                <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
-                  {curlCode}
-                </pre>
-              </div>
-              <div className="rounded-2xl border-2 border bg-card p-6">
-                <h3 className="text-base font-semibold text-foreground mb-3">{t('pythonExample')}</h3>
-                <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
-                  {pythonCode}
-                </pre>
-              </div>
-              <div className="rounded-2xl border-2 border bg-card p-6">
-                <h3 className="text-base font-semibold text-foreground mb-3">{t('nodeExample')}</h3>
-                <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs font-mono text-foreground leading-relaxed">
-                  {nodeCode}
-                </pre>
-              </div>
+            </div>
+            <div className="mt-4 space-y-4">
+              {[
+                { label: t('curlExample'), code: curlCode },
+                { label: t('pythonExample'), code: pythonCode },
+                { label: t('nodeExample'), code: nodeCode },
+              ].map((ex) => (
+                <div
+                  key={ex.label}
+                  className="overflow-hidden rounded-xl border border-border bg-card"
+                >
+                  <div className="border-b border-border bg-muted/35 px-4 py-2 text-xs font-semibold text-foreground">
+                    {ex.label}
+                  </div>
+                  <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground">
+                    {ex.code}
+                  </pre>
+                </div>
+              ))}
             </div>
           </section>
 
-          {/* Rate Limiting */}
-          <section className="mt-10">
-            <h2 className="text-2xl font-bold text-foreground mb-3">{t('rateLimiting')}</h2>
-            <p className="text-muted-foreground leading-relaxed">{t('rateLimitingDesc')}</p>
-          </section>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <section className="rounded-xl border border-border bg-card p-5">
+              <h2 className="text-base font-semibold text-foreground">
+                {t('rateLimiting')}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {t('rateLimitingDesc')}
+              </p>
+            </section>
+            <section className="rounded-xl border border-border bg-card p-5">
+              <h2 className="text-base font-semibold text-foreground">
+                {t('pricing')}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {t('pricingDesc')}
+              </p>
+            </section>
+          </div>
 
-          {/* Pricing */}
-          <section className="mt-10">
-            <h2 className="text-2xl font-bold text-foreground mb-3">{t('pricing')}</h2>
-            <p className="text-muted-foreground leading-relaxed">{t('pricingDesc')}</p>
-          </section>
-
-          {/* FAQ */}
           {faqItems.length > 0 ? (
-            <section className="mt-10 border-t pt-8">
-              <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
+            <section className="mt-12">
+              <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {t('faqHeading')}
               </h2>
-              <div className="mx-auto max-w-3xl space-y-6">
-                {faqItems.map((item, i) => (
-                  <div key={i}>
-                    <h3 className="text-base font-semibold text-foreground mb-2">{item.question}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.answer}</p>
-                  </div>
+              <div className="mt-6 divide-y divide-border border-y border-border">
+                {faqItems.map((item, idx) => (
+                  <details key={idx} open={idx === 0} className="group py-1">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium text-foreground select-none sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        aria-hidden
+                        className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180"
+                      />
+                    </summary>
+                    <div className="pb-4 pr-6">
+                      <p className="text-sm leading-6 text-muted-foreground">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </details>
                 ))}
               </div>
             </section>

@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Εργαλεία εγγράφων",
+        "title": "Επιλέξτε τη ροή εργασίας για το PDF ή το σκαναρισμένο αρχείο σας",
+        "description": "Μετάφραση PDF με έλεγχο OCR σε 10 γλώσσες, μετατροπή σε Word/Excel και σύγκριση εκδόσεων εγγράφων.",
+        "items": [
+          {
+            "title": "Μεταφραστής PDF με OCR",
+            "description": "Μεταφράστε ψηφιακά ή σαρωμένα PDF σε 10 γλώσσες και ελέγξτε το αποτέλεσμα πριν τη λήψη.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Άνοιγμα"
+          },
+          {
+            "title": "PDF σε Word (DOCX)",
+            "description": "Μετατρέψτε σελίδες PDF σε επεξεργάσιμα έγγραφα DOCX με υποστήριξη OCR.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "Σε DOCX"
+          },
+          {
+            "title": "PDF σε Excel (XLSX)",
+            "description": "Εξάγετε πίνακες από αναφορές PDF σε φύλλα εργασίας XLSX.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "Πίνακες"
+          },
+          {
+            "title": "PDF σε Κείμενο",
+            "description": "Εξαγωγή ενσωματωμένου κειμένου και εφαρμογή OCR σε σαρωμένες σελίδες.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Εξαγωγή"
+          },
+          {
+            "title": "Εικόνα σε Κείμενο",
+            "description": "Αναγνώριση κειμένου OCR από εικόνες PNG και JPG.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "OCR"
+          },
+          {
+            "title": "Σύγκριση εγγράφων",
+            "description": "Εντοπίστε προσθήκες, διαγραφές και αλλαγές μεταξύ δύο εκδόσεων.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Σύγκριση"
+          }
+        ]
       }
     }
   }

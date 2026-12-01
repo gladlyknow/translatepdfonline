@@ -4,7 +4,7 @@
     "brand": {
       "title": "Translate PDF Online",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
@@ -37,6 +37,11 @@
           "title": "Pricing",
           "url": "/pricing",
           "icon": "DollarSign"
+        },
+        {
+          "title": "Docs",
+          "url": "/docs",
+          "icon": "BookOpenText"
         }
       ]
     },
@@ -80,7 +85,7 @@
       "title": "Translate PDF Online",
       "description": "PDF translation, OCR and document utilities. Merge, compress, split and page organization run locally in your browser; server-based tools state their processing and retention behavior on each page.",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "Translate PDF Online",
         "width": 32,
         "height": 32
@@ -90,37 +95,99 @@
     "nav": {
       "items": [
         {
-          "title": "Local PDF Tools",
+          "title": "Translate & Compare",
           "children": [
-            { "title": "Merge PDF", "url": "/merge-pdf" },
-            { "title": "Compress PDF", "url": "/compress-pdf" },
-            { "title": "Split PDF", "url": "/split-pdf" },
-            { "title": "Organize PDF", "url": "/organize-pdf" }
+            {
+              "title": "OCR PDF Translator",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "Document Comparison",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "Developer REST API",
+              "url": "/docs/api"
+            }
           ]
         },
         {
-          "title": "Translation, OCR & Convert",
+          "title": "Convert & OCR",
           "children": [
-            { "title": "OCR PDF Translator", "url": "/ocrtranslator" },
-            { "title": "Document Comparison", "url": "/contract-comparison" },
-            { "title": "PDF to Word", "url": "/pdf-to-word-doc" },
-            { "title": "PDF to Excel", "url": "/pdf-to-excel" },
-            { "title": "PDF to Text", "url": "/pdf-to-text" },
-            { "title": "PDF to Markdown", "url": "/pdf-to-md" },
-            { "title": "Image to Text", "url": "/image-to-text" },
-            { "title": "JPG to Word", "url": "/jpg-to-word" },
-            { "title": "Photo to Word", "url": "/photo-to-word" }
+            {
+              "title": "PDF to Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF to Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF to Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "PDF to Text",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "Image to Text",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG to Word",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "Photo to Word",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "Local PDF Tools",
+          "children": [
+            {
+              "title": "Merge PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "Compress PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "Split PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "Organize PDF",
+              "url": "/organize-pdf"
+            }
           ]
         },
         {
           "title": "Resources & Trust",
           "children": [
-            { "title": "Documentation", "url": "/docs" },
-            { "title": "API Documentation", "url": "/docs/api" },
-            { "title": "Pricing", "url": "/pricing" },
-            { "title": "Blog", "url": "/blog" },
-            { "title": "About", "url": "/about" },
-            { "title": "Security & Data Handling", "url": "/security" }
+            {
+              "title": "Pricing & Credits",
+              "url": "/pricing"
+            },
+            {
+              "title": "Documentation",
+              "url": "/docs"
+            },
+            {
+              "title": "Blog",
+              "url": "/blog"
+            },
+            {
+              "title": "About Us",
+              "url": "/about"
+            },
+            {
+              "title": "Security & Data",
+              "url": "/security"
+            }
           ]
         }
       ]

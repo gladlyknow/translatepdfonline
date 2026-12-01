@@ -5,18 +5,14 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { History } from 'lucide-react';
-import { Link, useRouter } from '@/core/i18n/navigation';
-import { SignUser } from '@/shared/blocks/sign/sign-user';
-import type { UserNav } from '@/shared/types/blocks/common';
 
-import { cacheBustedPublicPath, envConfigs } from '@/config';
-import { useTranslateHeaderAppearance } from '@/shared/contexts/translate-header-appearance';
+import { Link, useRouter } from '@/core/i18n/navigation';
+import { LocaleSelector, ThemeToggler } from '@/shared/blocks/common';
+import { SignUser } from '@/shared/blocks/sign/sign-user';
 import { useTranslateHistoryDrawerOptional } from '@/shared/contexts/translate-history-drawer';
 import { useTranslateShellChromeOptional } from '@/shared/contexts/translate-shell-chrome';
+import type { UserNav } from '@/shared/types/blocks/common';
 
-/**
- * 翻译页专用顶栏：品牌区（T + PDF）链首页、Pricing / Docs / History、登录与用户菜单
- */
 export function TranslateShellHeader({
   userNav,
   variant = 'translate',
@@ -29,11 +25,8 @@ export function TranslateShellHeader({
   const router = useRouter();
   const historyDrawer = useTranslateHistoryDrawerOptional();
   const shellChrome = useTranslateShellChromeOptional();
-  const { appearance } = useTranslateHeaderAppearance();
-  const onDark = appearance === 'onDark';
-  const logoSrc = cacheBustedPublicPath(envConfigs.app_logo);
   const searchParams = useSearchParams();
-  // 当前页（如 /translate）若已选 target_lang，跳转到 /ocrtranslator 时带过去
+
   const ocrHref = useMemo(() => {
     const tgt = searchParams?.get('target_lang')?.trim();
     return tgt
@@ -46,95 +39,62 @@ export function TranslateShellHeader({
   }
 
   return (
-    <header
-      className={
-        onDark
-          ? 'flex h-14 shrink-0 items-center justify-between border-b border-white/10 bg-slate-950/90 px-4 backdrop-blur-md sm:px-6'
-          : 'flex h-14 shrink-0 items-center justify-between border-b border-zinc-200/90 bg-white/95 px-4 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-6'
-      }
-    >
+    <header className="flex h-16 shrink-0 items-center justify-between border-b border-border/80 bg-background/95 px-4 backdrop-blur-md sm:px-6">
       <Link
         href="/"
         title={brand}
-        className={
-          onDark
-            ? 'flex items-center gap-2 text-zinc-100'
-            : 'flex items-center gap-2 text-zinc-900 dark:text-zinc-100'
-        }
+        className="flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-90"
       >
-        <span
-          className={
-            onDark
-              ? 'relative flex h-9 w-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-white/15'
-              : 'relative flex h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-sm ring-1 ring-zinc-200 dark:ring-white/15'
-          }
-        >
+        <span className="relative flex size-[30px] shrink-0 items-center justify-center overflow-hidden rounded-[7px] bg-[#082f3c] ring-1 ring-black/10 dark:ring-white/15">
           <Image
-            src={logoSrc}
-            alt=""
-            width={36}
-            height={36}
-            className="object-contain"
+            src="/brand/logo.webp"
+            alt="TranslatePDFOnline"
+            width={30}
+            height={30}
+            className="h-full w-full object-contain"
             priority
           />
         </span>
         <span className="hidden flex-col items-start sm:flex">
-          <span className="text-sm font-semibold leading-tight">{brand}</span>
+          <span className="text-[15px] leading-tight font-semibold tracking-[-0.02em] text-foreground">
+            {brand}
+          </span>
           {variant === 'ocr' ? (
-            <span
-              className={
-                onDark
-                  ? 'text-[10px] font-medium leading-tight text-zinc-400'
-                  : 'text-[10px] font-medium leading-tight text-zinc-500 dark:text-zinc-400'
-              }
-            >
+            <span className="text-[11px] leading-tight text-muted-foreground">
               {t('brandSubtitleOcr')}
             </span>
           ) : null}
         </span>
       </Link>
 
-      <nav className="flex items-center gap-1 sm:gap-4" aria-label={t('navAria')}>
+      <nav
+        className="flex items-center gap-1 sm:gap-2"
+        aria-label={t('navAria')}
+      >
         <Link
           href="/translate?recent=1"
           title={t('navPdfTranslate')}
-          className={
-            onDark
-              ? 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-100 hover:bg-white/10 hover:text-white'
-              : 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
-          }
+          className="inline-flex h-9 items-center rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground sm:text-sm"
         >
           {t('navPdfTranslate')}
         </Link>
         <Link
           href={ocrHref}
           title={t('navPdfOcr')}
-          className={
-            onDark
-              ? 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-100 hover:bg-white/10 hover:text-white'
-              : 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
-          }
+          className="inline-flex h-9 items-center rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground sm:text-sm"
         >
           {t('navPdfOcr')}
         </Link>
         <Link
           href="/pricing"
           title={t('pricing')}
-          className={
-            onDark
-              ? 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-100 hover:bg-white/10 hover:text-white'
-              : 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
-          }
+          className="hidden h-9 items-center rounded-md px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground md:inline-flex"
         >
           {t('pricing')}
         </Link>
         <Link
           href="/docs"
-          className={
-            onDark
-              ? 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-100 hover:bg-white/10 hover:text-white'
-              : 'rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
-          }
+          className="hidden h-9 items-center rounded-md px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground md:inline-flex"
         >
           {t('docs')}
         </Link>
@@ -148,34 +108,19 @@ export function TranslateShellHeader({
               router.push('/upload#translate-history');
             }
           }}
-          className={
-            onDark
-              ? 'inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-100 hover:bg-white/10 hover:text-white'
-              : 'inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
-          }
+          className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground sm:text-sm"
         >
-          <span
-            className={
-              onDark
-                ? 'flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-sky-200'
-                : 'flex h-7 w-7 items-center justify-center rounded-md bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300'
-            }
-            aria-hidden
-          >
-            <History className="size-4" />
-          </span>
-          {t('historyNav')}
+          <History className="size-4 shrink-0" />
+          <span className="hidden sm:inline">{t('historyNav')}</span>
         </button>
+
+        <div className="hidden items-center gap-1 sm:flex">
+          <LocaleSelector />
+          <ThemeToggler />
+        </div>
+
         <div className="ml-1 shrink-0">
-          <SignUser
-            signButtonSize="sm"
-            userNav={userNav}
-            signInButtonClassName={
-              onDark
-                ? 'border-white/20 text-zinc-100 hover:bg-white/10 hover:text-white'
-                : undefined
-            }
-          />
+          <SignUser signButtonSize="sm" userNav={userNav} />
         </div>
       </nav>
     </header>

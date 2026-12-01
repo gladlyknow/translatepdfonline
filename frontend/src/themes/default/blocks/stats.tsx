@@ -1,4 +1,4 @@
-import { ScrollAnimation } from '@/shared/components/ui/scroll-animation';
+import { cn } from '@/shared/lib/utils';
 import { Section } from '@/shared/types/blocks/landing';
 
 export function Stats({
@@ -11,37 +11,39 @@ export function Stats({
   return (
     <section
       id={section.id}
-      className={`py-12 md:py-24 ${section.className} ${className}`}
+      className={cn(
+        'border-b border-border/70 bg-muted/25 py-14 sm:py-20',
+        section.className,
+        className
+      )}
     >
-      <div className={`container space-y-8 md:space-y-16`}>
-        <ScrollAnimation>
-          <div className="relative z-10 mx-auto max-w-xl space-y-6 text-center">
-            <h2 className="text-foreground mb-4 text-3xl font-semibold tracking-tight md:text-4xl">
-              {section.title}
-            </h2>
-            <p className="text-muted-foreground mb-6 font-mono text-sm md:mb-12 md:text-base lg:mb-16">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {section.title}
+          </h2>
+          {section.description ? (
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
               {section.description}
             </p>
-          </div>
-        </ScrollAnimation>
+          ) : null}
+        </div>
 
-        <ScrollAnimation delay={0.2}>
-          <div className="grid gap-12 divide-y *:text-center md:grid-cols-3 md:gap-2 md:divide-x md:divide-y-0">
-            {section.items?.map((item, idx) => (
-              <div className="space-y-4" key={idx}>
-                <h3 className="sr-only">
-                  {item.title} {item.description}
-                </h3>
-                <div className="text-foreground text-5xl font-bold tabular-nums tracking-tight">
-                  {item.title}
-                </div>
-                <p className="text-muted-foreground font-mono text-sm">
-                  {item.description}
-                </p>
+        <div className="mt-10 grid divide-y divide-border overflow-hidden rounded-xl border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+          {section.items?.map((item, idx) => (
+            <div className="space-y-2 p-8 text-center" key={idx}>
+              <h3 className="sr-only">
+                {item.title} {item.description}
+              </h3>
+              <div className="text-4xl font-semibold tracking-tight text-foreground tabular-nums">
+                {item.title}
               </div>
-            ))}
-          </div>
-        </ScrollAnimation>
+              <p className="text-sm text-muted-foreground">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

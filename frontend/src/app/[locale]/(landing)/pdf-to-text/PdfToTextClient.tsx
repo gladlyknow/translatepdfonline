@@ -210,8 +210,8 @@ export function PdfToTextClient({ children }: { children?: ReactNode }) {
       {children}
 
       {/* Upload + Controls */}
-      <div className="mx-auto mt-10 w-full max-w-3xl px-4">
-        <div className="rounded-2xl border-2 border bg-card p-6 shadow-sm sm:p-8">
+      <div className="mx-auto mt-8 w-full max-w-3xl px-4">
+        <div className="rounded-xl border border-border bg-card p-6 shadow-2xs sm:p-7">
           <div className="flex justify-end mb-2">
             <Link
               href="/upload#translate-history"

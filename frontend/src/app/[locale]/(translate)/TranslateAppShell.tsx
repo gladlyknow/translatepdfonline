@@ -43,10 +43,10 @@ export function TranslateAppShell({
               {header ?? <TranslateShellHeader userNav={userNav} variant={shellVariant} />}
               <main
                 className={cn(
-                  'flex min-h-0 flex-1 flex-col pt-16 lg:pt-20',
+                  'flex min-h-0 flex-1 flex-col',
                   shellVariant === 'ocr'
                     ? 'overflow-hidden'
-                    : 'min-h-[calc(100vh-3.5rem)] overflow-auto'
+                    : 'min-h-[calc(100vh-4rem)] overflow-auto'
                 )}
               >
                 {children}

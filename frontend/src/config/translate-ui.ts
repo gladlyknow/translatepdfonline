@@ -2,16 +2,15 @@
 export const TRANSLATE_MODEL_DISPLAY_NAME = 'DeepSeek V3';
 
 /**
- * 主 CTA 按钮：简洁蓝色纯色按钮，避免过强 AI 感渐变。
- * 用于翻译工作台「开始翻译」、定价支付、首页 translateDark 主按钮等。
+ * 全局主行动按钮：沉稳深海青墨纯色按钮（与品牌图标同源），无霓虹发光阴影。
  */
 export const TRANSLATE_PRIMARY_CTA_CLASSNAME =
-  'border-0 bg-sky-700 text-white shadow-[0_4px_14px_0_rgba(3,105,161,0.28)] transition-[box-shadow,background-color] hover:bg-sky-600 hover:shadow-[0_6px_18px_0_rgba(3,105,161,0.3)] disabled:opacity-50 dark:bg-sky-600 dark:hover:bg-sky-500';
+  'border border-transparent bg-primary text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-50';
 
-/** 积分不足弹窗等：订阅类链接按钮，与主 CTA 同系 slate/sky，避免默认 primary 亮蓝 */
+/** 次级描边行动按钮：干净 1px 石板灰细线边框 */
 export const TRANSLATE_SECONDARY_OUTLINE_CTA_CLASSNAME =
-  'border-slate-300/90 bg-background text-slate-800 shadow-xs hover:border-slate-400 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800/55';
+  'border border-border bg-background text-foreground shadow-2xs transition-colors hover:bg-muted/70 hover:border-slate-300 dark:hover:border-slate-700';
 
-/** 定价卡片价格数字等与 CTA 同系的蓝色强调字 */
+/** 定价数字与关键数值强调：纯正深墨色 + 等宽数字对齐（去渐变彩字） */
 export const TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME =
-  'text-sky-700 dark:text-sky-300';
+  'text-foreground tabular-nums tracking-tight';

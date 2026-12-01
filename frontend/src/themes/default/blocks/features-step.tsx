@@ -1,6 +1,4 @@
-// ArrowBigRight → SmartIcon 懒加载
-
-import { LazyImage, SmartIcon } from '@/shared/blocks/common';
+import { LazyImage } from '@/shared/blocks/common';
 import {
   Carousel,
   CarouselContent,
@@ -8,7 +6,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/shared/components/ui/carousel';
-import { ScrollAnimation } from '@/shared/components/ui/scroll-animation';
 import { resolveImageAlt } from '@/shared/lib/image-alt';
 import { cn } from '@/shared/lib/utils';
 import { Section } from '@/shared/types/blocks/landing';
@@ -27,117 +24,101 @@ export function FeaturesStep({
       ? 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
       : items.length === 3
         ? 'md:grid-cols-3'
-        : 'md:grid-cols-2 @3xl:grid-cols-4';
+        : 'sm:grid-cols-2 lg:grid-cols-4';
 
   return (
     <section
       id={section.id}
-      className={cn('py-16 md:py-24', section.className, className)}
+      className={cn(
+        'border-b border-border/70 py-14 sm:py-20',
+        section.className,
+        className
+      )}
     >
-      <div className="m-4 rounded-[2rem]">
-        <div className="@container relative container">
-          <ScrollAnimation>
-            <div className="mx-auto max-w-2xl text-center">
-              {section.label ? (
-                <span className="text-primary">{section.label}</span>
-              ) : null}
-              <h2
-                className={cn(
-                  'text-foreground text-4xl font-semibold',
-                  section.label ? 'mt-4' : ''
-                )}
-              >
-                {section.title}
-              </h2>
-              <p className="text-muted-foreground mt-4 text-lg text-balance">
-                {section.description}
-              </p>
-            </div>
-          </ScrollAnimation>
-
-          {useCarousel ? (
-            <ScrollAnimation delay={0.15}>
-              <div className="relative mx-auto mt-14 max-w-5xl px-10 md:px-14">
-                <Carousel
-                  opts={{ loop: true, align: 'start' }}
-                  className="w-full"
-                >
-                  <CarouselContent>
-                    {items.map((item, idx) => (
-                      <CarouselItem key={idx}>
-                        <div className="border-border/80 bg-card/30 space-y-4 rounded-2xl border p-4 md:p-6">
-                          <div className="flex items-center gap-3">
-                            <span className="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-medium">
-                              {idx + 1}
-                            </span>
-                            <h3 className="text-foreground text-lg font-semibold">
-                              {item.title}
-                            </h3>
-                          </div>
-                          {item.image?.src ? (
-                            <div className="bg-muted/50 flex min-h-[100px] items-center justify-center rounded-xl p-2 md:min-h-[120px] md:p-4">
-                              <LazyImage
-                                src={item.image.src}
-                                alt={resolveImageAlt(
-                                  item.image.alt,
-                                  item.title || 'Step'
-                                )}
-                                width={item.image.width ?? 960}
-                                height={item.image.height ?? 600}
-                                className="max-h-[min(52vh,460px)] w-auto max-w-full object-contain object-top"
-                              />
-                            </div>
-                          ) : null}
-                          <p className="text-muted-foreground text-sm text-pretty md:text-base">
-                            {item.description}
-                          </p>
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="left-0 md:left-1" />
-                  <CarouselNext className="right-0 md:right-1" />
-                </Carousel>
-              </div>
-            </ScrollAnimation>
+      <div className="container">
+        <div className="max-w-2xl">
+          {section.label ? (
+            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+              {section.label}
+            </p>
           ) : null}
+          <h2
+            className={cn(
+              'text-2xl font-semibold tracking-tight text-foreground sm:text-3xl',
+              section.label ? 'mt-2' : ''
+            )}
+          >
+            {section.title}
+          </h2>
+          {section.description ? (
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              {section.description}
+            </p>
+          ) : null}
+        </div>
 
-          {!useCarousel ? (
-            <ScrollAnimation delay={0.2}>
-              <div className={cn('mt-20 grid gap-8 sm:gap-10', stepGridClass)}>
+        {useCarousel ? (
+          <div className="relative mx-auto mt-10 max-w-5xl px-10 md:px-14">
+            <Carousel opts={{ loop: true, align: 'start' }} className="w-full">
+              <CarouselContent>
                 {items.map((item, idx) => (
-                  <div className="space-y-6" key={idx}>
-                    <div className="text-center">
-                      <span className="mx-auto flex size-6 items-center justify-center rounded-full bg-zinc-500/15 text-sm font-medium">
-                        {idx + 1}
-                      </span>
-                      <div className="relative">
-                        <div className="mx-auto my-6 w-fit">
-                          {item.icon && (
-                            <SmartIcon name={item.icon as string} size={24} />
-                          )}
-                        </div>
-                        {idx < items.length - 1 && items.length <= 4 && (
-                          <SmartIcon
-                            name="ArrowBigRight"
-                            size={24}
-                            className="fill-muted stroke-primary absolute inset-y-0 right-0 my-auto mt-1 hidden translate-x-[150%] drop-shadow @3xl:block"
-                          />
-                        )}
+                  <CarouselItem key={idx}>
+                    <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-mono text-xs font-semibold text-muted-foreground">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="text-base font-semibold text-foreground">
+                          {item.title}
+                        </h3>
                       </div>
-                      <h3 className="text-foreground mb-4 text-lg font-semibold">
-                        {item.title}
-                      </h3>
-                      <p className="text-muted-foreground text-balance">
+                      {item.image?.src ? (
+                        <div className="flex min-h-[120px] items-center justify-center rounded-lg border border-border/60 bg-muted/40 p-3">
+                          <LazyImage
+                            src={item.image.src}
+                            alt={resolveImageAlt(
+                              item.image.alt,
+                              item.title || 'Step'
+                            )}
+                            width={item.image.width ?? 960}
+                            height={item.image.height ?? 600}
+                            className="max-h-[min(48vh,420px)] w-auto max-w-full object-contain"
+                          />
+                        </div>
+                      ) : null}
+                      <p className="text-sm leading-6 text-muted-foreground">
                         {item.description}
                       </p>
                     </div>
-                  </div>
+                  </CarouselItem>
                 ))}
+              </CarouselContent>
+              <CarouselPrevious className="left-0 md:left-1" />
+              <CarouselNext className="right-0 md:right-1" />
+            </Carousel>
+          </div>
+        ) : null}
+
+        {!useCarousel ? (
+          <div className={cn('mt-10 grid gap-6', stepGridClass)}>
+            {items.map((item, idx) => (
+              <div
+                className="border-t border-border pt-5"
+                key={idx}
+              >
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-2.5 text-base font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {item.description}
+                </p>
               </div>
-            </ScrollAnimation>
-          ) : null}
-        </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

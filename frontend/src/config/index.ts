@@ -78,15 +78,15 @@ export const envConfigs: ConfigMap = {
   app_url: resolveAppUrl(),
   app_name: process.env.NEXT_PUBLIC_APP_NAME ?? 'Translate PDF Online',
   app_description: process.env.NEXT_PUBLIC_APP_DESCRIPTION ?? '',
-  app_logo: process.env.NEXT_PUBLIC_APP_LOGO ?? '/brand/tpdf.svg',
-  /** 标签页图标：使用 PNG 保障全浏览器与社交/搜索引擎兼容性。 */
-  app_favicon: process.env.NEXT_PUBLIC_APP_FAVICON ?? '/brand/logo-64.png',
+  app_logo: process.env.NEXT_PUBLIC_APP_LOGO ?? '/brand/logo.webp',
+  /** 标签页与 SERP 图标：保留已录入 GSC 的 /brand/logo.webp 为默认主路径 */
+  app_favicon: process.env.NEXT_PUBLIC_APP_FAVICON ?? '/brand/logo.webp',
   app_preview_image: process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE ?? '/preview.png',
-  /** 与 `public/preview.png` 像素尺寸一致，供 OG/Twitter meta；若更换预览图请同步改此值或设对应 env */
+  /** 与 `public/preview.png` (1200x630 标准 OG 比例) 像素尺寸一致 */
   app_preview_image_width:
-    process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE_WIDTH ?? '1181',
+    process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE_WIDTH ?? '1200',
   app_preview_image_height:
-    process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE_HEIGHT ?? '945',
+    process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE_HEIGHT ?? '630',
   theme: process.env.NEXT_PUBLIC_THEME ?? 'default',
   appearance: process.env.NEXT_PUBLIC_APPEARANCE ?? 'system',
   locale: process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? 'en',

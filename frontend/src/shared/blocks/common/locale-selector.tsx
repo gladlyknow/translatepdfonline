@@ -1,133 +1,142 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { Check, Globe, Languages } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Check, ChevronDown, Globe } from 'lucide-react';
 import { useLocale } from 'next-intl';
 
-import { usePathname, useRouter } from '@/core/i18n/navigation';
-import { localeNames } from '@/config/locale';
-import { Button } from '@/shared/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/shared/components/ui/dropdown-menu';
+import { usePathname } from '@/core/i18n/navigation';
+import { defaultLocale, localeNames, locales } from '@/config/locale';
 import { cacheSet } from '@/shared/lib/cache';
+import { cn } from '@/shared/lib/utils';
 
 type LocaleSelectorProps = {
   type?: 'icon' | 'button';
 };
 
-function LocaleSelectorPlaceholder({
-  type,
-  currentLocale,
-}: {
-  type: 'icon' | 'button';
-  currentLocale: string;
-}) {
-  return (
-    <Button
-      variant={type === 'icon' ? 'ghost' : 'outline'}
-      size={type === 'icon' ? 'icon' : 'sm'}
-      className={type === 'icon' ? 'h-auto w-auto p-0' : 'hover:bg-primary/10'}
-      disabled
-      aria-label="Switch language"
-    >
-      {type === 'icon' ? (
-        <Languages size={18} />
-      ) : (
-        <>
-          <Globe size={16} />
-          {localeNames[currentLocale]}
-        </>
-      )}
-    </Button>
-  );
-}
+const LOCALE_SHORT_CODES: Record<string, string> = {
+  en: 'EN',
+  zh: '中文',
+  es: 'ES',
+  fr: 'FR',
+  it: 'IT',
+  el: 'EL',
+  ja: 'JA',
+  ko: 'KO',
+  de: 'DE',
+  ru: 'RU',
+};
 
-function LocaleSelectorInner({ type = 'icon' }: LocaleSelectorProps) {
-  const currentLocale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [mounted, setMounted] = useState(false);
+const EN_ZH_ONLY_PREFIXES = new Set([
+  '/merge-pdf',
+  '/compress-pdf',
+  '/split-pdf',
+  '/organize-pdf',
+  '/about',
+  '/security',
+]);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+const EN_ONLY_PREFIXES = new Set(['/blog', '/docs/api']);
 
-  const handleSwitchLanguage = (value: string) => {
-    if (value !== currentLocale) {
-      cacheSet('user-locale-preference', value);
-      // Defensively strip current locale prefix to prevent double-prefix URLs
-      // (e.g. /zh/image-to-text → /fr/zh/image-to-text)
-      let cleanPath = pathname;
-      const prefix = `/${currentLocale}`;
-      if (cleanPath.startsWith(prefix + '/')) {
-        cleanPath = cleanPath.slice(prefix.length);
-      } else if (cleanPath === prefix) {
-        cleanPath = '/';
-      }
-      const query = searchParams?.toString?.() ?? '';
-      const href = query ? `${cleanPath}?${query}` : cleanPath;
-      router.replace(href, { locale: value });
-    }
-  };
+export function resolveLocalizedHref(cleanPath: string, targetLocale: string): string {
+  const normalized = !cleanPath || cleanPath === '' ? '/' : cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
 
-  // Return a placeholder during SSR to avoid hydration mismatch
-  if (!mounted) {
-    return (
-      <LocaleSelectorPlaceholder type={type} currentLocale={currentLocale} />
-    );
+  const isEnOnly =
+    EN_ONLY_PREFIXES.has(normalized) || normalized.startsWith('/blog/');
+  if (isEnOnly && targetLocale !== defaultLocale) {
+    return `/${targetLocale}`;
   }
 
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {type === 'icon' ? (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-auto w-auto p-0"
-            aria-label="Switch language"
-          >
-            <Languages size={18} />
-          </Button>
-        ) : (
-          <Button variant="outline" size="sm" className="hover:bg-primary/10">
-            <Globe size={16} />
-            {localeNames[currentLocale]}
-          </Button>
-        )}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {Object.keys(localeNames).map((locale) => (
-          <DropdownMenuItem
-            key={locale}
-            onClick={() => handleSwitchLanguage(locale)}
-          >
-            <span>{localeNames[locale]}</span>
-            {locale === currentLocale && (
-              <Check size={16} className="text-primary" />
-            )}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
+  const isEnZhOnly = EN_ZH_ONLY_PREFIXES.has(normalized);
+  if (isEnZhOnly && targetLocale !== 'en' && targetLocale !== 'zh') {
+    return targetLocale === defaultLocale ? '/' : `/${targetLocale}`;
+  }
+
+  if (targetLocale === defaultLocale) {
+    return normalized;
+  }
+  return normalized === '/' ? `/${targetLocale}` : `/${targetLocale}${normalized}`;
+}
+
+export function stripAnyLocalePrefix(pathname: string): string {
+  if (!pathname) return '/';
+  for (const loc of locales) {
+    const prefix = `/${loc}`;
+    if (pathname === prefix) return '/';
+    if (pathname.startsWith(`${prefix}/`)) {
+      return pathname.slice(prefix.length) || '/';
+    }
+  }
+  return pathname.startsWith('/') ? pathname : `/${pathname}`;
 }
 
 export function LocaleSelector({ type = 'icon' }: LocaleSelectorProps) {
   const currentLocale = useLocale();
-  return (
-    <Suspense
-      fallback={
-        <LocaleSelectorPlaceholder type={type} currentLocale={currentLocale} />
+  const pathname = usePathname() || '/';
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const cleanPath = stripAnyLocalePrefix(pathname);
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        detailsRef.current?.open &&
+        !detailsRef.current.contains(event.target as Node)
+      ) {
+        detailsRef.current.open = false;
       }
-    >
-      <LocaleSelectorInner type={type} />
-    </Suspense>
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  return (
+    <details ref={detailsRef} className="group/locale relative">
+      <summary
+        aria-label="Switch language"
+        className={cn(
+          'inline-flex h-9 cursor-pointer list-none items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden',
+          type === 'button' && 'border border-border bg-background px-3 text-foreground'
+        )}
+      >
+        <Globe className="size-3.5 shrink-0" />
+        <span>
+          {type === 'button'
+            ? localeNames[currentLocale]
+            : (LOCALE_SHORT_CODES[currentLocale] ?? currentLocale.toUpperCase())}
+        </span>
+        <ChevronDown className="size-3 text-muted-foreground/80 transition-transform duration-150 group-open/locale:rotate-180" />
+      </summary>
+
+      <div className="absolute right-0 z-50 mt-1.5 w-44 rounded-lg border border-border bg-popover p-1 shadow-md">
+        <ul className="space-y-0.5" role="menu" aria-label="Available languages">
+          {locales.map((loc) => {
+            const href = resolveLocalizedHref(cleanPath, loc);
+            const active = loc === currentLocale;
+            return (
+              <li key={loc} role="none">
+                <a
+                  role="menuitem"
+                  href={href}
+                  hrefLang={loc}
+                  lang={loc}
+                  onClick={() => {
+                    cacheSet('user-locale-preference', loc);
+                    if (detailsRef.current) detailsRef.current.open = false;
+                  }}
+                  className={cn(
+                    'flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors',
+                    active
+                      ? 'bg-muted font-medium text-foreground'
+                      : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'
+                  )}
+                >
+                  <span>{localeNames[loc]}</span>
+                  {active ? <Check className="size-3.5 text-primary" /> : null}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </details>
   );
 }

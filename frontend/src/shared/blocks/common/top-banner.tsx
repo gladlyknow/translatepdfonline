@@ -107,20 +107,20 @@ export function TopBanner({
   return (
     <div
       className={cn(
-        'top-banner-slot bg-background/95 text-foreground border-border relative z-[51] block min-h-12 border-b py-1 shadow-sm backdrop-blur-sm',
+        'top-banner-slot relative z-[51] block border-b border-border/80 bg-muted/80 text-foreground backdrop-blur-sm',
         className
       )}
     >
-      <div className="container py-2.5">
+      <div className="container py-1.5">
         <div className="flex items-center justify-between gap-4">
-          <div className="flex min-w-0 flex-1 items-center justify-center gap-3 px-1">
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-2.5 px-1">
             {typeof text === 'string' ? (
               <div
-                className="text-foreground [&_a]:text-foreground [&_a]:decoration-foreground/30 hover:[&_a]:decoration-foreground text-center text-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:transition-colors"
+                className="text-center text-xs text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2"
                 dangerouslySetInnerHTML={{ __html: text }}
               />
             ) : (
-              <div className="text-foreground [&_a]:text-foreground [&_a]:decoration-foreground/30 hover:[&_a]:decoration-foreground text-center text-sm [&_a]:underline [&_a]:underline-offset-2 [&_a]:transition-colors">
+              <div className="text-center text-xs text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-2">
                 {text}
               </div>
             )}
@@ -132,9 +132,9 @@ export function TopBanner({
                 isExternalHref(href) ? (
                   <Button
                     asChild
-                    variant="secondary"
+                    variant="outline"
                     size="sm"
-                    className="bg-background text-xs"
+                    className="h-6 rounded px-2.5 text-[11px] font-medium"
                   >
                     <a
                       href={href}
@@ -149,9 +149,9 @@ export function TopBanner({
                 ) : (
                   <Button
                     asChild
-                    variant="secondary"
+                    variant="outline"
                     size="sm"
-                    className="bg-background text-xs"
+                    className="h-6 rounded px-2.5 text-[11px] font-medium"
                   >
                     <Link href={href}>{buttonText}</Link>
                   </Button>
@@ -159,9 +159,9 @@ export function TopBanner({
               ) : (
                 <Button
                   onClick={onAction}
-                  variant="secondary"
+                  variant="outline"
                   size="sm"
-                  className="bg-background text-xs"
+                  className="h-6 rounded px-2.5 text-[11px] font-medium"
                 >
                   {buttonText}
                 </Button>
@@ -171,10 +171,10 @@ export function TopBanner({
             {closable ? (
               <button
                 onClick={handleDismiss}
-                className="text-muted-foreground hover:bg-muted hover:text-foreground flex-shrink-0 rounded-md p-1 transition-colors"
+                className="flex-shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 aria-label="Close"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             ) : null}
           </div>

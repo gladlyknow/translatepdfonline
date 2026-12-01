@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Outils documentaires",
+        "title": "Choisissez le flux adapté à votre PDF ou image",
+        "description": "Traduction PDF avec révision OCR en 10 langues, conversion vers Word/Excel et comparaison de versions avec règles affichées avant lancement.",
+        "items": [
+          {
+            "title": "Traducteur PDF OCR",
+            "description": "Traduisez des PDF numériques ou scannés dans 10 langues et vérifiez le rendu avant téléchargement.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Ouvrir"
+          },
+          {
+            "title": "PDF en Word (DOCX)",
+            "description": "Convertissez vos pages PDF en fichiers DOCX modifiables avec prise en charge OCR.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "Convertir"
+          },
+          {
+            "title": "PDF en Excel (XLSX)",
+            "description": "Extrayez les tableaux de rapports et factures vers des feuilles Excel.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "Extraire"
+          },
+          {
+            "title": "PDF en Texte",
+            "description": "Récupérez le texte intégré ou lancez l’OCR sur les pages numérisées.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Extraire texte"
+          },
+          {
+            "title": "Image en Texte",
+            "description": "Reconnaissance OCR à partir d’images PNG, JPG et captures d’écran.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "Lancer OCR"
+          },
+          {
+            "title": "Comparaison de contrats",
+            "description": "Repérez les ajouts, suppressions et modifications entre deux versions.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Comparer"
+          }
+        ]
       }
     }
   }

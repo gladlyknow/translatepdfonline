@@ -3,11 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { defaultLocale, locales } from '@/config/locale';
 import { canonicalSiteOrigin } from '@/config/seo-routes';
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
-import { ExploreMoreLinks } from '@/shared/blocks/explore-more-links';
+import {
+  ConversionToolHeroHeader,
+  ConversionToolPageShell,
+} from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
-import { ToolSpecsCard } from '@/shared/blocks/seo/tool-specs-card';
 import { getMetadata } from '@/shared/lib/seo';
 
 import { PdfToWordClient } from '../pdf-to-word-doc/PdfToWordClient';
@@ -37,7 +39,7 @@ export default async function PdfToMdPage({
   const geoDescription = t('geoDescription');
   const features = [1, 2, 3]
     .map((n) => t(`seoFeature${n}` as any))
-    .filter((f: string) => f && !f.startsWith('seoFeature'));
+    .filter((f: string) => Boolean(f) && !f.startsWith('seoFeature'));
   const howItWorksTitle = t('howItWorks');
   const exploreHeading = t('exploreMoreHeading');
 
@@ -54,7 +56,7 @@ export default async function PdfToMdPage({
       title: t(`why${n}Title` as any),
       desc: t(`why${n}Desc` as any),
     }))
-    .filter((w) => w.title && !w.title.startsWith('why'));
+    .filter((w) => Boolean(w.title) && !w.title.startsWith('why'));
 
   const homeUrl =
     locale === defaultLocale
@@ -67,20 +69,12 @@ export default async function PdfToMdPage({
     locale === 'en' || locale === 'zh'
       ? [
           {
-            href: '/merge-pdf',
+            href: '/split-pdf',
             icon: 'pdf.png',
-            label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
+            label: isZh ? '拆分 PDF（本地）' : 'Split PDF (Local)',
             desc: isZh
-              ? '在浏览器本地组合多个 PDF，无需登录'
-              : 'Combine PDFs locally in your browser without upload',
-          },
-          {
-            href: '/compress-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '压缩 PDF（本地）' : 'Compress PDF (Local)',
-            desc: isZh
-              ? '按清晰画质取舍在本地减小 PDF 体积'
-              : 'Reduce PDF size locally with explicit quality modes',
+              ? '按章节在本地拆分大型手册后再转 Markdown'
+              : 'Split large manuals by chapter locally before Markdown export',
           },
         ]
       : [];
@@ -96,181 +90,104 @@ export default async function PdfToMdPage({
       <SoftwareApplicationJsonLd
         name={heroTitle}
         description={t('metaDescription')}
-        applicationCategory="UtilitiesApplication"
+        applicationCategory="DeveloperApplication"
         isAccessibleForFree={false}
         url={pageUrl}
       />
       <HomeFaqJsonLd items={faqItems} />
-      <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
-        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          <PdfToWordClient namespace="pages.pdf-to-md" targetFormat="md">
-            <section className="text-center pb-2">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-                {heroTitle}
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-                {heroText}
-              </p>
-              {geoDescription ? (
-                <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-                  {geoDescription}
-                </p>
-              ) : null}
-              {features.length > 0 ? (
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  {features.map((f: string) => (
-                    <span
-                      key={f}
-                      className="inline-flex items-center rounded-full border border-border bg-muted px-4 py-1.5 text-sm font-medium text-foreground"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          </PdfToWordClient>
-        </div>
 
-        <ToolSpecsCard
-          locale={locale}
-          spec={{
-            inputFormats: 'PDF (technical docs, papers, scanned pages)',
-            outputFormats: 'Structured Markdown (.md)',
-            sizeLimit: 'Up to 100 MB per upload (per active runtime policy)',
-            processing: 'server',
-            accountModel: 'account-credits',
-            retention: isZh
-              ? '通常约 7 天自动清理（可随时手动删除）'
-              : 'Typically scheduled for deletion after ~7 days (manual delete supported)',
-          }}
-        />
-
-        <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-          <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-            {t('whyHeading')}
-          </h2>
-          <ul className="mx-auto max-w-3xl space-y-3">
-            {whyItems.map((w, i) => (
-              <li
-                key={i}
-                className="rounded-xl border border-border bg-card px-5 py-4"
-              >
-                <h3 className="text-base font-semibold text-foreground">
-                  {w.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                  {w.desc}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-          <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-            {howItWorksTitle}
-          </h2>
-          <ol className="grid gap-6 md:grid-cols-3 list-none">
-            {[
-              { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
-              { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
-              { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
-            ].map((s) => (
-              <li
-                key={s.step}
-                className="rounded-2xl border-2 border bg-card p-6 text-center"
-              >
-                <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary text-lg font-bold">
-                  {s.step}
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.desc}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {faqItems.length > 0 ? (
-          <section className="mx-auto max-w-5xl px-4 mt-10 border-t pt-8 pb-8">
-            <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-              {t('faqHeading')}
-            </h2>
-            <div className="mx-auto max-w-3xl space-y-6">
-              {faqItems.map((item, i) => (
-                <div key={i}>
-                  <h3 className="text-base font-semibold text-foreground mb-2">
-                    {item.question}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        <ExploreMoreLinks
-          heading={exploreHeading}
-          links={[
-            {
-              href: '/pdf-to-word-doc',
-              icon: 'pdf.png',
-              label: t('explorePdfToWordDocLabel') || 'PDF to Word',
-              desc: t('explorePdfToWordDocDesc'),
-            },
-            {
-              href: '/pdf-to-text',
-              icon: 'pdf.png',
-              label: t('explorePdfToTextLabel') || 'PDF to Text',
-              desc: t('explorePdfToTextDesc'),
-            },
-            {
-              href: '/pdf-to-excel',
-              icon: 'pdf.png',
-              label: t('explorePdfToExcelLabel') || 'PDF to Excel',
-              desc: t('explorePdfToExcelDesc'),
-            },
-            {
-              href: '/image-to-text',
-              icon: 'generalocr.svg',
-              label: t('exploreImageToTextLabel') || 'Image to Text',
-              desc: t('exploreImageToTextDesc'),
-            },
-            {
-              href: '/jpg-to-word',
-              icon: 'generalocr.svg',
-              label: t('exploreJpgToWordLabel') || 'JPG to Word',
-              desc: t('exploreJpgToWordDesc'),
-            },
-            {
-              href: '/photo-to-word',
-              icon: 'generalocr.svg',
-              label: t('explorePhotoToWordLabel') || 'Photo to Word',
-              desc: t('explorePhotoToWordDesc'),
-            },
-            {
-              href: '/ocrtranslator',
-              icon: 'pdf.png',
-              label: t('exploreTranslateLabel') || 'PDF Translation',
-              desc: t('exploreTranslateDesc'),
-            },
-            {
-              href: '/contract-comparison',
-              icon: 'pdf.png',
-              label:
-                t('exploreContractCompareLabel') || 'Document Comparison',
-              desc: t('exploreContractCompareDesc'),
-            },
-            ...localCrossLinks,
-          ]}
-        />
-      </div>
+      <ConversionToolPageShell
+        locale={locale}
+        spec={{
+          inputFormats: isZh ? '技术文档、论文与扫描版 PDF' : 'Technical docs, research papers & scanned PDFs',
+          outputFormats: 'Markdown (.md)',
+          sizeLimit: isZh ? '单文件上限 50 MB（支持页码范围）' : 'Up to 50 MB per upload (page-range supported)',
+          processing: 'server',
+          accountModel: 'account-credits',
+          retention: isZh
+            ? '通常约 7 天自动清理（支持手动删除）'
+            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
+          comparisonRows: isZh
+            ? [
+                {
+                  scenario: '技术手册 / API 规范文档',
+                  behavior: '映射 `# / ##` 标题层级、列表项与代码段落',
+                  note: '适合直接导入 Obsidian、Notion、Git 仓库或 RAG 知识库',
+                },
+                {
+                  scenario: '学术论文（双栏 + 表格）',
+                  behavior: '重排双栏阅读顺序并转换 Markdown 管道表格',
+                  note: '复杂行内数学符号与角标建议导出后检查语法',
+                },
+              ]
+            : [
+                {
+                  scenario: 'Technical manuals & documentation',
+                  behavior: 'Maps `# / ##` headings, bullet lists, and code blocks',
+                  note: 'Ready for Git repos, Obsidian, Notion, or RAG chunking pipelines',
+                },
+                {
+                  scenario: 'Two-column papers & tables',
+                  behavior: 'Reflows reading order and formats Markdown pipe tables',
+                  note: 'Review complex mathematical notation and nested footnotes',
+                },
+              ],
+        }}
+        howItWorksTitle={howItWorksTitle}
+        steps={[
+          { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
+          { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
+          { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
+        ]}
+        whyHeading={t('whyHeading')}
+        whyItems={whyItems}
+        faqHeading={t('faqHeading')}
+        faqItems={faqItems}
+        exploreHeading={exploreHeading}
+        exploreLinks={[
+          {
+            href: '/pdf-to-word-doc',
+            icon: 'pdf.png',
+            label: t('explorePdfToWordDocLabel') || 'PDF to Word',
+            desc: t('explorePdfToWordDocDesc'),
+          },
+          {
+            href: '/pdf-to-text',
+            icon: 'pdf.png',
+            label: t('explorePdfToTextLabel') || 'PDF to Text',
+            desc: t('explorePdfToTextDesc'),
+          },
+          {
+            href: '/pdf-to-excel',
+            icon: 'pdf.png',
+            label: t('explorePdfToExcelLabel') || 'PDF to Excel',
+            desc: t('explorePdfToExcelDesc'),
+          },
+          {
+            href: '/ocrtranslator',
+            icon: 'pdf.png',
+            label: t('exploreTranslateLabel') || 'PDF Translation',
+            desc: t('exploreTranslateDesc'),
+          },
+          {
+            href: '/docs/api',
+            icon: 'pdf.png',
+            label: 'REST API v1',
+            desc: isZh ? '通过 API 自动化处理 PDF 文档' : 'Automate PDF translation and OCR via REST API',
+          },
+          ...localCrossLinks,
+        ]}
+      >
+        <PdfToWordClient namespace="pages.pdf-to-md" targetFormat="md">
+          <ConversionToolHeroHeader
+            eyebrow="PDF to Markdown"
+            heroTitle={heroTitle}
+            heroText={heroText}
+            geoDescription={geoDescription}
+            features={features}
+          />
+        </PdfToWordClient>
+      </ConversionToolPageShell>
     </ScopedIntlProvider>
   );
 }

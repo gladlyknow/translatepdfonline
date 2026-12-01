@@ -1,7 +1,7 @@
 import '@/config/style/global.css';
 
 import { Suspense } from 'react';
-import { JetBrains_Mono, Merriweather, Noto_Sans_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Merriweather } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -23,18 +23,18 @@ import { AppContextProvider } from '@/shared/contexts/app';
 import { getMetadata } from '@/shared/lib/seo';
 import { getPublicConfigs } from '@/shared/models/config';
 
-const notoSansMono = Noto_Sans_Mono({
-  subsets: ['latin'],
-  variable: '--font-sans',
+const interSans = Inter({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'greek'],
+  variable: '--font-inter',
   display: 'swap',
   preload: true,
-  fallback: ['system-ui', 'sans-serif'],
+  fallback: ['system-ui', '-apple-system', 'sans-serif'],
 });
 
 const merriweather = Merriweather({
   subsets: ['latin'],
   weight: ['400', '700'],
-  variable: '--font-serif',
+  variable: '--font-merriweather',
   display: 'swap',
   preload: false,
   fallback: ['Georgia', 'Times New Roman', 'serif'],
@@ -42,7 +42,7 @@ const merriweather = Merriweather({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
   preload: false,
 });
@@ -80,7 +80,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${notoSansMono.variable} ${merriweather.variable} ${jetbrainsMono.variable}`}
+      className={`${interSans.variable} ${merriweather.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -102,7 +102,10 @@ export default async function LocaleLayout({
         ) : null}
         <ThirdPartyConfigTag configs={publicConfigs} />
       </head>
-      <body suppressHydrationWarning className="overflow-x-hidden">
+      <body
+        suppressHydrationWarning
+        className="overflow-x-hidden antialiased selection:bg-primary/15 selection:text-foreground"
+      >
         <Suspense fallback={null}>
           <NextTopLoaderClient />
         </Suspense>

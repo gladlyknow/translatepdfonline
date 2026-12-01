@@ -51,7 +51,7 @@ export default async function DynamicPage({
 
   return (
     <>
-      {page.title && !page.sections?.hero && (
+      {page.title && !page.sections?.hero && !page.sections?.pricing && (
         <h1 className="sr-only">{page.title}</h1>
       )}
       {blocks}

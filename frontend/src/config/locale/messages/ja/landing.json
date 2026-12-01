@@ -4,7 +4,7 @@
     "brand": {
       "title": "Translate PDF Online",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
@@ -19,44 +19,9 @@
           "icon": "FileText"
         },
         {
-          "title": "AI OCR",
-          "children": [
-            {
-              "title": "PDF→テキスト変換",
-              "url": "/pdf-to-text",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF を Word 文書に変換",
-              "url": "/pdf-to-word-doc",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF→Markdown",
-              "url": "/pdf-to-md",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDFをExcelに変換",
-              "url": "/pdf-to-excel",
-              "icon": "FileSpreadsheet"
-            },
-            {
-              "title": "画像→テキスト変換",
-              "url": "/image-to-text",
-              "icon": "Image"
-            },
-            {
-              "title": "JPG to Word 変換",
-              "url": "/jpg-to-word",
-              "icon": "Image"
-            },
-            {
-              "title": "写真を Word に",
-              "url": "/photo-to-word",
-              "icon": "Image"
-            }
-          ]
+          "id": "tools-menu",
+          "title": "ツール",
+          "children": []
         },
         {
           "title": "契約比較",
@@ -67,6 +32,11 @@
           "title": "料金",
           "url": "/pricing",
           "icon": "DollarSign"
+        },
+        {
+          "title": "ドキュメント",
+          "url": "/docs",
+          "icon": "BookOpenText"
         }
       ]
     },
@@ -110,7 +80,7 @@
       "title": "Translate PDF Online",
       "description": "10言語対応のOCR PDF翻訳、文書変換、契約書比較ワークスペース。レイアウト保持は可能な範囲で再現し、暗号化通信と約7日後の自動削除ポリシーで管理します。",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "Translate PDF Online",
         "width": 32,
         "height": 32

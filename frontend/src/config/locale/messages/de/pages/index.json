@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Dokument-Workflows",
+        "title": "Wählen Sie das passende PDF- oder OCR-Werkzeug",
+        "description": "Layoutbewusste PDF-Übersetzung in 10 Sprachen, Konvertierung in Word/Excel sowie Versionsvergleich mit transparenten Verarbeitungsgrenzen.",
+        "items": [
+          {
+            "title": "OCR-PDF-Übersetzer",
+            "description": "Übersetzen Sie digitale oder gescannte PDFs in 10 Sprachen und prüfen Sie das Ergebnis vor dem Export.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Öffnen"
+          },
+          {
+            "title": "PDF in Word (DOCX)",
+            "description": "Wandeln Sie PDF-Dokumente inklusive OCR für Scans in bearbeitbare DOCX-Dateien um.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "In DOCX"
+          },
+          {
+            "title": "PDF in Excel (XLSX)",
+            "description": "Extrahieren Sie Tabellenstrukturen aus Berichten und Belegen nach Excel.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "Tabellen"
+          },
+          {
+            "title": "PDF in Text",
+            "description": "Eingebetteten Text direkt auslesen und bei Bildseiten OCR anwenden.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Text auslesen"
+          },
+          {
+            "title": "Bild in Text",
+            "description": "OCR-Texterkennung für Screenshots, PNG- und JPG-Aufnahmen.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "OCR starten"
+          },
+          {
+            "title": "Dokumentenvergleich",
+            "description": "Abweichungen zwischen Entwurf und überarbeiteter Fassung nebeneinander prüfen.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Vergleichen"
+          }
+        ]
       }
     }
   }

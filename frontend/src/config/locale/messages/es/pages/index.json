@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Flujos de documentos",
+        "title": "Elige la herramienta adecuada para tu PDF o imagen",
+        "description": "Traducción con revisión OCR en 10 idiomas, conversión de formatos y comparación de documentos con límites claros antes de procesar.",
+        "items": [
+          {
+            "title": "Traductor PDF con OCR",
+            "description": "Traduce PDFs digitales o escaneados entre 10 idiomas y revisa el resultado antes de descargar.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Abrir traductor"
+          },
+          {
+            "title": "PDF a Word (DOCX)",
+            "description": "Convierte páginas PDF en documentos Word editables con soporte OCR para escaneos.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "Convertir a DOCX"
+          },
+          {
+            "title": "PDF a Excel (XLSX)",
+            "description": "Extrae tablas estructuradas y estados financieros hacia hojas de cálculo editables.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "Extraer tablas"
+          },
+          {
+            "title": "PDF a Texto",
+            "description": "Extrae el texto incrustado primero y aplica OCR cuando la página es una imagen.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Extraer texto"
+          },
+          {
+            "title": "Imagen a Texto",
+            "description": "Reconoce texto impreso desde capturas PNG, JPG y documentos escaneados.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "Ejecutar OCR"
+          },
+          {
+            "title": "Comparación de documentos",
+            "description": "Detecta inserciones, eliminaciones y cambios de redacción entre dos versiones.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Comparar archivos"
+          }
+        ]
       }
     }
   }

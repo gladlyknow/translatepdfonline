@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "ドキュメントツール",
+        "title": "目的に合わせて PDF・OCR ワークフローを選択",
+        "description": "10言語対応のレイアウト配慮型 PDF 翻訳、Word・Excel 変換、文書比較を一つのワークスペースで提供します。",
+        "items": [
+          {
+            "title": "OCR PDF 翻訳",
+            "description": "デジタルPDFやスキャンPDFを10言語間で翻訳し、ダウンロード前に並列プレビューで確認できます。",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "翻訳を開く"
+          },
+          {
+            "title": "PDF Word 変換",
+            "description": "テキストPDFやスキャン文書を編集可能な DOCX 形式へ変換します。",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "DOCX 変換"
+          },
+          {
+            "title": "PDF Excel 変換",
+            "description": "PDF内の表データを抽出し、編集可能な XLSX シートに出力します。",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "表を抽出"
+          },
+          {
+            "title": "PDF テキスト抽出",
+            "description": "埋め込み文字を優先抽出し、画像ページには OCR を適用します。",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "文字抽出"
+          },
+          {
+            "title": "画像 テキスト抽出",
+            "description": "PNG・JPG スクリーンショットや書類画像から文字を認識します。",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "OCR 実行"
+          },
+          {
+            "title": "文書・契約書比較",
+            "description": "旧版と改訂版の2つのファイルを比較し、追加・削除箇所を可視化します。",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "差分を確認"
+          }
+        ]
       }
     }
   }

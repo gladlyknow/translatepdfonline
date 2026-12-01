@@ -3,7 +3,6 @@
 import { useState } from 'react';
 
 import { LazyImage, SmartIcon } from '@/shared/blocks/common';
-import { BorderBeam } from '@/shared/components/magicui/border-beam';
 import {
   Accordion,
   AccordionContent,
@@ -73,15 +72,13 @@ export function FeaturesAccordion({
           </ScrollAnimation>
 
           <ScrollAnimation delay={0.2} direction="right">
-            {/* 固定高度 + contain：整图等比可见、不裁切；已去掉斜纹装饰以免压在图上 */}
-            <div className="bg-background relative min-w-0 overflow-hidden rounded-3xl border p-2">
+            <div className="relative min-w-0 overflow-hidden rounded-xl border border-border bg-card p-3">
               <div
                 className={cn(
-                  'bg-background bg-muted/20 relative w-full min-w-0 overflow-hidden rounded-2xl border shadow-md',
+                  'relative w-full min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted/30',
                   'h-[min(52vw,13.5rem)] sm:h-[15rem] md:h-[17rem]'
                 )}
               >
-                {/* 所有图片堆叠绝对定位，按 activeItem 切换 opacity 实现 CSS 交叉淡入，零动画库。 */}
                 {section.items?.map((item, idx) => {
                   const itemKey = `item-${idx + 1}`;
                   const isActive = itemKey === activeItem;
@@ -97,7 +94,7 @@ export function FeaturesAccordion({
                       <LazyImage
                         src={smallImageVariant(item.image?.src ?? '')}
                         alt={resolveImageAlt(item.image?.alt, item.title)}
-                        className="h-full w-full object-contain object-center dark:mix-blend-lighten"
+                        className="h-full w-full object-contain object-center"
                         srcSet={responsiveSrcset(item.image?.src ?? '')}
                         sizes="(max-width: 768px) 52vw, 443px"
                         responsive
@@ -106,11 +103,6 @@ export function FeaturesAccordion({
                   );
                 })}
               </div>
-              <BorderBeam
-                duration={6}
-                size={200}
-                className="from-transparent via-yellow-700 to-transparent dark:via-white/50"
-              />
             </div>
           </ScrollAnimation>
         </div>

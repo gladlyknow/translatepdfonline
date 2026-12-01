@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 
@@ -9,11 +10,6 @@ export type ExploreLink = {
   desc: string;
 };
 
-/**
- * 统一的「Explore more converters」跳转卡片网格。
- * 4 列等高卡片，避免内联卡因文案长短不一导致大小不一致。
- * 纯展示组件（无 'use client'），可在 server / client 复用。
- */
 export function ExploreMoreLinks({
   heading,
   links,
@@ -22,32 +18,40 @@ export function ExploreMoreLinks({
   links: ExploreLink[];
 }) {
   return (
-    <section className="mx-auto max-w-5xl px-4 border-t pt-8 pb-16">
-      <h2 className="text-lg font-semibold text-center mb-6 text-foreground">
+    <section className="mx-auto max-w-5xl border-t border-border/70 px-4 pt-10 pb-16 sm:px-6">
+      <h2 className="mb-6 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
         {heading}
       </h2>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
-            className="group flex h-full flex-col items-center gap-3 rounded-2xl border-2 border bg-card p-5 text-center transition-colors hover:border-sky-300/80 hover:bg-accent/40"
+            className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/30"
           >
-            <div className="flex size-12 items-center justify-center rounded-xl bg-muted">
-              <Image
-                src={`/brand/icons/${link.icon}`}
-                alt=""
-                width={28}
-                height={28}
-                className="size-7"
-              />
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex size-8 items-center justify-center rounded-lg border border-border/80 bg-muted/50">
+                  <Image
+                    src={`/brand/icons/${link.icon}`}
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="size-4.5 object-contain"
+                  />
+                </span>
+                <ArrowUpRight
+                  className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                  aria-hidden
+                />
+              </div>
+              <span className="mt-3 block text-sm font-semibold text-foreground">
+                {link.label}
+              </span>
+              <span className="mt-1 line-clamp-2 block text-xs leading-5 text-muted-foreground">
+                {link.desc}
+              </span>
             </div>
-            <span className="text-sm font-semibold text-foreground">
-              {link.label}
-            </span>
-            <span className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-              {link.desc}
-            </span>
           </Link>
         ))}
       </div>

@@ -3,6 +3,18 @@ import type { Header } from '@/shared/types/blocks/landing';
 export const PDF_TOOL_LOCALES = ['en', 'zh'] as const;
 
 export type PdfToolLocale = (typeof PDF_TOOL_LOCALES)[number];
+export type SupportedLocale =
+  | 'en'
+  | 'zh'
+  | 'es'
+  | 'fr'
+  | 'it'
+  | 'el'
+  | 'ja'
+  | 'ko'
+  | 'de'
+  | 'ru';
+
 export type PdfToolProcessing = 'browser-local' | 'server';
 export type PdfToolAccess = 'free-no-account' | 'credits' | 'mixed';
 export type PdfToolStatus = 'planned' | 'beta' | 'live';
@@ -30,10 +42,11 @@ export type PdfToolDefinition = {
   llmsVisible: boolean;
   limits?: string;
   outputRisks?: string;
-  navigation: Record<PdfToolLocale, LocalizedToolCopy>;
+  navigation: Partial<Record<SupportedLocale, LocalizedToolCopy>> &
+    Record<PdfToolLocale, LocalizedToolCopy>;
 };
 
-const ALL_LOCALES = [
+export const ALL_LOCALES: readonly SupportedLocale[] = [
   'en',
   'zh',
   'es',
@@ -46,13 +59,124 @@ const ALL_LOCALES = [
   'ru',
 ] as const;
 
-/**
- * Product registry for public PDF tools.
- *
- * Availability, processing location, access model and route visibility belong
- * here. Long-form page copy remains localized alongside each page so a future
- * translation cannot silently change product behavior.
- */
+const CONVERT_GROUP_LABELS: Record<SupportedLocale, string> = {
+  en: 'Convert & OCR',
+  zh: '转换与 OCR',
+  es: 'Conversión y OCR',
+  fr: 'Conversion et OCR',
+  it: 'Conversione e OCR',
+  el: 'Μετατροπή & OCR',
+  ja: '変換・OCR',
+  ko: '변환 및 OCR',
+  de: 'Konvertierung & OCR',
+  ru: 'Конвертация и OCR',
+};
+
+const CONVERT_TOOL_TRANSLATIONS: Record<
+  string,
+  Record<SupportedLocale, { title: string; description: string }>
+> = {
+  'pdf-to-text': {
+    en: { title: 'PDF to Text', description: 'Extract selectable & scanned text' },
+    zh: { title: 'PDF 转文字', description: '提取数字版与扫描件文本' },
+    es: { title: 'PDF a Texto', description: 'Extraer texto digital y escaneado' },
+    fr: { title: 'PDF en Texte', description: 'Extraire le texte numérique et scanné' },
+    it: { title: 'PDF in Testo', description: 'Estrai testo digitale e scansionato' },
+    el: { title: 'PDF σε Κείμενο', description: 'Εξαγωγή κειμένου με OCR' },
+    ja: { title: 'PDF テキスト抽出', description: 'デジタル・スキャンPDFから文字抽出' },
+    ko: { title: 'PDF 텍스트 추출', description: '디지털·스캔 PDF 텍스트 추출' },
+    de: { title: 'PDF in Text', description: 'Text aus digitalen & gescannten PDFs' },
+    ru: { title: 'PDF в текст', description: 'Извлечение текста и OCR сканов' },
+  },
+  'pdf-to-word-doc': {
+    en: { title: 'PDF to Word', description: 'Convert PDF pages into editable DOCX' },
+    zh: { title: 'PDF 转 Word', description: '转换为可编辑的 DOCX 文档' },
+    es: { title: 'PDF a Word', description: 'Convertir PDF a DOCX editable' },
+    fr: { title: 'PDF en Word', description: 'Convertir un PDF en DOCX modifiable' },
+    it: { title: 'PDF in Word', description: 'Converti PDF in DOCX modificabile' },
+    el: { title: 'PDF σε Word', description: 'Μετατροπή PDF σε επεξεργάσιμο DOCX' },
+    ja: { title: 'PDF Word 変換', description: '編集可能な DOCX 文書へ変換' },
+    ko: { title: 'PDF Word 변환', description: '편집 가능한 DOCX 문서로 변환' },
+    de: { title: 'PDF in Word', description: 'PDF in bearbeitbares DOCX umwandeln' },
+    ru: { title: 'PDF в Word', description: 'Конвертация PDF в редактируемый DOCX' },
+  },
+  'pdf-to-md': {
+    en: { title: 'PDF to Markdown', description: 'Structured headings, lists & tables' },
+    zh: { title: 'PDF 转 Markdown', description: '导出结构化标题、列表与表格' },
+    es: { title: 'PDF a Markdown', description: 'Exportar encabezados y tablas en MD' },
+    fr: { title: 'PDF en Markdown', description: 'Titres, listes et tableaux structurés' },
+    it: { title: 'PDF in Markdown', description: 'Titoli, elenchi e tabelle in MD' },
+    el: { title: 'PDF σε Markdown', description: 'Δομημένη εξαγωγή σε Markdown' },
+    ja: { title: 'PDF Markdown 変換', description: '見出し・表を構造化 Markdown へ出力' },
+    ko: { title: 'PDF Markdown 변환', description: '제목·표를 구조화된 MD로 변환' },
+    de: { title: 'PDF in Markdown', description: 'Überschriften & Tabellen als MD' },
+    ru: { title: 'PDF в Markdown', description: 'Структурированный экспорт в MD' },
+  },
+  'pdf-to-excel': {
+    en: { title: 'PDF to Excel', description: 'Extract tabular schedules to XLSX' },
+    zh: { title: 'PDF 转 Excel', description: '识别表格并导出为 XLSX 工作表' },
+    es: { title: 'PDF a Excel', description: 'Extraer tablas de PDF a hojas XLSX' },
+    fr: { title: 'PDF en Excel', description: 'Extraire les tableaux vers XLSX' },
+    it: { title: 'PDF in Excel', description: 'Estrai tabelle PDF in fogli XLSX' },
+    el: { title: 'PDF σε Excel', description: 'Εξαγωγή πινάκων σε φύλλα XLSX' },
+    ja: { title: 'PDF Excel 変換', description: 'PDF内の表データを XLSX へ抽出' },
+    ko: { title: 'PDF Excel 변환', description: 'PDF 표 데이터를 XLSX 시트로 추출' },
+    de: { title: 'PDF in Excel', description: 'Tabellen aus PDF nach XLSX extrahieren' },
+    ru: { title: 'PDF в Excel', description: 'Извлечение таблиц PDF в XLSX' },
+  },
+  'image-to-text': {
+    en: { title: 'Image to Text', description: 'OCR text from PNG, JPG & WebP' },
+    zh: { title: '图片转文字', description: '从截图与扫描图片识别文字' },
+    es: { title: 'Imagen a Texto', description: 'OCR para capturas e imágenes' },
+    fr: { title: 'Image en Texte', description: 'Reconnaissance OCR depuis images' },
+    it: { title: 'Immagine in Testo', description: 'OCR da immagini e schermate' },
+    el: { title: 'Εικόνα σε Κείμενο', description: 'Αναγνώριση κειμένου OCR από εικόνες' },
+    ja: { title: '画像 テキスト抽出', description: '画像・スクリーンショットからOCR抽出' },
+    ko: { title: '이미지 텍스트 추출', description: '이미지·스크린샷 OCR 텍스트 추출' },
+    de: { title: 'Bild in Text', description: 'OCR-Texterkennung für Bilder' },
+    ru: { title: 'Изображение в текст', description: 'OCR-распознавание текста с картинок' },
+  },
+  'jpg-to-word': {
+    en: { title: 'JPG to Word', description: 'Turn scanned JPG/PNG pages into DOCX' },
+    zh: { title: 'JPG 转 Word', description: '标准扫描图与截图转可编辑 DOCX' },
+    es: { title: 'JPG a Word', description: 'Imágenes escaneadas JPG/PNG a DOCX' },
+    fr: { title: 'JPG en Word', description: 'Images scannées JPG/PNG vers DOCX' },
+    it: { title: 'JPG in Word', description: 'Immagini JPG/PNG scansionate in DOCX' },
+    el: { title: 'JPG σε Word', description: 'Μετατροπή εικόνων JPG/PNG σε DOCX' },
+    ja: { title: 'JPG Word 変換', description: 'スキャン画像 JPG/PNG を DOCX へ変換' },
+    ko: { title: 'JPG Word 변환', description: '스캔 이미지 JPG/PNG를 DOCX로 변환' },
+    de: { title: 'JPG in Word', description: 'Gescannte JPG/PNG-Seiten in DOCX' },
+    ru: { title: 'JPG в Word', description: 'Сканы JPG/PNG в документ DOCX' },
+  },
+  'photo-to-word': {
+    en: { title: 'Photo to Word', description: 'Camera photos & handouts to DOCX' },
+    zh: { title: '照片转 Word', description: '手机实拍纸质文档与讲义转 DOCX' },
+    es: { title: 'Foto a Word', description: 'Fotos de documentos en papel a DOCX' },
+    fr: { title: 'Photo en Word', description: 'Photos de documents papier en DOCX' },
+    it: { title: 'Foto in Word', description: 'Foto di documenti cartacei in DOCX' },
+    el: { title: 'Φωτογραφία σε Word', description: 'Φωτογραφίες εγγράφων σε DOCX' },
+    ja: { title: '写真 Word 変換', description: 'スマホ撮影の紙書類を DOCX へ変換' },
+    ko: { title: '사진 Word 변환', description: '카메라 촬영 문서를 DOCX로 변환' },
+    de: { title: 'Foto in Word', description: 'Abfotografierte Dokumente in DOCX' },
+    ru: { title: 'Фото в Word', description: 'Фотографии бумажных документов в DOCX' },
+  },
+};
+
+function buildConvertNavigation(
+  id: string
+): Record<SupportedLocale, LocalizedToolCopy> {
+  const entries = {} as Record<SupportedLocale, LocalizedToolCopy>;
+  for (const loc of ALL_LOCALES) {
+    const copy = CONVERT_TOOL_TRANSLATIONS[id][loc];
+    entries[loc] = {
+      title: copy.title,
+      description: copy.description,
+      group: CONVERT_GROUP_LABELS[loc],
+    };
+  }
+  return entries;
+}
+
 export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
   {
     id: 'merge-pdf',
@@ -170,39 +294,17 @@ export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
       },
     },
   },
-  ...[
-    ['pdf-to-text', '/pdf-to-text', 'FileText', 'PDF to Text', 'PDF 转文字'],
+  ...(
     [
-      'pdf-to-word-doc',
-      '/pdf-to-word-doc',
-      'FileText',
-      'PDF to Word Doc',
-      'PDF 转 Word',
-    ],
-    [
-      'pdf-to-md',
-      '/pdf-to-md',
-      'FileText',
-      'PDF to Markdown',
-      'PDF 转 Markdown',
-    ],
-    [
-      'pdf-to-excel',
-      '/pdf-to-excel',
-      'FileSpreadsheet',
-      'PDF to Excel',
-      'PDF 转 Excel',
-    ],
-    ['image-to-text', '/image-to-text', 'Image', 'Image to Text', '图片转文字'],
-    ['jpg-to-word', '/jpg-to-word', 'Image', 'JPG to Word', 'JPG 转 Word'],
-    [
-      'photo-to-word',
-      '/photo-to-word',
-      'Image',
-      'Photo to Word',
-      '照片转 Word',
-    ],
-  ].map(([id, path, icon, enTitle, zhTitle], index): PdfToolDefinition => ({
+      ['pdf-to-text', '/pdf-to-text', 'FileText'],
+      ['pdf-to-word-doc', '/pdf-to-word-doc', 'FileText'],
+      ['pdf-to-md', '/pdf-to-md', 'FileText'],
+      ['pdf-to-excel', '/pdf-to-excel', 'FileSpreadsheet'],
+      ['image-to-text', '/image-to-text', 'Image'],
+      ['jpg-to-word', '/jpg-to-word', 'Image'],
+      ['photo-to-word', '/photo-to-word', 'Image'],
+    ] as const
+  ).map(([id, path, icon], index): PdfToolDefinition => ({
     id,
     path,
     icon,
@@ -216,18 +318,7 @@ export const PDF_TOOL_REGISTRY: readonly PdfToolDefinition[] = [
     footerVisible: false,
     sitemapVisible: true,
     llmsVisible: true,
-    navigation: {
-      en: {
-        title: enTitle,
-        description: 'Open the conversion workflow',
-        group: 'Convert & OCR',
-      },
-      zh: {
-        title: zhTitle,
-        description: '打开转换处理流程',
-        group: '转换与 OCR',
-      },
-    },
+    navigation: buildConvertNavigation(id),
   })),
 ] as const;
 
@@ -247,19 +338,25 @@ export function withRegisteredToolsNavigation(
   header: Header,
   locale: string
 ): Header {
-  if (!isPdfToolLocale(locale) || !header.nav) return header;
+  if (!header.nav) return header;
+  const safeLocale = (
+    ALL_LOCALES.includes(locale as SupportedLocale) ? locale : 'en'
+  ) as SupportedLocale;
 
   const children = livePdfTools
-    .filter((tool) => tool.locales.includes(locale))
+    .filter((tool) => tool.locales.includes(safeLocale))
     .sort((left, right) => left.navigationOrder - right.navigationOrder)
-    .map((tool) => ({
-      id: tool.id,
-      title: tool.navigation[locale].title,
-      description: tool.navigation[locale].description,
-      group: tool.navigation[locale].group,
-      url: tool.path,
-      icon: tool.icon,
-    }));
+    .map((tool) => {
+      const copy = tool.navigation[safeLocale] ?? tool.navigation.en;
+      return {
+        id: tool.id,
+        title: copy.title,
+        description: copy.description,
+        group: copy.group,
+        url: tool.path,
+        icon: tool.icon,
+      };
+    });
 
   return {
     ...header,

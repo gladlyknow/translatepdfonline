@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "문서 워크플로",
+        "title": "필요한 PDF 번역 및 OCR 변환 도구를 선택하세요",
+        "description": "10개 언어 레이아웃 고려형 PDF 번역, Word·Excel 변환, 문서 버전 비교를 명확한 처리 기준과 함께 제공합니다.",
+        "items": [
+          {
+            "title": "OCR PDF 번역기",
+            "description": "디지털 또는 스캔된 PDF를 10개 언어로 번역하고 다운로드 전에 결과를 검토합니다.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "번역기 열기"
+          },
+          {
+            "title": "PDF Word 변환",
+            "description": "PDF 문서를 편집 가능한 DOCX 파일로 변환합니다.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "DOCX 변환"
+          },
+          {
+            "title": "PDF Excel 변환",
+            "description": "PDF 내 표 데이터를 추출하여 XLSX 시트로 내보냅니다.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "표 추출"
+          },
+          {
+            "title": "PDF 텍스트 추출",
+            "description": "내장 텍스트를 우선 추출하고 이미지 페이지에는 OCR을 적용합니다.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "텍스트 추출"
+          },
+          {
+            "title": "이미지 텍스트 추출",
+            "description": "PNG, JPG 스크린샷 및 스캔 이미지에서 텍스트를 인식합니다.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "OCR 실행"
+          },
+          {
+            "title": "문서·계약서 비교",
+            "description": "원본과 수정본의 추가·삭제·변경 구절을 나란히 비교합니다.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "문서 비교"
+          }
+        ]
       }
     }
   }

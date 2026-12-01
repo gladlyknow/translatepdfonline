@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 import { envConfigs } from '@/config';
 import { defaultLocale } from '@/config/locale';
@@ -37,8 +38,6 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  // 文章仅有默认语言版本；非默认 locale 的 /blog/<slug> 一律 404，
-  // 避免「语言声明 ≠ 内容语言」被 Google 判为重复内容/软 404
   if (locale !== defaultLocale) {
     notFound();
   }
@@ -51,7 +50,6 @@ export async function generateMetadata({
     return { title: 'Not Found' };
   }
 
-  // 文章仅有默认语言版本：canonical + hreflang 均只含默认 locale（与 sitemap 一致）
   const { canonical } = buildAlternates(`/blog/${slug}`, locale);
   const image = getPostImage(post);
 
@@ -113,13 +111,9 @@ export default async function BlogPostPage({
     dateModified: post.updatedAt
       ? new Date(post.updatedAt).toISOString()
       : undefined,
-    author: post.authorName
-      ? {
-          '@type': 'Organization',
-          name: post.authorName,
-          url: 'https://translatepdfonline.com',
-        }
-      : undefined,
+    author: {
+      '@id': ORGANIZATION_ID,
+    },
     publisher: {
       '@id': ORGANIZATION_ID,
     },
@@ -153,55 +147,53 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(jsonLd) }}
       />
-      <div className="bg-background min-h-dvh w-full pt-14 lg:pt-18">
-        <article className="mx-auto w-full max-w-4xl px-6 py-16 md:px-8 md:py-24">
-          {/* Back link */}
+      <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
+        <article className="mx-auto w-full max-w-3xl px-4 sm:px-6">
           <Link
             href="/blog"
-            className="text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-1.5 text-sm transition-colors"
+            className="mb-8 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            {t('backToBlog')}
+            <ArrowLeft className="size-3.5" />
+            <span>{t('backToBlog')}</span>
           </Link>
 
-          {/* Title */}
-          <h1 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
-            {post.title}
-          </h1>
-
-          {/* Meta */}
-          <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-3 text-sm">
-            {post.authorName ? (
-              <span>
-                {t('by')} {post.authorName}
-              </span>
+          <header className="border-b border-border/80 pb-8">
+            {post.categories ? (
+              <div className="mb-3 flex flex-wrap gap-1.5">
+                {post.categories
+                  .split(',')
+                  .filter(Boolean)
+                  .map((cat: string) => (
+                    <span
+                      key={cat}
+                      className="inline-flex items-center rounded-md border border-border bg-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
+                    >
+                      {cat.trim()}
+                    </span>
+                  ))}
+              </div>
             ) : null}
-            {formattedDate ? (
-              <span>
-                {t('publishedOn')} {formattedDate}
-              </span>
-            ) : null}
-          </div>
 
-          {/* Categories */}
-          {post.categories ? (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {post.categories
-                .split(',')
-                .filter(Boolean)
-                .map((cat: string) => (
-                  <span
-                    key={cat}
-                    className="border-border bg-muted text-muted-foreground inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium"
-                  >
-                    {cat.trim()}
-                  </span>
-                ))}
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {post.title}
+            </h1>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+              {post.authorName ? (
+                <span>
+                  {t('by')} {post.authorName}
+                </span>
+              ) : null}
+              {formattedDate ? (
+                <span className="tabular-nums">
+                  {t('publishedOn')} {formattedDate}
+                </span>
+              ) : null}
             </div>
-          ) : null}
+          </header>
 
-          {/* Cover image */}
           {post.image ? (
-            <div className="border-border mt-8 overflow-hidden rounded-2xl border">
+            <div className="mt-8 overflow-hidden rounded-xl border border-border bg-muted/20">
               <img
                 src={post.image}
                 alt={post.title || ''}
@@ -210,10 +202,9 @@ export default async function BlogPostPage({
             </div>
           ) : null}
 
-          {/* Content */}
           {post.content ? (
-            <div className="border-border bg-card mt-10 rounded-2xl border p-6 md:p-10">
-              <div className="prose prose-neutral dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary prose-strong:text-foreground prose-code:text-foreground prose-pre:bg-muted max-w-none">
+            <div className="mt-8">
+              <div className="prose prose-neutral dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-p:leading-7 prose-p:text-muted-foreground prose-a:text-primary prose-strong:text-foreground prose-code:text-foreground prose-pre:border prose-pre:border-border prose-pre:bg-muted max-w-none">
                 <MarkdownContent
                   content={removeDuplicateMarkdownTitle(post.content)}
                 />
@@ -221,13 +212,40 @@ export default async function BlogPostPage({
             </div>
           ) : null}
 
-          {/* Back link bottom */}
-          <div className="mt-12 border-t pt-8">
+          {/* Related Workspace Tools CTA */}
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-muted/30 p-6 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <h2 className="text-sm font-semibold text-foreground">
+                Ready to process your PDF?
+              </h2>
+              <p className="text-xs leading-5 text-muted-foreground">
+                Translate digital & scanned PDFs across 10 languages or use browser-local utilities.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-2">
+              <Link
+                href="/ocrtranslator"
+                className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-3.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                <span>Open PDF Translator</span>
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+              <Link
+                href="/merge-pdf"
+                className="inline-flex h-9 items-center rounded-lg border border-border bg-background px-3.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                Local PDF Tools
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-border/70 pt-6">
             <Link
               href="/blog"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              {t('backToBlog')}
+              <ArrowLeft className="size-3.5" />
+              <span>{t('backToBlog')}</span>
             </Link>
           </div>
         </article>

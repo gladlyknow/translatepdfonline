@@ -252,20 +252,18 @@ export function UploadDropzone({
           ? t('error')
           : '';
 
-  const disabled = !isLoggedIn || uploading || locked;
+  const disabled = uploading || locked;
   const showLoginRequired = !sessionPending && !isLoggedIn;
   const isHero = variant === 'hero';
   const heroDark = isHero && heroTone === 'dark';
   const minH = isHero
-    ? 'min-h-[220px] sm:min-h-[260px]'
+    ? 'min-h-[200px] sm:min-h-[230px]'
     : compactToolbar
-      ? 'min-h-[104px]'
-      : 'min-h-[160px]';
+      ? 'min-h-[100px]'
+      : 'min-h-[150px]';
   const borderTone = heroDark
-    ? 'border-white/30 bg-white/5 backdrop-blur-md hover:border-sky-300/50'
-    : isHero
-      ? 'border-zinc-300 bg-white hover:border-slate-400 dark:border-zinc-600 dark:bg-zinc-900/80 dark:hover:border-zinc-500'
-      : 'border-zinc-300 bg-zinc-50 hover:border-zinc-400 dark:border-zinc-600 dark:bg-zinc-900 dark:hover:border-zinc-500';
+    ? 'border-white/25 bg-white/5 hover:border-white/40'
+    : 'border-border bg-muted/30 hover:border-foreground/30 hover:bg-muted/50';
 
   const dropzoneInner = (
     <div
@@ -275,13 +273,11 @@ export function UploadDropzone({
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
-      className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all duration-200 ${minH} ${
+      className={`flex flex-col items-center justify-center rounded-xl border border-dashed transition-colors duration-150 ${minH} ${
         disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'
       } ${
         dragging
-          ? heroDark
-            ? 'border-sky-300 bg-sky-500/20 ring-2 ring-sky-300/40'
-            : 'border-blue-500 bg-blue-50 ring-2 ring-blue-300/40 dark:bg-blue-950/30 dark:ring-blue-700/40'
+          ? 'border-primary bg-primary/5 ring-1 ring-primary/30'
           : borderTone
       }`}
     >
@@ -307,14 +303,10 @@ export function UploadDropzone({
           }
         }}
         className={`flex min-h-[44px] w-full flex-col items-center justify-center gap-2 ${
-          isHero ? 'px-6 py-10' : compactToolbar ? 'px-3 py-3' : 'px-4 py-6'
+          isHero ? 'px-6 py-9' : compactToolbar ? 'px-3 py-3' : 'px-4 py-6'
         } ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}`}
       >
-        {showLoginRequired ? (
-          <span className="text-center text-amber-600 dark:text-amber-400">
-            {t('loginRequired')}
-          </span>
-        ) : hasFile ? (
+        {hasFile ? (
           <div
             className={`w-full max-w-md rounded-lg border p-3 text-xs shadow-sm ${
               heroDark
@@ -368,76 +360,66 @@ export function UploadDropzone({
           <>
             {isHero ? (
               <>
-                <CloudUpload
-                  className={
-                    heroDark
-                      ? 'h-12 w-12 text-sky-300/90'
-                      : 'h-12 w-12 text-slate-400 dark:text-zinc-500'
-                  }
-                  strokeWidth={1.25}
-                  aria-hidden
-                />
+                <span className="flex size-11 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground">
+                  <CloudUpload className="size-5" strokeWidth={1.5} aria-hidden />
+                </span>
                 <span
-                  className={`text-center text-base font-semibold ${
-                    heroDark ? 'text-zinc-50' : 'text-slate-800 dark:text-zinc-100'
+                  className={`mt-1 text-center text-[15px] font-semibold ${
+                    heroDark ? 'text-zinc-50' : 'text-foreground'
                   }`}
                 >
                   {heroLead || tHome('heroUploadLead')}
                 </span>
                 <span
                   className={`max-w-md text-center text-sm ${
-                    heroDark ? 'text-zinc-300' : 'text-slate-500 dark:text-zinc-400'
+                    heroDark ? 'text-zinc-300' : 'text-muted-foreground'
                   }`}
                 >
                   {heroSub || tHome('heroUploadSub')}
                 </span>
                 <span
                   className={`text-center text-xs ${
-                    heroDark ? 'text-zinc-400' : 'text-slate-400 dark:text-zinc-500'
+                    heroDark ? 'text-zinc-400' : 'text-muted-foreground/80'
                   }`}
                 >
                   {heroHint || tHome('heroLanguagesHint')}
                 </span>
+                {showLoginRequired ? (
+                  <span className="mt-1 inline-flex items-center rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground">
+                    {t('loginRequired')}
+                  </span>
+                ) : null}
               </>
             ) : (
-              <span className="text-center text-zinc-600 dark:text-zinc-400">
-                {t('dropzone')}
-              </span>
+              <>
+                <span className="text-center text-sm text-muted-foreground">
+                  {t('dropzone')}
+                </span>
+                {showLoginRequired ? (
+                  <span className="text-center text-xs text-muted-foreground">
+                    {t('loginRequired')}
+                  </span>
+                ) : null}
+              </>
             )}
             {error && (
-              <span className="text-sm text-red-600 dark:text-red-400">
-                {error}
-              </span>
+              <span className="text-sm text-destructive">{error}</span>
             )}
           </>
         )}
       </label>
       {hasFile && error && uploadedInfo?.status === 'failed' && (
-        <p className="mt-1 max-w-md px-2 text-center text-sm text-red-600 dark:text-red-400">
+        <p className="mt-1 max-w-md px-2 text-center text-sm text-destructive">
           {error}
         </p>
       )}
       {loginHint && (
-        <div className="mt-3 w-full max-w-md rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-400/40 dark:bg-amber-900/30 dark:text-amber-100">
+        <div className="mt-3 w-full max-w-md rounded-lg border border-border bg-background px-3 py-2 text-center text-xs text-muted-foreground">
           {loginHint}
         </div>
       )}
     </div>
   );
 
-  if (!heroDark) {
-    return dropzoneInner;
-  }
-
-  return (
-    <div className="relative rounded-[1.05rem] p-[2px]">
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[1.05rem] bg-[conic-gradient(from_180deg_at_50%_50%,#38bdf8_0deg,#6366f1_120deg,#22d3ee_240deg,#38bdf8_360deg)] opacity-70 animate-dropzone-hero-glow"
-        aria-hidden
-      />
-      <div className="relative rounded-2xl bg-slate-950/40 p-[1px] shadow-[0_0_40px_-8px_rgba(56,189,248,0.45)] backdrop-blur-sm">
-        {dropzoneInner}
-      </div>
-    </div>
-  );
+  return dropzoneInner;
 }

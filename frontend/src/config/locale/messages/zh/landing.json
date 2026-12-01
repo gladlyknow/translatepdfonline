@@ -4,7 +4,7 @@
     "brand": {
       "title": "在线 PDF 翻译",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "在线 PDF 翻译",
         "width": 32,
         "height": 32
@@ -32,6 +32,11 @@
           "title": "价格",
           "url": "/pricing",
           "icon": "DollarSign"
+        },
+        {
+          "title": "文档",
+          "url": "/docs",
+          "icon": "BookOpenText"
         }
       ]
     },
@@ -75,7 +80,7 @@
       "title": "在线 PDF 翻译",
       "description": "提供 PDF 翻译、OCR 与文档工具。合并、压缩、拆分和页面整理在浏览器本地处理；需要服务器处理的功能会在对应页面说明流程与保留策略。",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "在线 PDF 翻译",
         "width": 32,
         "height": 32
@@ -85,35 +90,91 @@
     "nav": {
       "items": [
         {
-          "title": "本地 PDF 工具",
+          "title": "翻译与对比",
           "children": [
-            { "title": "合并 PDF", "url": "/merge-pdf" },
-            { "title": "压缩 PDF", "url": "/compress-pdf" },
-            { "title": "拆分 PDF", "url": "/split-pdf" },
-            { "title": "整理 PDF 页面", "url": "/organize-pdf" }
+            {
+              "title": "OCR PDF 翻译工作台",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "合同与文档对比",
+              "url": "/contract-comparison"
+            }
           ]
         },
         {
-          "title": "翻译、OCR 与格式转换",
+          "title": "OCR 与格式转换",
           "children": [
-            { "title": "OCR PDF 翻译", "url": "/ocrtranslator" },
-            { "title": "合同与文档对比", "url": "/contract-comparison" },
-            { "title": "PDF 转 Word", "url": "/pdf-to-word-doc" },
-            { "title": "PDF 转 Excel", "url": "/pdf-to-excel" },
-            { "title": "PDF 转文字", "url": "/pdf-to-text" },
-            { "title": "PDF 转 Markdown", "url": "/pdf-to-md" },
-            { "title": "图片转文字", "url": "/image-to-text" },
-            { "title": "JPG 转 Word", "url": "/jpg-to-word" },
-            { "title": "照片转 Word", "url": "/photo-to-word" }
+            {
+              "title": "PDF 转 Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF 转 Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF 转 Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "PDF 转文字",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "图片转文字",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG 转 Word",
+              "url": "/jpg-to-word"
+            },
+            {
+              "title": "照片转 Word",
+              "url": "/photo-to-word"
+            }
+          ]
+        },
+        {
+          "title": "本地 PDF 工具",
+          "children": [
+            {
+              "title": "合并 PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "压缩 PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "拆分 PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "整理 PDF 页面",
+              "url": "/organize-pdf"
+            }
           ]
         },
         {
           "title": "帮助与信任中心",
           "children": [
-            { "title": "使用文档", "url": "/docs" },
-            { "title": "价格与积分", "url": "/pricing" },
-            { "title": "关于我们", "url": "/about" },
-            { "title": "安全与数据处理", "url": "/security" }
+            {
+              "title": "价格与积分",
+              "url": "/pricing"
+            },
+            {
+              "title": "使用文档",
+              "url": "/docs"
+            },
+            {
+              "title": "关于我们",
+              "url": "/about"
+            },
+            {
+              "title": "安全与数据处理",
+              "url": "/security"
+            }
           ]
         }
       ]

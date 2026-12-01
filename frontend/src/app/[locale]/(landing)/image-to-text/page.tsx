@@ -3,11 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { defaultLocale, locales } from '@/config/locale';
 import { canonicalSiteOrigin } from '@/config/seo-routes';
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
-import { ExploreMoreLinks } from '@/shared/blocks/explore-more-links';
+import {
+  ConversionToolHeroHeader,
+  ConversionToolPageShell,
+} from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
-import { ToolSpecsCard } from '@/shared/blocks/seo/tool-specs-card';
 import { getMetadata } from '@/shared/lib/seo';
 
 import { ImageToTextClient } from './ImageToTextClient';
@@ -37,7 +39,7 @@ export default async function ImageToTextPage({
   const geoDescription = t('geoDescription');
   const features = [1, 2, 3]
     .map((n) => t(`seoFeature${n}` as any))
-    .filter((f: string) => f);
+    .filter((f: string) => Boolean(f));
   const howItWorksTitle = t('howItWorks');
   const exploreHeading = t('exploreMoreHeading');
 
@@ -56,28 +58,6 @@ export default async function ImageToTextPage({
   const pageUrl = `${homeUrl}/image-to-text`;
   const isZh = locale === 'zh';
 
-  const localCrossLinks =
-    locale === 'en' || locale === 'zh'
-      ? [
-          {
-            href: '/merge-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
-            desc: isZh
-              ? '在浏览器本地组合多个 PDF，无需登录'
-              : 'Combine PDFs locally in your browser without upload',
-          },
-          {
-            href: '/compress-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '压缩 PDF（本地）' : 'Compress PDF (Local)',
-            desc: isZh
-              ? '按清晰画质取舍在本地减小 PDF 体积'
-              : 'Reduce PDF size locally with explicit quality modes',
-          },
-        ]
-      : [];
-
   return (
     <ScopedIntlProvider namespaces={['pages.image-to-text']}>
       <BreadcrumbJsonLd
@@ -94,143 +74,90 @@ export default async function ImageToTextPage({
         url={pageUrl}
       />
       <HomeFaqJsonLd items={faqItems} />
-      <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
-        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          <ImageToTextClient>
-            <section className="text-center pb-2">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-                {heroTitle}
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-                {heroText}
-              </p>
-              {geoDescription ? (
-                <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-                  {geoDescription}
-                </p>
-              ) : null}
-              {features.length > 0 ? (
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  {features.map((f: string) => (
-                    <span
-                      key={f}
-                      className="inline-flex items-center rounded-full border border-border bg-muted px-4 py-1.5 text-sm font-medium text-foreground"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          </ImageToTextClient>
-        </div>
 
-        <ToolSpecsCard
-          locale={locale}
-          spec={{
-            inputFormats: 'PNG, JPG / JPEG, BMP, WebP',
-            outputFormats: 'Editable plain text (copy / download)',
-            sizeLimit: 'Standard image upload limits apply per session',
-            processing: 'server',
-            accountModel: 'account-credits',
-            retention: isZh
-              ? '通常约 7 天自动清理（可随时手动删除）'
-              : 'Typically scheduled for deletion after ~7 days (manual delete supported)',
-          }}
-        />
-
-        <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-          <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-            {howItWorksTitle}
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
-              { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
-              { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
-            ].map((s) => (
-              <div
-                key={s.step}
-                className="rounded-2xl border-2 border bg-card p-6 text-center"
-              >
-                <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary text-lg font-bold">
-                  {s.step}
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {faqItems.length > 0 ? (
-          <section className="mx-auto max-w-5xl px-4 mt-10 border-t pt-8 pb-8">
-            <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-              {t('faqHeading')}
-            </h2>
-            <div className="mx-auto max-w-3xl space-y-6">
-              {faqItems.map((item, i) => (
-                <div key={i}>
-                  <h3 className="text-base font-semibold text-foreground mb-2">
-                    {item.question}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        <ExploreMoreLinks
-          heading={exploreHeading}
-          links={[
-            {
-              href: '/pdf-to-text',
-              icon: 'pdf.png',
-              label: t('explorePdfToTextLabel') || 'PDF to Text',
-              desc: t('explorePdfToTextDesc'),
-            },
-            {
-              href: '/pdf-to-excel',
-              icon: 'pdf.png',
-              label: t('explorePdfToExcelLabel') || 'PDF to Excel',
-              desc: t('explorePdfToExcelDesc'),
-            },
-            {
-              href: '/jpg-to-word',
-              icon: 'generalocr.svg',
-              label: t('exploreJpgToWordLabel') || 'JPG to Word',
-              desc: t('exploreJpgToWordDesc'),
-            },
-            {
-              href: '/photo-to-word',
-              icon: 'generalocr.svg',
-              label: t('explorePhotoToWordLabel') || 'Photo to Word',
-              desc: t('explorePhotoToWordDesc'),
-            },
-            {
-              href: '/ocrtranslator',
-              icon: 'pdf.png',
-              label: t('exploreTranslateLabel') || 'PDF Translate',
-              desc: t('exploreTranslateDesc'),
-            },
-            {
-              href: '/contract-comparison',
-              icon: 'pdf.png',
-              label:
-                t('exploreContractCompareLabel') || 'Document Comparison',
-              desc: t('exploreContractCompareDesc'),
-            },
-            ...localCrossLinks,
-          ]}
-        />
-      </div>
+      <ConversionToolPageShell
+        locale={locale}
+        spec={{
+          inputFormats: 'PNG, JPG / JPEG, BMP, WebP',
+          outputFormats: isZh ? '可复制纯文本 / 多语种 OCR 结果' : 'Copyable plain text & optional translated OCR output',
+          sizeLimit: isZh ? '支持高清截图与单张扫描图像' : 'Supports high-DPI screenshots & single-page scans',
+          processing: 'server',
+          accountModel: 'account-credits',
+          retention: isZh
+            ? '通常约 7 天自动清理（支持手动删除）'
+            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
+          comparisonRows: isZh
+            ? [
+                {
+                  scenario: '电脑/手机高清屏幕截图（PNG / WebP）',
+                  behavior: '高精度提取界面文字、报错日志或网页段落',
+                  note: '避免过度有损压缩导致小字号边缘发虚',
+                },
+                {
+                  scenario: '外文商品标签 / 扫描图提取并翻译',
+                  behavior: '支持选择目标语言，在提取文字同时输出对照译文',
+                  note: '如需导出带样式的 Word 文档请使用 JPG 转 Word',
+                },
+              ]
+            : [
+                {
+                  scenario: 'UI screenshots & digital captures (PNG / WebP)',
+                  behavior: 'Extracts crisp printed text, logs, and slide copy',
+                  note: 'Avoid heavy compression on small font sizes (<10px)',
+                },
+                {
+                  scenario: 'Multilingual image text recognition',
+                  behavior: 'Recognizes source text and optionally translates into 10 languages',
+                  note: 'Switch to JPG to Word if you need a formatted .docx file',
+                },
+              ],
+        }}
+        howItWorksTitle={howItWorksTitle}
+        steps={[
+          { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
+          { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
+          { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
+        ]}
+        faqHeading={t('faqHeading')}
+        faqItems={faqItems}
+        exploreHeading={exploreHeading}
+        exploreLinks={[
+          {
+            href: '/jpg-to-word',
+            icon: 'generalocr.svg',
+            label: t('exploreJpgToWordLabel') || 'JPG to Word',
+            desc: t('exploreJpgToWordDesc'),
+          },
+          {
+            href: '/photo-to-word',
+            icon: 'generalocr.svg',
+            label: t('explorePhotoToWordLabel') || 'Photo to Word',
+            desc: t('explorePhotoToWordDesc'),
+          },
+          {
+            href: '/pdf-to-text',
+            icon: 'pdf.png',
+            label: t('explorePdfToTextLabel') || 'PDF to Text',
+            desc: t('explorePdfToTextDesc'),
+          },
+          {
+            href: '/ocrtranslator',
+            icon: 'pdf.png',
+            label: t('exploreTranslateLabel') || 'PDF Translate',
+            desc: t('exploreTranslateDesc'),
+          },
+        ]}
+      >
+        <ImageToTextClient>
+          <ConversionToolHeroHeader
+            eyebrow="Image OCR"
+            heroTitle={heroTitle}
+            heroText={heroText}
+            geoDescription={geoDescription}
+            features={features}
+          />
+        </ImageToTextClient>
+      </ConversionToolPageShell>
     </ScopedIntlProvider>
   );
 }

@@ -1,5 +1,6 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ArrowUpRight } from 'lucide-react';
 
 import { defaultLocale } from '@/config/locale';
 import { getMetadata } from '@/shared/lib/seo';
@@ -39,111 +40,124 @@ export default async function BlogPage({
   const heroText = t('heroText');
 
   return (
-    <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
-      {/* Hero */}
-      <section className="text-center pb-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-          {heroTitle}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-          {heroText}
-        </p>
-      </section>
+    <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
+      <div className="container">
+        <section className="mx-auto max-w-5xl border-b border-border/70 pb-10">
+          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            Editorial & Guides
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            {heroTitle}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
+            {heroText}
+          </p>
+        </section>
 
-      {/* Posts grid */}
-      <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-        {posts.length === 0 ? (
-          <div className="py-20 text-center">
-            <p className="text-muted-foreground">{t('noPosts')}</p>
-          </div>
-        ) : (
-          <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
-                <Link
-                  key={post.id}
-                  href={`/blog/${post.slug}`}
-                  className="group rounded-2xl border-2 border bg-card overflow-hidden transition-shadow hover:shadow-md"
-                >
-                  {post.image ? (
-                    <div className="aspect-video w-full overflow-hidden">
-                      <img
-                        src={post.image}
-                        alt={post.title || ''}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="p-5">
-                    {post.categories ? (
-                      <div className="mb-2 flex flex-wrap gap-1.5">
-                        {post.categories.split(',').filter(Boolean).slice(0, 3).map((cat) => (
-                          <span
-                            key={cat}
-                            className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
-                          >
-                            {cat.trim()}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                    <h2 className="text-base font-semibold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                      {post.title}
-                    </h2>
-                    {post.description ? (
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                        {post.description}
-                      </p>
-                    ) : null}
-                    <div className="mt-4 flex items-center gap-3 text-xs text-muted-foreground">
-                      {post.authorName ? (
-                        <span>{post.authorName}</span>
-                      ) : null}
-                      {post.createdAt ? (
-                        <span>{new Date(post.createdAt).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })}</span>
-                      ) : null}
-                    </div>
-                  </div>
-                </Link>
-              ))}
+        <section className="mx-auto mt-10 w-full max-w-5xl">
+          {posts.length === 0 ? (
+            <div className="rounded-xl border border-border bg-muted/20 py-16 text-center">
+              <p className="text-sm text-muted-foreground">{t('noPosts')}</p>
             </div>
+          ) : (
+            <>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {posts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/blog/${post.slug}`}
+                    className="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/30"
+                  >
+                    <div>
+                      {post.image ? (
+                        <div className="aspect-video w-full overflow-hidden border-b border-border bg-muted/30">
+                          <img
+                            src={post.image}
+                            alt={post.title || ''}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : null}
+                      <div className="p-5">
+                        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                          <span className="truncate font-medium">
+                            {post.categories
+                              ? post.categories
+                                  .split(',')
+                                  .filter(Boolean)[0]
+                                  ?.trim()
+                              : 'PDF Guide'}
+                          </span>
+                          {post.createdAt ? (
+                            <time className="shrink-0 tabular-nums">
+                              {new Date(post.createdAt).toLocaleDateString(
+                                locale,
+                                {
+                                  year: 'numeric',
+                                  month: 'short',
+                                  day: 'numeric',
+                                }
+                              )}
+                            </time>
+                          ) : null}
+                        </div>
 
-            {/* Pagination */}
-            {totalPages > 1 ? (
-              <div className="mt-10 flex items-center justify-center gap-4">
-                {page > 1 ? (
-                  <Link
-                    href={`/blog?page=${page - 1}`}
-                    className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent transition-colors"
-                  >
-                    ← {t('previousPage')}
+                        <h2 className="mt-2.5 line-clamp-2 text-base leading-snug font-semibold text-foreground transition-colors group-hover:text-primary">
+                          {post.title}
+                        </h2>
+
+                        {post.description ? (
+                          <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">
+                            {post.description}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-border/60 px-5 py-3 text-xs text-muted-foreground">
+                      <span>{post.authorName || 'TranslatePDFOnline'}</span>
+                      <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                    </div>
                   </Link>
-                ) : (
-                  <span className="rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground/40">
-                    ← {t('previousPage')}
-                  </span>
-                )}
-                <span className="text-sm text-muted-foreground">
-                  {page} / {totalPages}
-                </span>
-                {page < totalPages ? (
-                  <Link
-                    href={`/blog?page=${page + 1}`}
-                    className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent transition-colors"
-                  >
-                    {t('nextPage')} →
-                  </Link>
-                ) : (
-                  <span className="rounded-lg border border-border px-4 py-2 text-sm text-muted-foreground/40">
-                    {t('nextPage')} →
-                  </span>
-                )}
+                ))}
               </div>
-            ) : null}
-          </>
-        )}
-      </section>
+
+              {totalPages > 1 ? (
+                <div className="mt-10 flex items-center justify-center gap-3">
+                  {page > 1 ? (
+                    <Link
+                      href={`/blog?page=${page - 1}`}
+                      className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                    >
+                      ← {t('previousPage')}
+                    </Link>
+                  ) : (
+                    <span className="rounded-lg border border-border/60 px-3.5 py-2 text-xs text-muted-foreground/50">
+                      ← {t('previousPage')}
+                    </span>
+                  )}
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    {page} / {totalPages}
+                  </span>
+                  {page < totalPages ? (
+                    <Link
+                      href={`/blog?page=${page + 1}`}
+                      className="rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                    >
+                      {t('nextPage')} →
+                    </Link>
+                  ) : (
+                    <span className="rounded-lg border border-border/60 px-3.5 py-2 text-xs text-muted-foreground/50">
+                      {t('nextPage')} →
+                    </span>
+                  )}
+                </div>
+              ) : null}
+            </>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

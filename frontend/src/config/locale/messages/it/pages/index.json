@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Flussi di lavoro PDF",
+        "title": "Scegli lo strumento per il tuo PDF o documento scansionato",
+        "description": "Traduzione PDF con revisione OCR in 10 lingue, conversione in Word/Excel e confronto tra versioni con limiti chiari prima dell’avvio.",
+        "items": [
+          {
+            "title": "Traduttore PDF OCR",
+            "description": "Traduci PDF digitali o scansionati tra 10 lingue e controlla il risultato prima del download.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Apri"
+          },
+          {
+            "title": "PDF in Word (DOCX)",
+            "description": "Converti pagine PDF in file DOCX modificabili con supporto OCR.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "Converti"
+          },
+          {
+            "title": "PDF in Excel (XLSX)",
+            "description": "Estrai tabelle e prospetti da PDF in fogli di calcolo XLSX.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "Estrai tabelle"
+          },
+          {
+            "title": "PDF in Testo",
+            "description": "Estrai il testo incorporato o applica OCR sulle pagine immagine.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Estrai testo"
+          },
+          {
+            "title": "Immagine in Testo",
+            "description": "Riconoscimento OCR da schermate e immagini PNG/JPG.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "Avvia OCR"
+          },
+          {
+            "title": "Confronto documenti",
+            "description": "Evidenzia inserimenti, cancellazioni e modifiche tra due versioni.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Confronta"
+          }
+        ]
       }
     }
   }

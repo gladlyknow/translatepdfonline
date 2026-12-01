@@ -445,12 +445,12 @@ export default function DocumentCompareClient() {
                       ? 'cursor-default border-green-300 bg-green-50/30 dark:bg-green-950/10'
                       : 'cursor-pointer',
                     !job && dragCompare
-                      ? 'border-sky-700 bg-sky-50/50 dark:bg-sky-950/10'
+                      ? 'border-primary bg-primary/5'
                       : !job
-                        ? 'border-muted-foreground/25 hover:border-sky-700/50'
+                        ? 'border-border bg-muted/25 hover:border-foreground/30'
                         : '',
                     !job && compareFile
-                      ? 'border-sky-700 bg-sky-50/50 dark:bg-sky-950/10'
+                      ? 'border-primary/60 bg-primary/5'
                       : ''
                   )}
                   onDragOver={(e) => {

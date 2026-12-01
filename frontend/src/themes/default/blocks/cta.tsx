@@ -1,23 +1,12 @@
-import { Link } from '@/core/i18n/navigation';
 import {
   TRANSLATE_PRIMARY_CTA_CLASSNAME,
   TRANSLATE_SECONDARY_OUTLINE_CTA_CLASSNAME,
 } from '@/config/translate-ui';
+import { Link } from '@/core/i18n/navigation';
 import { SmartIcon } from '@/shared/blocks/common/smart-icon';
 import { Button } from '@/shared/components/ui/button';
-import { ScrollAnimation } from '@/shared/components/ui/scroll-animation';
 import { cn } from '@/shared/lib/utils';
 import { Section } from '@/shared/types/blocks/landing';
-
-function isTranslatePath(url: string) {
-  const u = url.split('?')[0]?.replace(/\/$/, '') ?? '';
-  return (
-    u === '/translate' ||
-    u.endsWith('/translate') ||
-    u === '/upload' ||
-    u.endsWith('/upload')
-  );
-}
 
 export function Cta({
   section,
@@ -29,39 +18,42 @@ export function Cta({
   return (
     <section
       id={section.id}
-      className={cn('py-16 md:py-24', section.className, className)}
+      className={cn(
+        'border-t border-border/70 bg-muted/30 py-14 md:py-20',
+        section.className,
+        className
+      )}
     >
       <div className="container">
-        <div className="text-center">
-          <ScrollAnimation>
-            <h2 className="text-4xl font-semibold text-balance lg:text-5xl">
+        <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-6 rounded-xl border border-border bg-card p-8 sm:p-10 md:flex-row md:items-center">
+          <div className="max-w-xl space-y-2">
+            <h2 className="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
               {section.title}
             </h2>
-          </ScrollAnimation>
-          <ScrollAnimation delay={0.15}>
-            <p
-              className="mt-4"
-              dangerouslySetInnerHTML={{ __html: section.description ?? '' }}
-            />
-          </ScrollAnimation>
+            {section.description ? (
+              <p
+                className="text-sm leading-6 text-muted-foreground sm:text-base"
+                dangerouslySetInnerHTML={{ __html: section.description }}
+              />
+            ) : null}
+          </div>
 
-          <ScrollAnimation delay={0.3}>
-            <div className="mt-12 flex flex-wrap justify-center gap-4">
-              {section.buttons?.map((button, idx) => {
-                const href = button.url || '';
+          {section.buttons && section.buttons.length > 0 ? (
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              {section.buttons.map((button, idx) => {
+                const href = button.url || '/';
                 const v = button.variant || 'default';
-                const brandPrimary =
-                  (v === 'default' || v === 'dark') && isTranslatePath(href);
-                const brandOutline = v === 'outline';
+                const isOutline = v === 'outline';
                 return (
                   <Button
                     asChild
-                    size={button.size || 'default'}
-                    variant={brandPrimary ? 'default' : v}
+                    size="default"
+                    variant={isOutline ? 'outline' : 'default'}
                     className={cn(
-                      'px-4 text-sm',
-                      brandPrimary && TRANSLATE_PRIMARY_CTA_CLASSNAME,
-                      brandOutline && TRANSLATE_SECONDARY_OUTLINE_CTA_CLASSNAME
+                      'h-10 rounded-lg px-4 text-sm font-medium',
+                      isOutline
+                        ? TRANSLATE_SECONDARY_OUTLINE_CTA_CLASSNAME
+                        : TRANSLATE_PRIMARY_CTA_CLASSNAME
                     )}
                     key={idx}
                   >
@@ -70,16 +62,19 @@ export function Cta({
                       target={button.target || '_self'}
                       title={button.title ?? ''}
                     >
-                      {button.icon && (
-                        <SmartIcon name={button.icon as string} />
-                      )}
+                      {button.icon ? (
+                        <SmartIcon
+                          name={button.icon as string}
+                          className="size-4"
+                        />
+                      ) : null}
                       <span>{button.title}</span>
                     </Link>
                   </Button>
                 );
               })}
             </div>
-          </ScrollAnimation>
+          ) : null}
         </div>
       </div>
     </section>

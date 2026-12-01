@@ -4,7 +4,7 @@
     "brand": {
       "title": "Translate PDF Online",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
@@ -19,44 +19,9 @@
           "icon": "FileText"
         },
         {
-          "title": "ИИ OCR",
-          "children": [
-            {
-              "title": "PDF в Текст",
-              "url": "/pdf-to-text",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF в Word Doc",
-              "url": "/pdf-to-word-doc",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF в Markdown",
-              "url": "/pdf-to-md",
-              "icon": "FileText"
-            },
-            {
-              "title": "PDF в Excel",
-              "url": "/pdf-to-excel",
-              "icon": "FileSpreadsheet"
-            },
-            {
-              "title": "Изображение в Текст",
-              "url": "/image-to-text",
-              "icon": "Image"
-            },
-            {
-              "title": "JPG в Word",
-              "url": "/jpg-to-word",
-              "icon": "Image"
-            },
-            {
-              "title": "Фото в Word",
-              "url": "/photo-to-word",
-              "icon": "Image"
-            }
-          ]
+          "id": "tools-menu",
+          "title": "Инструменты",
+          "children": []
         },
         {
           "title": "Сравнение контрактов",
@@ -67,6 +32,11 @@
           "title": "Тарифы",
           "url": "/pricing",
           "icon": "DollarSign"
+        },
+        {
+          "title": "Документация",
+          "url": "/docs",
+          "icon": "BookOpenText"
         }
       ]
     },
@@ -110,7 +80,7 @@
       "title": "Translate PDF Online",
       "description": "Перевод PDF с OCR, конвертация и сравнение документов на 10 языках. Сохранение структуры по мере технической возможности; шифрование при передаче и удаление примерно через 7 дней.",
       "logo": {
-        "src": "/brand/tpdf.svg",
+        "src": "/brand/logo.webp",
         "alt": "Translate PDF Online",
         "width": 32,
         "height": 32

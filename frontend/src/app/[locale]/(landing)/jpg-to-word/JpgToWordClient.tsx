@@ -367,15 +367,15 @@ export function JpgToWordClient({
   return (
     <>
       {children}
-      <div className="mx-auto mt-10 w-full max-w-3xl px-4">
-        <div className="rounded-2xl border-2 border bg-card p-6 shadow-sm sm:p-8">
-          <div className="mb-4 flex justify-end">
+      <div className="mx-auto mt-8 w-full max-w-3xl px-4">
+        <div className="rounded-xl border border-border bg-card p-6 shadow-2xs sm:p-7">
+          <div className="mb-3 flex justify-end">
           <button
             type="button"
             onClick={openHistory}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            <Clock className="h-4 w-4" /> {t('historyBtn')}
+            <Clock className="h-3.5 w-3.5" /> {t('historyBtn')}
           </button>
         </div>
         {/* Dropzone */}
@@ -388,8 +388,8 @@ export function JpgToWordClient({
             onDragLeave={() => setDragActive(false)}
             onDrop={onDrop}
             className={cn(
-              'flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border px-6 py-12 text-center transition-colors hover:bg-accent/40',
-              dragActive && 'border-sky-700 bg-accent/40'
+              'flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-6 py-11 text-center transition-colors hover:border-foreground/30 hover:bg-muted/50',
+              dragActive && 'border-primary bg-primary/5'
             )}
           >
             <input
@@ -398,9 +398,11 @@ export function JpgToWordClient({
               className="hidden"
               onChange={onPick}
             />
-            <CloudUpload className="size-10 text-sky-700" />
+            <span className="flex size-11 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground">
+              <CloudUpload className="size-5" strokeWidth={1.5} />
+            </span>
             <div>
-              <p className="text-sm font-medium text-foreground">
+              <p className="text-[15px] font-semibold text-foreground">
                 {t('uploadHint')}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">

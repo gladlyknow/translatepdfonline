@@ -178,17 +178,19 @@ export default async function AboutPage({
           __html: safeJsonLdStringify(aboutPageJsonLd),
         }}
       />
-      <div className="bg-background min-h-dvh w-full pt-20 pb-20">
+      <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <p className="text-primary text-sm font-semibold">{copy.eyebrow}</p>
-          <h1 className="text-foreground mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            {copy.eyebrow}
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {copy.h1}
           </h1>
-          <p className="text-muted-foreground mt-4 text-base leading-7 sm:text-lg">
+          <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
             {copy.lead}
           </p>
 
-          <section className="border-border bg-card mt-10 rounded-2xl border p-6">
+          <section className="mt-10 rounded-xl border border-border bg-card p-6">
             <h2 className="text-foreground text-xl font-semibold">
               {copy.missionTitle}
             </h2>

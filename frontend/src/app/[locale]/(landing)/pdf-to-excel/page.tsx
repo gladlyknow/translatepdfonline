@@ -3,11 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { defaultLocale, locales } from '@/config/locale';
 import { canonicalSiteOrigin } from '@/config/seo-routes';
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
-import { ExploreMoreLinks } from '@/shared/blocks/explore-more-links';
+import {
+  ConversionToolHeroHeader,
+  ConversionToolPageShell,
+} from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
-import { ToolSpecsCard } from '@/shared/blocks/seo/tool-specs-card';
 import { getMetadata } from '@/shared/lib/seo';
 
 import { PdfToWordClient } from '../pdf-to-word-doc/PdfToWordClient';
@@ -37,7 +39,7 @@ export default async function PdfToExcelPage({
   const geoDescription = t('geoDescription');
   const features = [1, 2, 3]
     .map((n) => t(`seoFeature${n}` as any))
-    .filter((f: string) => f);
+    .filter((f: string) => Boolean(f));
   const introLead = t('introLead');
   const howItWorksTitle = t('howItWorks');
   const whyHeading = t('whyHeading');
@@ -57,14 +59,14 @@ export default async function PdfToExcelPage({
       title: t(`why${n}Title` as any),
       desc: t(`why${n}Desc` as any),
     }))
-    .filter((w) => w.title);
+    .filter((w) => Boolean(w.title));
 
   const useCaseItems = [1, 2, 3, 4, 5]
     .map((n) => ({
       title: t(`useCase${n}Title` as any),
       desc: t(`useCase${n}Desc` as any),
     }))
-    .filter((u) => u.title);
+    .filter((u) => Boolean(u.title));
 
   const homeUrl =
     locale === defaultLocale
@@ -77,20 +79,20 @@ export default async function PdfToExcelPage({
     locale === 'en' || locale === 'zh'
       ? [
           {
+            href: '/split-pdf',
+            icon: 'pdf.png',
+            label: isZh ? '拆分 PDF（本地）' : 'Split PDF (Local)',
+            desc: isZh
+              ? '仅拆出包含财务报表的页码再转换'
+              : 'Extract only table pages locally before spreadsheet export',
+          },
+          {
             href: '/merge-pdf',
             icon: 'pdf.png',
             label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
             desc: isZh
-              ? '在浏览器本地组合多个 PDF，无需登录'
+              ? '在浏览器本地组合多个 PDF'
               : 'Combine PDFs locally in your browser without upload',
-          },
-          {
-            href: '/compress-pdf',
-            icon: 'pdf.png',
-            label: isZh ? '压缩 PDF（本地）' : 'Compress PDF (Local)',
-            desc: isZh
-              ? '按清晰画质取舍在本地减小 PDF 体积'
-              : 'Reduce PDF size locally with explicit quality modes',
           },
         ]
       : [];
@@ -111,200 +113,112 @@ export default async function PdfToExcelPage({
         url={pageUrl}
       />
       <HomeFaqJsonLd items={faqItems} />
-      <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
-        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          <PdfToWordClient namespace="pages.pdf-to-excel" targetFormat="excel">
-            <section className="text-center pb-2">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-                {heroTitle}
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-                {heroText}
-              </p>
-              {geoDescription ? (
-                <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-                  {geoDescription}
-                </p>
-              ) : null}
-              {features.length > 0 ? (
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  {features.map((f: string) => (
-                    <span
-                      key={f}
-                      className="inline-flex items-center rounded-full border border-border bg-muted px-4 py-1.5 text-sm font-medium text-foreground"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          </PdfToWordClient>
-        </div>
 
-        <ToolSpecsCard
-          locale={locale}
-          spec={{
-            inputFormats: 'PDF with digital or scanned tables',
-            outputFormats: 'Editable Microsoft Excel (.xlsx)',
-            sizeLimit: 'Up to 100 MB per upload (verify merged cells & numeric columns)',
-            processing: 'server',
-            accountModel: 'account-credits',
-            retention: isZh
-              ? '通常约 7 天自动清理（可随时手动删除）'
-              : 'Typically scheduled for deletion after ~7 days (manual delete supported)',
-          }}
-        />
-
-        {introLead ? (
-          <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-            <p className="text-muted-foreground leading-relaxed text-base">
-              {introLead}
-            </p>
-          </section>
-        ) : null}
-
-        <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-          <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-            {whyHeading}
-          </h2>
-          <ul className="mx-auto max-w-3xl space-y-3">
-            {whyItems.map((w, i) => (
-              <li
-                key={i}
-                className="rounded-xl border border-border bg-card px-5 py-4"
-              >
-                <h3 className="text-base font-semibold text-foreground">
-                  {w.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                  {w.desc}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-          <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-            {howItWorksTitle}
-          </h2>
-          <ol className="grid gap-6 md:grid-cols-3 list-none">
-            {[
-              { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
-              { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
-              { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
-            ].map((s) => (
-              <li
-                key={s.step}
-                className="rounded-2xl border-2 border bg-card p-6 text-center"
-              >
-                <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary text-lg font-bold">
-                  {s.step}
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.desc}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {useCaseItems.length > 0 ? (
-          <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-            <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-              {useCasesHeading}
-            </h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {useCaseItems.map((u, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl border-2 border bg-card p-6"
-                >
-                  <h3 className="text-base font-semibold text-foreground mb-2">
-                    {u.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {u.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {faqItems.length > 0 ? (
-          <section className="mx-auto max-w-5xl px-4 mt-10 border-t pt-8 pb-8">
-            <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-              {t('faqHeading')}
-            </h2>
-            <div className="mx-auto max-w-3xl space-y-6">
-              {faqItems.map((item, i) => (
-                <div key={i}>
-                  <h3 className="text-base font-semibold text-foreground mb-2">
-                    {item.question}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        <ExploreMoreLinks
-          heading={exploreHeading}
-          links={[
-            {
-              href: '/pdf-to-md',
-              icon: 'pdf.png',
-              label: t('explorePdfToMdLabel') || 'PDF to Markdown',
-              desc: t('explorePdfToMdDesc'),
-            },
-            {
-              href: '/pdf-to-text',
-              icon: 'pdf.png',
-              label: t('explorePdfToTextLabel') || 'PDF to Text',
-              desc: t('explorePdfToTextDesc'),
-            },
-            {
-              href: '/pdf-to-word-doc',
-              icon: 'pdf.png',
-              label: t('explorePdfToWordLabel') || 'PDF to Word Doc',
-              desc: t('explorePdfToWordDesc'),
-            },
-            {
-              href: '/image-to-text',
-              icon: 'generalocr.svg',
-              label: t('exploreImageToTextLabel') || 'Image to Text',
-              desc: t('exploreImageToTextDesc'),
-            },
-            {
-              href: '/jpg-to-word',
-              icon: 'generalocr.svg',
-              label: t('exploreJpgToWordLabel') || 'JPG to Word',
-              desc: t('exploreJpgToWordDesc'),
-            },
-            {
-              href: '/photo-to-word',
-              icon: 'generalocr.svg',
-              label: t('explorePhotoToWordLabel') || 'Photo to Word',
-              desc: t('explorePhotoToWordDesc'),
-            },
-            {
-              href: '/ocrtranslator',
-              icon: 'pdf.png',
-              label: t('exploreTranslateLabel') || 'PDF Translation',
-              desc: t('exploreTranslateDesc'),
-            },
-            ...localCrossLinks,
-          ]}
-        />
-      </div>
+      <ConversionToolPageShell
+        locale={locale}
+        spec={{
+          inputFormats: isZh ? '含电子表格或扫描表格的 PDF' : 'PDF with digital or scanned tables',
+          outputFormats: 'Microsoft Excel (.xlsx)',
+          sizeLimit: isZh ? '单文件上限 50 MB（支持按页码范围提取）' : 'Up to 50 MB per PDF (page-range filter supported)',
+          processing: 'server',
+          accountModel: 'account-credits',
+          retention: isZh
+            ? '通常约 7 天自动清理（支持手动删除）'
+            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
+          comparisonRows: isZh
+            ? [
+                {
+                  scenario: '带清晰网格线的财务/对账报表',
+                  behavior: '自动检测行列边界并映射为独立 XLSX 单元格',
+                  note: '导出后请校验金额合计与小数位精度',
+                },
+                {
+                  scenario: '无边框留白对齐表格（Borderless Tables）',
+                  behavior: '基于列坐标与空白间距推断列结构',
+                  note: '核对跨行长文本是否被拆分到相邻行',
+                },
+                {
+                  scenario: '扫描件发票与纸质清单 PDF',
+                  behavior: '先执行表格区域检测与 OCR，再写入工作表',
+                  note: '模糊数字（如 0/8、1/7）需人工二次核验',
+                },
+              ]
+            : [
+                {
+                  scenario: 'Ruled financial schedules & statements',
+                  behavior: 'Detects gridlines and maps cells into structured XLSX rows',
+                  note: 'Reconcile column totals and decimal formatting before filing',
+                },
+                {
+                  scenario: 'Borderless whitespace-aligned tables',
+                  behavior: 'Infers columns from horizontal alignment coordinates',
+                  note: 'Check wrapped multi-line descriptions and merged headers',
+                },
+                {
+                  scenario: 'Scanned invoices & paper ledgers',
+                  behavior: 'Combines table region detection with character OCR',
+                  note: 'Verify low-contrast digits (e.g., 0/8, 1/7) against original PDF',
+                },
+              ],
+        }}
+        introLead={introLead}
+        howItWorksTitle={howItWorksTitle}
+        steps={[
+          { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
+          { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
+          { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
+        ]}
+        whyHeading={whyHeading}
+        whyItems={whyItems}
+        useCasesHeading={useCasesHeading}
+        useCaseItems={useCaseItems}
+        faqHeading={t('faqHeading')}
+        faqItems={faqItems}
+        exploreHeading={exploreHeading}
+        exploreLinks={[
+          {
+            href: '/pdf-to-word-doc',
+            icon: 'pdf.png',
+            label: t('explorePdfToWordLabel') || 'PDF to Word',
+            desc: t('explorePdfToWordDesc'),
+          },
+          {
+            href: '/pdf-to-md',
+            icon: 'pdf.png',
+            label: t('explorePdfToMdLabel') || 'PDF to Markdown',
+            desc: t('explorePdfToMdDesc'),
+          },
+          {
+            href: '/pdf-to-text',
+            icon: 'pdf.png',
+            label: t('explorePdfToTextLabel') || 'PDF to Text',
+            desc: t('explorePdfToTextDesc'),
+          },
+          {
+            href: '/image-to-text',
+            icon: 'generalocr.svg',
+            label: t('exploreImageToTextLabel') || 'Image to Text',
+            desc: t('exploreImageToTextDesc'),
+          },
+          {
+            href: '/ocrtranslator',
+            icon: 'pdf.png',
+            label: t('exploreTranslateLabel') || 'PDF Translation',
+            desc: t('exploreTranslateDesc'),
+          },
+          ...localCrossLinks,
+        ]}
+      >
+        <PdfToWordClient namespace="pages.pdf-to-excel" targetFormat="excel">
+          <ConversionToolHeroHeader
+            eyebrow="PDF Table to XLSX"
+            heroTitle={heroTitle}
+            heroText={heroText}
+            geoDescription={geoDescription}
+            features={features}
+          />
+        </PdfToWordClient>
+      </ConversionToolPageShell>
     </ScopedIntlProvider>
   );
 }

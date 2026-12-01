@@ -169,21 +169,23 @@ export default async function SecurityPage({
           __html: safeJsonLdStringify(webPageJsonLd),
         }}
       />
-      <div className="bg-background min-h-dvh w-full pt-20 pb-20">
+      <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <p className="text-primary text-sm font-semibold">{copy.eyebrow}</p>
-          <h1 className="text-foreground mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            {copy.eyebrow}
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {copy.h1}
           </h1>
-          <p className="text-muted-foreground mt-4 text-base leading-7 sm:text-lg">
+          <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
             {copy.lead}
           </p>
 
           <section className="mt-10">
-            <h2 className="text-foreground text-xl font-semibold">
+            <h2 className="text-xl font-semibold text-foreground">
               {copy.matrixTitle}
             </h2>
-            <div className="border-border bg-card mt-4 overflow-x-auto rounded-2xl border">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
               <table className="w-full text-left text-sm">
                 <thead className="border-border bg-muted/50 border-b">
                   <tr>

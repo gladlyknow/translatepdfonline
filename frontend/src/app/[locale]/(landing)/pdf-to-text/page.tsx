@@ -3,11 +3,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { defaultLocale, locales } from '@/config/locale';
 import { canonicalSiteOrigin } from '@/config/seo-routes';
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
-import { ExploreMoreLinks } from '@/shared/blocks/explore-more-links';
+import {
+  ConversionToolHeroHeader,
+  ConversionToolPageShell,
+} from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
-import { ToolSpecsCard } from '@/shared/blocks/seo/tool-specs-card';
 import { getMetadata } from '@/shared/lib/seo';
 
 import { PdfToTextClient } from './PdfToTextClient';
@@ -37,7 +39,7 @@ export default async function PdfToTextPage({
   const geoDescription = t('geoDescription');
   const features = [1, 2, 3]
     .map((n) => t(`seoFeature${n}` as any))
-    .filter((f: string) => f);
+    .filter((f: string) => Boolean(f));
   const howItWorksTitle = t('howItWorks');
   const exploreHeading = t('exploreMoreHeading');
 
@@ -64,7 +66,7 @@ export default async function PdfToTextPage({
             icon: 'pdf.png',
             label: isZh ? '合并 PDF（本地）' : 'Merge PDF (Local)',
             desc: isZh
-              ? '在浏览器本地组合多个 PDF，无需登录'
+              ? '在浏览器本地组合多个 PDF'
               : 'Combine PDFs locally in your browser without upload',
           },
           {
@@ -94,143 +96,101 @@ export default async function PdfToTextPage({
         url={pageUrl}
       />
       <HomeFaqJsonLd items={faqItems} />
-      <div className="min-h-dvh w-full bg-background pt-14 lg:pt-18">
-        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden">
-          <PdfToTextClient>
-            <section className="text-center pb-2">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-                {heroTitle}
-              </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-                {heroText}
-              </p>
-              {geoDescription ? (
-                <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-                  {geoDescription}
-                </p>
-              ) : null}
-              {features.length > 0 ? (
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  {features.map((f: string) => (
-                    <span
-                      key={f}
-                      className="inline-flex items-center rounded-full border border-border bg-muted px-4 py-1.5 text-sm font-medium text-foreground"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          </PdfToTextClient>
-        </div>
 
-        <ToolSpecsCard
-          locale={locale}
-          spec={{
-            inputFormats: 'PDF (digital & scanned)',
-            outputFormats: 'TXT, Markdown, copyable plain text',
-            sizeLimit: 'Up to 100 MB per upload (per active runtime policy)',
-            processing: 'server',
-            accountModel: 'account-credits',
-            retention: isZh
-              ? '通常约 7 天自动清理（可随时手动删除）'
-              : 'Typically scheduled for deletion after ~7 days (manual delete supported)',
-          }}
-        />
-
-        <section className="mx-auto w-full max-w-5xl mt-10 px-4">
-          <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-            {howItWorksTitle}
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
-              { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
-              { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
-            ].map((s) => (
-              <div
-                key={s.step}
-                className="rounded-2xl border-2 border bg-card p-6 text-center"
-              >
-                <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary text-lg font-bold">
-                  {s.step}
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {faqItems.length > 0 ? (
-          <section className="mx-auto max-w-5xl px-4 mt-10 border-t pt-8 pb-8">
-            <h2 className="text-2xl font-bold text-center mb-8 text-foreground">
-              {t('faqHeading')}
-            </h2>
-            <div className="mx-auto max-w-3xl space-y-6">
-              {faqItems.map((item, i) => (
-                <div key={i}>
-                  <h3 className="text-base font-semibold text-foreground mb-2">
-                    {item.question}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {item.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        <ExploreMoreLinks
-          heading={exploreHeading}
-          links={[
-            {
-              href: '/pdf-to-excel',
-              icon: 'pdf.png',
-              label: t('explorePdfToExcelLabel') || 'PDF to Excel',
-              desc: t('explorePdfToExcelDesc'),
-            },
-            {
-              href: '/image-to-text',
-              icon: 'generalocr.svg',
-              label: t('exploreImageToTextLabel') || 'Image to Text',
-              desc: t('exploreImageToTextDesc'),
-            },
-            {
-              href: '/jpg-to-word',
-              icon: 'generalocr.svg',
-              label: t('exploreJpgToWordLabel') || 'JPG to Word',
-              desc: t('exploreJpgToWordDesc'),
-            },
-            {
-              href: '/photo-to-word',
-              icon: 'generalocr.svg',
-              label: t('explorePhotoToWordLabel') || 'Photo to Word',
-              desc: t('explorePhotoToWordDesc'),
-            },
-            {
-              href: '/ocrtranslator',
-              icon: 'pdf.png',
-              label: t('exploreTranslateLabel') || 'PDF Translate',
-              desc: t('exploreTranslateDesc'),
-            },
-            {
-              href: '/contract-comparison',
-              icon: 'pdf.png',
-              label:
-                t('exploreContractCompareLabel') || 'Document Comparison',
-              desc: t('exploreContractCompareDesc'),
-            },
-            ...localCrossLinks,
-          ]}
-        />
-      </div>
+      <ConversionToolPageShell
+        locale={locale}
+        spec={{
+          inputFormats: isZh ? 'PDF（文字型与扫描图像型）' : 'PDF (digital text & scanned pages)',
+          outputFormats: isZh ? 'TXT 纯文本、Markdown、在线复制' : 'TXT, Markdown, copyable plain text',
+          sizeLimit: isZh ? '单文件上限 100 MB' : 'Up to 100 MB per upload',
+          processing: 'server',
+          accountModel: 'account-credits',
+          retention: isZh
+            ? '通常约 7 天自动清理（支持手动删除）'
+            : 'Scheduled automatic cleanup after ~7 days (manual delete supported)',
+          comparisonRows: isZh
+            ? [
+                {
+                  scenario: '原生文字型 PDF',
+                  behavior: '读取内嵌文本顺序并辅以版面分段识别',
+                  note: '核对多栏跨页段落与页眉页脚过滤',
+                },
+                {
+                  scenario: '扫描件 / 纯图片型 PDF',
+                  behavior: '执行光学字符识别（OCR）提取可编辑文字',
+                  note: '建议扫描分辨率 ≥ 200 DPI，复核印章遮挡处',
+                },
+                {
+                  scenario: '含复杂表格或公式页',
+                  behavior: '按阅读流输出纯文本或基础分隔结构',
+                  note: '如需保留单元格列结构建议改用 PDF 转 Excel',
+                },
+              ]
+            : [
+                {
+                  scenario: 'Digital text-layer PDF',
+                  behavior: 'Extracts embedded characters with reading-order segmentation',
+                  note: 'Check multi-column flow and repeated headers/footers',
+                },
+                {
+                  scenario: 'Scanned / image-only PDF',
+                  behavior: 'Runs optical character recognition (OCR) per page',
+                  note: '200+ DPI scans yield cleaner text; verify stamped areas',
+                },
+                {
+                  scenario: 'Dense tables & formulas',
+                  behavior: 'Outputs linear text stream or lightweight delimiters',
+                  note: 'Use PDF to Excel when strict spreadsheet columns are needed',
+                },
+              ],
+        }}
+        howItWorksTitle={howItWorksTitle}
+        steps={[
+          { step: '1', title: t('howStep1Title'), desc: t('howStep1Desc') },
+          { step: '2', title: t('howStep2Title'), desc: t('howStep2Desc') },
+          { step: '3', title: t('howStep3Title'), desc: t('howStep3Desc') },
+        ]}
+        faqHeading={t('faqHeading')}
+        faqItems={faqItems}
+        exploreHeading={exploreHeading}
+        exploreLinks={[
+          {
+            href: '/pdf-to-word-doc',
+            icon: 'pdf.png',
+            label: 'PDF to Word',
+            desc: t('exploreImageToTextDesc'),
+          },
+          {
+            href: '/pdf-to-excel',
+            icon: 'pdf.png',
+            label: t('explorePdfToExcelLabel') || 'PDF to Excel',
+            desc: t('explorePdfToExcelDesc'),
+          },
+          {
+            href: '/image-to-text',
+            icon: 'generalocr.svg',
+            label: t('exploreImageToTextLabel') || 'Image to Text',
+            desc: t('exploreImageToTextDesc'),
+          },
+          {
+            href: '/ocrtranslator',
+            icon: 'pdf.png',
+            label: t('exploreTranslateLabel') || 'OCR PDF Translator',
+            desc: t('exploreTranslateDesc'),
+          },
+          ...localCrossLinks,
+        ]}
+      >
+        <PdfToTextClient>
+          <ConversionToolHeroHeader
+            eyebrow="OCR & Text Extraction"
+            heroTitle={heroTitle}
+            heroText={heroText}
+            geoDescription={geoDescription}
+            features={features}
+          />
+        </PdfToTextClient>
+      </ConversionToolPageShell>
     </ScopedIntlProvider>
   );
 }

@@ -6,6 +6,10 @@ import { Check, Loader2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
+import {
+  TRANSLATE_PRIMARY_CTA_CLASSNAME,
+  TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME,
+} from '@/config/translate-ui';
 import { Link } from '@/core/i18n/navigation';
 import { SmartIcon } from '@/shared/blocks/common';
 import { PaymentModal } from '@/shared/blocks/payment/payment-modal';
@@ -26,10 +30,6 @@ import {
   SelectValue,
 } from '@/shared/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs';
-import {
-  TRANSLATE_PRIMARY_CTA_CLASSNAME,
-  TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME,
-} from '@/config/translate-ui';
 import { useAppContext } from '@/shared/contexts/app';
 import { getCookie } from '@/shared/lib/cookie';
 import { cn } from '@/shared/lib/utils';
@@ -40,35 +40,26 @@ import {
   Pricing as PricingType,
 } from '@/shared/types/blocks/pricing';
 
-// Helper function to get all available currencies from a pricing item
 function getCurrenciesFromItem(item: PricingItem | null): PricingCurrency[] {
   if (!item) return [];
-
-  // Always include the default currency first
   const defaultCurrency: PricingCurrency = {
     currency: item.currency,
     amount: item.amount,
     price: item.price || '',
     original_price: item.original_price || '',
   };
-
-  // Add additional currencies if available
   if (item.currencies && item.currencies.length > 0) {
     return [defaultCurrency, ...item.currencies];
   }
-
   return [defaultCurrency];
 }
 
-// Helper function to select initial currency based on locale
 function getInitialCurrency(
   currencies: PricingCurrency[],
   locale: string,
   defaultCurrency: string
 ): string {
   if (currencies.length === 0) return defaultCurrency;
-
-  // If locale is 'zh', prefer CNY
   if (locale === 'zh') {
     const cnyCurrency = currencies.find(
       (c) => c.currency.toLowerCase() === 'cny'
@@ -77,8 +68,6 @@ function getInitialCurrency(
       return cnyCurrency.currency;
     }
   }
-
-  // Otherwise return default currency
   return defaultCurrency;
 }
 
@@ -97,39 +86,29 @@ export function Pricing({
 
   const {
     user,
-    isShowPaymentModal,
     setIsShowSignModal,
     setIsShowPaymentModal,
     configs,
   } = useAppContext();
 
   const [group, setGroup] = useState(() => {
-    // find current pricing item
     const currentItem = section.items?.find(
       (i) => i.product_id === currentSubscription?.productId
     );
-
-    // First look for a group with is_featured set to true
     const featuredGroup = section.groups?.find((g) => g.is_featured);
-    // If no featured group exists, fall back to the first group
     return (
       currentItem?.group || featuredGroup?.name || section.groups?.[0]?.name
     );
   });
 
-  // current pricing item
   const [pricingItem, setPricingItem] = useState<PricingItem | null>(null);
-
   const [isLoading, setIsLoading] = useState(false);
   const [productId, setProductId] = useState<string | null>(null);
 
-  // Currency state management for each item
-  // Store selected currency and displayed item for each product_id
   const [itemCurrencies, setItemCurrencies] = useState<
     Record<string, { selectedCurrency: string; displayedItem: PricingItem }>
   >({});
 
-  // Initialize currency states for all items
   useEffect(() => {
     if (section.items && section.items.length > 0) {
       const initialCurrencyStates: Record<
@@ -144,12 +123,9 @@ export function Pricing({
           locale,
           item.currency
         );
-
-        // Create displayed item with selected currency
         const currencyData = currencies.find(
           (c) => c.currency.toLowerCase() === selectedCurrency.toLowerCase()
         );
-
         const displayedItem = currencyData
           ? {
               ...item,
@@ -157,7 +133,6 @@ export function Pricing({
               amount: currencyData.amount,
               price: currencyData.price,
               original_price: currencyData.original_price,
-              // Override with currency-specific payment settings if available
               payment_product_id:
                 currencyData.payment_product_id || item.payment_product_id,
               payment_providers:
@@ -175,9 +150,8 @@ export function Pricing({
     }
   }, [section.items, locale]);
 
-  // Handler for currency change
-  const handleCurrencyChange = (productId: string, currency: string) => {
-    const item = section.items?.find((i) => i.product_id === productId);
+  const handleCurrencyChange = (targetProductId: string, currency: string) => {
+    const item = section.items?.find((i) => i.product_id === targetProductId);
     if (!item) return;
 
     const currencies = getCurrenciesFromItem(item);
@@ -192,7 +166,6 @@ export function Pricing({
         amount: currencyData.amount,
         price: currencyData.price,
         original_price: currencyData.original_price,
-        // Override with currency-specific payment settings if available
         payment_product_id:
           currencyData.payment_product_id || item.payment_product_id,
         payment_providers:
@@ -201,7 +174,7 @@ export function Pricing({
 
       setItemCurrencies((prev) => ({
         ...prev,
-        [productId]: {
+        [targetProductId]: {
           selectedCurrency: currency,
           displayedItem,
         },
@@ -215,7 +188,6 @@ export function Pricing({
       return;
     }
 
-    // Use displayed item with selected currency
     const displayedItem =
       itemCurrencies[item.product_id]?.displayedItem || item;
 
@@ -234,7 +206,6 @@ export function Pricing({
   }) => {
     const affiliateMetadata: Record<string, string> = {};
 
-    // get Affonso referral
     if (
       configs.affonso_enabled === 'true' &&
       ['stripe', 'creem'].includes(paymentProvider)
@@ -243,7 +214,6 @@ export function Pricing({
       affiliateMetadata.affonso_referral = affonsoReferral;
     }
 
-    // get PromoteKit referral
     if (
       configs.promotekit_enabled === 'true' &&
       ['stripe'].includes(paymentProvider)
@@ -336,7 +306,6 @@ export function Pricing({
     }
   }, [section.items]);
 
-  // Deep link: /pricing?group=one-time | monthly | quarterly | semi-annual | yearly
   useEffect(() => {
     const g = searchParams.get('group');
     if (!g || !section.groups?.length) return;
@@ -345,111 +314,130 @@ export function Pricing({
     }
   }, [searchParams, section.groups]);
 
+  const activeCount =
+    section.items?.filter((item) => !item.group || item.group === group)
+      .length ?? 3;
+  const gridColsClass =
+    activeCount === 1
+      ? 'max-w-md md:grid-cols-1'
+      : activeCount === 2
+        ? 'max-w-4xl md:grid-cols-2'
+        : 'max-w-6xl md:grid-cols-3';
+
   return (
     <section
       id={section.id}
-      className={cn('py-24 md:py-36', section.className, className)}
+      className={cn('py-12 md:py-20', section.className, className)}
     >
-      <div className="mx-auto mb-12 px-4 text-center md:px-8">
-        {section.sr_only_title && (
-          <h1 className="sr-only">{section.sr_only_title}</h1>
-        )}
-        <h2 className="mb-6 text-3xl font-bold text-pretty lg:text-4xl">
-          {section.title}
-        </h2>
-        <p className="text-muted-foreground mx-auto mb-4 max-w-xl lg:max-w-none lg:text-lg">
-          {section.description}
-        </p>
-      </div>
-
       <div className="container">
-        {section.groups && section.groups.length > 0 && (
-          <div className="mx-auto mt-8 mb-16 flex w-full justify-center md:max-w-lg">
-            <Tabs value={group} onValueChange={setGroup} className="">
-              <TabsList>
-                {section.groups.map((item, i) => {
-                  return (
-                    <TabsTrigger key={i} value={item.name || ''}>
-                      {item.title}
-                      {item.label && (
-                        <Badge className="ml-2">{item.label}</Badge>
-                      )}
-                    </TabsTrigger>
-                  );
-                })}
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl">
+            {section.title || section.sr_only_title}
+          </h1>
+          {section.description ? (
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              {section.description}
+            </p>
+          ) : null}
+        </div>
+
+        {section.groups && section.groups.length > 0 ? (
+          <div className="mx-auto mt-8 mb-12 flex w-full justify-center">
+            <Tabs value={group} onValueChange={setGroup}>
+              <TabsList className="h-auto flex-wrap gap-1 rounded-lg border border-border bg-muted/60 p-1">
+                {section.groups.map((item, i) => (
+                  <TabsTrigger
+                    key={i}
+                    value={item.name || ''}
+                    className="rounded-md px-3.5 py-1.5 text-xs font-medium sm:text-sm"
+                  >
+                    <span>{item.title}</span>
+                    {item.label ? (
+                      <Badge
+                        variant="secondary"
+                        className="ml-1.5 rounded bg-primary/10 px-1.5 py-0 text-[10px] font-medium text-primary"
+                      >
+                        {item.label}
+                      </Badge>
+                    ) : null}
+                  </TabsTrigger>
+                ))}
               </TabsList>
             </Tabs>
           </div>
-        )}
+        ) : null}
 
-        <div
-          className={`mx-auto mt-0 grid w-full gap-6 md:grid-cols-${
-            section.items?.filter((item) => !item.group || item.group === group)
-              ?.length
-          }`}
-        >
+        {/* Render all plan cards in SSR DOM (inactive groups hidden via CSS) so crawlers & AI engines index full pricing */}
+        <div className={cn('mx-auto grid w-full gap-6', gridColsClass)}>
           {section.items?.map((item: PricingItem, idx) => {
-            if (item.group && item.group !== group) {
-              return null;
-            }
-
-            let isCurrentPlan = false;
-            if (
+            const isHiddenGroup = Boolean(item.group && item.group !== group);
+            const isCurrentPlan = Boolean(
               currentSubscription &&
-              currentSubscription.productId === item.product_id
-            ) {
-              isCurrentPlan = true;
-            }
+                currentSubscription.productId === item.product_id
+            );
 
-            // Get currency state for this item
             const currencyState = itemCurrencies[item.product_id];
             const displayedItem = currencyState?.displayedItem || item;
             const selectedCurrency =
               currencyState?.selectedCurrency || item.currency;
             const currencies = getCurrenciesFromItem(item);
+            const isFeatured = Boolean(item.is_featured || item.label);
 
             return (
-              <Card key={idx} className="relative">
-                {item.label && (
-                  <span className="absolute inset-x-0 -top-3 mx-auto flex h-6 w-fit items-center rounded-full bg-linear-to-br/increasing from-purple-400 to-amber-300 px-3 py-1 text-xs font-medium text-amber-950 ring-1 ring-white/20 ring-offset-1 ring-offset-gray-950/5 ring-inset">
+              <Card
+                key={item.product_id || idx}
+                data-billing-group={item.group || 'default'}
+                aria-hidden={isHiddenGroup || undefined}
+                className={cn(
+                  'relative flex flex-col justify-between rounded-xl border bg-card shadow-2xs',
+                  isFeatured
+                    ? 'border-foreground/40 ring-1 ring-foreground/10'
+                    : 'border-border',
+                  isHiddenGroup && 'hidden'
+                )}
+              >
+                {item.label ? (
+                  <span className="absolute -top-3 left-6 inline-flex items-center rounded-md bg-foreground px-2.5 py-0.5 text-[11px] font-medium text-background">
                     {item.label}
                   </span>
-                )}
+                ) : null}
 
-                <CardHeader>
-                  <CardTitle className="font-medium">
-                    <h3 className="text-sm font-medium">{item.title}</h3>
+                <CardHeader className="pb-4">
+                  <CardTitle className="font-semibold">
+                    <h2 className="text-base font-semibold text-foreground">
+                      {item.title}
+                    </h2>
                   </CardTitle>
 
-                  <div className="my-3 flex items-baseline gap-2">
-                    {displayedItem.original_price && (
-                      <span className="text-muted-foreground text-sm line-through">
+                  <div className="mt-3 flex flex-wrap items-baseline gap-2">
+                    {displayedItem.original_price ? (
+                      <span className="text-sm text-muted-foreground line-through tabular-nums">
                         {displayedItem.original_price}
                       </span>
-                    )}
+                    ) : null}
 
-                    <div className="my-3 flex flex-wrap items-baseline gap-2">
-                      <span
-                        className={cn(
-                          'text-2xl font-semibold',
-                          TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME
-                        )}
-                      >
-                        {displayedItem.price}
+                    <span
+                      className={cn(
+                        'text-3xl font-semibold',
+                        TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME
+                      )}
+                    >
+                      {displayedItem.price}
+                    </span>
+
+                    {displayedItem.currency?.toUpperCase() === 'USD' ? (
+                      <span className="text-xs font-medium text-muted-foreground uppercase">
+                        USD
                       </span>
-                      {displayedItem.currency?.toUpperCase() === 'USD' ? (
-                        <span className="text-muted-foreground text-xs font-medium uppercase">
-                          USD
-                        </span>
-                      ) : null}
-                      {displayedItem.unit ? (
-                        <span className="text-muted-foreground text-sm font-normal">
-                          {displayedItem.unit}
-                        </span>
-                      ) : null}
-                    </div>
+                    ) : null}
 
-                    {currencies.length > 1 && (
+                    {displayedItem.unit ? (
+                      <span className="text-sm text-muted-foreground">
+                        {displayedItem.unit}
+                      </span>
+                    ) : null}
+
+                    {currencies.length > 1 ? (
                       <Select
                         value={selectedCurrency}
                         onValueChange={(currency) =>
@@ -458,7 +446,7 @@ export function Pricing({
                       >
                         <SelectTrigger
                           size="sm"
-                          className="border-muted-foreground/30 bg-background/50 h-6 min-w-[60px] px-2 text-xs"
+                          className="ml-auto h-7 min-w-[64px] border-border bg-background px-2 text-xs"
                         >
                           <SelectValue placeholder="Currency" />
                         </SelectTrigger>
@@ -474,72 +462,75 @@ export function Pricing({
                           ))}
                         </SelectContent>
                       </Select>
-                    )}
+                    ) : null}
                   </div>
 
-                  <CardDescription className="text-sm">
-                    {item.description}
-                  </CardDescription>
-                  {item.tip && (
-                    <span className="text-muted-foreground text-sm">
+                  {item.description ? (
+                    <CardDescription className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {item.description}
+                    </CardDescription>
+                  ) : null}
+                  {item.tip ? (
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {item.tip}
-                    </span>
-                  )}
+                    </p>
+                  ) : null}
 
                   {isCurrentPlan ? (
                     <Button
                       variant="outline"
-                      className="mt-4 h-9 w-full px-4 py-2"
+                      className="mt-5 h-10 w-full rounded-lg px-4 text-sm font-medium"
                       disabled
                     >
-                      <span className="hidden text-sm md:block">
-                        {t('current_plan')}
-                      </span>
+                      <span>{t('current_plan')}</span>
                     </Button>
                   ) : (
                     <Button
                       onClick={() => handlePayment(item)}
                       disabled={isLoading}
                       className={cn(
-                        'focus-visible:ring-ring inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap focus-visible:ring-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
-                        'mt-4 h-9 w-full px-4 py-2',
+                        'mt-5 h-10 w-full rounded-lg px-4 text-sm font-medium',
                         TRANSLATE_PRIMARY_CTA_CLASSNAME
                       )}
                     >
                       {isLoading && item.product_id === productId ? (
                         <>
                           <Loader2 className="size-4 animate-spin" />
-                          <span className="block">{t('processing')}</span>
+                          <span>{t('processing')}</span>
                         </>
                       ) : (
                         <>
-                          {item.button?.icon && (
+                          {item.button?.icon ? (
                             <SmartIcon
-                              name={item.button?.icon as string}
+                              name={item.button.icon as string}
                               className="size-4"
                             />
-                          )}
-                          <span className="block">{item.button?.title}</span>
+                          ) : null}
+                          <span>{item.button?.title}</span>
                         </>
                       )}
                     </Button>
                   )}
                 </CardHeader>
 
-                <CardContent className="space-y-4">
-                  <hr className="border-dashed" />
-
-                  {item.features_title && (
-                    <p className="text-sm font-medium">{item.features_title}</p>
-                  )}
-                  <ul className="list-outside space-y-3 text-sm">
-                    {item.features?.map((item, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <Check className="size-3" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                <CardContent className="flex-1 space-y-4 pt-0">
+                  <div className="border-t border-border/80 pt-4">
+                    {item.features_title ? (
+                      <p className="mb-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                        {item.features_title}
+                      </p>
+                    ) : null}
+                    <ul className="space-y-2.5 text-sm text-muted-foreground">
+                      {item.features?.map((feat, index) => (
+                        <li key={index} className="flex items-start gap-2.5">
+                          <Check className="mt-1 size-3.5 shrink-0 text-primary" />
+                          <span className="leading-5 text-foreground/90">
+                            {feat}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </CardContent>
               </Card>
             );
@@ -549,7 +540,7 @@ export function Pricing({
         {(section.footnote_usd ||
           section.footnote_summary ||
           section.terms_link_text) && (
-          <div className="text-muted-foreground mx-auto mt-14 max-w-2xl space-y-3 px-4 text-center text-sm text-balance">
+          <div className="mx-auto mt-12 max-w-2xl space-y-2.5 border-t border-border/70 pt-8 text-center text-xs leading-6 text-muted-foreground">
             {section.footnote_usd ? <p>{section.footnote_usd}</p> : null}
             {section.footnote_summary ? <p>{section.footnote_summary}</p> : null}
             {section.terms_link_text ? (
@@ -557,7 +548,7 @@ export function Pricing({
                 <Link
                   href={section.terms_path || '/terms-of-service'}
                   title={section.terms_link_text ?? ''}
-                  className="text-primary underline underline-offset-2"
+                  className="font-medium text-foreground underline underline-offset-4"
                 >
                   {section.terms_link_text}
                 </Link>

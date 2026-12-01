@@ -6,9 +6,7 @@
   "page": {
     "show_sections": [
       "hero",
-      "introduce",
-      "benefits",
-      "usage",
+      "tools",
       "features",
       "stats",
       "faq",
@@ -329,6 +327,57 @@
           }
         ],
         "className": "bg-muted"
+      },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Инструменты для PDF",
+        "title": "Выберите рабочий процесс для вашего PDF или скана",
+        "description": "Перевод PDF с проверкой OCR на 10 языках, конвертация в Word/Excel и сравнение редакций документов.",
+        "items": [
+          {
+            "title": "OCR-переводчик PDF",
+            "description": "Переводите цифровые и отсканированные PDF между 10 языками с проверкой перед скачиванием.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Открыть"
+          },
+          {
+            "title": "PDF в Word (DOCX)",
+            "description": "Конвертируйте страницы PDF в редактируемые файлы DOCX с поддержкой OCR.",
+            "icon": "FileText",
+            "url": "/pdf-to-word-doc",
+            "tip": "В DOCX"
+          },
+          {
+            "title": "PDF в Excel (XLSX)",
+            "description": "Извлекайте таблицы из отчётов и счетов в таблицы XLSX.",
+            "icon": "FileSpreadsheet",
+            "url": "/pdf-to-excel",
+            "tip": "Таблицы"
+          },
+          {
+            "title": "PDF в текст",
+            "description": "Извлечение встроенного текстового слоя и OCR для сканированных страниц.",
+            "icon": "ScanText",
+            "url": "/pdf-to-text",
+            "tip": "Извлечь текст"
+          },
+          {
+            "title": "Изображение в текст",
+            "description": "Распознавание текста со скриншотов и изображений PNG/JPG.",
+            "icon": "Image",
+            "url": "/image-to-text",
+            "tip": "Запустить OCR"
+          },
+          {
+            "title": "Сравнение документов",
+            "description": "Сопоставление двух версий договора с подсветкой вставок и удалений.",
+            "icon": "FileSearch",
+            "url": "/contract-comparison",
+            "tip": "Сравнить"
+          }
+        ]
       }
     }
   }

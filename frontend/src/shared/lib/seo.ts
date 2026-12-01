@@ -141,16 +141,25 @@ export function getMetadata(
       icons: {
         icon: [
           {
-            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-32.png')}`,
-            sizes: '32x32',
+            url: `${appUrl}/brand/logo.webp`,
+            type: 'image/webp',
+          },
+          {
+            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-48.png')}`,
+            sizes: '48x48',
             type: 'image/png',
           },
           {
-            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-64.png')}`,
-            sizes: '64x64',
+            url: `${appUrl}${cacheBustedPublicPath('/brand/logo-96.png')}`,
+            sizes: '96x96',
             type: 'image/png',
           },
+          {
+            url: `${appUrl}${cacheBustedPublicPath('/favicon.ico')}`,
+            sizes: '48x48',
+          },
         ],
+        shortcut: [`${appUrl}/brand/logo.webp`],
         apple: [
           {
             url: `${appUrl}${cacheBustedPublicPath('/brand/logo-180.png')}`,

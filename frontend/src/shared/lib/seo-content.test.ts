@@ -102,22 +102,44 @@ test('home pages expose a factual, highlight-safe content contract', () => {
   assert.match(featuresStep, /!useCarousel \? \(/);
 });
 
-test('English and Chinese navigation expose local PDF utilities', () => {
-  for (const locale of ['en', 'zh']) {
+test('all 10 locales expose unified tools-menu navigation and English/Chinese include local PDF utilities', () => {
+  for (const locale of locales) {
     const landing = readJson(
       `src/config/locale/messages/${locale}/landing.json`
     );
     const header = withRegisteredToolsNavigation(landing.header, locale);
-    const links = JSON.stringify(header.nav?.items ?? []);
-    for (const tool of browserLocalPdfTools) {
-      assert.match(links, new RegExp(tool.path), `${locale} ${tool.id} nav`);
-    }
-    assert.equal(
-      header.nav?.items.filter((item) => item.id === 'tools-menu').length,
-      1,
-      `${locale} single tools menu`
+    const toolsMenus =
+      header.nav?.items.filter((item) => item.id === 'tools-menu') ?? [];
+    assert.equal(toolsMenus.length, 1, `${locale} single tools menu`);
+    assert.ok(
+      (toolsMenus[0]?.children?.length ?? 0) >= 7,
+      `${locale} tools-menu populated with live tools`
     );
+
+    if (locale === 'en' || locale === 'zh') {
+      const links = JSON.stringify(header.nav?.items ?? []);
+      for (const tool of browserLocalPdfTools) {
+        assert.match(links, new RegExp(tool.path), `${locale} ${tool.id} nav`);
+      }
+    }
   }
+});
+
+test('GSC canonical favicon URL /brand/logo.webp and crawlable hreflang selector stay intact', () => {
+  const seoSource = fs.readFileSync(
+    path.join(ROOT, 'src/shared/lib/seo.ts'),
+    'utf8'
+  );
+  assert.match(seoSource, /\/brand\/logo\.webp/);
+  assert.match(seoSource, /logo-48\.png/);
+  assert.match(seoSource, /logo-96\.png/);
+  assert.match(seoSource, /logo-180\.png/);
+
+  const localeSelector = fs.readFileSync(
+    path.join(ROOT, 'src/shared/blocks/common/locale-selector.tsx'),
+    'utf8'
+  );
+  assert.match(localeSelector, /hrefLang=\{loc\}/);
 });
 
 test('browser-local PDF tools publish complete English and Chinese boundaries', () => {

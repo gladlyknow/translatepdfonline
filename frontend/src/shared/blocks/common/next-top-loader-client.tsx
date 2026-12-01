@@ -7,7 +7,7 @@ const NextTopLoader = dynamic(() => import('nextjs-toploader'), { ssr: false });
 export default function NextTopLoaderClient() {
   return (
     <NextTopLoader
-      color="#0369a1"
+      color="#0f4c5c"
       initialPosition={0.08}
       crawlSpeed={200}
       height={2}

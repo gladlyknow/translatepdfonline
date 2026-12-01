@@ -1,11 +1,18 @@
 {
   "metadata": {
-    "title": "PDF 工具箱：翻译、OCR、合并、拆分与页面整理",
-    "description": "翻译、合并、压缩、拆分和整理 PDF。本地工具免费且不上传文件；服务器工具会在使用前说明登录、积分和文件处理方式。",
+    "title": "TranslatePDFOnline — 多语种排版感知 PDF 翻译与浏览器本地 PDF 工具",
+    "description": "支持 10 种语言的文字型与扫描型 PDF 翻译及双栏复核，提供 PDF 转 Word/Excel 与文档对比；合并、压缩、拆分和页面整理均可在浏览器本地免费完成。",
     "keywords": "PDF工具,PDF翻译,PDF合并,PDF压缩,PDF拆分,PDF页面整理,OCR识别"
   },
   "page": {
-    "show_sections": ["hero", "tools", "workflow", "features", "faq", "cta"],
+    "show_sections": [
+      "hero",
+      "tools",
+      "workflow",
+      "features",
+      "faq",
+      "cta"
+    ],
     "sections": {
       "hero": {
         "id": "hero",
@@ -15,16 +22,16 @@
         "description": "可以翻译并检查复杂文档，也可以在浏览器本地完成合并、压缩、拆分和页面整理。每个工具都会说明它会改变什么、在哪里处理，以及是否需要账户或积分。",
         "buttons": [
           {
-            "title": "查看 PDF 工具",
-            "icon": "Wrench",
-            "url": "#pdf-tools",
+            "title": "开始翻译 PDF",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "翻译 PDF",
-            "icon": "Languages",
-            "url": "/ocrtranslator",
+            "title": "查看全部工具",
+            "icon": "Wrench",
+            "url": "#pdf-tools",
             "target": "_self",
             "variant": "outline"
           }
@@ -52,6 +59,13 @@
         "description": "从需要的结果出发选择工具。快速工具在本地运行；OCR、翻译和对比会在对应页面说明处理方式。",
         "items": [
           {
+            "title": "翻译 PDF",
+            "description": "翻译文字型或扫描型 PDF，并在下载前检查输出。",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "打开翻译器"
+          },
+          {
             "title": "合并 PDF",
             "description": "按指定顺序组合 2–20 个 PDF，文件不上传到本站服务器。",
             "icon": "Combine",
@@ -78,13 +92,6 @@
             "icon": "GalleryVerticalEnd",
             "url": "/organize-pdf",
             "tip": "本地整理"
-          },
-          {
-            "title": "翻译 PDF",
-            "description": "翻译文字型或扫描型 PDF，并在下载前检查输出。",
-            "icon": "Languages",
-            "url": "/ocrtranslator",
-            "tip": "打开翻译器"
           },
           {
             "title": "PDF 转文字",

@@ -1,30 +1,22 @@
+import { defaultLocale, localeNames, locales } from '@/config/locale';
 import { Link } from '@/core/i18n/navigation';
-import {
-  BrandLogo,
-  BuiltWith,
-  Copyright,
-  LocaleSelector,
-  ThemeToggler,
-} from '@/shared/blocks/common';
+import { BrandLogo, Copyright } from '@/shared/blocks/common';
 import { SmartIcon } from '@/shared/blocks/common/smart-icon';
+import { cn } from '@/shared/lib/utils';
 import { NavItem } from '@/shared/types/blocks/common';
 import { Footer as FooterType } from '@/shared/types/blocks/landing';
-
-const supportMailtoClass =
-  'text-sky-600 font-medium underline decoration-sky-600/50 underline-offset-2 transition-colors hover:text-sky-700 hover:decoration-sky-700 dark:text-sky-400 dark:decoration-sky-400/50 dark:hover:text-sky-300';
 
 function brandDescriptionLooksLikeHtml(s: string): boolean {
   return /<[a-z][\s\S]*>/i.test(s);
 }
 
-/** Highlight processor name for any locale where it appears as "Creem". */
 function PaymentsWithCreemHighlight({ text }: { text: string }) {
   const parts = text.split(/(Creem)/gi);
   return (
-    <p className="text-muted-foreground">
+    <p className="text-xs leading-5 text-muted-foreground">
       {parts.map((part, i) =>
         part.toLowerCase() === 'creem' ? (
-          <span key={i} className="text-foreground font-medium">
+          <span key={i} className="font-medium text-foreground">
             {part}
           </span>
         ) : (
@@ -39,19 +31,24 @@ export function Footer({ footer }: { footer: FooterType }) {
   const supportEmail = footer.support_email?.trim();
   const supportLabel = footer.support_label ?? 'Support:';
   const payments = footer.payments_statement?.trim();
+  const navColumns = footer.nav?.items ?? [];
 
   return (
     <footer
       id={footer.id}
-      className={`bg-background text-foreground border-border border-t py-6 sm:py-8 ${footer.className || ''} overflow-x-hidden`}
+      className={cn(
+        'border-t border-border/80 bg-muted/35 text-foreground overflow-x-hidden',
+        footer.className
+      )}
     >
-      <div className="container max-w-full space-y-6 px-4 sm:px-6 lg:px-8 sm:space-y-8">
-        <div className="flex min-w-0 flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-8">
-          <div className="min-w-0 max-w-2xl space-y-2 break-words">
+      <div className="container py-12 lg:py-16">
+        {/* Top Swiss Editorial Grid: Brand Column + Structured Navigation Columns */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-4 lg:col-span-4">
             {footer.brand ? <BrandLogo brand={footer.brand} /> : null}
 
             {footer.brand?.description ? (
-              <p className="text-muted-foreground text-sm text-balance break-words [&_a]:cursor-pointer [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary [&_a]:underline-offset-[3px] [&_a:hover]:text-primary/90">
+              <p className="max-w-sm text-sm leading-6 text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4">
                 {brandDescriptionLooksLikeHtml(footer.brand.description) ? (
                   <span
                     dangerouslySetInnerHTML={{
@@ -63,128 +60,140 @@ export function Footer({ footer }: { footer: FooterType }) {
                 )}
               </p>
             ) : null}
-          </div>
 
-          <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-3 sm:gap-4 md:pt-0.5">
-            {footer.show_built_with !== false ? <BuiltWith /> : null}
-            <div className="min-w-0 flex-1 md:hidden" />
-            {footer.show_theme !== false ? <ThemeToggler type="toggle" /> : null}
-            {footer.show_locale !== false ? (
-              <LocaleSelector type="button" />
+            {supportEmail ? (
+              <div className="space-y-1.5 pt-1 text-xs text-muted-foreground">
+                <p>
+                  <span className="font-medium text-foreground">
+                    {supportLabel}
+                  </span>{' '}
+                  <a
+                    href={`mailto:${supportEmail}`}
+                    className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    title={`${supportLabel} ${supportEmail}`}
+                  >
+                    {supportEmail}
+                  </a>
+                </p>
+                {payments ? <PaymentsWithCreemHighlight text={payments} /> : null}
+              </div>
             ) : null}
           </div>
-        </div>
 
-        {footer.nav?.items?.length ? (
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {footer.nav.items.map((item, idx) => (
-              <div
-                key={idx}
-                className="min-w-0 space-y-2 text-sm break-words"
-              >
-                {item.url ? (
-                  <Link
-                    href={item.url}
-                    target={item.target || ''}
-                    className="hover:text-primary block font-medium break-words"
-                  >
-                    {item.title}
-                  </Link>
-                ) : (
-                  <span className="block font-medium break-words">
-                    {item.title}
-                  </span>
-                )}
-
-                <div className="flex min-w-0 flex-wrap gap-2 sm:flex-col">
-                  {item.children?.map((subItem, iidx) => (
+          {navColumns.length > 0 ? (
+            <div
+              className={cn(
+                'grid gap-8 sm:grid-cols-2 lg:col-span-8',
+                navColumns.length >= 4 ? 'md:grid-cols-4' : 'md:grid-cols-3'
+              )}
+            >
+              {navColumns.map((item, idx) => (
+                <div key={idx} className="min-w-0 space-y-3">
+                  {item.url ? (
                     <Link
-                      key={iidx}
-                      href={subItem.url || ''}
-                      target={subItem.target || ''}
-                      title={subItem.title || ''}
-                      className="text-muted-foreground hover:text-primary block break-words duration-150"
+                      href={item.url}
+                      target={item.target || '_self'}
+                      className="block text-xs font-semibold tracking-wider text-foreground uppercase transition-colors hover:text-primary"
                     >
-                      <span className="break-words">{subItem.title || ''}</span>
+                      {item.title}
                     </Link>
-                  ))}
+                  ) : (
+                    <h3 className="text-xs font-semibold tracking-wider text-foreground uppercase">
+                      {item.title}
+                    </h3>
+                  )}
+
+                  <ul className="space-y-2 text-sm">
+                    {item.children?.map((subItem, iidx) => (
+                      <li key={iidx}>
+                        <Link
+                          href={subItem.url || '/'}
+                          target={subItem.target || '_self'}
+                          title={subItem.title || ''}
+                          className="inline-block text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                          {subItem.title || ''}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        <div
-          aria-hidden
-          className="h-px min-w-0 [background-image:linear-gradient(90deg,var(--color-foreground)_1px,transparent_1px)] bg-[length:6px_1px] bg-repeat-x opacity-25"
-        />
-
-        {/* 居中分行：法律链接 → Support / 支付 → 社交 → 版权（SaaS 合规常见版式） */}
-        <div className="mx-auto max-w-2xl space-y-5 pb-2 text-center">
-          {footer.agreement?.items?.length ? (
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-muted-foreground">
-              {footer.agreement.items.map((item: NavItem, index: number) => (
-                <Link
-                  key={index}
-                  href={item.url || ''}
-                  target={item.target || ''}
-                  className="hover:text-foreground transition-colors duration-150"
-                >
-                  {item.title || ''}
-                </Link>
               ))}
             </div>
           ) : null}
+        </div>
 
-          {supportEmail ? (
-            <div className="text-muted-foreground space-y-2 text-sm">
-              <p>
-                <span className="font-medium text-foreground">
-                  {supportLabel}
-                </span>{' '}
+        {/* Crawlable International Hreflang Directory Row */}
+        <div className="mt-10 border-t border-border/70 pt-6">
+          <nav
+            aria-label="Languages"
+            className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground"
+          >
+            {locales.map((loc) => {
+              const href = loc === defaultLocale ? '/' : `/${loc}`;
+              return (
                 <a
-                  href={`mailto:${supportEmail}`}
-                  className={supportMailtoClass}
-                  title={`${supportLabel} ${supportEmail}`}
+                  key={loc}
+                  href={href}
+                  hrefLang={loc}
+                  lang={loc}
+                  className="transition-colors hover:text-foreground"
                 >
-                  {supportEmail}
+                  {localeNames[loc]}
                 </a>
-              </p>
-              {payments ? <PaymentsWithCreemHighlight text={payments} /> : null}
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Bottom Legal, Copyright & Social Bar */}
+        <div className="mt-6 flex flex-col gap-4 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div>
+              {footer.copyright ? (
+                <span dangerouslySetInnerHTML={{ __html: footer.copyright }} />
+              ) : footer.brand ? (
+                <Copyright
+                  brand={footer.brand}
+                  className="text-xs text-muted-foreground"
+                />
+              ) : null}
             </div>
-          ) : null}
+
+            {footer.agreement?.items?.length ? (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                {footer.agreement.items.map((item: NavItem, index: number) => (
+                  <Link
+                    key={index}
+                    href={item.url || '/'}
+                    target={item.target || '_self'}
+                    className="transition-colors hover:text-foreground"
+                  >
+                    {item.title || ''}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
 
           {footer.social?.items?.length ? (
-            <div className="flex justify-center gap-2">
+            <div className="flex items-center gap-1.5">
               {footer.social.items.map((item: NavItem, index) => (
                 <Link
                   key={index}
-                  href={item.url || ''}
-                  target={item.target || ''}
+                  href={item.url || '/'}
+                  target={item.target || '_self'}
                   title={item.title || ''}
-                  className="text-muted-foreground hover:text-foreground bg-background inline-flex cursor-pointer rounded-full p-2 transition-colors duration-150"
-                  aria-label={item.title || 'Social media link'}
+                  className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  aria-label={item.title || 'Social link'}
                 >
                   {item.icon && (
-                    <SmartIcon name={item.icon as string} size={20} />
+                    <SmartIcon name={item.icon as string} size={16} />
                   )}
                 </Link>
               ))}
             </div>
           ) : null}
-
-          <div className="text-muted-foreground/90 border-border/40 mt-2 border-t pt-5 text-xs">
-            {footer.copyright ? (
-              <span
-                dangerouslySetInnerHTML={{ __html: footer.copyright }}
-              />
-            ) : footer.brand ? (
-              <Copyright
-                brand={footer.brand}
-                className="text-muted-foreground/90 justify-center text-xs"
-              />
-            ) : null}
-          </div>
         </div>
       </div>
     </footer>

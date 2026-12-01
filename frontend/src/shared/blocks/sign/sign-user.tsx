@@ -224,14 +224,13 @@ export function SignUser({
           </DropdownMenuContent>
         </DropdownMenu>
       ) : (
-        <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
+        <div className="flex w-full flex-col space-y-2 sm:flex-row sm:items-center sm:gap-2 sm:space-y-0 md:w-fit">
           <Button
             type="button"
-            variant="outline"
+            variant="default"
             size={signButtonSize}
             className={cn(
-              'ml-4 cursor-pointer border-border/60 bg-background/70 font-medium shadow-none ring-1 ring-border/40 backdrop-blur-sm hover:bg-muted/60 dark:border-white/15 dark:bg-transparent dark:ring-white/20 dark:hover:bg-white/10',
-              isScrolled && 'lg:hidden',
+              'h-9 cursor-pointer rounded-md bg-primary px-3.5 text-xs font-medium text-primary-foreground shadow-2xs transition-colors hover:bg-primary/90',
               signInButtonClassName
             )}
             onClick={() => setIsShowSignModal(true)}
