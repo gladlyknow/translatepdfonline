@@ -108,7 +108,8 @@ export async function GET(
       'Content-Disposition',
       `${disposition}; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(downloadName)}`
     );
-    headers.set('Cache-Control', 'private, max-age=300');
+    headers.set('X-Frame-Options', 'SAMEORIGIN');
+    headers.set('Cache-Control', 'private, max-age=3600');
 
     return new Response(new Uint8Array(bytes), { status: 200, headers });
   } catch (e) {

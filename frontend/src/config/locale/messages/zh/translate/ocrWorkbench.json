@@ -123,5 +123,13 @@
   "sameLangError": "源语言与目标语言不能相同，请重新选择或将源语言设为自动检测。",
   "mobileTabSource": "原文",
   "mobileTabTranslated": "译文",
-  "startTranslateBtn": "开始翻译"
+  "startTranslateBtn": "开始翻译",
+  "historyButton": "历史记录",
+  "translationReadyTitle": "翻译已完成",
+  "compareSideBySide": "原文译文对比",
+  "compareShort": "对比",
+  "backToSimple": "返回",
+  "translateAnother": "翻译其他文件",
+  "pageRangeToggle": "指定页码范围（可选）",
+  "openInNewTab": "新标签页打开"
 }

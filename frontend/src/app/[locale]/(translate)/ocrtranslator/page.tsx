@@ -89,46 +89,37 @@ export default async function OcrTranslatorPage({
             url={pageUrl}
           />
           <HomeFaqJsonLd items={faqItems} />
-          <section className="border-b border-border/70 bg-background px-4 py-8 sm:px-6 sm:py-10">
-            <div className="mx-auto max-w-5xl">
-              <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                {t('eyebrow')}
-              </p>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                {t('h1')}
-              </h1>
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-                {t('intro')}
-              </p>
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                <div className="rounded-xl border border-border bg-muted/25 p-4 sm:p-5">
-                  <h2 className="text-sm font-semibold text-foreground">
-                    {t('useCasesTitle')}
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                    {t('useCases')}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-border bg-muted/25 p-4 sm:p-5">
-                  <h2 className="text-sm font-semibold text-foreground">
-                    {t('limitsTitle')}
-                  </h2>
-                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                    {t('limits')}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
         </>
       ) : null}
 
-      <OcrTranslatePageClient />
+      <OcrTranslatePageClient
+        heroTitle={t('h1')}
+        heroSubtitle={t('intro')}
+      />
 
       {showLandingContent ? (
         <section className="border-t border-border/70 bg-background px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-5xl">
-            <div className="max-w-3xl">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-border bg-muted/25 p-5">
+                <h2 className="text-sm font-semibold text-foreground">
+                  {t('useCasesTitle')}
+                </h2>
+                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                  {t('useCases')}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-muted/25 p-5">
+                <h2 className="text-sm font-semibold text-foreground">
+                  {t('limitsTitle')}
+                </h2>
+                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                  {t('limits')}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 max-w-3xl">
               <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                 {t('workflow.title')}
               </h2>

@@ -3,9 +3,9 @@
     "title": "OCR PDF Translator for Scanned Documents",
     "description": "Use OCR to recognize text in scanned PDFs, review the detected layout, translate supported languages, and export the result. Sign-in is required."
   },
-  "eyebrow": "Scanned PDF workflow",
-  "h1": "Translate scanned PDFs with OCR",
-  "intro": "Upload a scanned or image-based PDF, recognize its text, review the detected blocks, and translate the content into one of the supported languages before export.",
+  "eyebrow": "PDF Document Translation",
+  "h1": "Translate PDF Documents Online",
+  "intro": "Upload a digital or scanned PDF, choose a target language, and download the translated PDF or Word file. Open side-by-side comparison whenever you want.",
   "useCasesTitle": "Useful for",
   "useCases": "Scanned research papers, supplier documents, manuals, and other PDFs whose text cannot be selected or copied.",
   "limitsTitle": "Before you start",

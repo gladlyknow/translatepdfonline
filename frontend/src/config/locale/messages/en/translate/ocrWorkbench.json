@@ -123,5 +123,13 @@
   "sameLangError": "Source and target languages must be different.",
   "mobileTabSource": "Original",
   "mobileTabTranslated": "Translated",
-  "startTranslateBtn": "Start Translation"
+  "startTranslateBtn": "Start Translation",
+  "historyButton": "History",
+  "translationReadyTitle": "Translation Complete",
+  "compareSideBySide": "Compare Original & Translated",
+  "compareShort": "Compare",
+  "backToSimple": "Back",
+  "translateAnother": "Translate another file",
+  "pageRangeToggle": "Page range (optional)",
+  "openInNewTab": "Open in new tab"
 }

@@ -10,7 +10,6 @@ import { TranslateFooterWorkbenchProvider } from '@/shared/contexts/translate-fo
 import { TranslateHistoryDrawerProvider } from '@/shared/contexts/translate-history-drawer';
 import { TranslateHeaderAppearanceProvider } from '@/shared/contexts/translate-header-appearance';
 import { TranslateShellChromeProvider } from '@/shared/contexts/translate-shell-chrome';
-import { cn } from '@/shared/lib/utils';
 
 export function TranslateAppShell({
   children,
@@ -31,24 +30,14 @@ export function TranslateAppShell({
       <TranslateFooterWorkbenchProvider>
         <TranslateShellChromeProvider>
           <TranslateHistoryDrawerProvider>
-            <div
-              className={cn(
-                'flex flex-col bg-background',
-                // OCR：锁视口高度，避免 body 滚动把侧栏+portal 整块卷走（仅 main overflow-hidden 不够）
-                shellVariant === 'ocr'
-                  ? 'h-[100dvh] max-h-[100dvh] overflow-hidden'
-                  : 'min-h-screen'
+            <div className="flex min-h-screen flex-col bg-background">
+              {header ?? (
+                <TranslateShellHeader
+                  userNav={userNav}
+                  variant={shellVariant}
+                />
               )}
-            >
-              {header ?? <TranslateShellHeader userNav={userNav} variant={shellVariant} />}
-              <main
-                className={cn(
-                  'flex min-h-0 flex-1 flex-col',
-                  shellVariant === 'ocr'
-                    ? 'overflow-hidden'
-                    : 'min-h-[calc(100vh-4rem)] overflow-auto'
-                )}
-              >
+              <main className="flex min-h-[calc(100dvh-4rem)] flex-1 flex-col">
                 {children}
               </main>
               {footer}

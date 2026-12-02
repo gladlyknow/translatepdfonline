@@ -3,33 +3,31 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
-import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
+  Columns2,
   Download,
+  ExternalLink,
   FileText,
   History,
-  Home,
   Languages,
-  Link2,
-  Link2Off,
   Loader2,
-  Minus,
   Plus,
   RefreshCw,
   RotateCcw,
+  SlidersHorizontal,
   Trash2,
+  X,
   XCircle,
 } from 'lucide-react';
 
@@ -44,7 +42,6 @@ import {
   SheetTitle,
 } from '@/shared/components/ui/sheet';
 import { useAppContext } from '@/shared/contexts/app';
-import { useTranslateShellChromeOptional } from '@/shared/contexts/translate-shell-chrome';
 import {
   translateApi,
   type TaskDetail,
@@ -58,21 +55,14 @@ import {
 } from '@/shared/lib/translate-langs';
 import { cn } from '@/shared/lib/utils';
 
-const PdfViewerPane = dynamic(
-  () =>
-    import('@/shared/components/translate/PdfViewerPane').then((m) => ({
-      default: m.PdfViewerPane,
-    })),
-  { ssr: false }
-);
-
 const TASK_PARAM = 'task';
 const DOC_PARAM = 'document';
+const VIEW_PARAM = 'view';
 const SOURCE_LANG_PARAM = 'source_lang';
 const TARGET_LANG_PARAM = 'target_lang';
 const PAGE_RANGE_PARAM = 'page_range';
-const POLL_INTERVAL_MS_ACTIVE = 4_000;
-const HISTORY_PAGE_SIZE = 6;
+const POLL_INTERVAL_MS_ACTIVE = 3_500;
+const HISTORY_PAGE_SIZE = 8;
 const ACCEPT_FILES =
   'application/pdf,image/png,image/jpeg,image/webp,image/bmp';
 
@@ -86,12 +76,24 @@ function isImageFilename(name: string | null | undefined): boolean {
   return Boolean(name && /\.(png|jpe?g|bmp|webp)$/i.test(name));
 }
 
-export function OcrTranslatePageClient() {
+export function OcrTranslatePageClient({
+  heroTitle,
+  heroSubtitle,
+}: {
+  heroTitle?: string;
+  heroSubtitle?: string;
+}) {
   const t = useTranslations('translate.task');
   const tHome = useTranslations('translate.home');
   const tTranslate = useTranslations('translate.translate');
   const tLang = useTranslations('translate.languages');
   const tOcrWb = useTranslations('translate.ocrWorkbench');
+
+  const wb = useCallback(
+    (key: string, fallback: string) =>
+      tOcrWb.has(key as any) ? tOcrWb(key as any) : fallback,
+    [tOcrWb]
+  );
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -99,15 +101,15 @@ export function OcrTranslatePageClient() {
   const { user, fetchUserCredits } = useAppContext();
   const { data: session, isPending: sessionPending } = useSession();
   const sessionUserId = session?.user?.id ?? null;
-  const shellChrome = useTranslateShellChromeOptional();
 
-  useLayoutEffect(() => {
-    shellChrome?.setHeaderCollapsed(false);
-  }, [shellChrome]);
+  const isCompareMode =
+    searchParams.get(VIEW_PARAM) === 'compare' &&
+    Boolean(searchParams.get(TASK_PARAM)?.trim());
 
   const [sourceLang, setSourceLang] = useState<UILang | ''>('');
   const [targetLang, setTargetLang] = useState<UILang | ''>('');
   const [pageRangeInput, setPageRangeInput] = useState('');
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>('pdf');
 
   const [documentId, setDocumentId] = useState<string | null>(null);
@@ -122,26 +124,17 @@ export function OcrTranslatePageClient() {
     name: string;
     size: number;
   } | null>(null);
-  const [sourcePreviewUrl, setSourcePreviewUrl] = useState<string>('');
-  const [sourceNumPages, setSourceNumPages] = useState<number | null>(null);
-  const [translatedNumPages, setTranslatedNumPages] = useState<number | null>(
-    null
-  );
 
   const [taskId, setTaskId] = useState<string | null>(null);
   const [taskStatus, setTaskStatus] = useState<string | null>(null);
   const [taskDetail, setTaskDetail] = useState<TaskDetail | null>(null);
   const [taskView, setTaskView] = useState<TaskView | null>(null);
 
-  const [sourcePage, setSourcePage] = useState(1);
-  const [translatedPage, setTranslatedPage] = useState(1);
-  const [syncPages, setSyncPages] = useState(true);
-  const [zoom, setZoom] = useState(1);
-  const [mobileTab, setMobileTab] = useState<'source' | 'translated'>('source');
-
+  const [mobileTab, setMobileTab] = useState<'source' | 'translated'>(
+    'translated'
+  );
   const [starting, setStarting] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [deletingDoc, setDeletingDoc] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [pollEpoch, setPollEpoch] = useState(0);
 
@@ -156,14 +149,9 @@ export function OcrTranslatePageClient() {
       created_at: string;
     }>
   >([]);
-  const [recentDocs, setRecentDocs] = useState<
-    Array<{ id: string; filename: string; size_bytes: number; created_at: string }>
-  >([]);
   const [historyTaskPage, setHistoryTaskPage] = useState(0);
-  const [historyDocPage, setHistoryDocPage] = useState(0);
 
   const startLockRef = useRef(false);
-  const blockAutoLoadRef = useRef(false);
   const pollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pollInFlightRef = useRef(false);
 
@@ -171,6 +159,7 @@ export function OcrTranslatePageClient() {
     (patch: {
       taskId?: string | null;
       documentId?: string | null;
+      view?: 'compare' | null;
       sourceLang?: UILang | '' | null;
       targetLang?: UILang | '' | null;
     }) => {
@@ -182,6 +171,10 @@ export function OcrTranslatePageClient() {
       if (patch.documentId !== undefined) {
         if (patch.documentId) params.set(DOC_PARAM, patch.documentId);
         else params.delete(DOC_PARAM);
+      }
+      if (patch.view !== undefined) {
+        if (patch.view) params.set(VIEW_PARAM, patch.view);
+        else params.delete(VIEW_PARAM);
       }
       if (patch.sourceLang !== undefined) {
         if (patch.sourceLang) params.set(SOURCE_LANG_PARAM, patch.sourceLang);
@@ -198,10 +191,19 @@ export function OcrTranslatePageClient() {
     [pathname, router, searchParams]
   );
 
-  // 从 URL 恢复任务
+  // 从 URL 恢复指定任务（仅当 URL 含 ?task= 时加载）
   useEffect(() => {
     const tid = searchParams.get(TASK_PARAM)?.trim();
-    if (!tid || taskId === tid) return;
+    if (!tid) {
+      if (taskId) {
+        setTaskId(null);
+        setTaskStatus(null);
+        setTaskDetail(null);
+        setTaskView(null);
+      }
+      return;
+    }
+    if (taskId === tid && taskView?.task?.id === tid) return;
     let cancelled = false;
     (async () => {
       try {
@@ -227,22 +229,19 @@ export function OcrTranslatePageClient() {
           }
           setSourceLang(toLang(detail.source_lang));
           if (detail.target_lang) setTargetLang(toLang(detail.target_lang));
-          if (detail.status === 'completed') {
-            setMobileTab('translated');
-          }
         }
       } catch {
         if (!cancelled) {
-          replaceQuery({ taskId: null });
+          replaceQuery({ taskId: null, view: null });
         }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [searchParams, taskId, replaceQuery]);
+  }, [searchParams, taskId, taskView?.task?.id, replaceQuery]);
 
-  // 从 URL 读取 document / lang / page_range 预设
+  // 从 URL 读取预设参数
   useEffect(() => {
     const qDoc = searchParams.get(DOC_PARAM);
     if (qDoc && !documentId) setDocumentId(qDoc);
@@ -251,47 +250,23 @@ export function OcrTranslatePageClient() {
     if (qSource && !sourceLang) setSourceLang(qSource);
     if (qTarget && !targetLang) setTargetLang(qTarget);
     const qRange = searchParams.get(PAGE_RANGE_PARAM)?.trim();
-    if (qRange && !pageRangeInput) setPageRangeInput(qRange);
+    if (qRange && !pageRangeInput) {
+      setPageRangeInput(qRange);
+      setShowAdvanced(true);
+    }
   }, [searchParams, documentId, sourceLang, targetLang, pageRangeInput]);
 
-  // 若无指定任务/文档，自动加载最近上传的文档（仅已登录用户）
-  useEffect(() => {
-    if (documentId || searchParams.get(TASK_PARAM) || blockAutoLoadRef.current)
-      return;
-    if (!sessionUserId) return;
-    let cancelled = false;
-    translateApi
-      .listDocuments({ limit: 1, offset: 0 })
-      .then((docs) => {
-        if (!cancelled && docs.length > 0) {
-          const d = docs[0];
-          setDocumentId(d.id);
-          setFilename(d.filename);
-          setDocumentSizeBytes(d.size_bytes ?? null);
-          setLastUploadedFile({ name: d.filename, size: d.size_bytes ?? 0 });
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [documentId, searchParams, sessionUserId]);
-
-  // 加载当前文档元信息与预览地址
+  // 仅读取轻量元信息（不预加载完整 PDF，避免拖慢页面）
   useEffect(() => {
     if (!documentId) {
       setDocumentPageCount(null);
-      setSourcePreviewUrl('');
-      setSourceNumPages(null);
       return;
     }
     let cancelled = false;
-    Promise.all([
-      translateApi.getDocument(documentId).catch(() => null),
-      translateApi.getDocumentPreviewUrl(documentId, 1).catch(() => null),
-    ]).then(([doc, preview]) => {
-      if (cancelled) return;
-      if (doc) {
+    translateApi
+      .getDocument(documentId)
+      .then((doc) => {
+        if (cancelled) return;
         setFilename(doc.filename);
         setDocumentSizeBytes(doc.size_bytes ?? null);
         setLastUploadedFile({ name: doc.filename, size: doc.size_bytes ?? 0 });
@@ -301,20 +276,14 @@ export function OcrTranslatePageClient() {
             ? doc.page_count
             : null;
         setDocumentPageCount(pc);
-      }
-      if (preview?.preview_url) {
-        setSourcePreviewUrl(preview.preview_url);
-        if (preview.total_pages > 0) {
-          setDocumentPageCount((prev) => prev ?? preview.total_pages);
-        }
-      }
-    });
+      })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
   }, [documentId]);
 
-  // 轮询任务状态（前端每 4 秒轮询并触发服务端懒推进）
+  // 轮询进行中的任务
   useEffect(() => {
     if (!taskId) return;
     let cancelled = false;
@@ -342,7 +311,6 @@ export function OcrTranslatePageClient() {
           if (!cancelled && view) {
             setTaskView(view);
             if (detail.status === 'completed') {
-              setMobileTab('translated');
               void fetchUserCredits?.();
             }
           }
@@ -371,40 +339,29 @@ export function OcrTranslatePageClient() {
     };
   }, [taskId, pollEpoch, fetchUserCredits]);
 
-  // 加载历史抽屉
+  // 历史记录抽屉
   useEffect(() => {
     if (!historyOpen) return;
     let cancelled = false;
-    Promise.all([
-      translateApi.listTasks({
+    translateApi
+      .listTasks({
         limit: HISTORY_PAGE_SIZE,
         offset: historyTaskPage * HISTORY_PAGE_SIZE,
         ocrOnly: true,
-      }),
-      translateApi.listDocuments({
-        limit: HISTORY_PAGE_SIZE,
-        offset: historyDocPage * HISTORY_PAGE_SIZE,
-      }),
-    ])
-      .then(([tasks, docs]) => {
-        if (cancelled) return;
-        setRecentTasks(tasks);
-        setRecentDocs(docs);
+      })
+      .then((tasks) => {
+        if (!cancelled) setRecentTasks(tasks);
       })
       .catch(() => {
-        if (!cancelled) {
-          setRecentTasks([]);
-          setRecentDocs([]);
-        }
+        if (!cancelled) setRecentTasks([]);
       });
     return () => {
       cancelled = true;
     };
-  }, [historyOpen, historyTaskPage, historyDocPage, taskId, taskStatus]);
+  }, [historyOpen, historyTaskPage, taskId, taskStatus]);
 
   const handleUploaded = useCallback(
     (docId: string, name: string, sizeBytes: number) => {
-      blockAutoLoadRef.current = false;
       setDocumentId(docId);
       setFilename(name);
       setDocumentSizeBytes(sizeBytes);
@@ -414,42 +371,29 @@ export function OcrTranslatePageClient() {
       setTaskDetail(null);
       setTaskView(null);
       setSubmitError(null);
-      setSourcePage(1);
-      setTranslatedPage(1);
-      setTranslatedNumPages(null);
-      setMobileTab('source');
       replaceQuery({
         taskId: null,
+        view: null,
         documentId: docId,
-        sourceLang: sourceLang || null,
-        targetLang: targetLang || null,
       });
     },
-    [replaceQuery, sourceLang, targetLang]
+    [replaceQuery]
   );
 
-  const handleDeleteDocument = async () => {
-    if (!documentId || deletingDoc) return;
-    if (!window.confirm(tHome('deleteDocumentConfirm'))) return;
-    setDeletingDoc(true);
-    try {
-      await translateApi.deleteDocument(documentId);
-      blockAutoLoadRef.current = true;
-      setDocumentId(null);
-      setFilename(null);
-      setDocumentSizeBytes(null);
-      setDocumentPageCount(null);
-      setLastUploadedFile(null);
-      setSourcePreviewUrl('');
-      setTaskId(null);
-      setTaskStatus(null);
-      setTaskDetail(null);
-      setTaskView(null);
-      replaceQuery({ taskId: null, documentId: null });
-    } finally {
-      setDeletingDoc(false);
-    }
-  };
+  const handleResetToNew = useCallback(() => {
+    setDocumentId(null);
+    setFilename(null);
+    setDocumentSizeBytes(null);
+    setDocumentPageCount(null);
+    setLastUploadedFile(null);
+    setTaskId(null);
+    setTaskStatus(null);
+    setTaskDetail(null);
+    setTaskView(null);
+    setPageRangeInput('');
+    setSubmitError(null);
+    replaceQuery({ taskId: null, documentId: null, view: null });
+  }, [replaceQuery]);
 
   const handleStartTranslation = async () => {
     if (!documentId || !targetLang || starting || startLockRef.current) return;
@@ -464,21 +408,9 @@ export function OcrTranslatePageClient() {
 
     try {
       const isImg = isImageFilename(filename ?? lastUploadedFile?.name);
-      let effectivePageCount = isImg ? 1 : documentPageCount;
-      if (!isImg && (effectivePageCount == null || effectivePageCount < 1)) {
-        for (let i = 0; i < 4; i += 1) {
-          const doc = await translateApi.getDocument(documentId).catch(() => null);
-          if (doc?.page_count && doc.page_count > 0) {
-            effectivePageCount = doc.page_count;
-            setDocumentPageCount(doc.page_count);
-            break;
-          }
-          if (i < 3) await new Promise((r) => setTimeout(r, 350));
-        }
-      }
-
       const rangeNorm = isImg ? null : normalizePageRangeInput(pageRangeInput);
       let sliceKey: string | null = null;
+
       if (rangeNorm) {
         const { buildPdfSliceBytes } = await import(
           '@/shared/lib/pdf-page-slice'
@@ -540,13 +472,10 @@ export function OcrTranslatePageClient() {
       setTaskStatus('queued');
       setTaskDetail(null);
       setTaskView(null);
-      setTranslatedPage(1);
-      setTranslatedNumPages(null);
       replaceQuery({
         taskId: res.task_id,
         documentId,
-        sourceLang: sourceLang || null,
-        targetLang,
+        view: null,
       });
     } catch (e) {
       const err = e as Error & {
@@ -648,7 +577,7 @@ export function OcrTranslatePageClient() {
         task_created: 'stageTaskCreated',
       };
       const key = map[stage];
-      return key ? tOcrWb(key) : stage.replace(/_/g, ' ');
+      return key ? tOcrWb(key as any) : stage.replace(/_/g, ' ');
     },
     [tOcrWb]
   );
@@ -663,302 +592,201 @@ export function OcrTranslatePageClient() {
     if (!taskId) return 0;
     if (taskStatus === 'completed') return 100;
     if (taskStatus === 'failed' || taskStatus === 'cancelled') return 0;
-    return Math.max(10, Math.min(95, taskDetail?.progress_percent ?? 18));
+    return Math.max(12, Math.min(94, taskDetail?.progress_percent ?? 20));
   }, [taskId, taskStatus, taskDetail?.progress_percent]);
 
-  const effectiveSourceTotal =
-    sourceNumPages ?? documentPageCount ?? 1;
-  const effectiveTranslatedTotal =
-    translatedNumPages ?? effectiveSourceTotal;
-
-  const handleSourcePageChange = useCallback(
-    (next: number) => {
-      const clamped = Math.max(1, Math.min(effectiveSourceTotal, next));
-      setSourcePage(clamped);
-      if (syncPages) {
-        setTranslatedPage(
-          Math.max(1, Math.min(effectiveTranslatedTotal, clamped))
-        );
-      }
-    },
-    [effectiveSourceTotal, effectiveTranslatedTotal, syncPages]
-  );
-
-  const handleTranslatedPageChange = useCallback(
-    (next: number) => {
-      const clamped = Math.max(1, Math.min(effectiveTranslatedTotal, next));
-      setTranslatedPage(clamped);
-      if (syncPages) {
-        setSourcePage(Math.max(1, Math.min(effectiveSourceTotal, clamped)));
-      }
-    },
-    [effectiveSourceTotal, effectiveTranslatedTotal, syncPages]
-  );
-
-  const activeSourceUrl =
-    (taskId ? taskView?.source_pdf_url : null) || sourcePreviewUrl || '';
-  const translatedPreviewUrl =
-    taskStatus === 'completed' ? taskView?.translated_preview_url ?? null : null;
-  const primaryDownloadUrl =
-    taskStatus === 'completed' ? taskView?.primary_file_url ?? null : null;
   const effectiveOutputFormat: OutputFormat =
     taskView?.output_format === 'docx' ? 'docx' : outputFormat;
+  const primaryDownloadUrl =
+    taskStatus === 'completed' ? taskView?.primary_file_url ?? null : null;
+  const sourceInlineUrl = taskId
+    ? taskView?.source_pdf_url ||
+      `/api/tasks/${encodeURIComponent(taskId)}/file?role=source&disposition=inline`
+    : null;
+  const translatedInlineUrl =
+    taskStatus === 'completed' && effectiveOutputFormat === 'pdf' && taskId
+      ? taskView?.translated_preview_url ||
+        `/api/tasks/${encodeURIComponent(taskId)}/file?role=translated&disposition=inline`
+      : null;
   const isSourceImage = isImageFilename(filename ?? lastUploadedFile?.name);
 
-  const restoringFromUrl =
-    Boolean(searchParams.get(TASK_PARAM)?.trim()) && !taskId;
+  const openCompareConsole = useCallback(
+    (tid: string) => {
+      replaceQuery({ taskId: tid, view: 'compare' });
+    },
+    [replaceQuery]
+  );
 
-  if (restoringFromUrl) {
+  const exitCompareConsole = useCallback(() => {
+    replaceQuery({ view: null });
+  }, [replaceQuery]);
+
+  const historyDrawer = (
+    <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+      <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
+        <SheetHeader>
+          <SheetTitle>{tOcrWb('recentTaskTitle')}</SheetTitle>
+        </SheetHeader>
+        <div className="mt-4 flex-1 space-y-2 overflow-y-auto pr-1">
+          {recentTasks.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              {tOcrWb('recentTaskEmpty')}
+            </p>
+          ) : (
+            recentTasks.map((one) => (
+              <div
+                key={one.id}
+                className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card p-3"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTaskId(one.id);
+                    replaceQuery({ taskId: one.id, view: null });
+                    setHistoryOpen(false);
+                  }}
+                  className="min-w-0 flex-1 text-left"
+                >
+                  <p className="truncate text-sm font-medium text-foreground">
+                    {one.document_filename || one.id}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {one.status} · {(one.source_lang || 'auto').toUpperCase()} →{' '}
+                    {one.target_lang.toUpperCase()}
+                  </p>
+                </button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {one.status === 'completed' ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTaskId(one.id);
+                        openCompareConsole(one.id);
+                        setHistoryOpen(false);
+                      }}
+                      className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground hover:bg-muted"
+                    >
+                      <Columns2 className="size-3.5" />
+                      {wb('compareShort', 'Compare')}
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    aria-label={tHome('delete')}
+                    onClick={async () => {
+                      await translateApi.deleteTask(one.id);
+                      setRecentTasks((prev) =>
+                        prev.filter((x) => x.id !== one.id)
+                      );
+                    }}
+                    className="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-destructive"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+        <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+          <button
+            type="button"
+            disabled={historyTaskPage <= 0}
+            onClick={() => setHistoryTaskPage((p) => Math.max(0, p - 1))}
+            className="rounded-md border border-border px-3 py-1.5 text-xs disabled:opacity-40"
+          >
+            {tOcrWb('historyPrev')}
+          </button>
+          <span className="text-xs text-muted-foreground">
+            {tOcrWb('historyPage', { page: historyTaskPage + 1 })}
+          </span>
+          <button
+            type="button"
+            disabled={recentTasks.length < HISTORY_PAGE_SIZE}
+            onClick={() => setHistoryTaskPage((p) => p + 1)}
+            className="rounded-md border border-border px-3 py-1.5 text-xs disabled:opacity-40"
+          >
+            {tOcrWb('historyNext')}
+          </button>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+
+  // ════════════════════════════════════════════════════════════════
+  // 视图 B：原文/译文对比控制台（仅用户点击「对比」后按需进入，原生秒开）
+  // ════════════════════════════════════════════════════════════════
+  if (isCompareMode && taskId) {
     return (
-      <div className="flex min-h-[55vh] flex-1 flex-col items-center justify-center gap-3 p-8 text-muted-foreground">
-        <Loader2 className="size-8 animate-spin text-primary" />
-        <p className="text-sm">{t('restoring')}</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex min-h-[calc(100dvh-4rem)] w-full min-w-0 flex-1 flex-col bg-muted/20 md:flex-row">
-      {/* Left Control Sidebar */}
-      <aside className="flex w-full shrink-0 flex-col gap-4 border-b border-border bg-background p-4 md:w-80 md:border-r md:border-b-0">
-        {/* Top Utility Row */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+      <div className="flex min-h-[calc(100dvh-4rem)] w-full flex-col bg-muted/20">
+        {/* Console Top Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background px-4 py-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              onClick={() => router.push('/')}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+              onClick={exitCompareConsole}
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
             >
-              <Home className="size-3.5 text-muted-foreground" />
-              {tOcrWb('navHome')}
+              <ArrowLeft className="size-3.5" />
+              {wb('backToSimple', 'Back')}
             </button>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-foreground">
+                {filename || taskView?.document_filename || taskId}
+              </p>
+              {targetLang ? (
+                <p className="text-xs text-muted-foreground">
+                  {sourceLang ? tLang(sourceLang) : tOcrWb('sourceAutoDetect')} →{' '}
+                  {tLang(targetLang)}
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Mobile Pane Switcher */}
+            <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-0.5 md:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileTab('source')}
+                className={cn(
+                  'rounded-md px-2.5 py-1 text-xs font-medium',
+                  mobileTab === 'source'
+                    ? 'bg-background text-foreground shadow-2xs'
+                    : 'text-muted-foreground'
+                )}
+              >
+                {tOcrWb('mobileTabSource')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileTab('translated')}
+                className={cn(
+                  'rounded-md px-2.5 py-1 text-xs font-medium',
+                  mobileTab === 'translated'
+                    ? 'bg-background text-foreground shadow-2xs'
+                    : 'text-muted-foreground'
+                )}
+              >
+                {tOcrWb('mobileTabTranslated')}
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-xs font-medium text-foreground hover:bg-muted"
             >
               <History className="size-3.5 text-muted-foreground" />
-              {tOcrWb('navHistLog')}
+              <span className="hidden sm:inline">{tOcrWb('navHistLog')}</span>
             </button>
-          </div>
-          {user?.id || sessionUserId ? (
-            <button
-              type="button"
-              onClick={() => router.push('/pricing')}
-              className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-muted/40 px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-              title={tHome('buyCredits')}
-            >
-              <span className="tabular-nums font-semibold">
-                {user?.credits?.remainingCredits ?? (sessionPending ? '…' : '—')}
-              </span>
-              <span className="text-muted-foreground">cr</span>
-            </button>
-          ) : null}
-        </div>
 
-        {/* File Upload Card */}
-        <div className="space-y-2.5 rounded-xl border border-border bg-card p-3.5">
-          <UploadDropzone
-            onUploaded={handleUploaded}
-            initialFile={lastUploadedFile}
-            compactToolbar
-            accept={ACCEPT_FILES}
-            onRequireSignIn={handleRequireSignIn}
-          />
-          {documentId && (filename || lastUploadedFile) ? (
-            <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-2.5 text-xs text-muted-foreground">
-              <div className="min-w-0">
-                <p className="truncate font-medium text-foreground">
-                  {filename ?? lastUploadedFile?.name}
-                </p>
-                <p className="mt-0.5 tabular-nums">
-                  {documentSizeBytes != null
-                    ? `${(documentSizeBytes / 1024 / 1024).toFixed(2)} MB`
-                    : '—'}
-                  {documentPageCount != null ? ` · ${documentPageCount}p` : ''}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleDeleteDocument}
-                disabled={deletingDoc}
-                aria-label={tHome('deleteDocumentPermanently')}
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-destructive/40 hover:bg-destructive/5 hover:text-destructive disabled:opacity-50"
-              >
-                {deletingDoc ? (
-                  <Loader2 className="size-3.5 animate-spin" />
-                ) : (
-                  <Trash2 className="size-3.5" />
-                )}
-              </button>
-            </div>
-          ) : null}
-        </div>
-
-        {/* Translation Settings Card */}
-        <div className="space-y-3 rounded-xl border border-border bg-card p-3.5">
-          <div className="grid grid-cols-1 gap-2.5">
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium text-muted-foreground">
-                {tOcrWb('sourceLangLabel')}
-              </span>
-              <select
-                value={sourceLang}
-                onChange={(e) => setSourceLang(e.target.value as UILang | '')}
-                disabled={starting || taskAwaiting}
-                className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none disabled:opacity-60"
-              >
-                <option value="">{tOcrWb('sourceAutoDetect')}</option>
-                {SUPPORTED_UI_LANGS.map((lang) => (
-                  <option key={lang} value={lang}>
-                    {tLang(lang)}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium text-muted-foreground">
-                {tOcrWb('targetLangLabel')}
-              </span>
-              <select
-                value={targetLang}
-                onChange={(e) => setTargetLang(e.target.value as UILang | '')}
-                disabled={starting || taskAwaiting}
-                className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none disabled:opacity-60"
-              >
-                <option value="">{tTranslate('selectTargetLang')}</option>
-                {SUPPORTED_UI_LANGS.map((lang) => (
-                  <option key={lang} value={lang}>
-                    {tLang(lang)}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {!isSourceImage ? (
-              <label className="flex flex-col gap-1">
-                <span className="text-[11px] font-medium text-muted-foreground">
-                  {tOcrWb('pageRangeColumnShort')} ·{' '}
-                  {tOcrWb('ocrPageRangePlaceholder')}
-                </span>
-                <input
-                  type="text"
-                  value={pageRangeInput}
-                  onChange={(e) => setPageRangeInput(e.target.value)}
-                  placeholder="1-5"
-                  disabled={starting || taskAwaiting}
-                  className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none disabled:opacity-60"
-                />
-              </label>
-            ) : null}
-
-            <div className="flex flex-col gap-1">
-              <span className="text-[11px] font-medium text-muted-foreground">
-                {tOcrWb('outputFormatLabel')}
-              </span>
-              <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-muted/40 p-1">
-                {(['pdf', 'docx'] as const).map((fmt) => (
-                  <button
-                    key={fmt}
-                    type="button"
-                    disabled={starting || taskAwaiting}
-                    onClick={() => setOutputFormat(fmt)}
-                    className={cn(
-                      'rounded-md px-2 py-1.5 text-xs font-medium transition-colors',
-                      outputFormat === fmt
-                        ? 'bg-background text-foreground shadow-2xs'
-                        : 'text-muted-foreground hover:text-foreground'
-                    )}
-                  >
-                    {fmt === 'pdf'
-                      ? tOcrWb('outputFormatPdf')
-                      : tOcrWb('outputFormatDocx')}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleStartTranslation}
-            disabled={!documentId || !targetLang || starting || taskAwaiting}
-            className={cn(
-              'flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium',
-              TRANSLATE_PRIMARY_CTA_CLASSNAME
-            )}
-          >
-            {starting || taskAwaiting ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Languages className="size-4" />
-            )}
-            {starting || taskAwaiting
-              ? tTranslate('submitting')
-              : tOcrWb('startTranslateBtn')}
-          </button>
-
-          {submitError ? (
-            <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-              {submitError}
-            </p>
-          ) : null}
-        </div>
-
-        {/* Active Task Status Card */}
-        {taskId ? (
-          <div className="space-y-2.5 rounded-xl border border-border bg-card p-3.5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                {taskStatus === 'completed' ? (
-                  <CheckCircle2 className="size-3.5 text-emerald-600" />
-                ) : taskStatus === 'failed' || taskStatus === 'cancelled' ? (
-                  <AlertCircle className="size-3.5 text-destructive" />
-                ) : (
-                  <Loader2 className="size-3.5 animate-spin text-primary" />
-                )}
-                {taskStatus ? t(taskStatus as any) : t('restoring')}
-              </span>
-              <button
-                type="button"
-                onClick={handleRefresh}
-                disabled={refreshing}
-                aria-label={tHome('refreshResult')}
-                className="inline-flex size-7 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
-              >
-                <RefreshCw
-                  className={cn('size-3.5', refreshing && 'animate-spin')}
-                />
-              </button>
-            </div>
-
-            {taskAwaiting && taskDetail?.progress_stage ? (
-              <p className="text-xs text-muted-foreground">
-                {stageLabel(taskDetail.progress_stage)}
-              </p>
-            ) : null}
-
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-              <div
-                className={cn(
-                  'h-full rounded-full transition-[width] duration-500',
-                  taskStatus === 'completed'
-                    ? 'bg-emerald-600'
-                    : taskStatus === 'failed'
-                      ? 'bg-destructive'
-                      : 'bg-primary'
-                )}
-                style={{ width: `${taskProgress}%` }}
-              />
-            </div>
-
-            {taskStatus === 'completed' && primaryDownloadUrl ? (
+            {primaryDownloadUrl ? (
               <a
                 href={primaryDownloadUrl}
                 download
                 className={cn(
-                  'flex h-9 w-full items-center justify-center gap-1.5 rounded-lg text-xs font-medium',
+                  'inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-medium',
                   TRANSLATE_PRIMARY_CTA_CLASSNAME
                 )}
               >
@@ -968,269 +796,101 @@ export function OcrTranslatePageClient() {
                   : tOcrWb('downloadTranslatedPdf')}
               </a>
             ) : null}
-
-            {taskAwaiting ? (
-              <button
-                type="button"
-                onClick={handleCancel}
-                disabled={refreshing}
-                className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background text-xs font-medium text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
-              >
-                <XCircle className="size-3.5" />
-                {tOcrWb('cancelTask')}
-              </button>
-            ) : null}
-
-            {(taskStatus === 'failed' || taskStatus === 'cancelled') ? (
-              <div className="space-y-2">
-                {taskDetail?.error_message ? (
-                  <p className="text-xs text-destructive">
-                    {taskDetail.error_message}
-                  </p>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={handleRetry}
-                  disabled={refreshing}
-                  className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background text-xs font-medium text-foreground hover:bg-muted"
-                >
-                  <RotateCcw className="size-3.5" />
-                  {tOcrWb('retryAction')}
-                </button>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-      </aside>
-
-      {/* Right Side-by-Side Comparison Workspace */}
-      <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        {/* Top Viewer Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-background px-4 py-2.5">
-          {/* Mobile Pane Switcher */}
-          <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-0.5 md:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileTab('source')}
-              className={cn(
-                'rounded-md px-2.5 py-1 text-xs font-medium',
-                mobileTab === 'source'
-                  ? 'bg-background text-foreground shadow-2xs'
-                  : 'text-muted-foreground'
-              )}
-            >
-              {tOcrWb('mobileTabSource')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileTab('translated')}
-              className={cn(
-                'rounded-md px-2.5 py-1 text-xs font-medium',
-                mobileTab === 'translated'
-                  ? 'bg-background text-foreground shadow-2xs'
-                  : 'text-muted-foreground'
-              )}
-            >
-              {tOcrWb('mobileTabTranslated')}
-            </button>
-          </div>
-
-          {/* Page Navigation & Sync */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => handleSourcePageChange(sourcePage - 1)}
-              disabled={sourcePage <= 1}
-              className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted disabled:opacity-40"
-              aria-label={tOcrWb('pagesPrev')}
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-            <span className="min-w-[4.5rem] text-center text-xs font-medium tabular-nums text-foreground">
-              {sourcePage} / {effectiveSourceTotal}
-            </span>
-            <button
-              type="button"
-              onClick={() => handleSourcePageChange(sourcePage + 1)}
-              disabled={sourcePage >= effectiveSourceTotal}
-              className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted disabled:opacity-40"
-              aria-label={tOcrWb('pagesNext')}
-            >
-              <ChevronRight className="size-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSyncPages((s) => !s)}
-              className={cn(
-                'ml-1 hidden h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors md:inline-flex',
-                syncPages
-                  ? 'border-primary/40 bg-primary/5 text-primary'
-                  : 'border-border bg-background text-muted-foreground hover:text-foreground'
-              )}
-            >
-              {syncPages ? (
-                <Link2 className="size-3.5" />
-              ) : (
-                <Link2Off className="size-3.5" />
-              )}
-              {tOcrWb('syncPagesLabel')}
-            </button>
-          </div>
-
-          {/* Zoom & Quick Download */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))))}
-              className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
-              aria-label="Zoom out"
-            >
-              <Minus className="size-3.5" />
-            </button>
-            <span className="w-11 text-center text-xs tabular-nums text-muted-foreground">
-              {Math.round(zoom * 100)}%
-            </span>
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))))}
-              className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-background text-foreground hover:bg-muted"
-              aria-label="Zoom in"
-            >
-              <Plus className="size-3.5" />
-            </button>
-            {taskStatus === 'completed' && primaryDownloadUrl ? (
-              <a
-                href={primaryDownloadUrl}
-                download
-                className={cn(
-                  'ml-2 inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium',
-                  TRANSLATE_PRIMARY_CTA_CLASSNAME
-                )}
-              >
-                <Download className="size-3.5" />
-                <span className="hidden sm:inline">
-                  {effectiveOutputFormat === 'docx'
-                    ? tOcrWb('downloadTranslatedDocx')
-                    : tOcrWb('downloadTranslatedPdf')}
-                </span>
-              </a>
-            ) : null}
           </div>
         </div>
 
-        {/* Dual Pane Grid */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 md:grid-cols-2">
-          {/* Source Pane */}
+        {/* Fast Native Side-by-Side Comparison Panes */}
+        <div className="grid flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-2">
+          {/* Source Document Pane */}
           <section
             className={cn(
-              'flex min-h-[420px] min-w-0 flex-col rounded-xl border border-border bg-card',
+              'flex min-h-[70vh] flex-col overflow-hidden rounded-xl border border-border bg-card',
               mobileTab !== 'source' && 'hidden md:flex'
             )}
           >
-            <div className="flex items-center justify-between border-b border-border/70 px-4 py-2.5 text-xs font-medium text-muted-foreground">
-              <span>{tHome('sourceLabel')}</span>
-              {filename ? (
-                <span className="max-w-[60%] truncate text-foreground">
-                  {filename}
-                </span>
+            <div className="flex items-center justify-between border-b border-border/70 px-4 py-2.5 text-xs">
+              <span className="font-semibold text-foreground">
+                {tOcrWb('mobileTabSource')}
+              </span>
+              {sourceInlineUrl ? (
+                <a
+                  href={sourceInlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+                >
+                  {wb('openInNewTab', 'Open in new tab')}
+                  <ExternalLink className="size-3" />
+                </a>
               ) : null}
             </div>
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center p-3">
-              {!activeSourceUrl ? (
-                <p className="max-w-xs text-center text-sm text-muted-foreground">
-                  {tOcrWb('parseDemoNoOriginal')}
-                </p>
+            <div className="flex flex-1 items-center justify-center bg-muted/20">
+              {!sourceInlineUrl ? (
+                <Loader2 className="size-6 animate-spin text-muted-foreground" />
               ) : isSourceImage ? (
                 <img
-                  src={activeSourceUrl}
-                  alt={filename ?? 'Source document'}
-                  className="max-h-[72vh] max-w-full rounded-lg border border-border object-contain"
+                  src={sourceInlineUrl}
+                  alt={filename ?? 'Source'}
+                  className="max-h-[calc(100dvh-12rem)] max-w-full object-contain p-4"
                 />
               ) : (
-                <div className="w-full min-w-0 flex-1">
-                  <PdfViewerPane
-                    fileUrl={activeSourceUrl}
-                    mode="source"
-                    page={sourcePage}
-                    onPageChange={handleSourcePageChange}
-                    totalPages={documentPageCount ?? undefined}
-                    onPdfNumPages={setSourceNumPages}
-                    scale={zoom}
-                    onScaleChange={setZoom}
-                    showZoomControls={false}
-                    showPageControls={false}
-                  />
-                </div>
+                <iframe
+                  title="Original PDF"
+                  src={`${sourceInlineUrl}#view=FitH`}
+                  className="h-[calc(100dvh-11rem)] w-full border-0 bg-white"
+                />
               )}
             </div>
           </section>
 
-          {/* Translated Pane */}
+          {/* Translated Document Pane */}
           <section
             className={cn(
-              'flex min-h-[420px] min-w-0 flex-col rounded-xl border border-border bg-card',
+              'flex min-h-[70vh] flex-col overflow-hidden rounded-xl border border-border bg-card',
               mobileTab !== 'translated' && 'hidden md:flex'
             )}
           >
-            <div className="flex items-center justify-between border-b border-border/70 px-4 py-2.5 text-xs font-medium text-muted-foreground">
-              <span>{tOcrWb('translatedPanelTitle')}</span>
-              {targetLang ? (
-                <span className="rounded border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium text-foreground">
-                  {sourceLang ? tLang(sourceLang) : tOcrWb('sourceAutoDetect')} →{' '}
-                  {tLang(targetLang)}
-                </span>
+            <div className="flex items-center justify-between border-b border-border/70 px-4 py-2.5 text-xs">
+              <span className="font-semibold text-foreground">
+                {tOcrWb('translatedPanelTitle')}
+              </span>
+              {translatedInlineUrl ? (
+                <a
+                  href={translatedInlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+                >
+                  {wb('openInNewTab', 'Open in new tab')}
+                  <ExternalLink className="size-3" />
+                </a>
               ) : null}
             </div>
-
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center p-3">
+            <div className="flex flex-1 items-center justify-center bg-muted/20">
               {taskAwaiting ? (
-                <div className="mx-auto flex max-w-sm flex-col items-center gap-3 py-12 text-center">
-                  <Loader2 className="size-8 animate-spin text-primary" />
-                  <p className="text-sm font-semibold text-foreground">
+                <div className="flex flex-col items-center gap-3 p-8 text-center">
+                  <Loader2 className="size-7 animate-spin text-primary" />
+                  <p className="text-sm font-medium text-foreground">
                     {tOcrWb('translatedProcessingTitle')}
                   </p>
-                  <p className="text-xs leading-5 text-muted-foreground">
-                    {tOcrWb('translatedProcessingHint')}
+                  <p className="text-xs text-muted-foreground">
+                    {stageLabel(taskDetail?.progress_stage)} · {taskProgress}%
                   </p>
-                  <div className="mt-1 w-full max-w-[220px]">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="h-full rounded-full bg-primary transition-[width] duration-500"
-                        style={{ width: `${taskProgress}%` }}
-                      />
-                    </div>
-                    <p className="mt-1.5 text-xs tabular-nums text-muted-foreground">
-                      {stageLabel(taskDetail?.progress_stage)} · {taskProgress}%
-                    </p>
-                  </div>
                 </div>
-              ) : taskStatus === 'completed' &&
-                effectiveOutputFormat === 'pdf' &&
-                translatedPreviewUrl ? (
-                <div className="w-full min-w-0 flex-1">
-                  <PdfViewerPane
-                    fileUrl={translatedPreviewUrl}
-                    mode="target"
-                    page={translatedPage}
-                    onPageChange={handleTranslatedPageChange}
-                    onPdfNumPages={setTranslatedNumPages}
-                    scale={zoom}
-                    onScaleChange={setZoom}
-                    showZoomControls={false}
-                    showPageControls={false}
-                  />
-                </div>
-              ) : taskStatus === 'completed' && primaryDownloadUrl ? (
-                <div className="mx-auto flex max-w-sm flex-col items-center gap-4 py-12 text-center">
-                  <span className="flex size-12 items-center justify-center rounded-xl border border-border bg-muted/40 text-primary">
-                    <FileText className="size-6" />
-                  </span>
+              ) : translatedInlineUrl ? (
+                <iframe
+                  title="Translated PDF"
+                  src={`${translatedInlineUrl}#view=FitH`}
+                  className="h-[calc(100dvh-11rem)] w-full border-0 bg-white"
+                />
+              ) : primaryDownloadUrl ? (
+                <div className="flex max-w-sm flex-col items-center gap-4 p-8 text-center">
+                  <FileText className="size-10 text-primary" />
                   <div>
                     <p className="text-base font-semibold text-foreground">
                       {tOcrWb('translatedDocxReadyTitle')}
                     </p>
-                    <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {tOcrWb('translatedDocxReadyHint')}
                     </p>
                   </div>
@@ -1246,182 +906,384 @@ export function OcrTranslatePageClient() {
                     {tOcrWb('downloadTranslatedDocx')}
                   </a>
                 </div>
-              ) : taskStatus === 'failed' ? (
-                <div className="mx-auto flex max-w-sm flex-col items-center gap-3 py-12 text-center">
-                  <AlertCircle className="size-8 text-destructive" />
-                  <p className="text-sm font-semibold text-foreground">
-                    {t('failed')}
-                  </p>
-                  {taskDetail?.error_message ? (
-                    <p className="text-xs leading-5 text-muted-foreground">
-                      {taskDetail.error_message}
-                    </p>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={handleRetry}
-                    className="mt-1 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-muted"
-                  >
-                    <RotateCcw className="size-3.5" />
-                    {tOcrWb('retryAction')}
-                  </button>
-                </div>
               ) : (
-                <p className="max-w-xs text-center text-sm leading-6 text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {tOcrWb('translatedEmptyHint')}
                 </p>
               )}
             </div>
           </section>
         </div>
-      </main>
 
-      {/* History Drawer */}
-      <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
-        <SheetContent side="left" className="flex w-full flex-col sm:max-w-md">
-          <SheetHeader>
-            <SheetTitle>{tOcrWb('navHistLog')}</SheetTitle>
-          </SheetHeader>
-          <div className="mt-4 flex-1 space-y-6 overflow-y-auto pr-1">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold text-foreground">
-                {tOcrWb('recentTaskTitle')}
-              </p>
-              {recentTasks.length === 0 ? (
-                <p className="text-xs text-muted-foreground">
-                  {tOcrWb('recentTaskEmpty')}
-                </p>
-              ) : (
-                <div className="space-y-1.5">
-                  {recentTasks.map((one) => (
-                    <div key={one.id} className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTaskId(one.id);
-                          replaceQuery({ taskId: one.id });
-                          setHistoryOpen(false);
-                        }}
-                        className="min-w-0 flex-1 rounded-lg border border-border bg-card px-3 py-2 text-left text-xs transition-colors hover:bg-muted/60"
-                      >
-                        <p className="truncate font-medium text-foreground">
-                          {one.document_filename || one.id}
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-muted-foreground">
-                          {one.status} ·{' '}
-                          {(one.source_lang || 'auto').toUpperCase()} →{' '}
-                          {one.target_lang.toUpperCase()}
-                        </p>
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={tHome('delete')}
-                        onClick={async () => {
-                          await translateApi.deleteTask(one.id);
-                          setRecentTasks((prev) =>
-                            prev.filter((x) => x.id !== one.id)
-                          );
-                        }}
-                        className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-destructive"
-                      >
-                        <Trash2 className="size-3.5" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-              <div className="flex items-center justify-between pt-1">
-                <button
-                  type="button"
-                  disabled={historyTaskPage <= 0}
-                  onClick={() => setHistoryTaskPage((p) => Math.max(0, p - 1))}
-                  className="rounded border border-border px-2 py-1 text-xs disabled:opacity-40"
-                >
-                  {tOcrWb('historyPrev')}
-                </button>
-                <span className="text-xs text-muted-foreground">
-                  {tOcrWb('historyPage', { page: historyTaskPage + 1 })}
-                </span>
-                <button
-                  type="button"
-                  disabled={recentTasks.length < HISTORY_PAGE_SIZE}
-                  onClick={() => setHistoryTaskPage((p) => p + 1)}
-                  className="rounded border border-border px-2 py-1 text-xs disabled:opacity-40"
-                >
-                  {tOcrWb('historyNext')}
-                </button>
-              </div>
-            </div>
+        {historyDrawer}
+      </div>
+    );
+  }
 
-            <div className="space-y-2 border-t border-border pt-4">
-              <p className="text-xs font-semibold text-foreground">
-                {tOcrWb('uploadedFileTitle')}
+  // ════════════════════════════════════════════════════════════════
+  // 视图 A：默认极简翻译主页（零冗余干扰、0ms 秒开、一步上传翻译下载）
+  // ════════════════════════════════════════════════════════════════
+  return (
+    <div className="w-full bg-background px-4 py-10 sm:px-6 sm:py-14">
+      <div className="mx-auto max-w-3xl">
+        {/* Compact Centered Title */}
+        {heroTitle ? (
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {heroTitle}
+            </h1>
+            {heroSubtitle ? (
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+                {heroSubtitle}
               </p>
-              {recentDocs.length === 0 ? (
-                <p className="text-xs text-muted-foreground">
-                  {tOcrWb('uploadedFileEmpty')}
-                </p>
-              ) : (
-                <div className="space-y-1.5">
-                  {recentDocs.map((doc) => (
-                    <div key={doc.id} className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleUploaded(doc.id, doc.filename, doc.size_bytes);
-                          setHistoryOpen(false);
-                        }}
-                        className="min-w-0 flex-1 rounded-lg border border-border bg-card px-3 py-2 text-left text-xs transition-colors hover:bg-muted/60"
-                      >
-                        <p className="truncate font-medium text-foreground">
-                          {doc.filename}
-                        </p>
-                        <p className="mt-0.5 text-[11px] tabular-nums text-muted-foreground">
-                          {(doc.size_bytes / 1024 / 1024).toFixed(2)} MB
-                        </p>
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={tHome('delete')}
-                        onClick={async () => {
-                          await translateApi.deleteDocument(doc.id);
-                          setRecentDocs((prev) =>
-                            prev.filter((x) => x.id !== doc.id)
-                          );
-                        }}
-                        className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-destructive"
-                      >
-                        <Trash2 className="size-3.5" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-              <div className="flex items-center justify-between pt-1">
-                <button
-                  type="button"
-                  disabled={historyDocPage <= 0}
-                  onClick={() => setHistoryDocPage((p) => Math.max(0, p - 1))}
-                  className="rounded border border-border px-2 py-1 text-xs disabled:opacity-40"
-                >
-                  {tOcrWb('historyPrev')}
-                </button>
-                <span className="text-xs text-muted-foreground">
-                  {tOcrWb('historyPage', { page: historyDocPage + 1 })}
-                </span>
-                <button
-                  type="button"
-                  disabled={recentDocs.length < HISTORY_PAGE_SIZE}
-                  onClick={() => setHistoryDocPage((p) => p + 1)}
-                  className="rounded border border-border px-2 py-1 text-xs disabled:opacity-40"
-                >
-                  {tOcrWb('historyNext')}
-                </button>
-              </div>
-            </div>
+            ) : null}
           </div>
-        </SheetContent>
-      </Sheet>
+        ) : null}
+
+        {/* Single Clean Translator Card */}
+        <div className="rounded-xl border border-border bg-card p-5 shadow-2xs sm:p-7">
+          {/* Card Top Bar: Credits & History */}
+          <div className="mb-4 flex items-center justify-between gap-2 text-xs">
+            <div className="text-muted-foreground">
+              {user?.id || sessionUserId ? (
+                <button
+                  type="button"
+                  onClick={() => router.push('/pricing')}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 py-1 text-foreground transition-colors hover:bg-muted"
+                >
+                  <span>{tHome('creditsRemaining')}:</span>
+                  <strong className="tabular-nums">
+                    {user?.credits?.remainingCredits ??
+                      (sessionPending ? '…' : '—')}
+                  </strong>
+                </button>
+              ) : null}
+            </div>
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <History className="size-3.5" />
+              {wb('historyButton', 'History')}
+            </button>
+          </div>
+
+          {/* State 1: Task Completed — Instant Download & Optional Compare */}
+          {taskId && taskStatus === 'completed' ? (
+            <div className="space-y-6 py-4">
+              <div className="flex flex-col items-center text-center">
+                <span className="flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+                  <CheckCircle2 className="size-6" />
+                </span>
+                <h2 className="mt-4 text-xl font-semibold text-foreground">
+                  {wb('translationReadyTitle', 'Translation ready')}
+                </h2>
+                <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
+                  {filename || taskView?.document_filename}
+                  {targetLang
+                    ? ` · ${sourceLang ? tLang(sourceLang) : tOcrWb('sourceAutoDetect')} → ${tLang(targetLang)}`
+                    : ''}
+                  {` · ${effectiveOutputFormat.toUpperCase()}`}
+                </p>
+              </div>
+
+              <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                {primaryDownloadUrl ? (
+                  <a
+                    href={primaryDownloadUrl}
+                    download
+                    className={cn(
+                      'inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-medium',
+                      TRANSLATE_PRIMARY_CTA_CLASSNAME
+                    )}
+                  >
+                    <Download className="size-4" />
+                    {effectiveOutputFormat === 'docx'
+                      ? tOcrWb('downloadTranslatedDocx')
+                      : tOcrWb('downloadTranslatedPdf')}
+                  </a>
+                ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => openCompareConsole(taskId)}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  <Columns2 className="size-4" />
+                  {wb('compareSideBySide', 'Compare Original & Translated')}
+                </button>
+              </div>
+
+              <div className="border-t border-border/70 pt-4 text-center">
+                <button
+                  type="button"
+                  onClick={handleResetToNew}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <Plus className="size-3.5" />
+                  {wb('translateAnother', 'Translate another file')}
+                </button>
+              </div>
+            </div>
+          ) : taskId && taskAwaiting ? (
+            /* State 2: Task Translating */
+            <div className="space-y-5 py-6">
+              <div className="flex flex-col items-center text-center">
+                <Loader2 className="size-9 animate-spin text-primary" />
+                <h2 className="mt-4 text-lg font-semibold text-foreground">
+                  {tOcrWb('translatedProcessingTitle')}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {filename || taskView?.document_filename}
+                </p>
+              </div>
+
+              <div className="mx-auto max-w-md space-y-2">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>
+                    {stageLabel(taskDetail?.progress_stage) ||
+                      tOcrWb('stageBaiduDocPoll')}
+                  </span>
+                  <span className="tabular-nums font-medium text-foreground">
+                    {taskProgress}%
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                  <div
+                    className="h-full rounded-full bg-primary transition-[width] duration-500"
+                    style={{ width: `${taskProgress}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={handleRefresh}
+                  disabled={refreshing}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 text-xs font-medium text-foreground hover:bg-muted disabled:opacity-50"
+                >
+                  <RefreshCw
+                    className={cn('size-3.5', refreshing && 'animate-spin')}
+                  />
+                  {tHome('refreshResult')}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  disabled={refreshing}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background px-3.5 text-xs font-medium text-muted-foreground hover:border-destructive/40 hover:text-destructive"
+                >
+                  <XCircle className="size-3.5" />
+                  {tOcrWb('cancelTask')}
+                </button>
+              </div>
+            </div>
+          ) : taskId &&
+            (taskStatus === 'failed' || taskStatus === 'cancelled') ? (
+            /* State 3: Failed / Cancelled */
+            <div className="space-y-5 py-6 text-center">
+              <div className="flex flex-col items-center">
+                <AlertCircle className="size-9 text-destructive" />
+                <h2 className="mt-3 text-lg font-semibold text-foreground">
+                  {taskStatus === 'cancelled' ? t('cancelled') : t('failed')}
+                </h2>
+                {taskDetail?.error_message ? (
+                  <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
+                    {taskDetail.error_message}
+                  </p>
+                ) : null}
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  disabled={refreshing}
+                  className={cn(
+                    'inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-medium',
+                    TRANSLATE_PRIMARY_CTA_CLASSNAME
+                  )}
+                >
+                  <RotateCcw className="size-4" />
+                  {tOcrWb('retryAction')}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResetToNew}
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  {wb('translateAnother', 'Translate another file')}
+                </button>
+              </div>
+            </div>
+          ) : (
+            /* State 0: Default Clean Upload & Translate Form */
+            <div className="space-y-5">
+              {!documentId ? (
+                <UploadDropzone
+                  onUploaded={handleUploaded}
+                  initialFile={null}
+                  variant="hero"
+                  accept={ACCEPT_FILES}
+                  fileTypeLabel="PDF"
+                  onRequireSignIn={handleRequireSignIn}
+                />
+              ) : (
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/35 px-4 py-3.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary">
+                      <FileText className="size-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-foreground">
+                        {filename ?? lastUploadedFile?.name}
+                      </p>
+                      <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+                        {documentSizeBytes != null
+                          ? `${(documentSizeBytes / 1024 / 1024).toFixed(2)} MB`
+                          : '—'}
+                        {documentPageCount != null
+                          ? ` · ${documentPageCount}p`
+                          : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleResetToNew}
+                    aria-label={tHome('delete')}
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+              )}
+
+              {/* Clean Single-Row Language Picker */}
+              <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_auto_1fr]">
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {tOcrWb('sourceLangLabel')}
+                  </span>
+                  <select
+                    value={sourceLang}
+                    onChange={(e) =>
+                      setSourceLang(e.target.value as UILang | '')
+                    }
+                    className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                  >
+                    <option value="">{tOcrWb('sourceAutoDetect')}</option>
+                    {SUPPORTED_UI_LANGS.map((lang) => (
+                      <option key={lang} value={lang}>
+                        {tLang(lang)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <div className="hidden h-11 items-center justify-center text-muted-foreground sm:flex">
+                  <ArrowRight className="size-4" />
+                </div>
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {tOcrWb('targetLangLabel')}
+                  </span>
+                  <select
+                    value={targetLang}
+                    onChange={(e) =>
+                      setTargetLang(e.target.value as UILang | '')
+                    }
+                    className="h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                  >
+                    <option value="">{tTranslate('selectTargetLang')}</option>
+                    {SUPPORTED_UI_LANGS.map((lang) => (
+                      <option key={lang} value={lang}>
+                        {tLang(lang)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {/* Compact Output Format + Optional Page Range */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
+                  {(['pdf', 'docx'] as const).map((fmt) => (
+                    <button
+                      key={fmt}
+                      type="button"
+                      onClick={() => setOutputFormat(fmt)}
+                      className={cn(
+                        'rounded-md px-3 py-1 text-xs font-medium transition-colors',
+                        outputFormat === fmt
+                          ? 'bg-background text-foreground shadow-2xs'
+                          : 'text-muted-foreground hover:text-foreground'
+                      )}
+                    >
+                      {fmt === 'pdf'
+                        ? tOcrWb('outputFormatPdf')
+                        : tOcrWb('outputFormatDocx')}
+                    </button>
+                  ))}
+                </div>
+
+                {!isSourceImage ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAdvanced((v) => !v)}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <SlidersHorizontal className="size-3.5" />
+                    {wb('pageRangeToggle', 'Page range (optional)')}
+                  </button>
+                ) : null}
+              </div>
+
+              {showAdvanced && !isSourceImage ? (
+                <div className="rounded-lg border border-border bg-muted/25 p-3">
+                  <input
+                    type="text"
+                    value={pageRangeInput}
+                    onChange={(e) => setPageRangeInput(e.target.value)}
+                    placeholder={tOcrWb('ocrPageRangePlaceholder')}
+                    className="h-9 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
+                  />
+                </div>
+              ) : null}
+
+              {/* Primary Action CTA */}
+              <button
+                type="button"
+                onClick={handleStartTranslation}
+                disabled={!documentId || !targetLang || starting}
+                className={cn(
+                  'flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium',
+                  TRANSLATE_PRIMARY_CTA_CLASSNAME
+                )}
+              >
+                {starting ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <Languages className="size-4" />
+                )}
+                {starting
+                  ? tTranslate('submitting')
+                  : tOcrWb('startTranslateBtn')}
+              </button>
+
+              {submitError ? (
+                <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-center text-xs text-destructive">
+                  {submitError}
+                </p>
+              ) : null}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {historyDrawer}
     </div>
   );
 }
