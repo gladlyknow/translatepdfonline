@@ -9,5 +9,7 @@
   "backToBlog": "← Назад в блог",
   "noPosts": "Пока нет статей. Загляните позже!",
   "previousPage": "Назад",
-  "nextPage": "Далее"
+  "nextPage": "Далее",
+  "eyebrow": "Руководства и новости",
+  "defaultCategory": "Гид по PDF"
 }

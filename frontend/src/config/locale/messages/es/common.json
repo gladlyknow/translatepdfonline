@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Traducir PDF online gratis — conserva el diseño original",
-    "description": "Traduce PDF en línea gratis conservando el formato, las fuentes, las tablas y las columnas. Convierte PDF a inglés, español, alemán, japonés y más idiomas.",
+    "title": "TranslatePDFOnline — Traductor de PDF online y herramientas locales",
+    "description": "Traduce PDF digitales y escaneados en 10 idiomas a Word (DOCX) o PDF, y usa herramientas PDF locales sin subir archivos.",
     "keywords": "traducir PDF en línea, traductor PDF online, traducir PDF conservando formato, traducir PDF al inglés, traducir PDF alemán español, traducir PDF al japonés, traducir PDF a varios idiomas, traducción PDF con IA"
   },
   "sign": {
@@ -10,9 +10,9 @@
     "sign_up_title": "Registrarse",
     "sign_up_description": "Crear una cuenta",
     "email_title": "Correo electrónico",
-    "email_placeholder": "Introduzca su correo",
+    "email_placeholder": "Introduce tu correo electrónico",
     "password_title": "Contraseña",
-    "password_placeholder": "Introduzca su contraseña",
+    "password_placeholder": "Introduce tu contraseña",
     "forgot_password": "¿Olvidó su contraseña?",
     "forgot_password_link": "¿Olvidó su contraseña?",
     "or": "O",
@@ -27,7 +27,7 @@
     "sign_out_title": "Cerrar sesión",
     "billing_title": "Facturación",
     "name_title": "Nombre",
-    "name_placeholder": "Introduzca su nombre",
+    "name_placeholder": "Introduce tu nombre",
     "email_verification_hint": "Use un correo al que tenga acceso. Debe verificar el correo tras registrarse.",
     "admin_title": "Panel de administración",
     "credits_title": "Créditos: {credits}",

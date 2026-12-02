@@ -12,7 +12,7 @@
   "phaseQueued": "Tâche en file d’attente, en attente de démarrage",
   "phaseStarted": "Démarrage de la tâche de traduction...",
   "phasePreprocess": "Prétraitement du PDF (analyse de mise en page, chargement du modèle)",
-  "phaseTranslating": "Traduction avec DeepSeek...",
+  "phaseTranslating": "Traduction du document par IA en cours...",
   "phaseUploading": "Téléversement du résultat vers le stockage...",
   "phaseGenerating": "Génération du PDF traduit...",
   "failedRetryHint": "Réessayez plus tard ou essayez un autre document / une autre plage de pages.",

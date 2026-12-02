@@ -66,8 +66,8 @@ export function TranslateLandingSections({
   const isDarkFunnel = themeMounted && resolvedTheme === 'dark';
 
   const trustItems = [
-    t('trustDeepSeek'),
-    t('trustPdf2zh'),
+    t('trustAiEngine'),
+    t('trustDocEngine'),
     t('trustLatex'),
     t('trustMultilang'),
   ];

@@ -1,5 +1,5 @@
-/** 翻译工作台展示的模型名称（只读；后端实际模型由 FC/环境配置决定） */
-export const TRANSLATE_MODEL_DISPLAY_NAME = 'DeepSeek V3';
+/** 翻译工作台展示的引擎标识 */
+export const TRANSLATE_MODEL_DISPLAY_NAME = 'AI Document Translation';
 
 /**
  * 全局主行动按钮：沉稳深海青墨纯色按钮（与品牌图标同源），无霓虹发光阴影。

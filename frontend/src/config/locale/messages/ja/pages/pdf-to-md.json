@@ -1,5 +1,5 @@
 {
-  "metaTitle": "PDFをMarkdownに変換 — オンラインPDF→MD変換、AI文字抽出対応",
+  "metaTitle": "PDF を Markdown（.md）に変換｜構造化 OCR 出力",
   "metaDescription": "PDFをMarkdownに変換するオンラインツール。AI文字抽出でPDF内の文字・表・画像を抽出し、きれいな.mdファイルに再構築。インストール不要、ブラウザですぐ使えるPDF Markdown変換。",
   "keywords": "PDFをMarkdownに変換, PDF Markdown変換 オンライン, PDFをMDに変換, PDF Markdown変換ツール, PDF→Markdown, AI PDF Markdown変換, オンラインPDF Markdown変換, スキャンPDF Markdown, PDFをmdファイルに, PDF Markdown 抽出",
   "heroTitle": "PDFをMarkdownに変換 — オンラインでPDFを.mdファイルへ簡単変換",
@@ -20,7 +20,7 @@
   "why1Desc": "AI文字抽出が雑然としたPDFを、見出し・段落・表・画像が正しい順序のMarkdownに再構築します。",
   "why2Title": "スキャンPDFにも対応",
   "why2Desc": "デジタルPDFだけでなく、スキャン文書や画像ベースのPDFにも対応しています。",
-  "why3Title": "オンラインで安心",
+  "why3Title": "安全で見やすい Markdown 変換",
   "why3Desc": "アップロード前にログインが必要です。現在の製品設定で有効な場合は体験クレジットが提供されることがあります。料金と残高はアカウント画面で確認してください。",
   "faqHeading": "PDF→Markdown変換 よくある質問",
   "seoFaq": {
@@ -54,7 +54,7 @@
   "stepUploaded": "アップロード完了",
   "stepConverting": "変換中",
   "stepReady": "完了",
-  "btnUploadStart": "アップロードしてMarkdownファイルに変換",
+  "btnUploadStart": "Markdown に変換",
   "btnUploading": "アップロード中...",
   "btnConverting": "PDFをMarkdownに変換中...",
   "btnDownload": "Markdownファイルをダウンロード",

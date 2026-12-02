@@ -158,7 +158,7 @@ export function normalizeBaiduOutputFormat(
   const v = String(raw ?? '')
     .trim()
     .toLowerCase();
-  return v === 'docx' ? 'docx' : 'pdf';
+  return v === 'pdf' ? 'pdf' : 'docx';
 }
 
 export function sanitizeBaiduFilenamePrefix(
@@ -167,10 +167,13 @@ export function sanitizeBaiduFilenamePrefix(
   const base = String(filename ?? 'document')
     .replace(/\.[^./\\]+$/, '')
     .replace(/[\\/:*?"<>|\r\n]+/g, '_')
+    .replace(/\s+/g, ' ')
     .trim();
   const safe = base || 'document';
-  // 官方限制：output.filename_prefix 长度需 <= 50 字符
-  return Array.from(safe).slice(0, 42).join('') + '_translated';
+  const suffix = '_translated';
+  // 官方限制：output.filename_prefix 长度需 <= 50 字符（含后缀）
+  const maxBaseChars = 50 - suffix.length; // 39
+  return Array.from(safe).slice(0, maxBaseChars).join('') + suffix;
 }
 
 function readEnvString(
@@ -325,7 +328,22 @@ export function classifyBaiduDocTranslateError(
       isTokenExpired: true,
     };
   }
-  if (code === 18 || code === 19 || code === 10000) {
+  if (
+    code === 1 ||
+    code === 2 ||
+    code === 4 ||
+    code === 18 ||
+    code === 19 ||
+    code === 10000 ||
+    code === 10002 ||
+    code === 10003 ||
+    code === 10004 ||
+    code === 20100 ||
+    code === 20101 ||
+    code === 282000 ||
+    code === 31001 ||
+    code === 31006
+  ) {
     return {
       message: raw || 'Translation service is temporarily busy; retrying.',
       retryable: true,
@@ -347,7 +365,7 @@ export function classifyBaiduDocTranslateError(
       isTokenExpired: false,
     };
   }
-  if (code === 10001) {
+  if (code === 10001 || code === 216100 || code === 282003) {
     return {
       message: raw || 'Invalid translation request parameters.',
       retryable: false,

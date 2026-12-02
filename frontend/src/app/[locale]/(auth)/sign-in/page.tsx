@@ -48,18 +48,20 @@ export default async function SignInPage({
 }: {
   searchParams: Promise<{
     callbackUrl?: string;
+    redirect?: string;
     email?: string;
     verified?: string;
   }>;
   params: Promise<{ locale: string }>;
 }) {
-  const { callbackUrl, email } = await searchParams;
+  const { callbackUrl, redirect: redirectParam, email } = await searchParams;
   const { locale } = await params;
+  const effectiveCallback = safeInternalPath(callbackUrl || redirectParam);
 
   // If user is already signed in, don't show sign-in form again.
   const sessionUser = await getSignUser();
   if (sessionUser) {
-    const target = stripLocalePrefix(safeInternalPath(callbackUrl), locale);
+    const target = stripLocalePrefix(effectiveCallback, locale);
     redirect({ href: target || '/', locale });
   }
 
@@ -68,7 +70,7 @@ export default async function SignInPage({
   return (
     <SignIn
       configs={configs}
-      callbackUrl={callbackUrl || '/'}
+      callbackUrl={effectiveCallback}
       defaultEmail={email || ''}
     />
   );

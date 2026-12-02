@@ -320,48 +320,36 @@ export default function DocumentCompareClient() {
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl space-y-6">
         {/* ── Upload Card ── */}
-        <div className="bg-card relative rounded-2xl border border-2 p-5 md:p-8">
-          {/* History button — top-right corner */}
-          <Button
-            variant="ghost"
-            size="sm"
-            className="absolute top-4 right-4 gap-1.5"
-            onClick={() => setHistoryOpen(true)}
-          >
-            <Clock className="h-4 w-4" />
-            <span className="hidden sm:inline">{pt('compareHistory')}</span>
-          </Button>
-
-          {/* Card header */}
-          <div className="mb-6 flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-sky-700/10">
-              <GitCompare className="size-5 text-sky-700" />
-            </div>
-            <div>
-              <h2 className="text-foreground text-lg font-semibold">
-                {pt('heroTitle')}
-              </h2>
-              <p className="text-muted-foreground text-xs">{pt('heroText')}</p>
-            </div>
+        <div className="bg-card relative rounded-xl border border-border p-5 shadow-2xs sm:p-7">
+          <div className="mb-4 flex items-center justify-end">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+              onClick={() => setHistoryOpen(true)}
+            >
+              <Clock className="h-3.5 w-3.5" />
+              <span>{pt('compareHistory')}</span>
+            </Button>
           </div>
 
           {!job || job.status === 'uploaded' ? (
             <section className="space-y-6">
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid gap-5 md:grid-cols-2">
                 {/* Base file */}
                 <div
                   className={cn(
-                    'relative flex min-h-[200px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 transition-colors',
+                    'relative flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-dashed p-7 transition-colors',
                     job
-                      ? 'cursor-default border-green-300 bg-green-50/30 dark:bg-green-950/10'
+                      ? 'cursor-default border-emerald-500/40 bg-emerald-500/5'
                       : 'cursor-pointer',
                     !job && dragBase
-                      ? 'border-sky-700 bg-sky-50/50 dark:bg-sky-950/10'
+                      ? 'border-primary bg-primary/5'
                       : !job
-                        ? 'border-muted-foreground/25 hover:border-sky-700/50'
+                        ? 'border-border bg-muted/25 hover:border-foreground/30'
                         : '',
                     !job && baseFile
-                      ? 'border-sky-700 bg-sky-50/50 dark:bg-sky-950/10'
+                      ? 'border-primary/60 bg-primary/5'
                       : ''
                   )}
                   onDragOver={(e) => {
@@ -377,7 +365,16 @@ export default function DocumentCompareClient() {
                     e.preventDefault();
                     setDragBase(false);
                     const f = e.dataTransfer.files[0];
-                    if (f && ALLOWED_EXTENSIONS[f.type]) setBaseFile(f);
+                    if (!f) return;
+                    if (!ALLOWED_EXTENSIONS[f.type]) {
+                      toast.error(pt('uploadFormatHint'));
+                      return;
+                    }
+                    if (f.size > MAX_BYTES) {
+                      toast.error(pt('uploadFormatHint'));
+                      return;
+                    }
+                    setBaseFile(f);
                   }}
                   onClick={() => {
                     if (!job) baseInputRef.current?.click();
@@ -388,7 +385,7 @@ export default function DocumentCompareClient() {
                       <FileText
                         className={cn(
                           'mx-auto h-10 w-10',
-                          job ? 'text-green-500' : 'text-sky-700'
+                          job ? 'text-emerald-600' : 'text-primary'
                         )}
                       />
                       <p className="text-foreground mt-2 text-sm font-medium">
@@ -400,6 +397,7 @@ export default function DocumentCompareClient() {
                       </p>
                       {!job && (
                         <button
+                          type="button"
                           className="text-destructive mt-2 text-xs hover:underline"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -412,7 +410,7 @@ export default function DocumentCompareClient() {
                     </div>
                   ) : (
                     <div className="text-center">
-                      <Upload className="text-muted-foreground mx-auto h-10 w-10" />
+                      <Upload className="text-muted-foreground mx-auto h-9 w-9" />
                       <p className="text-foreground mt-2 text-sm font-medium">
                         {pt('uploadOriginalFile')}
                       </p>
@@ -428,7 +426,13 @@ export default function DocumentCompareClient() {
                     accept=".pdf,.doc,.docx,.wps,.png,.jpg,.jpeg,.bmp,.tiff"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
-                      if (f) setBaseFile(f);
+                      e.target.value = '';
+                      if (!f) return;
+                      if (f.size > MAX_BYTES) {
+                        toast.error(pt('uploadFormatHint'));
+                        return;
+                      }
+                      setBaseFile(f);
                     }}
                   />
                 </div>
@@ -436,9 +440,9 @@ export default function DocumentCompareClient() {
                 {/* Compare file */}
                 <div
                   className={cn(
-                    'relative flex min-h-[200px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 transition-colors',
+                    'relative flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-dashed p-7 transition-colors',
                     job
-                      ? 'cursor-default border-green-300 bg-green-50/30 dark:bg-green-950/10'
+                      ? 'cursor-default border-emerald-500/40 bg-emerald-500/5'
                       : 'cursor-pointer',
                     !job && dragCompare
                       ? 'border-primary bg-primary/5'
@@ -462,7 +466,16 @@ export default function DocumentCompareClient() {
                     e.preventDefault();
                     setDragCompare(false);
                     const f = e.dataTransfer.files[0];
-                    if (f && ALLOWED_EXTENSIONS[f.type]) setCompareFile(f);
+                    if (!f) return;
+                    if (!ALLOWED_EXTENSIONS[f.type]) {
+                      toast.error(pt('uploadFormatHint'));
+                      return;
+                    }
+                    if (f.size > MAX_BYTES) {
+                      toast.error(pt('uploadFormatHint'));
+                      return;
+                    }
+                    setCompareFile(f);
                   }}
                   onClick={() => {
                     if (!job) compareInputRef.current?.click();

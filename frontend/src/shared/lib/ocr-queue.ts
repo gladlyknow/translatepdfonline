@@ -62,20 +62,25 @@ const POLL_THROTTLE_MS = 4_500;
 const BAIDU_DOC_HANDLE_PREFIX = 'baidu_doc:';
 const BAIDU_DOC_CFG_PREFIX = 'baidu_doc_cfg:';
 
-export function encodeBaiduDocConfig(format: BaiduDocOutputFormat): string {
-  return `${BAIDU_DOC_CFG_PREFIX}${normalizeBaiduOutputFormat(format)}`;
+export function encodeBaiduDocConfig(
+  format: BaiduDocOutputFormat,
+  transImage: 0 | 1 = 1
+): string {
+  return `${BAIDU_DOC_CFG_PREFIX}${normalizeBaiduOutputFormat(format)}:img${transImage === 0 ? '0' : '1'}`;
 }
 
 export function encodeBaiduDocHandle(
   baiduTaskId: string,
-  format: BaiduDocOutputFormat
+  format: BaiduDocOutputFormat,
+  transImage: 0 | 1 = 1
 ): string {
-  return `${BAIDU_DOC_HANDLE_PREFIX}${baiduTaskId}:${normalizeBaiduOutputFormat(format)}`;
+  return `${BAIDU_DOC_HANDLE_PREFIX}${baiduTaskId}:${normalizeBaiduOutputFormat(format)}:img${transImage === 0 ? '0' : '1'}`;
 }
 
 export function parseBaiduDocHandle(raw: string | null | undefined): {
   baiduTaskId: string | null;
   outputFormat: BaiduDocOutputFormat;
+  transImage: 0 | 1;
   isInternalMarker: boolean;
 } {
   const s = (raw ?? '').trim();
@@ -84,15 +89,27 @@ export function parseBaiduDocHandle(raw: string | null | undefined): {
     const parts = rest.split(':');
     const baiduTaskId = parts[0]?.trim() || null;
     const outputFormat = normalizeBaiduOutputFormat(parts[1]);
-    return { baiduTaskId, outputFormat, isInternalMarker: true };
+    const transImage: 0 | 1 = parts[2] === 'img0' ? 0 : 1;
+    return { baiduTaskId, outputFormat, transImage, isInternalMarker: true };
   }
   if (s.startsWith(BAIDU_DOC_CFG_PREFIX)) {
-    const fmt = normalizeBaiduOutputFormat(
-      s.slice(BAIDU_DOC_CFG_PREFIX.length)
-    );
-    return { baiduTaskId: null, outputFormat: fmt, isInternalMarker: true };
+    const rest = s.slice(BAIDU_DOC_CFG_PREFIX.length);
+    const parts = rest.split(':');
+    const fmt = normalizeBaiduOutputFormat(parts[0]);
+    const transImage: 0 | 1 = parts[1] === 'img0' ? 0 : 1;
+    return {
+      baiduTaskId: null,
+      outputFormat: fmt,
+      transImage,
+      isInternalMarker: true,
+    };
   }
-  return { baiduTaskId: null, outputFormat: 'pdf', isInternalMarker: false };
+  return {
+    baiduTaskId: null,
+    outputFormat: 'docx',
+    transImage: 1,
+    isInternalMarker: false,
+  };
 }
 
 export function isInternalBaiduDocMarker(raw: string | null | undefined): boolean {
@@ -576,12 +593,13 @@ export async function advanceBaiduDocTranslationTask(
         sourceLang: row.sourceLang || 'auto',
         targetLang: row.targetLang,
         outputFormat: parsedHandle.outputFormat,
-        transImage: 1,
+        transImage: parsedHandle.transImage,
       });
 
       const handle = encodeBaiduDocHandle(
         created.baiduTaskId,
-        parsedHandle.outputFormat
+        parsedHandle.outputFormat,
+        parsedHandle.transImage
       );
       await db()
         .update(translationTasks)
@@ -900,7 +918,7 @@ export async function retryOcrTaskFromFailedStage(taskId: string): Promise<{
       progressPercent: resumeStage === 'baidu_doc_poll' ? 25 : 10,
       outputPrimaryPath: canResumePoll
         ? row.outputPrimaryPath
-        : encodeBaiduDocConfig(handle.outputFormat),
+        : encodeBaiduDocConfig(handle.outputFormat, handle.transImage),
       errorCode: null,
       errorMessage: null,
       fcDispatchAttemptCount: 0,

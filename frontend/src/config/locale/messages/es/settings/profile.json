@@ -1,18 +1,18 @@
 {
   "fields": {
-    "email": "Email",
-    "name": "Name",
+    "email": "Correo electrónico",
+    "name": "Nombre",
     "avatar": "Avatar"
   },
   "edit": {
-    "title": "Profile",
-    "description": "Update your profile",
+    "title": "Perfil",
+    "description": "Actualiza los datos de tu perfil",
     "crumbs": {
-      "settings": "Settings",
-      "profile": "Profile"
+      "settings": "Configuración",
+      "profile": "Perfil"
     },
     "buttons": {
-      "submit": "Save"
+      "submit": "Guardar"
     }
   }
 }

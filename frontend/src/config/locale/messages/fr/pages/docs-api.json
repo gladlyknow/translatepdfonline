@@ -28,5 +28,8 @@
     "a4": "Après l'envoi, vous recevez un task_id. Interrogez GET /api/tasks/{task_id} pour suivre l'état (queued → processing → completed/failed).",
     "q5": "L'API a-t-elle des limites de débit ?",
     "a5": "Oui, chaque clé API est limitée à 60 requêtes par minute. Au-delà, vous recevrez une réponse 429."
-  }
+  },
+  "breadcrumbDocs": "Documentation",
+  "eyebrow": "Référence REST API v1",
+  "codeExamplesHeading": "Exemples de code"
 }

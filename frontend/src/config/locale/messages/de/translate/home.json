@@ -1,7 +1,7 @@
 {
   "heroTitle": "Akademische PDFs übersetzen — ohne ein Pixel zu verlieren.",
   "heroSubtitle": "Layout-erhaltende Übersetzung für Papers, Handbücher und Bücher — Formeln, Abbildungen und Struktur bleiben erhalten.",
-  "heroUploadLead": "PDF übersetzen, Layout behalten. Angetrieben von DeepSeek.",
+  "heroUploadLead": "PDF übersetzen, Layout behalten. Angetrieben von AI.",
   "heroUploadSub": "Ihr Dokument bleibt visuell treu — Formeln, Abbildungen und Struktur bleiben erhalten.",
   "heroLanguagesHint": "Englisch, Chinesisch, Spanisch, Französisch, Italienisch, Griechisch, Japanisch, Koreanisch, Deutsch, Russisch und mehr — Quelle und Ziel im Formular wählen.",
   "compareTitle": "Vorher und nachher",
@@ -29,8 +29,6 @@
   "step5Title": "Verlauf",
   "step5Desc": "Abgeschlossene Übersetzungen können Sie im Verlauf erneut öffnen, solange die Datei verfügbar ist.",
   "trustBarLabel": "Für anspruchsvolle Dokumente",
-  "trustDeepSeek": "DeepSeek",
-  "trustPdf2zh": "zotero-pdf2zh",
   "trustLatex": "LaTeX-Unterstützung",
   "trustMultilang": "Mehrsprachig",
   "seoTitle": "Akademische PDF-Übersetzung mit erhaltenem Layout",
@@ -105,5 +103,7 @@
   "homeUploadCta": "Hochladen",
   "uploadOcrHint": "Für gescannte oder bildbasierte PDFs ohne auswählbaren Text OCR verwenden. Für textbasierte PDFs Übersetzen bevorzugen.",
   "uploadPdfOcrCta": "PDF-OCR",
-  "uploadPdfTranslateCta": "PDF-Übersetzen"
+  "uploadPdfTranslateCta": "PDF-Übersetzen",
+  "trustAiEngine": "KI-Dokumentenübersetzung",
+  "trustDocEngine": "Layout-Engine"
 }

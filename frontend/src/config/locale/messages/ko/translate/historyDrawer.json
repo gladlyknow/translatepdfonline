@@ -16,5 +16,6 @@
   "fileSizeMb": "{size} MB",
   "pagePrev": "이전",
   "pageNext": "다음",
-  "pageStatus": "{current} / {total} 페이지"
+  "pageStatus": "{current} / {total} 페이지",
+  "openHistory": "기록"
 }

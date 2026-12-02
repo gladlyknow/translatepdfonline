@@ -16,5 +16,6 @@
   "fileSizeMb": "{size} MB",
   "pagePrev": "Zurück",
   "pageNext": "Weiter",
-  "pageStatus": "Seite {current} von {total}"
+  "pageStatus": "Seite {current} von {total}",
+  "openHistory": "Verlauf"
 }

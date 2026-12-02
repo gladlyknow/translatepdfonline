@@ -2,7 +2,7 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Translate PDF Online",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
@@ -24,9 +24,14 @@
           "children": []
         },
         {
-          "title": "계약 비교",
+          "title": "문서 비교",
           "url": "/contract-comparison",
           "icon": "GitCompare"
+        },
+        {
+          "title": "블로그",
+          "url": "/blog",
+          "icon": "BookOpen"
         },
         {
           "title": "요금",
@@ -47,14 +52,14 @@
       "show_sign_out": true,
       "items": [
         {
-          "title": "결제",
+          "title": "결제 관리",
           "url": "/settings/billing",
           "icon": "CreditCard"
         },
         {
-          "title": "활동",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "번역 기록",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -63,11 +68,11 @@
     "show_locale": true,
     "topbanner": {
       "id": "signup-bonus-2026",
-      "promoBefore": "가입 시 ",
+      "promoBefore": "회원가입 시 ",
       "promoCredits": "{credits} 크레딧",
-      "promoMiddle": ", ",
+      "promoMiddle": "을 ",
       "promoFree": "무료",
-      "promoAfter": "로 문서를 처리할 수 있습니다. 현재 비용은 각 작업을 시작하기 전에 표시됩니다.",
+      "promoAfter": "로 드립니다. 작업 시작 전 예상 크레딧을 미리 확인하세요.",
       "buttonText": "가입하기",
       "href": "/sign-up",
       "target": "_self",
@@ -77,15 +82,111 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Translate PDF Online",
-      "description": "10개 언어 OCR PDF 번역, 문서 변환, 문서 비교 워크스페이스. 문서 구조가 허용하는 범위에서 레이아웃을 복원하며 암호화 전송 및 약 7일 자동 삭제 정책을 따릅니다.",
+      "title": "TranslatePDFOnline",
+      "description": "온라인 PDF 번역, OCR 및 문서 도구. 합치기·압축·분할·페이지 정리는 브라우저에서 파일 업로드 없이 실행되며, 클라우드 작업은 한도와 약 7일 자동 삭제 기준을 투명하게 안내합니다.",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "Translate PDF Online",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
       "url": "/"
+    },
+    "nav": {
+      "items": [
+        {
+          "title": "번역 및 비교",
+          "children": [
+            {
+              "title": "PDF 번역기",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "계약서·문서 비교",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "REST API",
+              "url": "/docs/api"
+            }
+          ]
+        },
+        {
+          "title": "변환 및 OCR",
+          "children": [
+            {
+              "title": "PDF Word 변환",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF Excel 변환",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF Markdown 변환",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "PDF 텍스트 추출",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "이미지 텍스트 추출",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG·사진 Word 변환",
+              "url": "/jpg-to-word"
+            }
+          ]
+        },
+        {
+          "title": "로컬 PDF 도구",
+          "children": [
+            {
+              "title": "PDF 합치기",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "PDF 압축",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "PDF 분할",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "PDF 페이지 정리",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
+          "title": "리소스 및 신뢰",
+          "children": [
+            {
+              "title": "요금제 안내",
+              "url": "/pricing"
+            },
+            {
+              "title": "사용 문서",
+              "url": "/docs"
+            },
+            {
+              "title": "블로그",
+              "url": "/blog"
+            },
+            {
+              "title": "서비스 소개",
+              "url": "/about"
+            },
+            {
+              "title": "보안 및 데이터 처리",
+              "url": "/security"
+            }
+          ]
+        }
+      ]
     },
     "support_label": "고객 지원:",
     "support_email": "hello@translatepdfonline.com",
@@ -115,7 +216,7 @@
     "agreement": {
       "items": [
         {
-          "title": "서비스 약관",
+          "title": "이용약관",
           "url": "/terms-of-service"
         },
         {
@@ -126,98 +227,6 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true,
-    "nav": {
-      "items": [
-        {
-          "title": "번역 및 문서 비교",
-          "children": [
-            {
-              "title": "OCR PDF 번역기",
-              "url": "/ocrtranslator"
-            },
-            {
-              "title": "문서 비교",
-              "url": "/contract-comparison"
-            },
-            {
-              "title": "PDF 텍스트 변환",
-              "url": "/pdf-to-text"
-            },
-            {
-              "title": "이미지 텍스트 변환",
-              "url": "/image-to-text"
-            }
-          ]
-        },
-        {
-          "title": "문서 형식 변환",
-          "children": [
-            {
-              "title": "PDF Word 변환",
-              "url": "/pdf-to-word-doc"
-            },
-            {
-              "title": "PDF Excel 변환",
-              "url": "/pdf-to-excel"
-            },
-            {
-              "title": "PDF Markdown 변환",
-              "url": "/pdf-to-md"
-            },
-            {
-              "title": "JPG Word 변환",
-              "url": "/jpg-to-word"
-            },
-            {
-              "title": "사진 Word 변환",
-              "url": "/photo-to-word"
-            }
-          ]
-        },
-        {
-          "title": "로컬 PDF 도구",
-          "children": [
-            {
-              "title": "PDF 병합",
-              "url": "/merge-pdf"
-            },
-            {
-              "title": "PDF 압축",
-              "url": "/compress-pdf"
-            },
-            {
-              "title": "PDF 분할",
-              "url": "/split-pdf"
-            },
-            {
-              "title": "PDF 페이지 정리",
-              "url": "/organize-pdf"
-            }
-          ]
-        },
-        {
-          "title": "문서 및 요금",
-          "children": [
-            {
-              "title": "사용 가이드",
-              "url": "/docs"
-            },
-            {
-              "title": "OCR 가이드",
-              "url": "/docs/ocr-workbench"
-            },
-            {
-              "title": "업로드 가이드",
-              "url": "/docs/upload"
-            },
-            {
-              "title": "요금제",
-              "url": "/pricing"
-            }
-          ]
-        }
-      ]
-    }
+    "show_locale": true
   }
 }

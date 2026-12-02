@@ -6,8 +6,6 @@ const NON_DEFAULT_LOCALES = locales.filter((l) => l !== defaultLocale);
 const BASE_DISALLOW = [
   '/api/',
   '/admin/',
-  '/chat',
-  '/chat/',
   '/src/',
   '/docs/src/',
   '/translate/',
@@ -15,8 +13,6 @@ const BASE_DISALLOW = [
 
 const LOCALIZED_DISALLOW = NON_DEFAULT_LOCALES.flatMap((locale) => [
   `/${locale}/admin/`,
-  `/${locale}/chat`,
-  `/${locale}/chat/`,
   `/${locale}/translate/`,
   `/${locale}/docs/src/`,
 ]);

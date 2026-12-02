@@ -26,14 +26,8 @@ const LOCALE_SHORT_CODES: Record<string, string> = {
   ru: 'RU',
 };
 
-const EN_ZH_ONLY_PREFIXES = new Set([
-  '/merge-pdf',
-  '/compress-pdf',
-  '/split-pdf',
-  '/organize-pdf',
-  '/about',
-  '/security',
-]);
+// 全站 10 语种均已支持 4 个本地 PDF 工具以及 /about、/security 页面
+const EN_ZH_ONLY_PREFIXES = new Set<string>([]);
 
 const EN_ONLY_PREFIXES = new Set(['/blog', '/docs/api']);
 

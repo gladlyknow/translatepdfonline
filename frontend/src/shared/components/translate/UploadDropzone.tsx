@@ -157,15 +157,23 @@ export function UploadDropzone({
       }, 200);
       try {
         const uploadTarget = await normalizeImageFileForPdfWrap(file);
+        const uploadContentType =
+          uploadTarget.type ||
+          (/\.png$/i.test(uploadTarget.name)
+            ? 'image/png'
+            : /\.jpe?g$/i.test(uploadTarget.name)
+              ? 'image/jpeg'
+              : 'application/pdf');
         const presigned = await translateApi.createPresignedUpload(
           uploadTarget.name,
-          uploadTarget.size
+          uploadTarget.size,
+          uploadContentType
         );
         const putRes = await fetch(presigned.upload_url, {
           method: 'PUT',
           body: uploadTarget,
           headers: {
-            'Content-Type': uploadTarget.type || 'application/octet-stream',
+            'Content-Type': uploadContentType,
           },
         });
         if (!putRes.ok) {

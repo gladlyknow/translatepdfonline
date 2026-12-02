@@ -9,5 +9,7 @@
   "backToBlog": "← 블로그로 돌아가기",
   "noPosts": "아직 게시글이 없습니다. 곧 다시 확인해 주세요!",
   "previousPage": "이전",
-  "nextPage": "다음"
+  "nextPage": "다음",
+  "eyebrow": "가이드 및 소식",
+  "defaultCategory": "PDF 가이드"
 }

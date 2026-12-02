@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Pricing & Credits Plans — TranslatePDFOnline",
-    "description": "Transparent credit packs and subscription plans for cloud PDF translation, OCR, format conversion, and document comparison. Browser-local PDF tools require no credits."
+    "title": "Pricing & Credit Plans — TranslatePDFOnline",
+    "description": "Compare one-time credit packs and flexible subscriptions for cloud PDF translation, OCR, and conversion. Local PDF tools are free."
   },
   "page": {
     "title": "Translate PDF Online — Pricing",
@@ -64,7 +64,9 @@
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 credits / month",
@@ -93,7 +95,9 @@
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "Monthly",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -113,7 +117,7 @@
             "is_featured": false,
             "tip": "Lower hassle than monthly.",
             "button": {
-              "title": "Subscribe quarterly",
+              "title": "Subscribe",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -123,7 +127,9 @@
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "Quarterly",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 credits / 6 months",
@@ -142,7 +148,7 @@
             "is_featured": false,
             "tip": "Strong balance of price and commitment.",
             "button": {
-              "title": "Subscribe (6 mo)",
+              "title": "Subscribe",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -152,7 +158,9 @@
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "Semi-annual",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 credits / year",
@@ -169,10 +177,10 @@
             "price": "$45",
             "unit": "/ year",
             "is_featured": false,
-            "label": "Save 25% compared to Monthly",
+            "label": "Save 25%",
             "tip": "Lowest cost per credit vs paying monthly for a year.",
             "button": {
-              "title": "Subscribe yearly",
+              "title": "Subscribe",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -182,7 +190,9 @@
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "Yearly",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

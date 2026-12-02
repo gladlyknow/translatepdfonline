@@ -8,14 +8,20 @@ function safeJsonLdStringify(payload: unknown): string {
   return JSON.stringify(payload).replace(/</g, '\\u003c');
 }
 
-export function HomeFaqJsonLd({ items }: { items?: FAQItem[] | null }) {
+export function HomeFaqJsonLd({
+  items,
+  inLanguage,
+}: {
+  items?: FAQItem[] | null;
+  inLanguage?: string;
+}) {
   const list = (items || []).filter(
     (x): x is FAQItem & { question: string; answer: string } =>
       typeof x?.question === 'string' && typeof x?.answer === 'string'
   );
   if (!list.length) return null;
 
-  const payload = {
+  const payload: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: list.map((item) => ({
@@ -27,6 +33,9 @@ export function HomeFaqJsonLd({ items }: { items?: FAQItem[] | null }) {
       },
     })),
   };
+  if (inLanguage) {
+    payload.inLanguage = inLanguage;
+  }
 
   return (
     <script

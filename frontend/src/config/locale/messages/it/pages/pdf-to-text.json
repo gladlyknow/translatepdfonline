@@ -14,11 +14,11 @@
   "howStep2Title": "L'IA Estrae il Testo",
   "howStep2Desc": "L'OCR strutturato riconosce il testo conservando il layout. L'IA OCR IA elabora strutture documentali complesse.",
   "howStep3Title": "Modifica ed Esporta",
-  "howStep3Desc": "Perfeziona il testo estratto nell'editor, poi esporta in Word, TXT, HTML o Markdown.",
+  "howStep3Desc": "Perfeziona il testo estratto nell'editor, poi esporta in Word (DOCX) / PDF.",
   "faqHeading": "Domande Frequenti",
   "seoFaq": {
     "q1": "Come posso convertire un PDF in testo Online?",
-    "a1": "Carica il tuo PDF sul nostro convertitore PDF in testo Online. L'OCR con IA riconosce ed estrae automaticamente tutto il testo conservando il layout del documento. Puoi poi modificare ed esportare in Word, TXT, HTML o Markdown.",
+    "a1": "Carica il tuo PDF sul nostro convertitore PDF in testo Online. L'OCR con IA riconosce ed estrae automaticamente tutto il testo conservando il layout del documento. Puoi poi modificare ed esportare in Word (DOCX) / PDF.",
     "q2": "L'OCR può estrarre testo da un PDF scansionato?",
     "a2": "Sì. Il nostro OCR con IA è progettato per PDF scansionati e documenti basati su immagini. Riconosce il testo in più lingue e conserva la formattazione originale quando possibile.",
     "q3": "Quali lingue supporta il convertitore PDF in testo?",
@@ -26,7 +26,7 @@
     "q4": "La conversione da PDF a testo è online?",
     "a4": "È necessario accedere. I crediti iniziali possono essere disponibili se abilitati nella configurazione corrente. Controlla tariffa e saldo in Impostazioni → Crediti.",
     "q5": "In quali formati posso esportare dopo l'OCR?",
-    "a5": "Puoi esportare il testo estratto in TXT (testo semplice), Microsoft Word (DOCX), HTML o Markdown. Scegli il formato più adatto al tuo flusso di lavoro."
+    "a5": "Puoi esportare il testo estratto in TXT (testo semplice), Microsoft Word (DOCX), Word (DOCX) / PDF. Scegli il formato più adatto al tuo flusso di lavoro."
   },
   "exploreMoreHeading": "Esplora Altri Strumenti IA",
   "exploreImageToTextLabel": "Immagine in Testo",

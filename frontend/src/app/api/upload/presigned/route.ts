@@ -2,10 +2,9 @@ import { nanoid } from 'nanoid';
 import { getTranslateAuth } from '../../translate/auth';
 import { createPresignedPut, isR2Configured } from '@/shared/lib/translate-r2';
 import {
-  ALLOWED_CONTENT_TYPE,
+  ALLOWED_UPLOAD_CONTENT_TYPES,
   MAX_PDF_BYTES,
   UPLOAD_KEY_PREFIX,
-  UPLOAD_KEY_SUFFIX,
 } from '../constants';
 
 export async function POST(req: Request) {
@@ -31,20 +30,20 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    const contentType =
-      typeof body.content_type === 'string' ? body.content_type.trim() : '';
-    if (contentType !== ALLOWED_CONTENT_TYPE) {
+    const rawContentType =
+      typeof body.content_type === 'string'
+        ? body.content_type.trim().toLowerCase()
+        : '';
+    const contentType = rawContentType || 'application/pdf';
+    const keySuffix = ALLOWED_UPLOAD_CONTENT_TYPES[contentType];
+    if (!keySuffix) {
       return Response.json(
-        { detail: 'Only application/pdf is allowed' },
+        { detail: 'Only PDF, PNG, and JPEG uploads are allowed' },
         { status: 400 }
       );
     }
-    const objectKey = `${UPLOAD_KEY_PREFIX}${nanoid(16)}${UPLOAD_KEY_SUFFIX}`;
-    const uploadUrl = await createPresignedPut(
-      objectKey,
-      ALLOWED_CONTENT_TYPE,
-      600
-    );
+    const objectKey = `${UPLOAD_KEY_PREFIX}${nanoid(16)}${keySuffix}`;
+    const uploadUrl = await createPresignedPut(objectKey, contentType, 600);
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
     return Response.json({
       upload_url: uploadUrl,

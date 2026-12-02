@@ -1,50 +1,50 @@
 {
   "metadata": {
-    "title": "OCR-PDF-Übersetzer für gescannte Dokumente",
-    "description": "Text in gescannten PDFs per OCR erkennen, Layoutblöcke prüfen, in unterstützte Sprachen übersetzen und exportieren. Anmeldung erforderlich."
+    "title": "PDF online übersetzen (OCR) – Word (DOCX) & PDF | TranslatePDFOnline",
+    "description": "Übersetzen Sie digitale PDFs, gescannte PDFs und Bilder in 10 Sprachen als bearbeitbares Word (DOCX, Standard) oder PDF mit Layout-Erhalt und Direktvergleich."
   },
   "eyebrow": "PDF-Dokumentübersetzung",
   "h1": "PDF-Dokumente online übersetzen",
-  "intro": "Laden Sie ein digitales oder gescanntes PDF hoch, wählen Sie die Zielsprache und laden Sie die übersetzte PDF- oder Word-Datei herunter. Öffnen Sie den Direktvergleich bei Bedarf.",
-  "useCasesTitle": "Geeignet für",
-  "useCases": "Gescannte Fachartikel, Lieferantendokumente, Handbücher und andere PDFs, deren Text sich nicht markieren oder kopieren lässt.",
+  "intro": "Laden Sie ein digitales oder gescanntes PDF (oder Bild) hoch, wählen Sie die Zielsprache und laden Sie bearbeitbares Word (DOCX) oder PDF herunter. Den Direktvergleich öffnen Sie bei Bedarf.",
+  "useCasesTitle": "Ideal für",
+  "useCases": "Gescannte Fachartikel, Lieferantenverträge, Handbücher, Rechnungen und bebilderte PDFs in 10 Sprachen.",
   "limitsTitle": "Vor dem Start",
-  "limits": "Eine Anmeldung ist erforderlich. Unscharfe Scans, Handschrift, komplexe Tabellen, ungewöhnliche Schriften und geschützte PDFs können eine manuelle Prüfung benötigen.",
+  "limits": "Anmeldung erforderlich. Praktisches Dateilimit: ~37,5 MB (50 MB Base64). Unscharfe Scans, Handschrift und komplexe Tabellen sollten geprüft werden.",
   "workflow": {
-    "title": "So funktioniert die OCR-Übersetzung",
-    "intro": "Dieser Ablauf ist für Seiten gedacht, die nur als Bild vorliegen und bei denen die normale PDF-Texterkennung keinen zuverlässigen, markierbaren Text liefert.",
-    "step1Title": "Gescanntes PDF hochladen",
-    "step1Description": "Melden Sie sich an, wählen Sie das bildbasierte PDF und legen Sie Quell- und Zielsprache fest. Für digitale PDFs mit sauberem Text ist der normale Übersetzer geeigneter.",
-    "step2Title": "Text und Layout erkennen",
-    "step2Description": "OCR ermittelt Textblöcke, Lesereihenfolge, Tabellen und Seitenbereiche. Scanqualität und Dokumentaufbau beeinflussen das Ergebnis.",
-    "step3Title": "Erkannte Blöcke prüfen",
-    "step3Description": "Vergleichen Sie die Quellseite mit dem Ergebnis im Arbeitsbereich. Korrigieren Sie Namen, Zahlen, Überschriften und Lesereihenfolge vor der Übersetzung.",
-    "step4Title": "Übersetzen und exportieren",
-    "step4Description": "Übersetzen Sie den geprüften Inhalt, kontrollieren Sie die fertigen Seiten und erstellen Sie eine PDF-, Markdown- oder HTML-Datei."
+    "title": "So funktioniert die PDF-Übersetzung",
+    "intro": "Ein einheitlicher Ablauf für digitale und gescannte PDFs – mit standardmäßig aktiver Bildtext-Übersetzung und Ausgabe als DOCX oder PDF.",
+    "step1Title": "PDF oder Bild hochladen",
+    "step1Description": "Melden Sie sich an und laden Sie ein digitales PDF, gescanntes PDF oder Bild (PNG/JPG/WebP, bis ~37,5 MB) hoch.",
+    "step2Title": "Sprachen & Format wählen",
+    "step2Description": "Zielsprache wählen, Standardformat Word (DOCX) behalten oder auf PDF wechseln sowie Bildtext-Schalter oder Seitenbereich anpassen.",
+    "step3Title": "Automatische OCR & Übersetzung",
+    "step3Description": "Text und eingebettete Bilder werden erkannt und unter weitgehendem Erhalt der Struktur übersetzt.",
+    "step4Title": "Herunterladen oder vergleichen",
+    "step4Description": "Laden Sie Ihr DOCX oder PDF sofort herunter oder öffnen Sie bei Bedarf die Vergleichsansicht neben dem Original."
   },
   "review": {
-    "title": "Das sollten Sie prüfen",
-    "description": "Kontrollieren Sie Namen, Daten, Maße, Tabellenzellen, Fußnoten, Stempel und Text am Seitenrand. Rechtliche, wissenschaftliche und finanzielle Dokumente immer mit dem Original abgleichen."
+    "title": "Worauf Sie achten sollten",
+    "description": "Prüfen Sie Namen, Daten, Beträge, Tabellen, Fußnoten und Stempel bei rechtlichen, wissenschaftlichen oder finanziellen Unterlagen anhand des Originals."
   },
   "outputs": {
-    "title": "Verfügbare Ausgabeformate",
-    "description": "Der Arbeitsbereich kann PDF, Markdown und HTML erzeugen. Das Layout wird soweit technisch möglich erhalten; komplexe Tabellen, ungewöhnliche Schriften und schwache Scans können Nacharbeit erfordern."
+    "title": "Ausgabe als Word (DOCX) oder PDF",
+    "description": "Standardmäßig wird bearbeitbares Word (DOCX) erzeugt; vor dem Start können Sie auf PDF mit Layout-Erhalt umschalten. Für Scans bleibt die Bildtext-Option aktiv."
   },
   "privacy": {
-    "title": "Konto und Dateiverarbeitung",
-    "description": "Für die Verarbeitung ist eine Anmeldung erforderlich; Aufgaben sind nach Konto getrennt. Dokumente und gespeicherte Objekte werden normalerweise nach etwa sieben Tagen zur Löschung vorgesehen, vorbehaltlich der Datenschutzerklärung und gesetzlicher Ausnahmen."
+    "title": "Kontotrennung & Löschung",
+    "description": "Aufträge bleiben auf Ihr Konto beschränkt und lassen sich jederzeit löschen. Cloud-Dateien werden nach ca. 7 Tagen automatisch entfernt."
   },
   "faq": {
-    "title": "Fragen zur OCR-PDF-Übersetzung",
-    "q1": "Wann sollte ich OCR statt des normalen PDF-Übersetzers nutzen?",
-    "a1": "Nutzen Sie OCR, wenn sich Text nicht markieren oder kopieren lässt, weil die Seiten gescannt wurden. Bei digitalen PDFs mit eingebettetem Text beginnen Sie mit dem normalen Übersetzer.",
-    "q2": "Erkennt OCR Handschrift und komplexe Tabellen zuverlässig?",
-    "a2": "Das Ergebnis hängt von Bildqualität, Handschrift, Tabellenlinien und Lesereihenfolge ab. Prüfen Sie diese Bereiche gezielt und erwarten Sie keine perfekte Wiedergabe.",
-    "q3": "Welche Dateien kann ich aus dem OCR-Arbeitsbereich herunterladen?",
-    "a3": "Nach Erkennung und Übersetzung können PDF-, Markdown- und HTML-Exporte erstellt werden. Prüfen Sie die erzeugte Datei vor Veröffentlichung oder Weitergabe.",
-    "q4": "Brauche ich ein Konto und wie lange bleiben Dateien gespeichert?",
-    "a4": "Für Upload und Verarbeitung müssen Sie angemeldet sein. Dokumente und zugehörige Objekte werden normalerweise etwa sieben Tage gespeichert und anschließend zur Löschung vorgesehen; Einzelheiten stehen in der Datenschutzerklärung."
+    "title": "Häufige Fragen zur PDF-Übersetzung",
+    "q1": "Funktioniert der Übersetzer für digitale und gescannte PDFs?",
+    "a1": "Ja. Beide Formate laufen über denselben Ablauf. Lassen Sie für Scans „Text in Bildern übersetzen“ aktiviert; bei reinen Text-PDFs können Sie es ausschalten.",
+    "q2": "Welche Ausgabeformate stehen zur Wahl?",
+    "a2": "Word (DOCX) ist für einfache Nachbearbeitung voreingestellt; vor dem Start können Sie auf PDF mit Layout-Erhalt wechseln.",
+    "q3": "Wozu dient der Schalter für Bildtext?",
+    "a3": "Er aktiviert OCR für gescannte Seiten und eingebettete Grafiken (für Scans erforderlich). Bei reinen Text-PDFs lässt er sich deaktivieren.",
+    "q4": "Ist ein Konto nötig und wie lange bleiben Dateien gespeichert?",
+    "a4": "Ja, für Cloud-Übersetzungen ist eine Anmeldung erforderlich. Dateien werden nach etwa 7 Tagen automatisch gelöscht oder jederzeit manuell im Verlauf."
   },
-  "reviewedLabel": "Produktinformationen geprüft am 27. Oktober 2026. Funktionen, Guthaben und Verfügbarkeit können von der aktuellen Konto- und Laufzeitkonfiguration abhängen.",
-  "guideLink": "Ausführliche Anleitung zum OCR-Arbeitsbereich lesen"
+  "reviewedLabel": "Produktangaben geprüft am 2. Dezember 2026. 10 unterstützte Sprachen.",
+  "guideLink": "Anleitung zur PDF- & OCR-Übersetzung lesen"
 }

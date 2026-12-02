@@ -82,9 +82,9 @@ export function Header({ header }: { header: HeaderType }) {
       className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/85"
     >
       <div className="container">
-        <div className="flex h-16 items-center justify-between gap-6">
+        <div className="flex h-16 items-center justify-between gap-4 xl:gap-6">
           {/* Left: Brand + Desktop Navigation */}
-          <div className="flex min-w-0 items-center gap-8">
+          <div className="flex min-w-0 items-center gap-4 xl:gap-8">
             {header.brand && <BrandLogo brand={header.brand} />}
 
             {/* Desktop SSR-visible Navigation (pure CSS hover/focus panel so crawlers & AI parsers index all links) */}
@@ -92,7 +92,7 @@ export function Header({ header }: { header: HeaderType }) {
               aria-label="Primary navigation"
               className="hidden items-center lg:flex"
             >
-              <ul className="flex items-center gap-1">
+              <ul className="flex items-center gap-0.5 xl:gap-1">
                 {navItems.map((item, idx) => {
                   const hasChildren = Boolean(
                     item.children && item.children.length > 0
@@ -102,7 +102,7 @@ export function Header({ header }: { header: HeaderType }) {
                       item.is_active ||
                       (item.url
                         ? pathname === item.url ||
-                          pathname.endsWith(item.url)
+                          pathname.startsWith(`${item.url}/`)
                         : false);
                     return (
                       <li key={item.id || idx}>
@@ -112,7 +112,7 @@ export function Header({ header }: { header: HeaderType }) {
                           title={item.title ?? ''}
                           onClick={(event) => handleNavItemClick(event, item)}
                           className={cn(
-                            'inline-flex h-9 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors',
+                            'inline-flex h-9 items-center rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors xl:px-3',
                             isActive
                               ? 'bg-muted text-foreground'
                               : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
@@ -129,7 +129,7 @@ export function Header({ header }: { header: HeaderType }) {
                       <button
                         type="button"
                         aria-haspopup="true"
-                        className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground group-hover/nav:text-foreground"
+                        className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground group-hover/nav:text-foreground xl:px-3"
                       >
                         <span>{item.title}</span>
                         <SmartIcon
@@ -141,12 +141,12 @@ export function Header({ header }: { header: HeaderType }) {
 
                       <div
                         className={cn(
-                          'pointer-events-none invisible absolute top-full left-0 z-50 pt-2 opacity-0 transition-all duration-150',
+                          'pointer-events-none invisible absolute top-full z-50 pt-2 opacity-0 transition-all duration-150',
                           'group-hover/nav:pointer-events-auto group-hover/nav:visible group-hover/nav:opacity-100',
                           'group-focus-within/nav:pointer-events-auto group-focus-within/nav:visible group-focus-within/nav:opacity-100',
                           item.id === 'tools-menu'
-                            ? 'w-[38rem]'
-                            : 'min-w-[17rem]'
+                            ? 'left-1/2 w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 xl:left-0 xl:translate-x-0'
+                            : 'left-0 min-w-[17rem]'
                         )}
                       >
                         <div className="rounded-xl border border-border bg-popover p-3 shadow-lg">
@@ -343,15 +343,17 @@ export function Header({ header }: { header: HeaderType }) {
                   </li>
                 )
               )}
-              <li className="py-1">
-                <Link
-                  href="/docs"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-2 py-2.5 text-sm font-medium text-foreground"
-                >
-                  <span>Docs</span>
-                </Link>
-              </li>
+              {!navItems.some((it) => it.url === '/docs') ? (
+                <li className="py-1">
+                  <Link
+                    href="/docs"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-between px-2 py-2.5 text-sm font-medium text-foreground"
+                  >
+                    <span>Docs</span>
+                  </Link>
+                </li>
+              ) : null}
             </ul>
 
             <div className="mt-3 flex items-center justify-between border-t border-border/70 px-2 pt-3">

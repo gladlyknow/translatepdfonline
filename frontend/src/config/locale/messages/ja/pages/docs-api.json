@@ -28,5 +28,8 @@
     "a4": "翻訳を送信するとtask_idが返されます。GET /api/tasks/{task_id} で状況（queued → processing → completed/failed）を確認できます。",
     "q5": "APIにレート制限はありますか？",
     "a5": "はい、APIキーごとに毎分60リクエストまでです。上限を超えると429レスポンスが返ります。"
-  }
+  },
+  "breadcrumbDocs": "ドキュメント",
+  "eyebrow": "REST API v1 リファレンス",
+  "codeExamplesHeading": "コード例"
 }

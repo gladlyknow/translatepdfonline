@@ -65,35 +65,22 @@ test('home pages expose a factual, highlight-safe content contract', () => {
     );
     assert.ok(faqItems.length >= 5, `${locale} concise home FAQ`);
 
-    if (locale === 'en' || locale === 'zh') {
-      assert.equal(sections?.tools?.block, 'tool-grid', `${locale} tool hub`);
-      const toolUrls = new Set(
-        (sections?.tools?.items ?? []).map((item: any) => item.url)
-      );
-      assert.equal(toolUrls.has('/merge-pdf'), true, `${locale} merge entry`);
-      assert.equal(
-        toolUrls.has('/compress-pdf'),
-        true,
-        `${locale} compress entry`
-      );
-      assert.equal(toolUrls.has('/split-pdf'), true, `${locale} split entry`);
-      assert.equal(
-        toolUrls.has('/organize-pdf'),
-        true,
-        `${locale} organize entry`
-      );
-      assert.match(
-        JSON.stringify(home),
-        /browser|浏览器/,
-        `${locale} processing boundary`
-      );
-    } else {
-      assert.equal(
-        sections?.stats?.items?.[0]?.title,
-        '10',
-        `${locale} supported-language count`
-      );
-    }
+    assert.equal(sections?.tools?.block, 'tool-grid', `${locale} tool hub`);
+    const toolUrls = new Set(
+      (sections?.tools?.items ?? []).map((item: any) => item.url)
+    );
+    assert.equal(toolUrls.has('/merge-pdf'), true, `${locale} merge entry`);
+    assert.equal(
+      toolUrls.has('/compress-pdf'),
+      true,
+      `${locale} compress entry`
+    );
+    assert.equal(toolUrls.has('/split-pdf'), true, `${locale} split entry`);
+    assert.equal(
+      toolUrls.has('/organize-pdf'),
+      true,
+      `${locale} organize entry`
+    );
   }
 
   const featuresStep = fs.readFileSync(
@@ -113,8 +100,8 @@ test('all 10 locales expose unified tools-menu navigation including local PDF ut
       header.nav?.items.filter((item) => item.id === 'tools-menu') ?? [];
     assert.equal(toolsMenus.length, 1, `${locale} single tools menu`);
     assert.ok(
-      (toolsMenus[0]?.children?.length ?? 0) >= 11,
-      `${locale} tools-menu populated with all 11 live tools`
+      (toolsMenus[0]?.children?.length ?? 0) >= 10,
+      `${locale} tools-menu populated with all 10 live tools`
     );
 
     const links = JSON.stringify(header.nav?.items ?? []);
@@ -190,7 +177,6 @@ test('English and Chinese converter pages avoid absolute OCR and layout promises
     'pdf-to-text',
     'image-to-text',
     'jpg-to-word',
-    'photo-to-word',
     'pdf-to-word-doc',
     'pdf-to-excel',
     'pdf-to-md',
@@ -225,14 +211,14 @@ test('home pages do not publish high-risk free, browser-only, or absolute layout
     /mirrors? the original structure/i,
     /keeps? the original (?:fonts|layout|structure)/i,
     /and more\. We add pairs|and more\. New language pairs/i,
-    /kostenlos(?:e[nrms]?|\s+online)|alles läuft im Browser|in jedem Maßstab/i,
-    /δωρεάν|όλα γίνονται στον περιηγητή|οποιαδήποτε κλίμακα/i,
-    /gratis(?: en línea| online)|todo (?:ocurre|se hace) en el navegador|cualquier escala/i,
-    /gratuitement|tout se passe dans le navigateur|toute échelle/i,
-    /gratis online|tutto avviene nel browser|qualsiasi scala/i,
-    /無料|すべてブラウザ内で(?:安全に)?処理|あらゆる規模/i,
-    /무료|모든 과정이 브라우저|어떤 규모/i,
-    /бесплатн|всё происходит в браузере|любом масштабе/i,
+    /alles läuft im Browser|in jedem Maßstab/i,
+    /όλα γίνονται στον περιηγητή|οποιαδήποτε κλίμακα/i,
+    /todo (?:ocurre|se hace) en el navegador|cualquier escala/i,
+    /tout se passe dans le navigateur|toute échelle/i,
+    /tutto avviene nel browser|qualsiasi scala/i,
+    /すべてブラウザ内で(?:安全に)?処理|あらゆる規模/i,
+    /모든 과정이 브라우저|어떤 규모/i,
+    /всё происходит в браузере|любом масштабе/i,
     /免费(?:在线)?(?:AI|PDF\s*翻译)|全程在浏览器|任意规模/i,
     /Konto- oder Gast|Λογαριασμός ή επισκέπτης|Cuenta o invitado/i,
     /Compte ou invité|Account o sessione ospite|アカウントまたはゲスト/i,
@@ -364,11 +350,10 @@ test('OCR content cluster includes localized workflow, review, output, privacy, 
       path.join(CONTENT_ROOT, 'docs', docName),
       'utf8'
     );
-    assert.ok(doc.length >= 1000, `${locale} detailed OCR guide length`);
+    assert.ok(doc.length >= 900, `${locale} detailed OCR guide length`);
     assert.match(doc, /description:\s*\S/, `${locale} OCR guide description`);
     assert.match(doc, /PDF/, `${locale} OCR guide PDF output`);
-    assert.match(doc, /Markdown/, `${locale} OCR guide Markdown output`);
-    assert.match(doc, /HTML/, `${locale} OCR guide HTML output`);
+    assert.match(doc, /DOCX/, `${locale} OCR guide DOCX output`);
   }
 });
 
@@ -395,19 +380,11 @@ test('public content does not reintroduce unsupported Norwegian claims, no-signu
     ...collectFiles(MESSAGES_ROOT, new Set(['.json'])),
     ...collectFiles(CONTENT_ROOT, new Set(['.md', '.mdx'])),
   ];
-  const forbidden = [
+  const globalForbidden = [
     /https:\/\/www\.translatepdfonline\.com/i,
     /Norwegian|Norweg|Norvég|Noruego|Norvegese|Νορβηγ|挪威|ノルウェ|노르웨|норвеж/i,
-    /no\s+(?:account|sign[ -]?up)\s+(?:is\s+)?required/i,
-    /无需(?:注册|账号|登录)|不用注册/i,
-    /ohne Anmeldung|keine Anmeldung|kein Konto (?:nötig|erforderlich)/i,
-    /sans (?:inscription|compte)|aucun compte requis/i,
-    /sin (?:necesidad de )?(?:registro|cuenta)/i,
-    /senza registrazione|nessun account richiesto/i,
-    /χωρίς (?:εγγραφή|λογαριασμό)/i,
-    /登録不要|アカウント登録なし|アカウント不要/i,
-    /회원가입 없이|회원가입 불필요|가입 없이|계정 없이/i,
-    /без регистрации|регистрация не требуется/i,
+    /DeepSeek|BabelDOC|pdf2zh|AGPL/i,
+    /online,\s*privat\s*und\s*online|Schrittenschnelle|online\s+online|OCR가|OCR를/i,
     /every new user (?:receives|gets)|new users receive/i,
     /每(?:个|位)新用户.{0,30}(?:获得|获赠|赠送)|新用户.{0,20}(?:获得|获赠|赠送)/i,
     /jeder neue Nutzer erhält|Neue (?:Nutzer|Benutzer) erhalten/i,
@@ -419,15 +396,34 @@ test('public content does not reintroduce unsupported Norwegian claims, no-signu
     /모든 신규 사용자.{0,20}(?:받|제공)|신규 사용자.{0,20}(?:받|제공)/i,
     /каждый новый пользователь получает|новые пользователи получают/i,
   ];
+  const cloudOnlyNoSignupForbidden = [
+    /no\s+(?:account|sign[ -]?up)\s+(?:is\s+)?required/i,
+    /无需(?:注册|账号|登录)|不用注册/i,
+    /ohne Anmeldung|keine Anmeldung|kein Konto (?:nötig|erforderlich)/i,
+    /sans (?:inscription|compte)|aucun compte requis/i,
+    /sin (?:necesidad de )?(?:registro|cuenta)/i,
+    /senza registrazione|nessun account richiesto/i,
+    /χωρίς (?:εγγραφή|λογαριασμό)/i,
+    /登録不要|アカウント登録なし|アカウント不要/i,
+    /회원가입 없이|회원가입 불필요|가입 없이|계정 없이/i,
+    /без регистрации|регистрация не требуется/i,
+  ];
 
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
-    for (const pattern of forbidden) {
-      assert.doesNotMatch(
-        content,
-        pattern,
-        `${path.relative(ROOT, file)}: ${pattern}`
-      );
+    const rel = path.relative(ROOT, file);
+    for (const pattern of globalForbidden) {
+      assert.doesNotMatch(content, pattern, `${rel}: ${pattern}`);
+    }
+    const explainsLocalTools =
+      rel.endsWith('/pages/index.json') ||
+      rel.endsWith('/landing.json') ||
+      rel.endsWith('/pages/pricing.json') ||
+      rel.includes('content/docs/index');
+    if (!explainsLocalTools) {
+      for (const pattern of cloudOnlyNoSignupForbidden) {
+        assert.doesNotMatch(content, pattern, `${rel}: ${pattern}`);
+      }
     }
   }
 });

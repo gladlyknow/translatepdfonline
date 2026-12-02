@@ -1,14 +1,15 @@
 {
   "metadata": {
-    "title": "Traducir PDF online con OCR para documentos escaneados",
-    "description": "Traduce PDF digitales o escaneados entre 10 idiomas compatibles y conserva la estructura cuando sea posible. Es necesario iniciar sesión para procesar archivos."
+    "title": "Traducir PDF online con OCR — Word, Excel y herramientas PDF locales",
+    "description": "Traduce PDF digitales y escaneados en 10 idiomas a Word (DOCX) o PDF conservando el diseño, convierte a Excel/Markdown y une, comprime o divide PDF gratis en tu navegador.",
+    "keywords": "traducir PDF online,OCR PDF,PDF a Word,unir PDF gratis,comprimir PDF,dividir PDF"
   },
   "page": {
     "show_sections": [
       "hero",
       "tools",
+      "workflow",
       "features",
-      "stats",
       "faq",
       "cta"
     ],
@@ -16,28 +17,22 @@
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "Traduce PDF con OCR y salida que respeta el diseño",
-        "highlight_text": "OCR y salida que respeta el diseño",
-        "description": "Traduce PDF digitales o escaneados entre 10 idiomas compatibles. Revisa el OCR y el resultado antes de descargarlo. Es necesario iniciar sesión y el coste en créditos se muestra antes del procesamiento.",
-        "announcement": {
-          "badge": "Nuevo",
-          "title": "Flujo de traducción PDF que tiene en cuenta el diseño",
-          "url": "/ocrtranslator"
-        },
-        "tip": "El coste actual en créditos se muestra antes del procesamiento",
+        "title": "Traduce PDF y resuelve tus tareas diarias en un solo espacio",
+        "highlight_text": "tus tareas diarias",
+        "description": "Traduce PDF digitales o escaneados a Word editable (DOCX) o PDF, o une, comprime, divide y organiza páginas directamente en tu navegador sin subir archivos.",
         "buttons": [
           {
-            "title": "Empezar",
-            "icon": "Zap",
+            "title": "Traducir PDF ahora",
+            "icon": "Languages",
             "url": "/ocrtranslator",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "Documentación",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "Ver todas las herramientas",
+            "icon": "Wrench",
+            "url": "#pdf-tools",
+            "target": "_self",
             "variant": "outline"
           }
         ],
@@ -45,337 +40,166 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "Vista previa de traducción PDF",
+          "alt": "Vista previa de comparación lado a lado de PDF original y traducido",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "Vista previa de traducción PDF",
+          "alt": "Vista previa de comparación lado a lado de PDF original y traducido",
           "width": 1000,
           "height": 610
         }
       },
-      "introduce": {
-        "block": "features-list",
-        "id": "introduce",
-        "title": "Qué es Translate PDF Online",
-        "label": "Producto",
-        "description": "Translate PDF Online procesa artículos, manuales, informes y libros mediante un flujo de traducción que tiene en cuenta el diseño. Cuando es compatible, intenta colocar el texto traducido de nuevo en la estructura del documento, en lugar de devolver solo texto plano.",
-        "image": {
-          "src": "/imgs/features/landing-page_new.webp",
-          "alt": "introduce",
-          "width": 1000,
-          "height": 610
-        },
-        "items": [
-          {
-            "title": "Salida que conserva el diseño",
-            "description": "El proceso intenta reconstruir texto en columnas, tablas, imágenes y títulos. El resultado depende del PDF, las fuentes, la calidad del escaneo y la complejidad de la página.",
-            "icon": "RiLayoutLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "Muchos pares de idiomas",
-            "description": "Elige origen y destino entre los 10 idiomas disponibles actualmente para documentos académicos, técnicos y profesionales.",
-            "icon": "RiTranslate2",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "Almacenamiento seguro y temporal",
-            "description": "Los archivos se transfieren por HTTPS. Los objetos subidos y generados suelen programarse para su eliminación tras unos siete días, sujetos a la política publicada y a requisitos legales.",
-            "icon": "RiShieldCheckLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "Historial y recuperación de tareas",
-            "description": "El panel Historial lista cada PDF que traduces en línea, para reabrir una tarea sin volver a subir el mismo archivo mientras siga disponible.",
-            "icon": "RiHistoryLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "benefits": {
-        "block": "features-accordion",
-        "id": "benefits",
-        "title": "Por qué los equipos traducen PDF en línea con nosotros",
-        "label": "Ventajas",
-        "description": "Revisa el documento traducido antes de descargarlo. Las tablas complejas, fuentes poco habituales, escritura manual y escaneos de baja calidad pueden requerir correcciones manuales.",
-        "items": [
-          {
-            "title": "Pensado para PDF densos",
-            "description": "Optimizado para maquetación académica y técnica — ecuaciones, figuras y tablas — para traducir PDF densos en línea sin perder estructura donde el pipeline lo permite.",
-            "icon": "RiFilePdf2Line",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "benefits",
-              "width": 1000,
-              "height": 610
-            }
-          },
-          {
-            "title": "Vista previa lado a lado",
-            "description": "Antes de descargar, compara origen y traducción en el navegador con desplazamiento sincronizado para juzgar la calidad de cada PDF que traduces en línea.",
-            "icon": "RiSplitCellsHorizontal",
-            "image": {
-              "src": "/imgs/features/dense_PDFs.webp",
-              "alt": "benefits",
-              "width": 630,
-              "height": 309
-            }
-          },
-          {
-            "title": "Rangos de página opcionales",
-            "description": "Traduce el archivo completo o solo las páginas que necesites. Definir un rango de páginas te permite traducir un PDF grande en línea más rápido ahorrando créditos.",
-            "icon": "RiBookReadLine",
-            "image": {
-              "src": "/imgs/features/page_range.webp",
-              "alt": "benefits",
-              "width": 360,
-              "height": 540
-            }
-          }
-        ]
-      },
-      "usage": {
-        "block": "features-step",
-        "id": "usage",
-        "carousel": true,
-        "label": "",
-        "title": "Cómo traducir PDF en línea",
-        "description": "De la carga a la descarga — traducir PDF en línea en cinco pasos:",
-        "image": {
-          "src": "/imgs/features/upload_pdf.png",
-          "alt": "usage",
-          "width": 382,
-          "height": 113
-        },
-        "image_position": "left",
-        "text_align": "center",
-        "items": [
-          {
-            "title": "Subir",
-            "description": "Arrastra un PDF o elige un archivo. Los documentos grandes se admiten dentro de los límites mostrados en la página de traducción, para traducir un PDF grande en línea de una sola vez.",
-            "image": {
-              "src": "/imgs/features/upload_pdf.png",
-              "alt": "Subir un PDF",
-              "width": 382,
-              "height": 113
-            }
-          },
-          {
-            "title": "Idioma de origen",
-            "description": "Selecciona el idioma del documento para que el motor traduzca desde la fuente correcta al traducir PDF en línea.",
-            "image": {
-              "src": "/imgs/features/choose_language_source.png",
-              "alt": "Elegir idioma de origen",
-              "width": 254,
-              "height": 409
-            }
-          },
-          {
-            "title": "Idioma de destino",
-            "description": "Elige un idioma de destino compatible — inglés, chino, español, francés, italiano, griego, japonés, coreano, alemán o ruso — e inicia el trabajo.",
-            "image": {
-              "src": "/imgs/features/choose_language_target.png",
-              "alt": "Elegir idioma de destino",
-              "width": 257,
-              "height": 411
-            }
-          },
-          {
-            "title": "Descargar",
-            "description": "Cuando termina el trabajo, descarga el PDF traducido desde la misma pantalla. El resultado conserva el formato original donde se admite.",
-            "image": {
-              "src": "/imgs/features/download.png",
-              "alt": "Descargar PDF traducido",
-              "width": 257,
-              "height": 124
-            }
-          },
-          {
-            "title": "Historial",
-            "description": "Reabre traducciones terminadas desde el Historial mientras el archivo siga disponible, para no perder ningún PDF que hayas traducido en línea.",
-            "image": {
-              "src": "/imgs/features/history.png",
-              "alt": "Historial de traducciones",
-              "width": 245,
-              "height": 302
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "features": {
-        "id": "features",
-        "title": "Lo que obtienes al traducir PDF en línea",
-        "description": "Capacidades prácticas para flujos reales de traducción de PDF.",
-        "items": [
-          {
-            "title": "Pipeline compatible con vectores",
-            "description": "Usa un avanzado enfoque de IA para la colocación de texto, colocando el texto traducido de nuevo en la estructura del PDF donde se admite — así un PDF traducido en línea conserva su formato.",
-            "icon": "RiStackLine"
-          },
-          {
-            "title": "Créditos y facturación",
-            "description": "Paga por lo que traduces con un modelo de créditos ligado a páginas y a la configuración del producto, para que traducir PDF en línea sea predecible.",
-            "icon": "RiCoinsLine"
-          },
-          {
-            "title": "Procesamiento con cuenta",
-            "description": "Inicia sesión para procesar documentos, usar créditos y volver a abrir trabajos disponibles desde tu historial en distintos dispositivos.",
-            "icon": "RiUserLine"
-          },
-          {
-            "title": "Vista previa antes de descargar",
-            "description": "Revisa las páginas de origen y traducidas en el navegador antes de descargar el resultado.",
-            "icon": "RiCloudy2Fill"
-          },
-          {
-            "title": "Documentación",
-            "description": "Notas de arquitectura, retención y cumplimiento en /docs para transparencia sobre lo que ocurre al traducir PDF en línea.",
-            "icon": "RiBookOpenLine"
-          },
-          {
-            "title": "Compatibilidad con PDF escaneados",
-            "description": "El OCR extrae texto de los PDF escaneados compatibles antes de traducir; la precisión depende de la calidad del escaneo, el idioma y la complejidad de la página.",
-            "icon": "RiCodeSSlashLine"
-          }
-        ]
-      },
-      "stats": {
-        "id": "stats",
-        "title": "Hecho para documentos serios",
-        "description": "Procesa artículos, informes y manuales dentro de los límites de archivo y páginas indicados en el espacio de traducción.",
-        "items": [
-          {
-            "title": "10",
-            "description": "Idiomas de interfaz"
-          },
-          {
-            "title": "7",
-            "description": "Días de retención por defecto"
-          },
-          {
-            "title": "1",
-            "description": "Pipeline consciente del diseño"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "faq": {
-        "id": "faq",
-        "title": "Preguntas frecuentes sobre traducir PDF en línea",
-        "description": "Respuestas rápidas antes de traducir PDF en línea. Más detalles en /docs o en hello@translatepdfonline.com.",
-        "items": [
-          {
-            "question": "¿Puedo traducir PDF digitales y escaneados?",
-            "answer": "Sí. Los PDF con texto se procesan directamente y los PDF escaneados o basados en imágenes pasan primero por OCR. Los escaneos borrosos, la escritura manual, las tablas complejas, las fuentes poco habituales y los archivos protegidos pueden necesitar preparación o revisión manual."
-          },
-          {
-            "question": "¿Qué idiomas se admiten actualmente?",
-            "answer": "El selector ofrece inglés, chino, español, francés, italiano, griego, japonés, coreano, alemán y ruso. Elige un idioma de origen y destino compatible antes de iniciar la tarea."
-          },
-          {
-            "question": "¿Necesito una cuenta y cómo se cobra el procesamiento?",
-            "answer": "Es necesario iniciar sesión para subir y procesar documentos. La traducción y el OCR consumen créditos según la configuración actual de la tarea. El coste aplicable y cualquier crédito inicial se muestran en la interfaz del producto o de la cuenta."
-          },
-          {
-            "question": "¿Todo el procesamiento del PDF ocurre en mi navegador?",
-            "answer": "No. La carga, revisión y descarga se realizan desde la interfaz del navegador; el OCR, la traducción y la reconstrucción del documento se ejecutan en servicios de backend. Los archivos se transfieren por HTTPS y siguen la política de retención publicada."
-          },
-          {
-            "question": "¿Puedo traducir solo algunas páginas?",
-            "answer": "Sí. Define un rango al iniciar la tarea para procesar solo las páginas necesarias. En documentos largos, esto puede reducir el tiempo y el consumo de créditos."
-          },
-          {
-            "question": "¿El PDF traducido conservará el diseño?",
-            "answer": "Conservar el diseño es un objetivo, no una garantía. El servicio intenta reconstruir bloques de texto, columnas, imágenes y títulos cuando es compatible. Revisa la vista previa porque las tablas complejas, fuentes poco habituales, escritura manual y escaneos de baja calidad pueden producir diferencias."
-          }
-        ]
-      },
-      "cta": {
-        "id": "cta",
-        "title": "Traduce tu primer PDF en línea",
-        "description": "Sube el archivo en la página de traducción y traduce PDF en línea ahora — usa el Historial para volver a cualquier trabajo reciente.",
-        "buttons": [
-          {
-            "title": "Empezar a traducir",
-            "url": "/ocrtranslator",
-            "target": "_self",
-            "icon": "Zap"
-          },
-          {
-            "title": "Documentación",
-            "url": "/docs",
-            "target": "_blank",
-            "variant": "outline",
-            "icon": "BookOpenText"
-          }
-        ],
-        "className": "bg-muted"
-      },
       "tools": {
         "block": "tool-grid",
         "id": "pdf-tools",
-        "label": "Flujos de documentos",
-        "title": "Elige la herramienta adecuada para tu PDF o imagen",
-        "description": "Traducción con revisión OCR en 10 idiomas, conversión de formatos y comparación de documentos con límites claros antes de procesar.",
+        "label": "Elige según tu tarea",
+        "title": "¿Qué necesitas hacer con tu PDF?",
+        "description": "Las utilidades rápidas funcionan localmente en tu navegador sin cuenta; la traducción y conversión en la nube indican límites y créditos antes de empezar.",
         "items": [
           {
-            "title": "Traductor PDF con OCR",
-            "description": "Traduce PDFs digitales o escaneados entre 10 idiomas y revisa el resultado antes de descargar.",
+            "title": "Traducir PDF",
+            "description": "Traduce PDF digitales o escaneados en 10 idiomas a DOCX editable o PDF.",
             "icon": "Languages",
             "url": "/ocrtranslator",
             "tip": "Abrir traductor"
           },
           {
-            "title": "PDF a Word (DOCX)",
-            "description": "Convierte páginas PDF en documentos Word editables con soporte OCR para escaneos.",
-            "icon": "FileText",
-            "url": "/pdf-to-word-doc",
-            "tip": "Convertir a DOCX"
+            "title": "Unir PDF",
+            "description": "Combina de 2 a 20 PDF en el orden que quieras sin subir nada al servidor.",
+            "icon": "Combine",
+            "url": "/merge-pdf",
+            "tip": "Unir en local"
           },
           {
-            "title": "PDF a Excel (XLSX)",
-            "description": "Extrae tablas estructuradas y estados financieros hacia hojas de cálculo editables.",
-            "icon": "FileSpreadsheet",
-            "url": "/pdf-to-excel",
-            "tip": "Extraer tablas"
+            "title": "Comprimir PDF",
+            "description": "Reduce el peso conservando texto seleccionable o usando compresión visual clara.",
+            "icon": "Files",
+            "url": "/compress-pdf",
+            "tip": "Comprimir en local"
           },
           {
-            "title": "PDF a Texto",
-            "description": "Extrae el texto incrustado primero y aplica OCR cuando la página es una imagen.",
+            "title": "Dividir PDF",
+            "description": "Extrae rangos como 1-3, 5 o separa cada página en un archivo ZIP.",
+            "icon": "Scissors",
+            "url": "/split-pdf",
+            "tip": "Dividir en local"
+          },
+          {
+            "title": "Organizar PDF",
+            "description": "Previsualiza, reordena, rota, elimina o extrae páginas desde tu navegador.",
+            "icon": "GalleryVerticalEnd",
+            "url": "/organize-pdf",
+            "tip": "Organizar en local"
+          },
+          {
+            "title": "PDF a Word",
+            "description": "Convierte páginas PDF digitales o escaneadas en documentos DOCX editables.",
             "icon": "ScanText",
-            "url": "/pdf-to-text",
-            "tip": "Extraer texto"
+            "url": "/pdf-to-word-doc",
+            "tip": "Convertir a Word"
+          }
+        ]
+      },
+      "workflow": {
+        "block": "features-step",
+        "id": "workflow",
+        "title": "Sabe cómo se procesa tu archivo antes de empezar",
+        "description": "Separamos las utilidades locales de los servicios en la nube para que elijas según privacidad, coste y formato de salida.",
+        "items": [
+          {
+            "title": "Herramientas locales en el navegador",
+            "description": "Unir, comprimir, dividir y organizar se ejecutan en tu dispositivo: gratis, sin registro y sin subir archivos."
           },
           {
-            "title": "Imagen a Texto",
-            "description": "Reconoce texto impreso desde capturas PNG, JPG y documentos escaneados.",
-            "icon": "Image",
-            "url": "/image-to-text",
-            "tip": "Ejecutar OCR"
+            "title": "Traducción documental y OCR en la nube",
+            "description": "Traduce en 10 idiomas con OCR de imágenes activado por defecto (desactivable en PDF de solo texto) y salida DOCX o PDF."
           },
           {
-            "title": "Comparación de documentos",
-            "description": "Detecta inserciones, eliminaciones y cambios de redacción entre dos versiones.",
-            "icon": "FileSearch",
-            "url": "/contract-comparison",
-            "tip": "Comparar archivos"
+            "title": "Créditos visibles antes de enviar",
+            "description": "Mostramos el coste estimado y tu saldo antes de iniciar cualquier tarea en la nube."
+          },
+          {
+            "title": "Conserva siempre el original",
+            "description": "Preservar el diseño es nuestro objetivo, pero conviene revisar tablas complejas, cifras y sellos antes de compartir."
+          }
+        ]
+      },
+      "features": {
+        "id": "features",
+        "title": "Pensado para flujos documentales reales",
+        "description": "Cada documento tiene sus particularidades. Cada herramienta detalla ubicación de proceso, límites y recomendaciones de revisión.",
+        "items": [
+          {
+            "title": "Ubicación clara del proceso",
+            "description": "Sabes al instante si el archivo permanece en tu navegador o viaja cifrado por HTTPS.",
+            "icon": "RiShieldCheckLine"
+          },
+          {
+            "title": "Cambios explicados de antemano",
+            "description": "Conoce antes si pueden alterarse formularios, marcadores o capas de texto.",
+            "icon": "RiFileInfoLine"
+          },
+          {
+            "title": "Límites y tarifas transparentes",
+            "description": "Tamaño máximo, páginas y consumo de créditos visibles antes de confirmar.",
+            "icon": "RiListCheck3"
+          },
+          {
+            "title": "Comparación bajo demanda",
+            "description": "Descarga al instante o abre la vista lado a lado cuando necesites verificar páginas.",
+            "icon": "RiSearchEyeLine"
+          },
+          {
+            "title": "10 idiomas bidireccionales",
+            "description": "Trabaja con fluidez en ES, EN, ZH, FR, IT, EL, JA, KO, DE y RU.",
+            "icon": "RiRouteLine"
+          },
+          {
+            "title": "Resultados honestos",
+            "description": "La compresión nunca agranda tu archivo y el OCR detalla sus límites reales.",
+            "icon": "RiScales3Line"
+          }
+        ]
+      },
+      "faq": {
+        "id": "faq",
+        "title": "Preguntas frecuentes",
+        "description": "Diferencias clave entre herramientas locales del navegador y servicios en la nube.",
+        "items": [
+          {
+            "question": "¿Qué herramientas no suben mis archivos?",
+            "answer": "Unir PDF, Comprimir PDF, Dividir PDF y Organizar PDF funcionan al 100 % en tu navegador, sin subir archivos ni crear cuenta."
+          },
+          {
+            "question": "¿Son gratuitas todas las herramientas?",
+            "answer": "Las 4 herramientas locales son gratuitas y no requieren registro. La traducción, conversión OCR y comparación en la nube requieren cuenta y créditos visibles antes de iniciar."
+          },
+          {
+            "question": "¿En qué formato se descarga la traducción de PDF?",
+            "answer": "Por defecto obtienes un Word editable (DOCX) y puedes cambiar a PDF con diseño conservado. Además puedes activar o desactivar la traducción de texto en imágenes."
+          },
+          {
+            "question": "¿Qué modo de compresión conviene elegir?",
+            "answer": "Elige Conservar texto para documentos con texto buscable. Los modos visuales reducen más el tamaño en escaneos convirtiendo páginas a imagen."
+          },
+          {
+            "question": "¿Cuánto tiempo se guardan los archivos en la nube?",
+            "answer": "Los archivos subidos y generados se eliminan automáticamente tras unos 7 días y puedes borrarlos manualmente cuando quieras."
+          }
+        ]
+      },
+      "cta": {
+        "id": "cta",
+        "title": "Empieza ahora con tu PDF",
+        "description": "Usa las herramientas locales sin subida o abre el traductor de PDF en 10 idiomas.",
+        "buttons": [
+          {
+            "title": "Explorar herramientas",
+            "url": "#pdf-tools",
+            "target": "_self",
+            "icon": "Wrench"
           }
         ]
       }

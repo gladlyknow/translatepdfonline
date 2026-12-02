@@ -99,12 +99,20 @@ export default async function BlogPostPage({
     return notFound();
   }
 
+  const rawPostImg = getPostImage(post);
+  const resolvedPostImg = rawPostImg
+    ? rawPostImg.startsWith('http')
+      ? rawPostImg
+      : `${canonicalSiteOrigin}${rawPostImg.startsWith('/') ? '' : '/'}${rawPostImg}`
+    : `${canonicalSiteOrigin}/preview.png`;
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
-    image: getPostImage(post),
+    image: resolvedPostImg,
+    inLanguage: 'en',
     datePublished: post.createdAt
       ? new Date(post.createdAt).toISOString()
       : undefined,

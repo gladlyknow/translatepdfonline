@@ -2,7 +2,7 @@
   "pdf_font_unsupported": "Este PDF usa fuentes que no permiten extraer texto fiable. Pruebe con un PDF que tenga capa de texto o use OCR.",
   "tounicode_missing": "Falta la tabla ToUnicode en el PDF. Puede que las fuentes no admitan extracción de texto. Se recomienda OCR.",
   "font_subset_corrupt": "Subconjunto de fuente dañado detectado. Considere usar OCR para este documento.",
-  "ocr_preprocess_failed": "El preprocesado OCR ha fallado. Vuelva a intentarlo o suba un PDF diferente.",
+  "ocr_preprocess_failed": "El preprocesado OCR ha fallado temporalmente. Inténtalo de nuevo en unos instantes o sube un PDF más nítido.",
   "no_paragraphs": "No se detectaron párrafos. Este PDF parece ser una imagen escaneada. Use OCR.",
   "scan_detected_use_ocr": "PDF escaneado detectado. Use OCR para extraer y traducir el texto.",
   "fc_service_unavailable": "Servicio de traducción no disponible temporalmente. Este PDF podría ser un escaneo. Use OCR para documentos basados en imágenes.",

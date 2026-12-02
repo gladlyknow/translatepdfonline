@@ -1,7 +1,7 @@
 {
   "heroTitle": "Traduzca PDF académicos sin perder un solo píxel.",
   "heroSubtitle": "Traducción que conserva el diseño para artículos, manuales y libros: fórmulas, figuras y estructura fieles al original.",
-  "heroUploadLead": "Traduzca PDF y conserve el diseño. Impulsado por DeepSeek.",
+  "heroUploadLead": "Traduzca PDF y conserve el diseño. Impulsado por AI.",
   "heroUploadSub": "Su documento se mantiene visualmente fiel: fórmulas, figuras y estructura preservadas.",
   "heroLanguagesHint": "Inglés, chino, español, francés, italiano, griego, japonés, coreano y más: elija origen y destino en el formulario.",
   "compareTitle": "Vea la diferencia",
@@ -29,8 +29,6 @@
   "step5Title": "Historial",
   "step5Desc": "Vuelva a abrir traducciones terminadas desde el historial mientras el archivo siga disponible.",
   "trustBarLabel": "Pensado para documentos serios",
-  "trustDeepSeek": "DeepSeek",
-  "trustPdf2zh": "zotero-pdf2zh",
   "trustLatex": "Soporte LaTeX",
   "trustMultilang": "Multilingüe",
   "seoTitle": "Traducción de PDF académicos que conserva cada píxel",
@@ -105,5 +103,7 @@
   "homeUploadCta": "Subir",
   "uploadOcrHint": "Use OCR PDF para PDF escaneados o de imagen sin texto seleccionable. Para PDF con texto, prefiera Traducir PDF.",
   "uploadPdfOcrCta": "OCR PDF",
-  "uploadPdfTranslateCta": "Traducir PDF"
+  "uploadPdfTranslateCta": "Traducir PDF",
+  "trustAiEngine": "Traducción documental con IA",
+  "trustDocEngine": "Motor con diseño preservado"
 }

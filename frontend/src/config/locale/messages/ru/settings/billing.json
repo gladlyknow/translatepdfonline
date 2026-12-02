@@ -1,59 +1,59 @@
 {
   "fields": {
-    "subscription_no": "Subscription No",
-    "interval": "Interval",
-    "provider": "Provider",
-    "current_period": "Current Period",
-    "plan": "Plan",
-    "status": "Status",
-    "amount": "Amount",
-    "created_at": "Created At",
-    "end_time": "End Time",
-    "action": "Action"
+    "subscription_no": "№ подписки",
+    "interval": "Период",
+    "provider": "Провайдер",
+    "current_period": "Текущий период",
+    "plan": "Тариф",
+    "status": "Статус",
+    "amount": "Сумма",
+    "created_at": "Создана",
+    "end_time": "Окончание",
+    "action": "Действие"
   },
   "view": {
-    "title": "Current Plan",
-    "tip": "Your subscription will auto renew on {date}",
-    "end_tip": "Your subscription will be auto canceled on {date}",
-    "no_subscription": "No plan",
+    "title": "Текущий тариф",
+    "tip": "Подписка автоматически продлится {date}",
+    "end_tip": "Подписка завершится {date}",
+    "no_subscription": "Нет активной подписки",
     "buttons": {
-      "adjust": "Adjust Plan",
-      "subscribe": "Subscribe",
-      "manage": "Manage Subscription",
-      "cancel": "Cancel Subscription"
+      "adjust": "Сменить тариф",
+      "subscribe": "Оформить",
+      "manage": "Управлять подпиской",
+      "cancel": "Отменить подписку"
     }
   },
   "list": {
-    "title": "Subscriptions History",
+    "title": "История подписок",
     "tabs": {
-      "all": "All",
-      "active": "Active",
-      "pending_cancel": "Pending Cancel",
-      "canceled": "Canceled",
-      "trialing": "Trialing",
-      "paused": "Paused",
-      "expired": "Expired"
+      "all": "Все",
+      "active": "Активна",
+      "pending_cancel": "Ожидает отмены",
+      "canceled": "Отменена",
+      "trialing": "Пробный период",
+      "paused": "Приостановлена",
+      "expired": "Истекла"
     }
   },
   "cancel": {
-    "title": "Cancel Subscription",
-    "description": "Are you sure you want to cancel your subscription?",
+    "title": "Отмена подписки",
+    "description": "Вы уверены, что хотите отменить подписку?",
     "fields": {
-      "subscription_no": "Subscription No",
-      "subscription_amount": "Subscription Amount",
-      "interval_cycle": "Interval Cycle",
-      "subscription_created_at": "Subscription Created At",
-      "current_period": "Current Period",
-      "start_at": "Start At",
-      "end_at": "End At"
+      "subscription_no": "№ подписки",
+      "subscription_amount": "Сумма",
+      "interval_cycle": "Периодичность",
+      "subscription_created_at": "Создана",
+      "current_period": "Текущий период",
+      "start_at": "Начало",
+      "end_at": "Окончание"
     },
     "crumbs": {
-      "settings": "Settings",
-      "billing": "Billing",
-      "cancel": "Cancel Subscription"
+      "settings": "Настройки",
+      "billing": "Подписка",
+      "cancel": "Отмена подписки"
     },
     "buttons": {
-      "confirm_cancel": "Confirm Cancel"
+      "confirm_cancel": "Подтвердить отмену"
     }
   }
 }

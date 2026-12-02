@@ -12,7 +12,7 @@
   "phaseQueued": "Задача в очереди",
   "phaseStarted": "Запуск перевода…",
   "phasePreprocess": "Предобработка PDF (анализ вёрстки, загрузка модели)",
-  "phaseTranslating": "Перевод через DeepSeek…",
+  "phaseTranslating": "Идет перевод документа с помощью ИИ...",
   "phaseUploading": "Загрузка результата в хранилище…",
   "phaseGenerating": "Создание переведённого PDF…",
   "failedRetryHint": "Попробуйте позже или другой документ/диапазон страниц.",

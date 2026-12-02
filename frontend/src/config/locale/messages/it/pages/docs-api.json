@@ -28,5 +28,8 @@
     "a4": "Dopo l'invio ricevi un task_id. Interroga GET /api/tasks/{task_id} per verificare lo stato (queued → processing → completed/failed).",
     "q5": "L'API ha limiti di richiesta?",
     "a5": "Sì, ogni chiave API è limitata a 60 richieste al minuto. Superato il limite riceverai una risposta 429."
-  }
+  },
+  "breadcrumbDocs": "Documentazione",
+  "eyebrow": "Riferimento REST API v1",
+  "codeExamplesHeading": "Esempi di codice"
 }

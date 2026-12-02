@@ -1,19 +1,19 @@
 {
-  "title": "Settings",
+  "title": "Einstellungen",
   "nav": {
     "items": [
       {
-        "title": "Profile",
+        "title": "Profil",
         "url": "/settings/profile",
         "icon": "User"
       },
       {
-        "title": "Billing",
+        "title": "Abrechnung",
         "url": "/settings/billing",
         "icon": "CreditCard"
       },
       {
-        "title": "Payments",
+        "title": "Zahlungen",
         "url": "/settings/payments",
         "icon": "DollarSign"
       },
@@ -23,7 +23,7 @@
         "icon": "Coins"
       },
       {
-        "title": "API Keys",
+        "title": "API-Schlüssel",
         "url": "/settings/apikeys",
         "icon": "RiKeyLine"
       }
@@ -32,12 +32,12 @@
   "top_nav": {
     "items": [
       {
-        "title": "Activity",
-        "url": "/activity",
-        "icon": "Activity"
+        "title": "Verlauf",
+        "url": "/ocrtranslator?history=1",
+        "icon": "History"
       },
       {
-        "title": "Settings",
+        "title": "Einstellungen",
         "url": "/settings",
         "icon": "Settings"
       }

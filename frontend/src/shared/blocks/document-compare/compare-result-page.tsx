@@ -131,7 +131,7 @@ export default function CompareResultPageClient({ jobId }: { jobId: string }) {
   if (state === 'not_found') {
     return (
       <div className="min-h-dvh w-full bg-background">
-        <div className="mx-auto max-w-[1800px] px-4 pt-24 sm:pt-28 pb-8 sm:pb-12">
+        <div className="mx-auto max-w-[1800px] px-4 pt-6 sm:pt-8 pb-8 sm:pb-12">
           <div className="flex flex-col items-center justify-center py-20">
             <FileText className="h-16 w-16 text-muted-foreground/30" />
             <p className="mt-4 text-lg font-medium text-foreground">{pt('comparisonNotFound')}</p>
@@ -146,7 +146,7 @@ export default function CompareResultPageClient({ jobId }: { jobId: string }) {
   if (state === 'polling') {
     return (
       <div className="min-h-dvh w-full bg-background">
-        <div className="mx-auto max-w-[1800px] px-4 pt-20 sm:pt-24 pb-4 sm:pb-6">
+        <div className="mx-auto max-w-[1800px] px-4 pt-6 sm:pt-8 pb-4 sm:pb-6">
           <section className="flex flex-col items-center justify-center py-16">
             <Loader2 className="h-12 w-12 animate-spin text-sky-700" />
             <p className="mt-4 text-lg font-medium text-foreground">{pt('comparingDocuments')}</p>
@@ -175,7 +175,7 @@ export default function CompareResultPageClient({ jobId }: { jobId: string }) {
   if (state === 'failed') {
     return (
       <div className="min-h-dvh w-full bg-background">
-        <div className="mx-auto max-w-[1800px] px-4 pt-20 sm:pt-24 pb-4 sm:pb-6">
+        <div className="mx-auto max-w-[1800px] px-4 pt-6 sm:pt-8 pb-4 sm:pb-6">
           <section className="flex flex-col items-center justify-center py-16">
             <div className="rounded-full bg-destructive/10 p-4"><FileText className="h-10 w-10 text-destructive" /></div>
             <p className="mt-4 text-lg font-medium text-foreground">{pt('compareFailedTitle')}</p>
@@ -194,19 +194,19 @@ export default function CompareResultPageClient({ jobId }: { jobId: string }) {
     <div className="min-h-dvh w-full bg-background">
       <div className="mx-auto max-w-[1800px] px-4 pt-20 sm:pt-24 pb-4 sm:pb-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
             <Button variant="ghost" size="sm" onClick={() => router.push(backUrl)} className="gap-1 text-sm h-8 px-2">&larr; {pt('back')}</Button>
             <span className="text-muted-foreground/30">|</span>
-            <FileText className="h-4 w-4 text-sky-700" />
+            <FileText className="h-4 w-4 text-primary" />
             <span className="font-semibold text-foreground">{job?.baseFilename}</span>
             <span className="text-xs text-muted-foreground/60">{job?.baseFormat?.toUpperCase()}</span>
             <GitCompare className="h-3 w-3 text-muted-foreground/40" />
-            <FileText className="h-4 w-4 text-sky-700" />
+            <FileText className="h-4 w-4 text-primary" />
             <span className="font-semibold text-foreground">{job?.compareFilename}</span>
             <span className="text-xs text-muted-foreground/60">{job?.compareFormat?.toUpperCase()}</span>
             {job?.createdAt && <><span className="text-muted-foreground/30">|</span><span className="text-xs text-muted-foreground/60">{new Date(job.createdAt).toLocaleString()}</span></>}
-            {job?.similarity && <><span className="text-muted-foreground/30">|</span><span className="text-xs text-sky-700 font-semibold">Similarity {job.similarity}</span></>}
-            {job?.totalDiff != null && <><span className="text-muted-foreground/30">|</span><span className="text-xs font-medium text-foreground">{job.totalDiff} diffs</span></>}
+            {job?.similarity && <><span className="text-muted-foreground/30">|</span><span className="text-xs text-primary font-semibold">{job.similarity}</span></>}
+            {job?.totalDiff != null && <><span className="text-muted-foreground/30">|</span><span className="text-xs font-medium text-foreground tabular-nums">{job.totalDiff}</span></>}
           </div>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => router.push(backUrl)} className={cn(TRANSLATE_PRIMARY_CTA_CLASSNAME, 'inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 px-3 text-xs font-semibold')}>{pt('newComparison')}</button>

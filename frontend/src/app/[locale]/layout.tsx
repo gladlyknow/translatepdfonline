@@ -18,6 +18,7 @@ import {
   ThirdPartyScripts,
 } from '@/shared/blocks/common/third-party-scripts';
 import { UtmCapture } from '@/shared/blocks/common/utm-capture';
+import { OrganizationJsonLd } from '@/shared/blocks/seo/organization-json-ld';
 import { Toaster } from '@/shared/components/ui/sonner';
 import { AppContextProvider } from '@/shared/contexts/app';
 import { getMetadata } from '@/shared/lib/seo';
@@ -109,6 +110,7 @@ export default async function LocaleLayout({
         <Suspense fallback={null}>
           <NextTopLoaderClient />
         </Suspense>
+        <OrganizationJsonLd />
         <UtmCapture />
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ThemeProvider>

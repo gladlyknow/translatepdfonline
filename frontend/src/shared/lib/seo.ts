@@ -63,10 +63,10 @@ export function getMetadata(
       );
     }
 
-    const canonicalUrl = await getCanonicalUrl(
-      options.canonicalUrl || '',
-      locale || ''
-    );
+    const hasExplicitCanonical = Boolean(options.canonicalUrl);
+    const canonicalUrl = hasExplicitCanonical
+      ? await getCanonicalUrl(options.canonicalUrl || '', locale || '')
+      : undefined;
 
     const alternatesPath =
       options.canonicalUrl && !options.canonicalUrl.startsWith('http')
@@ -134,10 +134,14 @@ export function getMetadata(
         passedMetadata.keywords ||
         translatedMetadata.keywords ||
         defaultMetadata.keywords,
-      alternates: {
-        canonical: canonicalUrl,
-        languages: alternatesLanguages,
-      },
+      ...(hasExplicitCanonical && !options.noIndex
+        ? {
+            alternates: {
+              canonical: canonicalUrl,
+              ...(isIndexableLocale ? { languages: alternatesLanguages } : {}),
+            },
+          }
+        : {}),
       icons: {
         icon: [
           {

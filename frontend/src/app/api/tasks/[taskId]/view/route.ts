@@ -53,9 +53,12 @@ export async function GET(
     );
 
     const outputKey = readyPdfExport?.r2Key ?? task.outputObjectKey ?? null;
-    const outputFormat: 'pdf' | 'docx' =
-      outputKey?.toLowerCase().endsWith('.docx')
-        ? 'docx'
+    const outputFormat: 'pdf' | 'docx' = outputKey
+      ?.toLowerCase()
+      .endsWith('.docx')
+      ? 'docx'
+      : outputKey?.toLowerCase().endsWith('.pdf')
+        ? 'pdf'
         : parseBaiduDocHandle(task.outputPrimaryPath).outputFormat;
 
     if (await isR2Configured()) {

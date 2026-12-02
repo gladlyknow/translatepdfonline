@@ -1,18 +1,74 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowUpRight } from 'lucide-react';
 
+import { envConfigs } from '@/config';
 import { defaultLocale } from '@/config/locale';
-import { getMetadata } from '@/shared/lib/seo';
+import { canonicalSiteOrigin, isCanonicalSiteUrl } from '@/config/seo-routes';
+import { Link } from '@/core/i18n/navigation';
+import {
+  BreadcrumbJsonLd,
+  safeJsonLdStringify,
+} from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
+import { toOpenGraphLocale } from '@/shared/lib/seo';
 import { getPosts, getPostsCount, PostStatus, PostType } from '@/shared/models/post';
 
 export const revalidate = 3600;
 
-export const generateMetadata = getMetadata({
-  metadataKey: 'pages.blog',
-  canonicalUrl: '/blog',
-  indexLocales: [defaultLocale],
-});
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const { page: pageParam } = await searchParams;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'pages.blog' });
+  const page = Math.max(1, parseInt(pageParam || '1', 10) || 1);
+  const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
+  const canonical = page > 1 ? `${base}/blog?page=${page}` : `${base}/blog`;
+  const title =
+    page > 1 ? `${t('metaTitle')} — Page ${page}` : t('metaTitle');
+  const description = t('metaDescription');
+  const isDefault = locale === defaultLocale;
+  const shouldIndex = isDefault && isCanonicalSiteUrl(envConfigs.app_url);
+  const previewImage = envConfigs.app_preview_image.startsWith('http')
+    ? envConfigs.app_preview_image
+    : `${base}${envConfigs.app_preview_image}`;
+
+  return {
+    title,
+    description,
+    ...(isDefault
+      ? {
+          alternates: {
+            canonical,
+            languages: { en: canonical, 'x-default': canonical },
+          },
+        }
+      : {}),
+    openGraph: {
+      type: 'website',
+      locale: toOpenGraphLocale(locale),
+      url: canonical,
+      title,
+      description,
+      siteName: envConfigs.app_name || 'TranslatePDFOnline',
+      images: [{ url: previewImage }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [previewImage],
+      site: '@translatep73025',
+    },
+    robots: { index: shouldIndex, follow: true },
+  };
+}
 
 export default async function BlogPage({
   params,
@@ -38,14 +94,41 @@ export default async function BlogPage({
 
   const heroTitle = t('heroTitle');
   const heroText = t('heroText');
+  const eyebrow = t.has('eyebrow') ? t('eyebrow') : 'Guides & Updates';
+  const defaultCategory = t.has('defaultCategory')
+    ? t('defaultCategory')
+    : 'PDF Guide';
+
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: heroTitle,
+    description: heroText,
+    url: page > 1 ? `${canonicalSiteOrigin}/blog?page=${page}` : `${canonicalSiteOrigin}/blog`,
+    inLanguage: 'en',
+    publisher: { '@id': ORGANIZATION_ID },
+  };
 
   return (
-    <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
-      <div className="container">
-        <section className="mx-auto max-w-5xl border-b border-border/70 pb-10">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            Editorial & Guides
-          </p>
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'TranslatePDFOnline', url: `${canonicalSiteOrigin}/` },
+          { name: heroTitle, url: `${canonicalSiteOrigin}/blog` },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLdStringify(collectionJsonLd),
+        }}
+      />
+      <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
+        <div className="container">
+          <section className="mx-auto max-w-5xl border-b border-border/70 pb-10">
+            <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+              {eyebrow}
+            </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {heroTitle}
           </h1>
@@ -87,7 +170,7 @@ export default async function BlogPage({
                                   .split(',')
                                   .filter(Boolean)[0]
                                   ?.trim()
-                              : 'PDF Guide'}
+                              : defaultCategory}
                           </span>
                           {post.createdAt ? (
                             <time className="shrink-0 tabular-nums">
@@ -159,5 +242,6 @@ export default async function BlogPage({
         </section>
       </div>
     </div>
+    </>
   );
 }

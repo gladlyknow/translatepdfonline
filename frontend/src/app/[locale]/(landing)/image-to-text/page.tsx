@@ -100,16 +100,16 @@ export default async function ImageToTextPage({
             desc: t('exploreJpgToWordDesc'),
           },
           {
-            href: '/photo-to-word',
-            icon: 'generalocr.svg',
-            label: t('explorePhotoToWordLabel') || 'Photo to Word',
-            desc: t('explorePhotoToWordDesc'),
-          },
-          {
             href: '/pdf-to-text',
             icon: 'pdf.png',
             label: t('explorePdfToTextLabel') || 'PDF to Text',
             desc: t('explorePdfToTextDesc'),
+          },
+          {
+            href: '/pdf-to-word-doc',
+            icon: 'pdf.png',
+            label: t('explorePdfToWordDocLabel') || 'PDF to Word',
+            desc: t('explorePdfToWordDocDesc'),
           },
           {
             href: '/ocrtranslator',

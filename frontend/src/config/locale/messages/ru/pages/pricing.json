@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Тарифы и пакеты кредитов — TranslatePDFOnline",
-    "description": "Прозрачные пакеты кредитов и подписки для облачного перевода PDF, OCR, конвертации и сравнения документов. Оплата через Creem."
+    "description": "Сравните разовые пакеты кредитов и подписки для перевода PDF и OCR. Локальные браузерные PDF-инструменты бесплатны."
   },
   "page": {
     "title": "TranslatePDFOnline — Тарифы",
@@ -15,11 +15,27 @@
         "terms_link_text": "Полные правила: Условия использования",
         "terms_path": "/terms-of-service",
         "groups": [
-          { "name": "one-time", "title": "Пополнение" },
-          { "name": "monthly", "title": "Месяц", "is_featured": true },
-          { "name": "quarterly", "title": "Квартал" },
-          { "name": "semi-annual", "title": "6 месяцев" },
-          { "name": "yearly", "title": "Год" }
+          {
+            "name": "one-time",
+            "title": "Пополнение"
+          },
+          {
+            "name": "monthly",
+            "title": "Месяц",
+            "is_featured": true
+          },
+          {
+            "name": "quarterly",
+            "title": "Квартал"
+          },
+          {
+            "name": "semi-annual",
+            "title": "6 месяцев"
+          },
+          {
+            "name": "yearly",
+            "title": "Год"
+          }
         ],
         "items": [
           {
@@ -38,13 +54,19 @@
             "unit": "",
             "is_featured": false,
             "tip": "Удобно для разовых задач без подписки.",
-            "button": { "title": "Купить кредиты", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Купить кредиты",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-topup",
             "product_name": "Translate PDF — 500 кредитов (пополнение)",
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 кредитов / месяц",
@@ -62,14 +84,20 @@
             "unit": "/ месяц",
             "is_featured": true,
             "tip": "Оптимально при регулярной работе с PDF.",
-            "button": { "title": "Оформить подписку", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Оформить",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-monthly",
             "product_name": "Translate PDF — Месячная (550 кредитов)",
             "credits": 550,
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "Месяц",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -88,14 +116,20 @@
             "unit": "/ квартал",
             "is_featured": false,
             "tip": "Выгоднее помесячной оплаты.",
-            "button": { "title": "Подписка на квартал", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Оформить",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-quarterly",
             "product_name": "Translate PDF — Квартальная (1600 кредитов)",
             "credits": 1600,
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "Квартал",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 кредитов / 6 месяцев",
@@ -113,14 +147,20 @@
             "unit": "/ 6 месяцев",
             "is_featured": false,
             "tip": "Сбалансированный вариант по цене и объёму.",
-            "button": { "title": "Подписка на 6 мес.", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Оформить",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-semiannual",
             "product_name": "Translate PDF — Полугодовая (3300 кредитов)",
             "credits": 3300,
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "6 месяцев",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 кредитов / год",
@@ -137,16 +177,22 @@
             "price": "$45",
             "unit": "/ год",
             "is_featured": false,
-            "label": "Экономия 25 % по сравнению с месячным",
+            "label": "Выгода 25%",
             "tip": "Минимальная стоимость одного кредита за год.",
-            "button": { "title": "Годовая подписка", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Оформить",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-yearly",
             "product_name": "Translate PDF — Годовая (6500 кредитов)",
             "credits": 6500,
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "Год",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

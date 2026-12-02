@@ -1,29 +1,29 @@
 {
-  "title": "Settings",
+  "title": "Настройки",
   "nav": {
     "items": [
       {
-        "title": "Profile",
+        "title": "Профиль",
         "url": "/settings/profile",
         "icon": "User"
       },
       {
-        "title": "Billing",
+        "title": "Подписка",
         "url": "/settings/billing",
         "icon": "CreditCard"
       },
       {
-        "title": "Payments",
+        "title": "Платежи",
         "url": "/settings/payments",
         "icon": "DollarSign"
       },
       {
-        "title": "Credits",
+        "title": "Кредиты",
         "url": "/settings/credits",
         "icon": "Coins"
       },
       {
-        "title": "API Keys",
+        "title": "API-ключи",
         "url": "/settings/apikeys",
         "icon": "RiKeyLine"
       }
@@ -32,12 +32,12 @@
   "top_nav": {
     "items": [
       {
-        "title": "Activity",
-        "url": "/activity",
-        "icon": "Activity"
+        "title": "История",
+        "url": "/ocrtranslator?history=1",
+        "icon": "History"
       },
       {
-        "title": "Settings",
+        "title": "Настройки",
         "url": "/settings",
         "icon": "Settings"
       }

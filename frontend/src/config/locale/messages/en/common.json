@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "TranslatePDFOnline — Online PDF Translation, OCR & Document Tools",
-    "description": "Translate PDFs across 10 languages with OCR review, convert PDFs and images to Word, Excel, Markdown, or text, compare documents, or merge, compress, split, and organize PDFs locally in your browser.",
+    "title": "TranslatePDFOnline — Online PDF Translator & Local PDF Tools",
+    "description": "Translate digital and scanned PDFs across 10 languages into editable Word (DOCX) or PDF, and use browser-local PDF utilities with no upload.",
     "keywords": "translate pdf online, pdf translator, ocr pdf translator, merge pdf, compress pdf, split pdf, pdf to word, pdf to excel, pdf to text, document comparison"
   },
   "sign": {
@@ -10,9 +10,9 @@
     "sign_up_title": "Sign Up",
     "sign_up_description": "Create an account",
     "email_title": "Email",
-    "email_placeholder": "Input your email here",
+    "email_placeholder": "Enter your email",
     "password_title": "Password",
-    "password_placeholder": "Input your password here",
+    "password_placeholder": "Enter your password",
     "forgot_password": "Forgot password?",
     "forgot_password_link": "Forgot password?",
     "or": "Or",
@@ -27,7 +27,7 @@
     "sign_out_title": "Sign Out",
     "billing_title": "Billing",
     "name_title": "Name",
-    "name_placeholder": "Input your name here",
+    "name_placeholder": "Enter your name",
     "email_verification_hint": "Use an email address you can access. You must verify your email after signing up.",
     "admin_title": "Admin System",
     "credits_title": "Credits: {credits}",

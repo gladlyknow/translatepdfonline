@@ -110,7 +110,14 @@ export function OcrTranslatePageClient({
   const [targetLang, setTargetLang] = useState<UILang | ''>('');
   const [pageRangeInput, setPageRangeInput] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [outputFormat, setOutputFormat] = useState<OutputFormat>('pdf');
+  const [outputFormat, setOutputFormat] = useState<OutputFormat>('docx');
+  const [translateImages, setTranslateImages] = useState(true);
+  const [billingConfig, setBillingConfig] = useState<{
+    enabled: boolean;
+    creditsPerPage: number;
+  } | null>(null);
+  const [insufficientCredits, setInsufficientCredits] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const [documentId, setDocumentId] = useState<string | null>(null);
   const [filename, setFilename] = useState<string | null>(null);
@@ -254,7 +261,33 @@ export function OcrTranslatePageClient({
       setPageRangeInput(qRange);
       setShowAdvanced(true);
     }
+    if (searchParams.get('history') === '1') {
+      setHistoryOpen(true);
+    }
   }, [searchParams, documentId, sourceLang, targetLang, pageRangeInput]);
+
+  // 加载实时计费单价，用于提交前透明展示预估积分
+  useEffect(() => {
+    let cancelled = false;
+    translateApi
+      .getBillingConfig()
+      .then((c) => {
+        if (cancelled) return;
+        setBillingConfig({
+          enabled: Boolean(c.credits_enabled),
+          creditsPerPage:
+            typeof c.credits_per_page === 'number' && c.credits_per_page > 0
+              ? c.credits_per_page
+              : 10,
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setBillingConfig(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // 仅读取轻量元信息（不预加载完整 PDF，避免拖慢页面）
   useEffect(() => {
@@ -342,6 +375,10 @@ export function OcrTranslatePageClient({
   // 历史记录抽屉
   useEffect(() => {
     if (!historyOpen) return;
+    if (!user?.id && !sessionUserId) {
+      setRecentTasks([]);
+      return;
+    }
     let cancelled = false;
     translateApi
       .listTasks({
@@ -358,7 +395,7 @@ export function OcrTranslatePageClient({
     return () => {
       cancelled = true;
     };
-  }, [historyOpen, historyTaskPage, taskId, taskStatus]);
+  }, [historyOpen, historyTaskPage, taskId, taskStatus, user?.id, sessionUserId]);
 
   const handleUploaded = useCallback(
     (docId: string, name: string, sizeBytes: number) => {
@@ -402,13 +439,25 @@ export function OcrTranslatePageClient({
       return;
     }
 
+    const isImg = isImageFilename(filename ?? lastUploadedFile?.name);
+    const trimmedRange = pageRangeInput.trim();
+    const rangeNorm = isImg ? null : normalizePageRangeInput(trimmedRange);
+    if (!isImg && trimmedRange && !rangeNorm) {
+      setSubmitError(
+        wb(
+          'invalidPageRangeError',
+          'Invalid page range. Enter a single page (e.g. 5) or a range (e.g. 1-10).'
+        )
+      );
+      return;
+    }
+
     startLockRef.current = true;
     setStarting(true);
     setSubmitError(null);
+    setInsufficientCredits(false);
 
     try {
-      const isImg = isImageFilename(filename ?? lastUploadedFile?.name);
-      const rangeNorm = isImg ? null : normalizePageRangeInput(pageRangeInput);
       let sliceKey: string | null = null;
 
       if (rangeNorm) {
@@ -448,6 +497,7 @@ export function OcrTranslatePageClient({
           page_range: rangeNorm,
           source_slice_object_key: sliceKey,
           output_format: outputFormat,
+          trans_image: isImg ? 1 : translateImages ? 1 : 0,
         }
       );
 
@@ -483,6 +533,7 @@ export function OcrTranslatePageClient({
         body?: Record<string, unknown>;
       };
       if (err.status === 402) {
+        setInsufficientCredits(true);
         const need = typeof err.body?.need === 'number' ? err.body.need : null;
         const have = typeof err.body?.have === 'number' ? err.body.have : null;
         setSubmitError(
@@ -564,7 +615,7 @@ export function OcrTranslatePageClient({
   const handleRequireSignIn = () => {
     const qs = searchParams.toString();
     const redirectTo = qs ? `${pathname}?${qs}` : pathname;
-    router.push(`/sign-in?redirect=${encodeURIComponent(redirectTo)}`);
+    router.push(`/sign-in?callbackUrl=${encodeURIComponent(redirectTo)}`);
   };
 
   const stageLabel = useCallback(
@@ -596,7 +647,9 @@ export function OcrTranslatePageClient({
   }, [taskId, taskStatus, taskDetail?.progress_percent]);
 
   const effectiveOutputFormat: OutputFormat =
-    taskView?.output_format === 'docx' ? 'docx' : outputFormat;
+    taskView?.output_format === 'pdf' || taskView?.output_format === 'docx'
+      ? taskView.output_format
+      : outputFormat;
   const primaryDownloadUrl =
     taskStatus === 'completed' ? taskView?.primary_file_url ?? null : null;
   const sourceInlineUrl = taskId
@@ -609,6 +662,25 @@ export function OcrTranslatePageClient({
         `/api/tasks/${encodeURIComponent(taskId)}/file?role=translated&disposition=inline`
       : null;
   const isSourceImage = isImageFilename(filename ?? lastUploadedFile?.name);
+  const estimatedCredits = useMemo(() => {
+    if (!billingConfig?.enabled || !documentId) return null;
+    const basePages = isSourceImage ? 1 : documentPageCount;
+    if (!basePages || basePages < 1) return null;
+    const norm = isSourceImage ? null : normalizePageRangeInput(pageRangeInput);
+    let pages = basePages;
+    if (norm) {
+      const m = norm.match(/^(\d+)(?:-(\d+))?$/);
+      if (m) {
+        const a = Math.max(1, Math.min(basePages, Number(m[1])));
+        const b = Math.max(a, Math.min(basePages, Number(m[2] ?? m[1])));
+        pages = b - a + 1;
+      }
+    }
+    return {
+      pages,
+      credits: pages * billingConfig.creditsPerPage,
+    };
+  }, [billingConfig, documentId, isSourceImage, documentPageCount, pageRangeInput]);
 
   const openCompareConsole = useCallback(
     (tid: string) => {
@@ -628,7 +700,29 @@ export function OcrTranslatePageClient({
           <SheetTitle>{tOcrWb('recentTaskTitle')}</SheetTitle>
         </SheetHeader>
         <div className="mt-4 flex-1 space-y-2 overflow-y-auto pr-1">
-          {recentTasks.length === 0 ? (
+          {!user?.id && !sessionUserId ? (
+            <div className="flex flex-col items-center gap-3 py-10 text-center">
+              <p className="text-sm text-muted-foreground">
+                {wb(
+                  'historySignInHint',
+                  'Sign in to view your recent translation tasks.'
+                )}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setHistoryOpen(false);
+                  handleRequireSignIn();
+                }}
+                className={cn(
+                  'inline-flex h-9 items-center rounded-lg px-4 text-xs font-medium',
+                  TRANSLATE_PRIMARY_CTA_CLASSNAME
+                )}
+              >
+                {wb('historySignInBtn', 'Sign in')}
+              </button>
+            </div>
+          ) : recentTasks.length === 0 ? (
             <p className="py-10 text-center text-sm text-muted-foreground">
               {tOcrWb('recentTaskEmpty')}
             </p>
@@ -670,19 +764,40 @@ export function OcrTranslatePageClient({
                       {wb('compareShort', 'Compare')}
                     </button>
                   ) : null}
-                  <button
-                    type="button"
-                    aria-label={tHome('delete')}
-                    onClick={async () => {
-                      await translateApi.deleteTask(one.id);
-                      setRecentTasks((prev) =>
-                        prev.filter((x) => x.id !== one.id)
-                      );
-                    }}
-                    className="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-destructive"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </button>
+                  {confirmDeleteId === one.id ? (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await translateApi.deleteTask(one.id);
+                          setRecentTasks((prev) =>
+                            prev.filter((x) => x.id !== one.id)
+                          );
+                          if (taskId === one.id) {
+                            handleResetToNew();
+                          }
+                        } catch {
+                          toast.error(
+                            wb('deleteTaskFailed', 'Failed to delete task.')
+                          );
+                        } finally {
+                          setConfirmDeleteId(null);
+                        }
+                      }}
+                      className="inline-flex h-8 items-center rounded-md bg-destructive px-2 text-xs font-medium text-destructive-foreground"
+                    >
+                      {tHome('delete')}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-label={tHome('delete')}
+                      onClick={() => setConfirmDeleteId(one.id)}
+                      className="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-destructive"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             ))
@@ -824,7 +939,7 @@ export function OcrTranslatePageClient({
                 </a>
               ) : null}
             </div>
-            <div className="flex flex-1 items-center justify-center bg-muted/20">
+            <div className="flex flex-1 flex-col items-center justify-center bg-muted/20">
               {!sourceInlineUrl ? (
                 <Loader2 className="size-6 animate-spin text-muted-foreground" />
               ) : isSourceImage ? (
@@ -834,11 +949,29 @@ export function OcrTranslatePageClient({
                   className="max-h-[calc(100dvh-12rem)] max-w-full object-contain p-4"
                 />
               ) : (
-                <iframe
-                  title="Original PDF"
-                  src={`${sourceInlineUrl}#view=FitH`}
-                  className="h-[calc(100dvh-11rem)] w-full border-0 bg-white"
-                />
+                <>
+                  <div className="flex w-full items-center justify-between border-b border-border/60 bg-muted/40 px-4 py-2 text-xs text-muted-foreground md:hidden">
+                    <span>
+                      {wb(
+                        'mobilePdfPreviewHint',
+                        'If preview does not scroll on mobile, open in a new tab.'
+                      )}
+                    </span>
+                    <a
+                      href={sourceInlineUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 shrink-0 font-medium text-primary underline"
+                    >
+                      {wb('openInNewTab', 'Open in new tab')}
+                    </a>
+                  </div>
+                  <iframe
+                    title="Original PDF"
+                    src={`${sourceInlineUrl}#view=FitH`}
+                    className="h-[calc(100dvh-11rem)] w-full border-0 bg-white"
+                  />
+                </>
               )}
             </div>
           </section>
@@ -1126,7 +1259,18 @@ export function OcrTranslatePageClient({
                   initialFile={null}
                   variant="hero"
                   accept={ACCEPT_FILES}
-                  fileTypeLabel="PDF"
+                  heroLead={wb(
+                    'uploadDropLead',
+                    'Drop your PDF or image here, or click to select'
+                  )}
+                  heroSub={wb(
+                    'uploadDropSub',
+                    'Supports digital PDFs, scanned PDFs, PNG, and JPG (up to 37 MB)'
+                  )}
+                  heroHint={wb(
+                    'uploadDropHint',
+                    '10 languages · Default Word (DOCX) or layout-preserved PDF'
+                  )}
                   onRequireSignIn={handleRequireSignIn}
                 />
               ) : (
@@ -1207,10 +1351,10 @@ export function OcrTranslatePageClient({
                 </label>
               </div>
 
-              {/* Compact Output Format + Optional Page Range */}
+              {/* Compact Output Format (DOCX default) + Image OCR Toggle + Optional Page Range */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
-                  {(['pdf', 'docx'] as const).map((fmt) => (
+                  {(['docx', 'pdf'] as const).map((fmt) => (
                     <button
                       key={fmt}
                       type="button"
@@ -1222,9 +1366,9 @@ export function OcrTranslatePageClient({
                           : 'text-muted-foreground hover:text-foreground'
                       )}
                     >
-                      {fmt === 'pdf'
-                        ? tOcrWb('outputFormatPdf')
-                        : tOcrWb('outputFormatDocx')}
+                      {fmt === 'docx'
+                        ? tOcrWb('outputFormatDocx')
+                        : tOcrWb('outputFormatPdf')}
                     </button>
                   ))}
                 </div>
@@ -1241,42 +1385,134 @@ export function OcrTranslatePageClient({
                 ) : null}
               </div>
 
+              {/* Translate Images in Document Toggle (default ON, user can disable for digital PDFs) */}
+              <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-muted/25 px-3.5 py-2.5">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-foreground">
+                    {wb(
+                      'transImageLabel',
+                      'Translate text inside images (required for scanned PDFs)'
+                    )}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    {isSourceImage
+                      ? wb(
+                          'transImageImageFileHint',
+                          'Automatically enabled for uploaded image files.'
+                        )
+                      : wb(
+                          'transImageHint',
+                          'Keep enabled for scanned PDFs and embedded charts. Turn off for text-only digital PDFs if desired.'
+                        )}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isSourceImage ? true : translateImages}
+                  aria-label={wb(
+                    'transImageLabel',
+                    'Translate text inside images'
+                  )}
+                  disabled={isSourceImage}
+                  onClick={() => setTranslateImages((v) => !v)}
+                  className={cn(
+                    'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60',
+                    (isSourceImage ? true : translateImages)
+                      ? 'border-primary bg-primary'
+                      : 'border-border bg-muted-foreground/25'
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'pointer-events-none block size-4 rounded-full bg-white shadow-xs transition-transform',
+                      (isSourceImage ? true : translateImages)
+                        ? 'translate-x-5.5'
+                        : 'translate-x-1'
+                    )}
+                  />
+                </button>
+              </div>
+
               {showAdvanced && !isSourceImage ? (
                 <div className="rounded-lg border border-border bg-muted/25 p-3">
-                  <input
-                    type="text"
-                    value={pageRangeInput}
-                    onChange={(e) => setPageRangeInput(e.target.value)}
-                    placeholder={tOcrWb('ocrPageRangePlaceholder')}
-                    className="h-9 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
-                  />
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-medium text-muted-foreground">
+                      {wb('pageRangeToggle', 'Page range (optional)')}
+                    </span>
+                    <input
+                      type="text"
+                      value={pageRangeInput}
+                      onChange={(e) => setPageRangeInput(e.target.value)}
+                      placeholder={tOcrWb('ocrPageRangePlaceholder')}
+                      className="h-9 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
+                    />
+                  </label>
+                </div>
+              ) : null}
+
+              {estimatedCredits ? (
+                <div className="flex items-center justify-between rounded-lg border border-border/70 bg-muted/20 px-3.5 py-2 text-xs text-muted-foreground">
+                  <span>
+                    {wb('estimatedCreditsLabel', 'Estimated cost before start')}
+                  </span>
+                  <span className="font-medium tabular-nums text-foreground">
+                    {estimatedCredits.pages}p · {estimatedCredits.credits}{' '}
+                    {wb('creditsUnit', 'credits')}
+                  </span>
                 </div>
               ) : null}
 
               {/* Primary Action CTA */}
-              <button
-                type="button"
-                onClick={handleStartTranslation}
-                disabled={!documentId || !targetLang || starting}
-                className={cn(
-                  'flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium',
-                  TRANSLATE_PRIMARY_CTA_CLASSNAME
-                )}
-              >
-                {starting ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <Languages className="size-4" />
-                )}
-                {starting
-                  ? tTranslate('submitting')
-                  : tOcrWb('startTranslateBtn')}
-              </button>
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  onClick={handleStartTranslation}
+                  disabled={!documentId || !targetLang || starting}
+                  className={cn(
+                    'flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium',
+                    TRANSLATE_PRIMARY_CTA_CLASSNAME,
+                    (!documentId || !targetLang || starting) &&
+                      'cursor-not-allowed opacity-50'
+                  )}
+                >
+                  {starting ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <Languages className="size-4" />
+                  )}
+                  {starting
+                    ? tTranslate('submitting')
+                    : tOcrWb('startTranslateBtn')}
+                </button>
+                {!documentId || !targetLang ? (
+                  <p className="text-center text-xs text-muted-foreground">
+                    {!documentId
+                      ? wb(
+                          'ctaHintUploadFirst',
+                          'Upload a PDF or image to get started.'
+                        )
+                      : wb(
+                          'ctaHintSelectTarget',
+                          'Select a target language to start translation.'
+                        )}
+                  </p>
+                ) : null}
+              </div>
 
               {submitError ? (
-                <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-center text-xs text-destructive">
-                  {submitError}
-                </p>
+                <div className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3.5 py-2.5 text-center text-xs text-destructive">
+                  <p>{submitError}</p>
+                  {insufficientCredits ? (
+                    <button
+                      type="button"
+                      onClick={() => router.push('/pricing')}
+                      className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:opacity-90"
+                    >
+                      {wb('goToPricingBtn', 'View credit plans')}
+                    </button>
+                  ) : null}
+                </div>
               ) : null}
             </div>
           )}

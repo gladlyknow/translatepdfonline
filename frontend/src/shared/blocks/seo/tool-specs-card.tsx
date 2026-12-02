@@ -44,7 +44,7 @@ const LABELS: Record<string, SpecLabels> = {
     processing: 'Execution mode',
     account: 'Access & billing',
     retention: 'Retention policy',
-    serverValue: 'Encrypted cloud OCR & conversion worker',
+    serverValue: 'Encrypted cloud OCR & conversion service',
     localValue: 'Browser-local execution (files stay on device)',
     accountValue: 'Sign-in required; billed at displayed credit rate',
     freeValue: 'Free browser-local tool',
@@ -254,22 +254,17 @@ export function ToolSpecsCard({
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-5 py-3.5">
           <h2 className="text-sm font-semibold text-foreground">{l.heading}</h2>
-          {(locale === 'en' || locale === 'zh') && (
-            <Link
-              href="/security"
-              className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {l.securityLink}
-            </Link>
-          )}
+          <Link
+            href="/security"
+            className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {l.securityLink}
+          </Link>
         </div>
 
-        <dl className="grid divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
+        <dl className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
           {rows.map((row) => (
-            <div
-              key={row.label}
-              className="space-y-1 border-border p-4 sm:border-b sm:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-last-child(-n+3)]:border-b-0"
-            >
+            <div key={row.label} className="space-y-1 bg-card p-4">
               <dt className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                 {row.label}
               </dt>

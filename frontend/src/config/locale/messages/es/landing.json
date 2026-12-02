@@ -2,7 +2,7 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Translate PDF Online",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
@@ -24,9 +24,14 @@
           "children": []
         },
         {
-          "title": "Comparacion de Contratos",
+          "title": "Comparar",
           "url": "/contract-comparison",
           "icon": "GitCompare"
+        },
+        {
+          "title": "Blog",
+          "url": "/blog",
+          "icon": "BookOpen"
         },
         {
           "title": "Precios",
@@ -52,9 +57,9 @@
           "icon": "CreditCard"
         },
         {
-          "title": "Actividad",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "Historial",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -63,11 +68,11 @@
     "show_locale": true,
     "topbanner": {
       "id": "signup-bonus-2026",
-      "promoBefore": "Regístrese y obtenga ",
+      "promoBefore": "Regístrate y recibe ",
       "promoCredits": "{credits} créditos",
-      "promoMiddle": " — ",
+      "promoMiddle": " ",
       "promoFree": "gratis",
-      "promoAfter": "para procesar documentos. El coste actual se muestra antes de cada tarea.",
+      "promoAfter": " para procesar documentos. Verás el coste antes de iniciar cada tarea.",
       "buttonText": "Registrarse",
       "href": "/sign-up",
       "target": "_self",
@@ -77,15 +82,111 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Translate PDF Online",
-      "description": "Traducción de PDF con OCR, conversión y comparación de documentos en 10 idiomas. Conservación de diseño según la complejidad del documento; transferencia cifrada y eliminación programada tras unos 7 días.",
+      "title": "TranslatePDFOnline",
+      "description": "Traducción de PDF, OCR y herramientas documentales. Unir, comprimir, dividir y organizar funcionan localmente en tu navegador; los flujos en la nube indican límites y borrado en ~7 días.",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "Translate PDF Online",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
       "url": "/"
+    },
+    "nav": {
+      "items": [
+        {
+          "title": "Traducir y comparar",
+          "children": [
+            {
+              "title": "Traductor de PDF",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "Comparar contratos",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "API REST",
+              "url": "/docs/api"
+            }
+          ]
+        },
+        {
+          "title": "Conversión y OCR",
+          "children": [
+            {
+              "title": "PDF a Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF a Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF a Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "PDF a Texto",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "Imagen a Texto",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG y fotos a Word",
+              "url": "/jpg-to-word"
+            }
+          ]
+        },
+        {
+          "title": "Herramientas locales",
+          "children": [
+            {
+              "title": "Unir PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "Comprimir PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "Dividir PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "Organizar PDF",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
+          "title": "Recursos y confianza",
+          "children": [
+            {
+              "title": "Precios y créditos",
+              "url": "/pricing"
+            },
+            {
+              "title": "Documentación",
+              "url": "/docs"
+            },
+            {
+              "title": "Blog",
+              "url": "/blog"
+            },
+            {
+              "title": "Sobre nosotros",
+              "url": "/about"
+            },
+            {
+              "title": "Seguridad y datos",
+              "url": "/security"
+            }
+          ]
+        }
+      ]
     },
     "support_label": "Soporte:",
     "support_email": "hello@translatepdfonline.com",
@@ -115,7 +216,7 @@
     "agreement": {
       "items": [
         {
-          "title": "Términos del servicio",
+          "title": "Términos de servicio",
           "url": "/terms-of-service"
         },
         {
@@ -126,98 +227,6 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true,
-    "nav": {
-      "items": [
-        {
-          "title": "Traducción y comparación",
-          "children": [
-            {
-              "title": "Traductor PDF OCR",
-              "url": "/ocrtranslator"
-            },
-            {
-              "title": "Comparación de documentos",
-              "url": "/contract-comparison"
-            },
-            {
-              "title": "PDF a Texto",
-              "url": "/pdf-to-text"
-            },
-            {
-              "title": "Imagen a Texto",
-              "url": "/image-to-text"
-            }
-          ]
-        },
-        {
-          "title": "Conversión de documentos",
-          "children": [
-            {
-              "title": "PDF a Word",
-              "url": "/pdf-to-word-doc"
-            },
-            {
-              "title": "PDF a Excel",
-              "url": "/pdf-to-excel"
-            },
-            {
-              "title": "PDF a Markdown",
-              "url": "/pdf-to-md"
-            },
-            {
-              "title": "JPG a Word",
-              "url": "/jpg-to-word"
-            },
-            {
-              "title": "Foto a Word",
-              "url": "/photo-to-word"
-            }
-          ]
-        },
-        {
-          "title": "Herramientas PDF locales",
-          "children": [
-            {
-              "title": "Unir PDF",
-              "url": "/merge-pdf"
-            },
-            {
-              "title": "Comprimir PDF",
-              "url": "/compress-pdf"
-            },
-            {
-              "title": "Dividir PDF",
-              "url": "/split-pdf"
-            },
-            {
-              "title": "Organizar PDF",
-              "url": "/organize-pdf"
-            }
-          ]
-        },
-        {
-          "title": "Documentación y precios",
-          "children": [
-            {
-              "title": "Documentación",
-              "url": "/docs"
-            },
-            {
-              "title": "Guía OCR",
-              "url": "/docs/ocr-workbench"
-            },
-            {
-              "title": "Guía de carga",
-              "url": "/docs/upload"
-            },
-            {
-              "title": "Precios",
-              "url": "/pricing"
-            }
-          ]
-        }
-      ]
-    }
+    "show_locale": true
   }
 }

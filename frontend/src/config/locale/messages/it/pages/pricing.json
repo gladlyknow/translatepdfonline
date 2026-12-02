@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Prezzi",
-    "description": "Crediti di traduzione e piani"
+    "title": "Prezzi e piani crediti — TranslatePDFOnline",
+    "description": "Confronta pacchetti crediti una tantum e abbonamenti per traduzione PDF e OCR. Gli strumenti PDF locali nel browser sono gratuiti."
   },
   "page": {
     "title": "Translate PDF Online — Prezzi",
@@ -64,7 +64,9 @@
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 crediti / mese",
@@ -93,7 +95,9 @@
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "Mensile",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -113,7 +117,7 @@
             "is_featured": false,
             "tip": "Meno gestione rispetto al mensile.",
             "button": {
-              "title": "Abbonati (trimestrale)",
+              "title": "Abbonati",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -123,7 +127,9 @@
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "Trimestrale",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 crediti / 6 mesi",
@@ -142,7 +148,7 @@
             "is_featured": false,
             "tip": "Ottimo equilibrio tra prezzo e impegno.",
             "button": {
-              "title": "Abbonati (6 mesi)",
+              "title": "Abbonati",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -152,7 +158,9 @@
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "Semestrale",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 crediti / anno",
@@ -169,10 +177,10 @@
             "price": "$45",
             "unit": "/ anno",
             "is_featured": false,
-            "label": "Risparmia il 25% rispetto al mensile",
+            "label": "Risparmia 25%",
             "tip": "Costo per credito più basso rispetto a un anno di piano mensile.",
             "button": {
-              "title": "Abbonati (annuale)",
+              "title": "Abbonati",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -182,7 +190,9 @@
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "Annuale",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

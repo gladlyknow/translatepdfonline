@@ -16,5 +16,6 @@
   "fileSizeMb": "{size} MB",
   "pagePrev": "Назад",
   "pageNext": "Вперёд",
-  "pageStatus": "Стр. {current} из {total}"
+  "pageStatus": "Стр. {current} из {total}",
+  "openHistory": "История"
 }

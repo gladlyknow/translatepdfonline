@@ -45,13 +45,24 @@ export async function middleware(request: NextRequest) {
     return apiResponse;
   }
 
+  // 统一解析首段路径（去掉语言前缀）
+  const segments = pathname.split('/').filter(Boolean);
+  const hasLocalePrefix =
+    segments.length > 0 && routing.locales.includes(segments[0]);
+  const headPath = hasLocalePrefix ? segments[1] : segments[0];
+
+  // 已合并路径：/photo-to-word 308 永久重定向至 /jpg-to-word，集中权重消除关键词内耗
+  if (headPath === 'photo-to-word') {
+    const targetPath =
+      hasLocalePrefix && segments[0] !== routing.defaultLocale
+        ? `/${segments[0]}/jpg-to-word`
+        : '/jpg-to-word';
+    const dest = new URL(targetPath + request.nextUrl.search, request.url);
+    return NextResponse.redirect(dest, 308);
+  }
+
   // 已删除的历史路径（旧版 landing 页）一律返回 410 Gone。
   // 否则 next-intl 会重定向到字面量 `/:locale*`（→404）或 locale 首页（Google 判软 404）
-  const segments = pathname.split('/').filter(Boolean);
-  const headPath =
-    segments.length > 0 && routing.locales.includes(segments[0])
-      ? segments[1]
-      : segments[0];
   if (
     headPath === 'showcases' ||
     headPath === 'updates' ||
@@ -131,6 +142,10 @@ export async function middleware(request: NextRequest) {
     pathWithoutLocale.startsWith('/activity') ||
     pathWithoutLocale.startsWith('/sign-') ||
     pathWithoutLocale.startsWith('/auth') ||
+    pathWithoutLocale.startsWith('/forgot-password') ||
+    pathWithoutLocale.startsWith('/reset-password') ||
+    pathWithoutLocale.startsWith('/verify-email') ||
+    pathWithoutLocale.startsWith('/upload') ||
     pathWithoutLocale.startsWith('/pricing') ||
     pathWithoutLocale.startsWith('/contract-comparison/');
 
@@ -139,9 +154,14 @@ export async function middleware(request: NextRequest) {
     pathWithoutLocale.startsWith('/settings') ||
     pathWithoutLocale.startsWith('/activity') ||
     pathWithoutLocale.startsWith('/sign-') ||
-    pathWithoutLocale.startsWith('/auth')
+    pathWithoutLocale.startsWith('/auth') ||
+    pathWithoutLocale.startsWith('/forgot-password') ||
+    pathWithoutLocale.startsWith('/reset-password') ||
+    pathWithoutLocale.startsWith('/verify-email') ||
+    pathWithoutLocale.startsWith('/upload') ||
+    pathWithoutLocale.startsWith('/contract-comparison/')
   ) {
-    intlResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    intlResponse.headers.set('X-Robots-Tag', 'noindex, follow');
   }
 
   const hasSession = Boolean(getSessionCookie(request));

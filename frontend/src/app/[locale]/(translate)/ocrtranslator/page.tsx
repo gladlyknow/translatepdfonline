@@ -9,6 +9,10 @@ import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { SoftwareApplicationJsonLd } from '@/shared/blocks/seo/software-json-ld';
 import {
+  ToolSpecsCard,
+  type ConverterToolSpec,
+} from '@/shared/blocks/seo/tool-specs-card';
+import {
   isOcrWorkbenchMode,
   type OcrWorkbenchSearchParams,
 } from '@/shared/lib/ocr-workbench-mode';
@@ -43,6 +47,123 @@ export async function generateMetadata({
     },
   };
 }
+
+const OCR_TRANSLATOR_SPECS: Record<string, ConverterToolSpec> = {
+  en: {
+    inputFormats: 'Digital PDF, Scanned PDF, PNG, JPG, WebP, BMP',
+    outputFormats: 'Editable Word (DOCX, default) or layout-preserved PDF',
+    sizeLimit: '~37.5 MB raw file (50 MB Base64 API limit)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Auto-deleted after ~7 days; manual delete anytime',
+    comparisonRows: [
+      {
+        scenario: 'Digital PDF (selectable text)',
+        behavior: 'Direct document translation; image OCR toggle can stay on or off',
+        note: 'Default DOCX is easy to edit; switch to PDF for page layout view',
+      },
+      {
+        scenario: 'Scanned PDF / embedded images',
+        behavior: 'Keep image-text translation enabled (default ON) for OCR + translation',
+        note: 'Verify numbers, proper nouns, stamps, and dense tables',
+      },
+      {
+        scenario: 'Single image (PNG / JPG / WebP)',
+        behavior: 'Wrapped into a page automatically with image OCR enabled',
+        note: 'Crop shadows and skewed edges before upload for sharper results',
+      },
+    ],
+  },
+  zh: {
+    inputFormats: '电子版 PDF、扫描件 PDF、PNG、JPG、WebP、BMP',
+    outputFormats: '可编辑 Word（DOCX，默认）或保留版式 PDF',
+    sizeLimit: '原始文件约 37.5 MB（Base64 编码后 ≤ 50 MB）',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: '约 7 天自动清理，支持随时手动删除',
+    comparisonRows: [
+      {
+        scenario: '电子版 PDF（含可选中文字）',
+        behavior: '整篇保留结构翻译；可根据是否含图自由开关「翻译图片内文字」',
+        note: '默认导出 DOCX 方便二次编辑，也可切为 PDF 对照阅读',
+      },
+      {
+        scenario: '扫描件 PDF / 含图文档',
+        behavior: '保持默认开启「翻译图片内文字」，自动识别并翻译扫描页与插图',
+        note: '交付前建议核对专有名词、金额数字、印章与复杂表格',
+      },
+      {
+        scenario: '单页图片（PNG / JPG / WebP）',
+        behavior: '自动封装并启用图片文字翻译',
+        note: '清晰正向拍摄、避免强反光与阴影可显著提升识别准确度',
+      },
+    ],
+  },
+  es: {
+    inputFormats: 'PDF digital, PDF escaneado, PNG, JPG, WebP y BMP',
+    outputFormats: 'Word editable (DOCX, predeterminado) o PDF con diseño conservado',
+    sizeLimit: '~37,5 MB en archivo original (50 MB en Base64)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Eliminación automática a los ~7 días o borrado manual',
+  },
+  fr: {
+    inputFormats: 'PDF numérique, PDF scanné, PNG, JPG, WebP et BMP',
+    outputFormats: 'Word modifiable (DOCX, par défaut) ou PDF avec mise en page',
+    sizeLimit: '~37,5 Mo en fichier brut (50 Mo en Base64)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Suppression automatique après ~7 jours ou suppression manuelle',
+  },
+  it: {
+    inputFormats: 'PDF digitale, PDF scansionato, PNG, JPG, WebP e BMP',
+    outputFormats: 'Word modificabile (DOCX, predefinito) o PDF con impaginazione',
+    sizeLimit: '~37,5 MB file originale (50 MB in Base64)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Eliminazione automatica dopo ~7 giorni o rimozione manuale',
+  },
+  el: {
+    inputFormats: 'Ψηφιακό PDF, σαρωμένο PDF, PNG, JPG, WebP και BMP',
+    outputFormats: 'Επεξεργάσιμο Word (DOCX, προεπιλογή) ή PDF με διάταξη',
+    sizeLimit: '~37,5 MB αρχικό αρχείο (50 MB σε Base64)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Αυτόματη διαγραφή σε ~7 ημέρες ή χειροκίνητη διαγραφή',
+  },
+  ja: {
+    inputFormats: 'デジタル PDF、スキャン PDF、PNG、JPG、WebP、BMP',
+    outputFormats: '編集可能な Word（DOCX・既定）またはレイアウト保持 PDF',
+    sizeLimit: '元ファイル約 37.5 MB（Base64 上限 50 MB）',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: '約 7 日で自動削除（いつでも手動削除可能）',
+  },
+  ko: {
+    inputFormats: '디지털 PDF, 스캔 PDF, PNG, JPG, WebP, BMP',
+    outputFormats: '편집 가능한 Word(DOCX·기본) 또는 레이아웃 유지 PDF',
+    sizeLimit: '원본 파일 약 37.5 MB(Base64 50 MB 한도)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: '약 7일 후 자동 삭제, 언제든 수동 삭제 가능',
+  },
+  de: {
+    inputFormats: 'Digitales PDF, gescanntes PDF, PNG, JPG, WebP, BMP',
+    outputFormats: 'Bearbeitbares Word (DOCX, Standard) oder PDF mit Layout-Erhalt',
+    sizeLimit: '~37,5 MB Originaldatei (50 MB Base64-Limit)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Automatische Löschung nach ~7 Tagen oder jederzeit manuell',
+  },
+  ru: {
+    inputFormats: 'Цифровой PDF, отсканированный PDF, PNG, JPG, WebP, BMP',
+    outputFormats: 'Редактируемый Word (DOCX по умолчанию) или PDF с сохранением вёрстки',
+    sizeLimit: '~37,5 МБ исходный файл (лимит 50 МБ в Base64)',
+    processing: 'server',
+    accountModel: 'account-credits',
+    retention: 'Автоудаление примерно через 7 дней или вручную в любой момент',
+  },
+};
 
 export default async function OcrTranslatorPage({
   params,
@@ -87,8 +208,9 @@ export default async function OcrTranslatorPage({
             applicationCategory="UtilitiesApplication"
             isAccessibleForFree={false}
             url={pageUrl}
+            inLanguage={locale}
           />
-          <HomeFaqJsonLd items={faqItems} />
+          <HomeFaqJsonLd items={faqItems} inLanguage={locale} />
         </>
       ) : null}
 
@@ -118,6 +240,12 @@ export default async function OcrTranslatorPage({
                 </p>
               </div>
             </div>
+
+            <ToolSpecsCard
+              locale={locale}
+              spec={OCR_TRANSLATOR_SPECS[locale] ?? OCR_TRANSLATOR_SPECS.en}
+              className="mt-10 px-0 sm:px-0"
+            />
 
             <div className="mt-12 max-w-3xl">
               <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Precios y planes de créditos — TranslatePDFOnline",
-    "description": "Paquetes de créditos y suscripciones para traducción de PDF en la nube, OCR, conversión de documentos y comparación. Pagos procesados de forma segura con Creem."
+    "description": "Compara paquetes de créditos sin suscripción y planes mensuales o anuales para traducción PDF y OCR. Las herramientas locales son gratuitas."
   },
   "page": {
     "title": "TranslatePDFOnline — Precios",
@@ -15,11 +15,27 @@
         "terms_link_text": "Política completa: Términos de servicio",
         "terms_path": "/terms-of-service",
         "groups": [
-          { "name": "one-time", "title": "Recarga" },
-          { "name": "monthly", "title": "Mensual", "is_featured": true },
-          { "name": "quarterly", "title": "Trimestral" },
-          { "name": "semi-annual", "title": "6 meses" },
-          { "name": "yearly", "title": "Anual" }
+          {
+            "name": "one-time",
+            "title": "Recarga"
+          },
+          {
+            "name": "monthly",
+            "title": "Mensual",
+            "is_featured": true
+          },
+          {
+            "name": "quarterly",
+            "title": "Trimestral"
+          },
+          {
+            "name": "semi-annual",
+            "title": "6 meses"
+          },
+          {
+            "name": "yearly",
+            "title": "Anual"
+          }
         ],
         "items": [
           {
@@ -38,13 +54,19 @@
             "unit": "",
             "is_featured": false,
             "tip": "Recarga puntual sin compromiso mensual.",
-            "button": { "title": "Comprar créditos", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Comprar créditos",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-topup",
             "product_name": "Translate PDF — 500 créditos (recarga)",
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 créditos / mes",
@@ -62,14 +84,20 @@
             "unit": "/ mes",
             "is_featured": true,
             "tip": "Opción equilibrada si traduces con frecuencia.",
-            "button": { "title": "Suscribirse", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Suscribirse",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-monthly",
             "product_name": "Translate PDF — Mensual (550 créditos)",
             "credits": 550,
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "Mensual",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -88,14 +116,20 @@
             "unit": "/ trimestre",
             "is_featured": false,
             "tip": "Menor coste por crédito que el plan mensual.",
-            "button": { "title": "Suscripción trimestral", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Suscribirse",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-quarterly",
             "product_name": "Translate PDF — Trimestral (1600 créditos)",
             "credits": 1600,
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "Trimestral",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 créditos / 6 meses",
@@ -113,14 +147,20 @@
             "unit": "/ 6 meses",
             "is_featured": false,
             "tip": "Buen equilibrio entre precio y volumen.",
-            "button": { "title": "Suscripción 6 meses", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Suscribirse",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-semiannual",
             "product_name": "Translate PDF — Semestral (3300 créditos)",
             "credits": 3300,
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "6 meses",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 créditos / año",
@@ -137,16 +177,22 @@
             "price": "$45",
             "unit": "/ año",
             "is_featured": false,
-            "label": "Ahorra 25 % frente al plan mensual",
+            "label": "Ahorra 25 %",
             "tip": "El coste por crédito más bajo durante todo el año.",
-            "button": { "title": "Suscripción anual", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Suscribirse",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-yearly",
             "product_name": "Translate PDF — Anual (6500 créditos)",
             "credits": 6500,
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "Anual",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

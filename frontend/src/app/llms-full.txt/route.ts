@@ -33,15 +33,15 @@ Supported Interface & Translation Languages (10): English (en), Chinese (zh), Sp
 ## 1. Executive Summary
 
 TranslatePDFOnline (${base}) is a web-based PDF workspace combining two distinct processing models:
-1. **Browser-local PDF utilities** (Merge PDF, Compress PDF, Split PDF, Organize PDF): execute directly inside the user's browser tab using client-side PDF processing. Files are not uploaded to TranslatePDFOnline servers, and no account or credits are required.
-2. **Account-based cloud AI/OCR workflows** (OCR PDF Translation, PDF to Word/Excel/Markdown/Text, Image/JPG/Photo to Word/Text, Document Comparison, REST API v1): require user sign-in and consume account credits based on the active runtime rate shown before job submission.
+1. **Browser-local PDF utilities** (Merge PDF, Compress PDF, Split PDF, Organize PDF): execute directly inside the user's browser tab using client-side PDF processing across all 10 interface languages. Files are not uploaded to TranslatePDFOnline servers, and no account or credits are required.
+2. **Account-based cloud AI/OCR workflows** (OCR PDF Translation, PDF to Word/Excel/Markdown/Text, Image/JPG to Word/Text, Document Comparison, REST API v1): require user sign-in and consume account credits based on the active runtime rate shown before job submission.
 
 ## 2. Complete Tool Specification Matrix
 
 | Tool | Canonical URL | Processing Location | Access Model | Stated Limits |
 | --- | --- | --- | --- | --- |
-| OCR PDF Translator | ${base}/ocrtranslator | Cloud OCR + AI translation + PDF export | Sign-in + account credits | Up to 100 MB per upload; 10 languages |
-| Document Comparison | ${base}/contract-comparison | Cloud OCR + text diff worker | Sign-in + account credits | PDF/DOC/DOCX/WPS/PNG/JPG/BMP/TIFF, up to 50 MB per file |
+| OCR PDF Translator | ${base}/ocrtranslator | Cloud AI document translation + OCR (DOCX default, PDF optional) | Sign-in + account credits | PDF/PNG/JPG/WebP/BMP; ~37.5 MB raw (50 MB Base64); 10 languages; image-text OCR toggle on by default |
+| Document Comparison | ${base}/contract-comparison | Cloud OCR + text diff service | Sign-in + account credits | PDF/DOC/DOCX/WPS/PNG/JPG/BMP/TIFF, up to 50 MB per file |
 ${toolRows}
 
 ## 3. Browser-Local Compression & Rebuild Trade-Offs
@@ -66,11 +66,10 @@ ${toolRows}
 - OpenAPI 3.0 Spec: ${base}/.well-known/openapi.json
 - Auth Headers: \`Authorization: Bearer <API_KEY>\` or \`X-API-Key: <API_KEY>\`
 - Workflow:
-  1. \`POST ${base}/api/v1/upload/presigned\` — get presigned upload URL and \`document_id\`
-  2. PUT file bytes directly to \`upload_url\`
+  1. \`POST ${base}/api/v1/upload/presigned\` — get \`upload_url\`, \`object_key\`, and \`expires_at\` for \`application/pdf\`
+  2. PUT PDF bytes directly to \`upload_url\`
   3. \`POST ${base}/api/v1/translate\` — submit \`{ document_id, source_lang, target_lang, page_range? }\` to receive \`task_id\`
-  4. \`GET ${base}/api/v1/tasks/{taskId}\` — poll task status until \`completed\`
-  5. \`GET ${base}/api/v1/tasks/{taskId}/markdown\` — fetch translated Markdown output
+  4. \`GET ${base}/api/v1/tasks/{taskId}\` — poll task status until \`completed\` and download the translated document
 
 ## 6. Key Reference Pages
 

@@ -1,58 +1,58 @@
 {
   "fields": {
-    "title": "Title",
-    "key": "Key",
-    "created_at": "Created At",
-    "action": "Action",
+    "title": "Название",
+    "key": "Ключ",
+    "created_at": "Создан",
+    "action": "Действие",
     "last_used_at": "Последнее использование"
   },
   "list": {
-    "title": "API Keys",
-    "empty_message": "No API Keys",
+    "title": "API-ключи",
+    "empty_message": "API-ключей пока нет",
     "buttons": {
-      "add": "Create API Key",
-      "edit": "Edit",
-      "delete": "Delete"
+      "add": "Создать API-ключ",
+      "edit": "Изменить",
+      "delete": "Удалить"
     }
   },
   "add": {
-    "title": "Create API Key",
+    "title": "Создать API-ключ",
     "crumbs": {
-      "apikeys": "API Keys",
-      "add": "Create API Key"
+      "apikeys": "API-ключи",
+      "add": "Создать"
     },
     "buttons": {
-      "submit": "Create"
+      "submit": "Создать"
     }
   },
   "edit": {
-    "title": "Edit API Key",
+    "title": "Изменить API-ключ",
     "crumbs": {
-      "apikeys": "API Keys",
-      "edit": "Edit API Key"
+      "apikeys": "API-ключи",
+      "edit": "Изменить"
     },
     "buttons": {
-      "submit": "Update"
+      "submit": "Обновить"
     }
   },
   "delete": {
-    "title": "Delete API Key",
+    "title": "Удалить API-ключ",
     "crumbs": {
-      "apikeys": "API Keys",
-      "delete": "Delete API Key"
+      "apikeys": "API-ключи",
+      "delete": "Удалить"
     },
     "buttons": {
-      "submit": "Confirm Delete"
+      "submit": "Подтвердить удаление"
     }
   },
   "usage": {
     "title": "Использование API",
-    "total_calls": "Всего вызовов",
-    "credits_consumed": "Потраченные кредиты"
+    "total_calls": "Всего запросов",
+    "credits_consumed": "Израсходовано кредитов"
   },
   "create_success": {
     "title": "API-ключ создан",
-    "message": "Скопируйте и сохраните API-ключ. Он больше не будет показан.",
+    "message": "Скопируйте и надёжно сохраните ключ — повторно он показан не будет.",
     "copy_key": "Копировать ключ",
     "copied": "Скопировано"
   }

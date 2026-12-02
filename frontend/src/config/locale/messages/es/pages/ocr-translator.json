@@ -1,50 +1,50 @@
 {
   "metadata": {
-    "title": "Traductor OCR de PDF para documentos escaneados",
-    "description": "Reconoce texto en PDF escaneados con OCR, revisa los bloques, traduce a idiomas compatibles y exporta el resultado. Es necesario iniciar sesión."
+    "title": "Traducir PDF online (OCR) — Word (DOCX) y PDF | TranslatePDFOnline",
+    "description": "Traduce PDF digitales, escaneados e imágenes en 10 idiomas a Word editable (DOCX, predeterminado) o PDF con diseño conservado y comparación lado a lado."
   },
   "eyebrow": "Traducción de documentos PDF",
   "h1": "Traducir documentos PDF online",
-  "intro": "Sube un PDF digital o escaneado, elige el idioma de destino y descarga el archivo traducido en PDF o Word. Abre la vista comparativa solo cuando la necesites.",
-  "useCasesTitle": "Útil para",
-  "useCases": "Artículos académicos escaneados, documentos de proveedores, manuales y otros PDF cuyo texto no se puede seleccionar ni copiar.",
+  "intro": "Sube un PDF digital, escaneado o imagen, elige el idioma de destino y descarga Word editable (DOCX) o PDF. Abre la comparación lado a lado cuando la necesites.",
+  "useCasesTitle": "Ideal para",
+  "useCases": "Artículos académicos escaneados, contratos de proveedores, manuales técnicos, facturas y PDF con gráficos en 10 idiomas.",
   "limitsTitle": "Antes de empezar",
-  "limits": "Es necesario iniciar sesión. Los escaneos borrosos, la escritura manual, las tablas complejas, las fuentes poco comunes y los PDF protegidos pueden requerir revisión manual.",
+  "limits": "Requiere iniciar sesión. El límite práctico es de ~37,5 MB (50 MB en Base64). Escaneos borrosos, escritura a mano o tablas complejas requieren revisión.",
   "workflow": {
-    "title": "Cómo funciona la traducción con OCR",
-    "intro": "Este flujo sirve cuando cada página es una imagen y la extracción normal del PDF no produce texto seleccionable con suficiente fiabilidad.",
-    "step1Title": "Sube el PDF escaneado",
-    "step1Description": "Inicia sesión, elige el PDF basado en imágenes e indica los idiomas de origen y destino. Si el documento ya contiene texto digital limpio, usa el traductor normal.",
-    "step2Title": "Reconoce texto y estructura",
-    "step2Description": "El OCR detecta bloques de texto, orden de lectura, tablas y regiones de la página. La calidad del escaneo y la estructura del documento influyen en el resultado.",
-    "step3Title": "Revisa los bloques detectados",
-    "step3Description": "Compara la página original con el resultado del banco de trabajo. Corrige nombres, cifras, títulos y orden de lectura antes de confiar en la traducción.",
-    "step4Title": "Traduce y exporta",
-    "step4Description": "Traduce el contenido revisado, comprueba las páginas finales y genera una salida en PDF, Markdown o HTML."
+    "title": "Cómo funciona la traducción de PDF",
+    "intro": "Un solo flujo unificado para PDF digitales y escaneados, con OCR de imágenes activado por defecto y salida directa en DOCX o PDF.",
+    "step1Title": "Sube tu PDF o imagen",
+    "step1Description": "Inicia sesión y sube un PDF digital, escaneado o imagen PNG/JPG/WebP (hasta ~37,5 MB).",
+    "step2Title": "Elige idiomas y formato",
+    "step2Description": "Selecciona el idioma de destino, mantén Word (DOCX) o cambia a PDF, y ajusta el interruptor de texto en imágenes o el rango de páginas.",
+    "step3Title": "OCR y traducción automática",
+    "step3Description": "El servicio reconoce texto e imágenes incrustadas preservando la estructura del documento siempre que sea posible.",
+    "step4Title": "Descarga o compara",
+    "step4Description": "Descarga tu DOCX o PDF al instante o abre la vista lado a lado para verificar páginas frente al original."
   },
   "review": {
     "title": "Qué conviene revisar",
-    "description": "Comprueba nombres, fechas, medidas, celdas de tablas, notas al pie, sellos y texto junto a los bordes. En documentos legales, académicos o financieros, compara siempre con el original."
+    "description": "Comprueba nombres propios, fechas, importes, celdas de tabla, notas al pie y sellos antes de compartir documentos legales o financieros."
   },
   "outputs": {
-    "title": "Formatos de salida",
-    "description": "El banco de trabajo puede generar PDF, Markdown y HTML. Conserva la estructura cuando es técnicamente posible, pero las tablas complejas, las fuentes poco comunes y los escaneos de baja resolución pueden requerir edición."
+    "title": "Salida en Word (DOCX) o PDF",
+    "description": "Por defecto se genera Word editable (DOCX) y puedes cambiar a PDF antes de iniciar. Mantén activada la traducción de imágenes para documentos escaneados."
   },
   "privacy": {
-    "title": "Cuenta y tratamiento de archivos",
-    "description": "Es necesario iniciar sesión y las tareas quedan separadas por cuenta. Los documentos y objetos almacenados suelen programarse para eliminación tras unos siete días, según la política de privacidad y las excepciones legales."
+    "title": "Aislamiento y retención",
+    "description": "Cada tarea queda aislada en tu cuenta y puedes borrarla en cualquier momento. Los archivos en la nube se eliminan automáticamente tras unos 7 días."
   },
   "faq": {
-    "title": "Preguntas sobre la traducción OCR de PDF",
-    "q1": "¿Cuándo debo usar OCR en lugar del traductor normal?",
-    "a1": "Usa OCR si no puedes seleccionar ni copiar el texto porque las páginas son imágenes escaneadas. Para un PDF digital con texto incrustado, empieza con el traductor normal.",
-    "q2": "¿El OCR reconoce bien la escritura manual y las tablas complejas?",
-    "a2": "El resultado depende de la calidad de imagen, el tipo de letra manuscrita, los bordes de la tabla y el orden de lectura. Revisa esas zonas en lugar de asumir una reproducción perfecta.",
-    "q3": "¿Qué formatos puedo descargar desde el banco OCR?",
-    "a3": "Después del reconocimiento y la traducción se pueden preparar archivos PDF, Markdown y HTML. Revisa el archivo generado antes de publicarlo o compartirlo.",
-    "q4": "¿Necesito una cuenta y cuánto tiempo se guardan los archivos?",
-    "a4": "Debes iniciar sesión para subir y procesar archivos. Los documentos y objetos relacionados se conservan normalmente unos siete días antes de su eliminación programada; consulta la política de privacidad para ver los detalles."
+    "title": "Preguntas sobre la traducción de PDF",
+    "q1": "¿Funciona con PDF digitales y escaneados?",
+    "a1": "Sí. Ambos se procesan aquí. Mantén activado «Traducir texto en imágenes» para escaneos o desactívalo en PDF de solo texto.",
+    "q2": "¿Qué formatos de salida puedo elegir?",
+    "a2": "Word (DOCX) viene seleccionado por defecto para facilitar la edición, y puedes cambiar a PDF con diseño conservado antes de iniciar.",
+    "q3": "¿Para qué sirve el interruptor de imágenes?",
+    "a3": "Activa el reconocimiento OCR en páginas escaneadas y gráficos incrustados (imprescindible para escaneos). En PDF puramente digitales puedes desactivarlo.",
+    "q4": "¿Necesito cuenta y cuánto se guardan los archivos?",
+    "a4": "Sí, se requiere cuenta para la traducción en la nube. Los archivos se eliminan automáticamente tras unos 7 días o manualmente desde tu historial."
   },
-  "reviewedLabel": "Información del producto revisada el 27 de octubre de 2026. Las funciones, los créditos y la disponibilidad pueden depender de la configuración vigente de la cuenta y del servicio.",
-  "guideLink": "Consulta la guía detallada del banco de trabajo OCR"
+  "reviewedLabel": "Información verificada el 2 de diciembre de 2026. 10 idiomas compatibles.",
+  "guideLink": "Leer la guía de traducción PDF y OCR"
 }

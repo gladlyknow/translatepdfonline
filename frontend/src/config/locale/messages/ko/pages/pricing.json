@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "요금",
-    "description": "번역 크레딧 및 요금제"
+    "title": "요금제 및 크레딧 안내 — TranslatePDFOnline",
+    "description": "일회성 크레딧 팩과 월간·분기·반기·연간 구독 요금제를 비교하세요. 브라우저 로컬 PDF 도구 4종은 무료입니다."
   },
   "page": {
     "title": "Translate PDF Online — 요금",
@@ -15,11 +15,27 @@
         "terms_link_text": "전체 정책: 서비스 약관",
         "terms_path": "/terms-of-service",
         "groups": [
-          { "name": "one-time", "title": "충전" },
-          { "name": "monthly", "title": "월간", "is_featured": true },
-          { "name": "quarterly", "title": "분기" },
-          { "name": "semi-annual", "title": "6개월" },
-          { "name": "yearly", "title": "연간" }
+          {
+            "name": "one-time",
+            "title": "충전"
+          },
+          {
+            "name": "monthly",
+            "title": "월간",
+            "is_featured": true
+          },
+          {
+            "name": "quarterly",
+            "title": "분기"
+          },
+          {
+            "name": "semi-annual",
+            "title": "6개월"
+          },
+          {
+            "name": "yearly",
+            "title": "연간"
+          }
         ],
         "items": [
           {
@@ -48,7 +64,9 @@
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 크레딧 / 월",
@@ -77,7 +95,9 @@
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "월간",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -87,7 +107,7 @@
             "features": [
               "각 청구 주기마다 1600크레딧",
               "번역 페이지당 {creditsPerPage}크레딧",
-              "청구에서 언제든 해지"
+              "결제 관리에서 언제든 해지"
             ],
             "interval": "quarter",
             "amount": 1300,
@@ -97,7 +117,7 @@
             "is_featured": false,
             "tip": "월간보다 관리가 덜 번거롭습니다.",
             "button": {
-              "title": "분기 구독",
+              "title": "구독하기",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -107,7 +127,9 @@
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "분기",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 크레딧 / 6개월",
@@ -116,7 +138,7 @@
             "features": [
               "각 청구 주기마다 3300크레딧",
               "번역 페이지당 {creditsPerPage}크레딧",
-              "청구에서 언제든 해지"
+              "결제 관리에서 언제든 해지"
             ],
             "interval": "six-months",
             "amount": 2500,
@@ -126,7 +148,7 @@
             "is_featured": false,
             "tip": "가격과 약정의 균형이 좋습니다.",
             "button": {
-              "title": "6개월 구독",
+              "title": "구독하기",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -136,7 +158,9 @@
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "반기",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 크레딧 / 년",
@@ -145,7 +169,7 @@
             "features": [
               "매년 6500크레딧",
               "번역 페이지당 {creditsPerPage}크레딧",
-              "청구에서 언제든 해지"
+              "결제 관리에서 언제든 해지"
             ],
             "interval": "year",
             "amount": 4500,
@@ -153,10 +177,10 @@
             "price": "$45",
             "unit": "/ 년",
             "is_featured": false,
-            "label": "월간을 1년 내면 대비 25% 절약",
+            "label": "25% 할인",
             "tip": "1년간 월간 결제 대비 크레딧 단가가 가장 낮습니다.",
             "button": {
-              "title": "연간 구독",
+              "title": "구독하기",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -166,7 +190,9 @@
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "연간",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

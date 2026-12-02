@@ -2,7 +2,7 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Translate PDF Online",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
@@ -24,7 +24,7 @@
           "children": []
         },
         {
-          "title": "Contract Comparison",
+          "title": "Compare",
           "url": "/contract-comparison",
           "icon": "GitCompare"
         },
@@ -57,9 +57,9 @@
           "icon": "CreditCard"
         },
         {
-          "title": "Activity",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "History",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -72,7 +72,7 @@
       "promoCredits": "{credits} credits",
       "promoMiddle": " — ",
       "promoFree": "free",
-      "promoAfter": " for document processing. Current costs are shown before each task.",
+      "promoAfter": " for document processing. Estimated credits are shown before each task.",
       "buttonText": "Sign up",
       "href": "/sign-up",
       "target": "_self",
@@ -82,11 +82,11 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Translate PDF Online",
-      "description": "PDF translation, OCR and document utilities. Merge, compress, split and page organization run locally in your browser; server-based tools state their processing and retention behavior on each page.",
+      "title": "TranslatePDFOnline",
+      "description": "PDF translation, OCR, and document utilities. Merge, compress, split, and organize run locally in your browser; cloud workflows clearly state limits and 7-day deletion.",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "Translate PDF Online",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
@@ -98,7 +98,7 @@
           "title": "Translate & Compare",
           "children": [
             {
-              "title": "OCR PDF Translator",
+              "title": "PDF Translator",
               "url": "/ocrtranslator"
             },
             {
@@ -106,7 +106,7 @@
               "url": "/contract-comparison"
             },
             {
-              "title": "Developer REST API",
+              "title": "REST API",
               "url": "/docs/api"
             }
           ]
@@ -135,12 +135,8 @@
               "url": "/image-to-text"
             },
             {
-              "title": "JPG to Word",
+              "title": "JPG & Photo to Word",
               "url": "/jpg-to-word"
-            },
-            {
-              "title": "Photo to Word",
-              "url": "/photo-to-word"
             }
           ]
         },

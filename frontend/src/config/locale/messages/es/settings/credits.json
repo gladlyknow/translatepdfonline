@@ -1,26 +1,26 @@
 {
   "fields": {
-    "transaction_no": "Transaction No",
-    "description": "Description",
-    "type": "Type",
-    "scene": "Scene",
-    "credits": "Credits",
-    "expires_at": "Expires At",
-    "created_at": "Created At",
-    "action": "Action"
+    "transaction_no": "N.º operación",
+    "description": "Descripción",
+    "type": "Tipo",
+    "scene": "Uso",
+    "credits": "Créditos",
+    "expires_at": "Caduca el",
+    "created_at": "Fecha",
+    "action": "Acción"
   },
   "list": {
-    "title": "Credits Records",
+    "title": "Movimientos de créditos",
     "tabs": {
-      "all": "All",
-      "grant": "Grant",
-      "consume": "Consume"
+      "all": "Todos",
+      "grant": "Recarga",
+      "consume": "Consumo"
     }
   },
   "view": {
-    "title": "Credits Balance",
+    "title": "Saldo de créditos",
     "buttons": {
-      "purchase": "Purchase Credits"
+      "purchase": "Comprar créditos"
     }
   }
 }

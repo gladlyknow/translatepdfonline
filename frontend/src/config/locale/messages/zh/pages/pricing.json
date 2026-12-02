@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "价格与积分套餐 — TranslatePDFOnline",
-    "description": "云端 PDF 翻译、OCR、格式转换与合同文档对比的透明积分与订阅方案。浏览器本地合并、压缩、拆分与整理工具免费使用且不消耗积分。"
+    "title": "定价与积分方案 — TranslatePDFOnline",
+    "description": "对比一次性积分包与月付/季付/半年付/年付订阅方案。浏览器本地 PDF 合并、压缩、拆分和整理工具免费使用。"
   },
   "page": {
     "title": "Translate PDF Online — 定价",
@@ -64,7 +64,9 @@
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "每月 550 积分",
@@ -83,7 +85,7 @@
             "is_featured": true,
             "tip": "经常翻译更划算。",
             "button": {
-              "title": "订阅月付",
+              "title": "立即订阅",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -93,7 +95,9 @@
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "月付",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -113,7 +117,7 @@
             "is_featured": false,
             "tip": "比月付更省心。",
             "button": {
-              "title": "订阅季付",
+              "title": "立即订阅",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -123,7 +127,9 @@
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "季付",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "每半年 3300 积分",
@@ -142,7 +148,7 @@
             "is_featured": false,
             "tip": "价格与周期平衡。",
             "button": {
-              "title": "订阅半年付",
+              "title": "立即订阅",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -152,7 +158,9 @@
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "半年付",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "每年 6500 积分",
@@ -169,10 +177,10 @@
             "price": "$45",
             "unit": "/ 年",
             "is_featured": false,
-            "label": "相比月付节省 25%",
+            "label": "省 25%",
             "tip": "单积分成本更低。",
             "button": {
-              "title": "订阅年付",
+              "title": "立即订阅",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -182,7 +190,9 @@
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "年付",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

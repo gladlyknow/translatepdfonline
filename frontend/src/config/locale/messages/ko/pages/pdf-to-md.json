@@ -1,5 +1,5 @@
 {
-  "metaTitle": "PDF를 Markdown으로 변환 — 온라인 PDF→MD 변환기, AI OCR",
+  "metaTitle": "PDF Markdown(.md) 변환 — 구조화 OCR | TranslatePDFOnline",
   "metaDescription": "온라인 PDF를 Markdown으로 변환하세요. AI 기반 PDF→Markdown 변환기가 모든 PDF에서 텍스트, 표, 이미지를 추출해 깔끔한 .md 파일로 재구성합니다. 설치 불필요.",
   "keywords": "PDF를 Markdown으로 변환, PDF Markdown 변환기, PDF MD 변환 온라인, PDF를 MD로, PDF Markdown 변환 온라인, 스캔 PDF Markdown, AI PDF Markdown 변환, PDF md 파일 변환, PDF Markdown 추출",
   "heroTitle": "PDF를 Markdown으로 변환 — 온라인에서 PDF를 .md 파일로 간편 변환",
@@ -20,7 +20,7 @@
   "why1Desc": "AI 문자 추출이 어지러운 PDF를 제목, 문단, 표, 이미지가 올바른 순서로 정리된 Markdown으로 재구성합니다.",
   "why2Title": "스캔 PDF도 지원",
   "why2Desc": "디지털 PDF뿐 아니라 스캔 문서와 이미지 기반 PDF에도 사용할 수 있습니다.",
-  "why3Title": "온라인으로 안전하게",
+  "why3Title": "안전하고 깔끔한 Markdown 변환",
   "why3Desc": "변환하려면 로그인이 필요합니다. 현재 설정에서 활성화된 경우 시작 크레딧을 사용할 수 있으며, 파일은 변환 목적으로만 안전하게 처리됩니다.",
   "faqHeading": "PDF→Markdown 변환 FAQ",
   "seoFaq": {
@@ -54,7 +54,7 @@
   "stepUploaded": "업로드 완료",
   "stepConverting": "변환 중",
   "stepReady": "완료",
-  "btnUploadStart": "업로드 및 Markdown로 변환",
+  "btnUploadStart": "Markdown으로 변환",
   "btnUploading": "업로드 중...",
   "btnConverting": "PDF를 Markdown으로 변환 중...",
   "btnDownload": "Markdown 다운로드",

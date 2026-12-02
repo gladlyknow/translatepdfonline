@@ -1,6 +1,6 @@
 {
   "metaTitle": "Blog — PDF-Tipps, Tutorials & Produkt-Updates | TranslatePDFOnline",
-  "metaDescription": "Lesen Sie über PDF-Tools, OCR-Tipps, Dokumentenkonvertierungsanleitungen und Produkt-Updates. Fachartikel zur PDF-Übersetzung, PDF-zu-Word-Konvertierung und Workflow-Tipps.",
+  "metaDescription": "Lesen Sie über PDF-Tools, OCR-Tipps, Anleitungen zur Dokumentenkonvertierung und Produkt-Updates. Fachartikel zur PDF-Übersetzung, PDF-zu-Word-Konvertierung und Workflow-Tipps.",
   "heroTitle": "Blog",
   "heroText": "PDF-Tipps, Tutorials und Produkt-Updates vom TranslatePDFOnline-Team.",
   "readMore": "Weiterlesen",
@@ -9,5 +9,7 @@
   "backToBlog": "← Zurück zum Blog",
   "noPosts": "Noch keine Beiträge. Schauen Sie bald wieder vorbei!",
   "previousPage": "Zurück",
-  "nextPage": "Weiter"
+  "nextPage": "Weiter",
+  "eyebrow": "Ratgeber & Updates",
+  "defaultCategory": "PDF-Guide"
 }

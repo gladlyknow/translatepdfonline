@@ -7,6 +7,7 @@ import {
   classifyBaiduDocTranslateError,
   clearBaiduDocTranslateTokenCache,
   createBaiduLlmDocTranslation,
+  normalizeBaiduOutputFormat,
   queryBaiduLlmDocTranslation,
   sanitizeBaiduFilenamePrefix,
   toBaiduDocTranslateLang,
@@ -45,9 +46,22 @@ test('sanitizeBaiduFilenamePrefix enforces <= 50 char Baidu limit and strips uns
   const longName =
     'very_long_contract_filename_with_many_characters_2026_final_v3_signed_copy.pdf';
   const prefix = sanitizeBaiduFilenamePrefix(longName);
-  assert.ok(prefix.length <= 53); // 42 + '_translated'
+  assert.ok(prefix.length <= 50, `expected <= 50 chars, got ${prefix.length}`);
   assert.doesNotMatch(prefix, /[\\/:*?"<>|]/);
-  assert.equal(sanitizeBaiduFilenamePrefix('测试/合同?.pdf'), '测试_合同__translated');
+  assert.equal(
+    sanitizeBaiduFilenamePrefix('测试/合同?.pdf'),
+    '测试_合同__translated'
+  );
+  const longZh =
+    '这是一份非常非常非常长的中文科研论文与供应商合作协议最终定稿签字扫描版文档2026.pdf';
+  assert.ok(Array.from(sanitizeBaiduFilenamePrefix(longZh)).length <= 50);
+});
+
+test('normalizeBaiduOutputFormat defaults to docx and supports pdf override', () => {
+  assert.equal(normalizeBaiduOutputFormat(undefined), 'docx');
+  assert.equal(normalizeBaiduOutputFormat(''), 'docx');
+  assert.equal(normalizeBaiduOutputFormat('docx'), 'docx');
+  assert.equal(normalizeBaiduOutputFormat('PDF'), 'pdf');
 });
 
 test('wrapImageBytesAsSinglePagePdf wraps a PNG into a valid 1-page PDF', async () => {
@@ -163,6 +177,8 @@ test('OAuth token cache hits and refreshes once automatically on error_code 110'
 test('classifyBaiduDocTranslateError distinguishes retryable and terminal errors', () => {
   assert.equal(classifyBaiduDocTranslateError(18, 'QPS limit').retryable, true);
   assert.equal(classifyBaiduDocTranslateError(10000, 'Internal').retryable, true);
+  assert.equal(classifyBaiduDocTranslateError(10004, 'Too many').retryable, true);
+  assert.equal(classifyBaiduDocTranslateError(216100, 'Invalid').retryable, false);
   assert.equal(classifyBaiduDocTranslateError(216202, 'Oversize').retryable, false);
   assert.equal(classifyBaiduDocTranslateError(31005, 'Quota').retryable, false);
   assert.equal(classifyBaiduDocTranslateError(111, 'Expired').isTokenExpired, true);

@@ -28,5 +28,8 @@
     "a4": "Después de enviar una traducción, recibes un task_id. Consulta GET /api/tasks/{task_id} para verificar el estado.",
     "q5": "¿Hay un límite de velocidad en la API?",
     "a5": "Sí, cada clave API está limitada a 60 solicitudes por minuto. Si excedes este límite, recibirás una respuesta 429."
-  }
+  },
+  "breadcrumbDocs": "Documentación",
+  "eyebrow": "Referencia REST API v1",
+  "codeExamplesHeading": "Ejemplos de código"
 }

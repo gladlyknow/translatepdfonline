@@ -13,7 +13,7 @@
   "phaseQueued": "Task queued, waiting to start",
   "phaseStarted": "Starting translation task...",
   "phasePreprocess": "Preprocessing PDF (layout analysis, model loading)",
-  "phaseTranslating": "Translating with DeepSeek...",
+  "phaseTranslating": "Translating document with AI...",
   "phaseUploading": "Uploading result to storage...",
   "phaseGenerating": "Generating translated PDF...",
   "failedRetryHint": "You can retry later or try a different document/page range.",

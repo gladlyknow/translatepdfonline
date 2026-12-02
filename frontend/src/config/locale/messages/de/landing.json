@@ -2,7 +2,7 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Translate PDF Online",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
@@ -20,13 +20,18 @@
         },
         {
           "id": "tools-menu",
-          "title": "Werkzeuge",
+          "title": "Tools",
           "children": []
         },
         {
-          "title": "Vertragsvergleich",
+          "title": "Vergleich",
           "url": "/contract-comparison",
           "icon": "GitCompare"
+        },
+        {
+          "title": "Blog",
+          "url": "/blog",
+          "icon": "BookOpen"
         },
         {
           "title": "Preise",
@@ -34,7 +39,7 @@
           "icon": "DollarSign"
         },
         {
-          "title": "Dokumentation",
+          "title": "Doku",
           "url": "/docs",
           "icon": "BookOpenText"
         }
@@ -52,9 +57,9 @@
           "icon": "CreditCard"
         },
         {
-          "title": "Aktivität",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "Verlauf",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -65,9 +70,9 @@
       "id": "signup-bonus-2026",
       "promoBefore": "Registrieren Sie sich und erhalten Sie ",
       "promoCredits": "{credits} Credits",
-      "promoMiddle": " — ",
+      "promoMiddle": " ",
       "promoFree": "kostenlos",
-      "promoAfter": "für die Dokumentverarbeitung. Die aktuellen Kosten werden vor jedem Auftrag angezeigt.",
+      "promoAfter": " für die Dokumentverarbeitung. Der Verbrauch wird vor jedem Start angezeigt.",
       "buttonText": "Registrieren",
       "href": "/sign-up",
       "target": "_self",
@@ -77,11 +82,11 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Translate PDF Online",
-      "description": "Online-PDF-Übersetzung mit OCR, Dokumentenkonvertierung und Textvergleich für 10 Sprachen. Layout-Erhalt nach technischer Möglichkeit; verschlüsselte Übertragung und geplante Löschung nach etwa 7 Tagen.",
+      "title": "TranslatePDFOnline",
+      "description": "PDF-Übersetzung, OCR und Dokument-Tools. Zusammenfügen, Komprimieren, Teilen und Organisieren laufen lokal im Browser; Cloud-Tools nennen Limits und 7-Tage-Löschung transparent.",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "Translate PDF Online",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
@@ -90,10 +95,10 @@
     "nav": {
       "items": [
         {
-          "title": "PDF-Übersetzung & Vergleich",
+          "title": "Übersetzen & Vergleichen",
           "children": [
             {
-              "title": "OCR-PDF-Übersetzer",
+              "title": "PDF-Übersetzer",
               "url": "/ocrtranslator"
             },
             {
@@ -101,17 +106,13 @@
               "url": "/contract-comparison"
             },
             {
-              "title": "PDF zu Text",
-              "url": "/pdf-to-text"
-            },
-            {
-              "title": "Bild zu Text",
-              "url": "/image-to-text"
+              "title": "REST API",
+              "url": "/docs/api"
             }
           ]
         },
         {
-          "title": "Dokumentenkonvertierung",
+          "title": "Konvertierung & OCR",
           "children": [
             {
               "title": "PDF in Word",
@@ -126,17 +127,21 @@
               "url": "/pdf-to-md"
             },
             {
-              "title": "JPG zu Word",
-              "url": "/jpg-to-word"
+              "title": "PDF in Text",
+              "url": "/pdf-to-text"
             },
             {
-              "title": "Foto in Word",
-              "url": "/photo-to-word"
+              "title": "Bild in Text",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG & Foto in Word",
+              "url": "/jpg-to-word"
             }
           ]
         },
         {
-          "title": "Lokale PDF-Werkzeuge",
+          "title": "Lokale PDF-Tools",
           "children": [
             {
               "title": "PDF zusammenfügen",
@@ -157,23 +162,27 @@
           ]
         },
         {
-          "title": "Hilfe & Preise",
+          "title": "Ressourcen & Vertrauen",
           "children": [
+            {
+              "title": "Preise & Credits",
+              "url": "/pricing"
+            },
             {
               "title": "Dokumentation",
               "url": "/docs"
             },
             {
-              "title": "OCR-Leitfaden",
-              "url": "/docs/ocr-workbench"
+              "title": "Blog",
+              "url": "/blog"
             },
             {
-              "title": "Upload-Leitfaden",
-              "url": "/docs/upload"
+              "title": "Über uns",
+              "url": "/about"
             },
             {
-              "title": "Preise",
-              "url": "/pricing"
+              "title": "Sicherheit & Daten",
+              "url": "/security"
             }
           ]
         }
@@ -181,7 +190,7 @@
     },
     "support_label": "Support:",
     "support_email": "hello@translatepdfonline.com",
-    "payments_statement": "Zahlungen sicher über Creem abgewickelt.",
+    "payments_statement": "Zahlungen werden sicher über Creem abgewickelt.",
     "social": {
       "items": [
         {
@@ -211,7 +220,7 @@
           "url": "/terms-of-service"
         },
         {
-          "title": "Datenschutz",
+          "title": "Datenschutzerklärung",
           "url": "/privacy-policy"
         }
       ]

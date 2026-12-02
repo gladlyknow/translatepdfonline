@@ -1,7 +1,7 @@
 {
   "heroTitle": "学術PDFを、ピクセル単位で失わずに翻訳。",
   "heroSubtitle": "論文・マニュアル・書籍向けのレイアウト保持翻訳 — 数式・図・構造を忠実に。",
-  "heroUploadLead": "PDFを翻訳、レイアウトはそのまま。DeepSeek 搭載。",
+  "heroUploadLead": "PDFを翻訳、レイアウトはそのまま。AI 搭載。",
   "heroUploadSub": "文書は視覚的に忠実 — 数式・図・構造を保持します。",
   "heroLanguagesHint": "英語・中国語・スペイン語・フランス語・イタリア語・ギリシャ語・日本語・韓国語など — フォームで原文と訳文を選択。",
   "compareTitle": "違いを確認",
@@ -29,8 +29,6 @@
   "step5Title": "履歴",
   "step5Desc": "ファイルが利用可能な間は、履歴から完了した翻訳をいつでも開けます。",
   "trustBarLabel": "本気の文書向け",
-  "trustDeepSeek": "DeepSeek",
-  "trustPdf2zh": "zotero-pdf2zh",
   "trustLatex": "LaTeX 対応",
   "trustMultilang": "多言語",
   "seoTitle": "ピクセルまで守る学術PDF翻訳",
@@ -105,5 +103,7 @@
   "homeUploadCta": "アップロード",
   "uploadOcrHint": "テキスト選択できないスキャンPDFにはOCRを使用してください。テキスト選択できるPDFには翻訳をおすすめします。",
   "uploadPdfOcrCta": "PDF OCR",
-  "uploadPdfTranslateCta": "PDF翻訳"
+  "uploadPdfTranslateCta": "PDF翻訳",
+  "trustAiEngine": "AI ドキュメント翻訳",
+  "trustDocEngine": "レイアウト保持エンジン"
 }

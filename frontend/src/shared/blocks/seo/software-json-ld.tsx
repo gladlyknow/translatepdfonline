@@ -10,6 +10,7 @@ export type SoftwareAppProps = {
   priceCurrency?: string;
   isAccessibleForFree?: boolean;
   url?: string;
+  inLanguage?: string;
 };
 
 export function SoftwareApplicationJsonLd({
@@ -21,6 +22,7 @@ export function SoftwareApplicationJsonLd({
   priceCurrency = 'USD',
   isAccessibleForFree,
   url,
+  inLanguage,
 }: SoftwareAppProps = {}) {
   const payload: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -42,9 +44,20 @@ export function SoftwareApplicationJsonLd({
       price,
       priceCurrency,
     };
+  } else if (isAccessibleForFree === false) {
+    payload.offers = {
+      '@type': 'AggregateOffer',
+      lowPrice: '5',
+      highPrice: '89',
+      priceCurrency,
+      offerCount: 5,
+    };
   }
   if (url) {
     payload.url = url;
+  }
+  if (inLanguage) {
+    payload.inLanguage = inLanguage;
   }
 
   return (

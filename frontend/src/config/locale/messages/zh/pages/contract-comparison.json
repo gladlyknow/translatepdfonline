@@ -1,5 +1,5 @@
 {
-  "metaTitle": "在线对比两份文档｜PDF、Word 与图片",
+  "metaTitle": "合同与文档对比 — 在线双栏高亮核对修订差异",
   "metaDescription": "上传原稿与修改稿，在线查看 PDF、Word 或受支持图片中的文字差异。处理文件需要登录，重要条款和数字仍需人工核对。",
   "keywords": "在线文档对比, 合同差异对比, PDF 对比, Word 文档对比",
   "heroTitle": "对比原稿与修改后的文档",
@@ -51,7 +51,7 @@
   "back": "返回",
   "delete": "删除",
   "retry": "重试",
-  "exploreMoreHeading": "探索更多文档工具",
+  "exploreMoreHeading": "更多文档处理工具",
   "explorePdfToText": "PDF OCR & Text Extraction",
   "explorePdfToTextDesc": "用 AI OCR 从 PDF 中提取可编辑文字。",
   "exploreImageToText": "AI Image to Text Converter",
@@ -66,5 +66,8 @@
   "diffDeleted": "删除",
   "diffModified": "修改",
   "exploreJpgToWord": "JPG 转 Word",
-  "exploreJpgToWordDesc": "用 AI OCR 把 JPG 照片转成可编辑 Word(.docx)。"
+  "exploreJpgToWordDesc": "用 AI OCR 把 JPG 照片转成可编辑 Word(.docx)。",
+  "explorePdfToTextLabel": "PDF 转文字（OCR）",
+  "exploreImageToTextLabel": "图片转文字（OCR）",
+  "explorePdfTranslateLabel": "在线 PDF 翻译"
 }

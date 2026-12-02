@@ -32,9 +32,9 @@
   "top_nav": {
     "items": [
       {
-        "title": "Attività",
-        "url": "/activity",
-        "icon": "Activity"
+        "title": "Cronologia",
+        "url": "/ocrtranslator?history=1",
+        "icon": "History"
       },
       {
         "title": "Impostazioni",

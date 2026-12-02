@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "料金",
-    "description": "翻訳クレジットとプラン"
+    "title": "料金プラン・クレジット一覧｜TranslatePDFOnline",
+    "description": "買い切りクレジットパックと月額・年額プランを比較。ブラウザ内ローカル PDF ツール（結合・圧縮・分割・整理）は無料です。"
   },
   "page": {
     "title": "Translate PDF Online — 料金",
@@ -15,11 +15,27 @@
         "terms_link_text": "詳細は利用規約へ",
         "terms_path": "/terms-of-service",
         "groups": [
-          { "name": "one-time", "title": "チャージ" },
-          { "name": "monthly", "title": "月額", "is_featured": true },
-          { "name": "quarterly", "title": "四半期" },
-          { "name": "semi-annual", "title": "6 か月" },
-          { "name": "yearly", "title": "年額" }
+          {
+            "name": "one-time",
+            "title": "チャージ"
+          },
+          {
+            "name": "monthly",
+            "title": "月額",
+            "is_featured": true
+          },
+          {
+            "name": "quarterly",
+            "title": "四半期"
+          },
+          {
+            "name": "semi-annual",
+            "title": "6 か月"
+          },
+          {
+            "name": "yearly",
+            "title": "年額"
+          }
         ],
         "items": [
           {
@@ -48,7 +64,9 @@
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 クレジット / 月",
@@ -67,7 +85,7 @@
             "is_featured": true,
             "tip": "定期的に翻訳する方におすすめです。",
             "button": {
-              "title": "申し込む",
+              "title": "プランを選ぶ",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -77,7 +95,9 @@
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "月額",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -97,7 +117,7 @@
             "is_featured": false,
             "tip": "月額より手間が少なくなります。",
             "button": {
-              "title": "四半期で申し込む",
+              "title": "プランを選ぶ",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -107,7 +127,9 @@
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "四半期",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 クレジット / 6 か月",
@@ -126,7 +148,7 @@
             "is_featured": false,
             "tip": "価格と継続期間のバランスが良いプランです。",
             "button": {
-              "title": "6 か月で申し込む",
+              "title": "プランを選ぶ",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -136,7 +158,9 @@
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "半年",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 クレジット / 年",
@@ -153,10 +177,10 @@
             "price": "$45",
             "unit": "/ 年",
             "is_featured": false,
-            "label": "月額を 1 年続けた場合と比べて 25% お得",
+            "label": "25% お得",
             "tip": "1 年間の月額と比べてクレジット単価が最も安くなります。",
             "button": {
-              "title": "年額で申し込む",
+              "title": "プランを選ぶ",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -166,7 +190,9 @@
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "年額",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

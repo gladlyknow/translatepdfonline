@@ -37,6 +37,9 @@ export async function POST(req: Request) {
     const filename = sanitizeFilename(
       typeof body.filename === 'string' ? body.filename : 'document.pdf'
     );
+    const isImageUpload =
+      /\.(png|jpe?g|bmp|webp)$/i.test(filename) ||
+      /\.(png|jpe?g)$/i.test(objectKey);
     const documentId = nanoid(21);
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     await db()
@@ -48,15 +51,18 @@ export async function POST(req: Request) {
         objectKey,
         filename,
         sizeBytes,
+        pageCount: isImageUpload ? 1 : null,
         status: 'uploaded',
         expiresAt,
       });
-    const pageCountResult = await ensureDocumentPageCount({
-      documentId,
-      objectKey,
-      knownPageCount: null,
-      reason: 'upload_complete',
-    });
+    const pageCountResult = isImageUpload
+      ? { pageCount: 1 }
+      : await ensureDocumentPageCount({
+          documentId,
+          objectKey,
+          knownPageCount: null,
+          reason: 'upload_complete',
+        });
     return Response.json({
       document_id: documentId,
       page_count: pageCountResult.pageCount,

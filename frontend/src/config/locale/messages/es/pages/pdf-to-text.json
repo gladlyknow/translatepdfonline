@@ -14,11 +14,11 @@
   "howStep2Title": "La IA Extrae el Texto",
   "howStep2Desc": "OCR estructurado reconoce texto conservando el diseño. La IA OCR con IA procesa documentos complejos.",
   "howStep3Title": "Edita y Exporta",
-  "howStep3Desc": "Revisa el texto en el editor y exporta a Word, TXT, HTML o Markdown.",
+  "howStep3Desc": "Revisa el texto en el editor y exporta a Word (DOCX) / PDF.",
   "faqHeading": "Preguntas Frecuentes",
   "seoFaq": {
     "q1": "¿Cómo convierto un PDF a texto Online?",
-    "a1": "Sube tu PDF a nuestro conversor Online de PDF a texto. El OCR con IA reconoce y extrae automáticamente todo el texto conservando el diseño del documento. Luego puedes editar y exportar a Word, TXT, HTML o Markdown.",
+    "a1": "Sube tu PDF a nuestro conversor Online de PDF a texto. El OCR con IA reconoce y extrae automáticamente todo el texto conservando el diseño del documento. Luego puedes editar y exportar a Word (DOCX) / PDF.",
     "q2": "¿Se puede extraer texto de un PDF escaneado?",
     "a2": "Sí. Nuestro OCR con IA está diseñado para PDFs escaneados y documentos con imágenes. Reconoce texto en varios idiomas y conserva el formato original siempre que es posible.",
     "q3": "¿Qué idiomas soporta el conversor de PDF a texto?",
@@ -26,7 +26,7 @@
     "q4": "¿Es online convertir PDF a texto?",
     "a4": "Es necesario iniciar sesión. Puede haber créditos iniciales si están habilitados en la configuración actual. Consulta la tarifa y el saldo vigentes en Configuración → Créditos.",
     "q5": "¿A qué formatos puedo exportar después del OCR?",
-    "a5": "Puedes exportar a TXT (texto plano), Microsoft Word (DOCX), HTML o Markdown. Elige el formato que mejor se adapte a tu flujo de trabajo."
+    "a5": "Puedes exportar a TXT (texto plano), Microsoft Word (DOCX), Word (DOCX) / PDF. Elige el formato que mejor se adapte a tu flujo de trabajo."
   },
   "exploreMoreHeading": "Explora Más Herramientas IA",
   "exploreImageToTextLabel": "Imagen a Texto",

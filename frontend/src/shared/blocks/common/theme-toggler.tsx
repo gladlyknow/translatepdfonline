@@ -29,7 +29,12 @@ export function ThemeToggler({
   };
 
   if (!mounted) {
-    return null;
+    return (
+      <span
+        aria-hidden
+        className="inline-flex size-9 shrink-0 items-center justify-center rounded-md"
+      />
+    );
   }
 
   if (type === 'button') {

@@ -5,7 +5,11 @@ import { defaultLocale } from '@/config/locale';
 import { canonicalSiteOrigin, currentPricingLocales } from '@/config/seo-routes';
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
 import { getThemePage } from '@/core/theme';
-import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import {
+  BreadcrumbJsonLd,
+  safeJsonLdStringify,
+} from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
 import { getMetadata } from '@/shared/lib/seo';
 import { getTranslateCreditsPerPage } from '@/shared/lib/translate-billing';
 import { getCurrentSubscription } from '@/shared/models/subscription';
@@ -97,6 +101,40 @@ export default async function PricingPage({
   const homeUrl = locale === defaultLocale ? base : `${base}/${locale}`;
   const pricingUrl = `${homeUrl}/pricing`;
 
+  const pricingItems: Array<{
+    title?: string;
+    description?: string;
+    price?: string;
+    currency?: string;
+    group?: string;
+  }> = Array.isArray(pricingSection?.items) ? pricingSection.items : [];
+
+  const offersJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'TranslatePDFOnline',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: pricingUrl,
+    inLanguage: locale,
+    publisher: { '@id': ORGANIZATION_ID },
+    offers: pricingItems
+      .map((item) => {
+        const numericPrice = String(item.price || '').replace(/[^0-9.]/g, '');
+        if (!numericPrice) return null;
+        return {
+          '@type': 'Offer',
+          name: item.title || 'Credits Plan',
+          description: item.description || undefined,
+          price: numericPrice,
+          priceCurrency: item.currency || 'USD',
+          url: pricingUrl,
+          availability: 'https://schema.org/InStock',
+        };
+      })
+      .filter(Boolean),
+  };
+
   return (
     <ScopedIntlProvider namespaces={['pages.pricing']}>
       <BreadcrumbJsonLd
@@ -104,6 +142,10 @@ export default async function PricingPage({
           { name: 'TranslatePDFOnline', url: homeUrl },
           { name: String(t.raw('page.title') || 'Pricing'), url: pricingUrl },
         ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(offersJsonLd) }}
       />
       <Page locale={locale} page={page} />
     </ScopedIntlProvider>

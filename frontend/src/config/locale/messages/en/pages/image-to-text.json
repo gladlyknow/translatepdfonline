@@ -1,12 +1,12 @@
 {
-  "metaTitle": "Image to Text with OCR — Photos and Screenshots",
-  "metaDescription": "Extract editable text from PNG, JPG, BMP, and WebP images with AI OCR. Sign in before uploading; usage follows the current credit settings.",
+  "metaTitle": "Image to Text (OCR) — PNG, JPG & WebP | TranslatePDFOnline",
+  "metaDescription": "Recognize and translate text from PNG, JPG, WebP, and BMP images into editable Word (DOCX) or PDF across 10 languages.",
   "keywords": "image to text, extract text from image, photo to text, ocr image, image to text converter, screenshot to text, picture to text, free ocr online, image ocr, convert image to text",
   "heroTitle": "Image to Text",
   "heroText": "Recognize text in supported photos, screenshots, and scanned document images. Review OCR output before translating or exporting it.",
   "geoDescription": "Sign-in and credits are required for OCR processing. Clear, well-lit images with readable type produce better results than blur, glare or handwriting.",
   "seoFeature1": "AI-Powered OCR",
-  "seoFeature2": "10+ Language Support",
+  "seoFeature2": "10 Language Support",
   "seoFeature3": "Multiple Export Formats",
   "howItWorks": "How It Works",
   "howStep1Title": "Upload Your Image",
@@ -14,7 +14,7 @@
   "howStep2Title": "AI Extracts Text",
   "howStep2Desc": "Structured OCR recognizes printed text and attempts mixed or handwritten content. Accuracy depends on image quality and page structure.",
   "howStep3Title": "Edit & Export",
-  "howStep3Desc": "Refine extracted text in the workbench editor, translate if needed, then export to Word, TXT, HTML, or Markdown.",
+  "howStep3Desc": "Refine extracted text in the workbench editor, translate if needed, then export to Word (DOCX) / PDF.",
   "faqHeading": "Frequently Asked Questions",
   "seoFaq": {
     "q1": "How do I extract text from an image?",
@@ -26,7 +26,7 @@
     "q4": "Is the image to text converter free to use?",
     "a4": "Sign-in is required. Starter credits may be available when enabled in the current product configuration; check the pricing and credit screens before processing files.",
     "q5": "Can I translate the extracted text to another language?",
-    "a5": "Yes. After the OCR extracts text from your image, you can use the built-in translation feature to translate the extracted text to any of our 10+ supported languages right in the workbench editor."
+    "a5": "Yes. After the OCR extracts text from your image, you can use the built-in translation feature to translate the extracted text to any of our 10 supported languages right in the workbench editor."
   },
   "exploreMoreHeading": "Explore More AI Tools",
   "explorePdfToTextLabel": "PDF to Text",
@@ -35,7 +35,7 @@
   "exploreTranslateDesc": "Translate PDFs and review layout-aware output before download",
   "heroUploadLead": "Extract text from a supported image",
   "heroUploadSub": "Upload PNG, JPG, BMP or WebP, then review the OCR result for names, numbers and reading order.",
-  "heroUploadHint": "10+ languages supported for translation after OCR extraction.",
+  "heroUploadHint": "10 languages supported for translation after OCR extraction.",
   "uploadImageHint": "Drop image here or click to browse — PNG, JPG, BMP, WebP (max 50MB)",
   "selectTargetLang": "Select Target Language",
   "startOcrImage": "Image to Text",
@@ -53,12 +53,14 @@
   "creditsModalSubscribeYearly": "Yearly — Maximum Savings",
   "errorGeneric": "Something went wrong. Please try again.",
   "errorPageCountPending": "Document page count is still being prepared. Please retry in a few seconds.",
-  "exploreContractCompareLabel": "AI Contract Comparison",
+  "exploreContractCompareLabel": "Document Comparison",
   "exploreContractCompareDesc": "Compare contracts with AI-powered clause detection and side-by-side diff.",
   "exploreJpgToWordLabel": "JPG to Word",
   "exploreJpgToWordDesc": "Convert JPG photos to editable Word (.docx) with AI OCR.",
   "explorePhotoToWordLabel": "Photo to Word",
   "explorePhotoToWordDesc": "Convert phone photos to editable Word.",
   "explorePdfToExcelLabel": "PDF to Excel",
-  "explorePdfToExcelDesc": "Convert PDF tables into editable Excel spreadsheets."
+  "explorePdfToExcelDesc": "Convert PDF tables into editable Excel spreadsheets.",
+  "explorePdfToWordDocLabel": "PDF to Word Doc",
+  "explorePdfToWordDocDesc": "Convert PDF files to editable Word documents online."
 }

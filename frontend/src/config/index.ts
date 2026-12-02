@@ -76,7 +76,7 @@ const resolveAppUrl = () => {
 
 export const envConfigs: ConfigMap = {
   app_url: resolveAppUrl(),
-  app_name: process.env.NEXT_PUBLIC_APP_NAME ?? 'Translate PDF Online',
+  app_name: process.env.NEXT_PUBLIC_APP_NAME ?? 'TranslatePDFOnline',
   app_description: process.env.NEXT_PUBLIC_APP_DESCRIPTION ?? '',
   app_logo: process.env.NEXT_PUBLIC_APP_LOGO ?? '/brand/logo.webp',
   /** 标签页与 SERP 图标：保留已录入 GSC 的 /brand/logo.webp 为默认主路径 */

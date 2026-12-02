@@ -1,49 +1,36 @@
 ---
-title: OCR Workbench
-description: Recognize, review, translate, and export scanned PDFs with the OCR workbench.
+title: OCR & Document Translation Guide
+description: Translate digital PDFs, scanned PDFs, and images across 10 languages into editable Word (DOCX) or layout-preserved PDF.
 ---
 
-## Choose the right workflow
+## Unified PDF & Image Translation
 
-Use the OCR workbench when a PDF page is an image and its words cannot be selected or copied. Typical examples include archived research papers, signed supplier documents, scanned manuals, and image-only reports. If the PDF already contains clean selectable text, start with the [regular PDF translator](/translate) instead; it avoids an unnecessary recognition step.
+All cloud PDF and image translation workflows run in the unified [PDF Translator](/ocrtranslator). Whether your PDF contains selectable digital text, scanned page images, or embedded charts, you can translate it in one place without switching tools.
 
-## Before you start
+## Before You Start
 
-- Sign in before uploading or processing a file.
-- Choose a source language that matches the document and one of the supported target languages.
-- Remove a password or access restriction before upload if you are authorized to do so.
-- Use the clearest available scan. Straight pages, readable contrast, and complete margins improve recognition.
+- **Account required:** Sign in before uploading or translating files.
+- **Accepted formats:** Digital PDF, scanned PDF, PNG, JPG, WebP, and BMP.
+- **File size limit:** Practical API limit is 50 MB after Base64 encoding (~37.5 MB raw binary). For larger documents, split or compress locally first with [Split PDF](/split-pdf) or [Compress PDF](/compress-pdf).
+- **Supported languages (10):** English, Chinese, Spanish, French, Italian, Greek, Japanese, Korean, German, and Russian (with automatic source detection).
 
-## Step-by-step OCR translation
+## Step-by-Step Translation Workflow
 
-1. Open the [OCR PDF translator](/ocrtranslator) and upload the scanned PDF.
-2. Confirm the source and target languages. You can limit processing to the pages you actually need.
-3. Start the task. OCR detects page regions, text blocks, reading order, and tables before translation.
-4. Compare the original page with the workbench result. Correct names, numbers, headings, and misplaced blocks.
-5. Translate the reviewed content and inspect the final pages.
-6. Generate PDF, Markdown, or HTML and check the downloaded file before sharing it.
+1. Open [PDF Translator](/ocrtranslator) and drop your PDF or image into the upload card.
+2. Choose the **Source Language** (or keep **Auto-detect**) and **Target Language**.
+3. Choose the output format: **Word (DOCX)** is selected by default for easy editing, or switch to **PDF** to keep page layout.
+4. Confirm the **Translate text inside images** toggle: kept **ON by default** (required for scanned PDFs and embedded graphics); you may switch it off for text-only digital PDFs.
+5. *(Optional)* Specify a **Page Range** (such as `1-10` or `5`) and review the estimated credit cost before starting.
+6. Click **Start Translation**, download the translated DOCX or PDF once ready, or open the **Compare Original & Translated** side-by-side view.
 
-While a document or task is active, the upload control is disabled to prevent the workbench from replacing the current context. When the regular translator detects a scan with high confidence, it can guide you to this OCR workflow.
+## What to Review Before Sharing
 
-## What to review carefully
+- **Names and identifiers:** people, organizations, invoice numbers, and product codes.
+- **Numbers and units:** dates, currencies, percentages, and decimal separators.
+- **Complex elements:** multi-column tables, stamps, signatures, handwriting, and low-contrast scans.
 
-- **Names and identifiers:** people, organizations, invoice numbers, product codes, and references.
-- **Numbers and units:** dates, prices, percentages, measurements, and decimal separators.
-- **Page structure:** columns, captions, footnotes, headers, and reading order.
-- **Visual content:** tables, stamps, signatures, handwriting, and text close to page edges.
+## Storage & Retention
 
-OCR and translation assist with document review; they do not replace comparison with the source. Legal, academic, medical, and financial material should receive a qualified human review.
+Tasks are isolated to your signed-in account and can be deleted manually from your History drawer at any time. Uploaded files and translated outputs in object storage are scheduled for automatic deletion after approximately 7 days, subject to our [Privacy Policy](/privacy-policy).
 
-## Export options
-
-- **PDF** for a page-oriented document that follows the reviewed workbench layout where technically possible.
-- **Markdown** for editable text, documentation, or downstream publishing workflows.
-- **HTML** for browser-based review or reuse in a web content workflow.
-
-Complex tables, unusual fonts, low-resolution images, and handwriting may not reproduce perfectly in any export. Keep the source file available for final verification.
-
-## Account, storage, and deletion
-
-Processing requires an account, and tasks are separated by user. Documents and related stored objects are normally scheduled for deletion after about seven days, subject to the [privacy policy](/privacy-policy) and legal exceptions. Do not upload a file unless you have the right to process its contents.
-
-Product facts reviewed: October 27, 2026.
+Product facts reviewed: December 2, 2026.

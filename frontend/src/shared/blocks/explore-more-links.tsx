@@ -17,12 +17,19 @@ export function ExploreMoreLinks({
   heading: string;
   links: ExploreLink[];
 }) {
+  const colsClass =
+    links.length <= 4
+      ? 'lg:grid-cols-4'
+      : links.length === 6
+        ? 'lg:grid-cols-3'
+        : 'lg:grid-cols-3';
+
   return (
-    <section className="mx-auto max-w-5xl border-t border-border/70 px-4 pt-10 pb-16 sm:px-6">
+    <section className="mx-auto max-w-5xl px-4 pt-10 pb-16 sm:px-6">
       <h2 className="mb-6 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
         {heading}
       </h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${colsClass}`}>
         {links.map((link) => (
           <Link
             key={link.href}

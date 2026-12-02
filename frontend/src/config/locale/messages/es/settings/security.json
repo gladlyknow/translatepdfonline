@@ -1,32 +1,32 @@
 {
   "fields": {
-    "email": "Email",
-    "password": "Password",
-    "new_password": "New Password",
-    "confirm_password": "Confirm Password"
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "new_password": "Nueva contraseña",
+    "confirm_password": "Confirmar contraseña"
   },
   "reset_password": {
-    "title": "Reset Password",
-    "description": "Reset your password",
-    "tip": "We will send you an email to reset your password.",
+    "title": "Restablecer contraseña",
+    "description": "Cambia tu contraseña de acceso",
+    "tip": "Te enviaremos un correo para restablecer tu contraseña.",
     "crumbs": {
-      "settings": "Settings",
-      "security": "Security"
+      "settings": "Configuración",
+      "security": "Seguridad"
     },
     "buttons": {
-      "submit": "Save"
+      "submit": "Guardar"
     }
   },
   "delete_account": {
-    "title": "Delete Account",
-    "description": "Delete your account",
-    "tip": "Are you sure you want to delete your account? This action cannot be undone.",
+    "title": "Eliminar cuenta",
+    "description": "Elimina tu cuenta de forma permanente",
+    "tip": "¿Seguro que deseas eliminar tu cuenta? Esta acción no se puede deshacer.",
     "crumbs": {
-      "settings": "Settings",
-      "security": "Security"
+      "settings": "Configuración",
+      "security": "Seguridad"
     },
     "buttons": {
-      "submit": "Delete"
+      "submit": "Eliminar"
     }
   }
 }

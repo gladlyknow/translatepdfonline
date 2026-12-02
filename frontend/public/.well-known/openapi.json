@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "TranslatePDFOnline API",
-    "version": "1.1.0",
-    "description": "REST API for uploading PDFs, submitting OCR-powered AI translation tasks across 10 languages, polling task status, and retrieving Markdown output.",
+    "version": "1.2.0",
+    "description": "REST API for uploading PDFs, submitting AI document translation tasks across 10 languages, and polling task status.",
     "contact": {
       "email": "hello@translatepdfonline.com",
       "url": "https://translatepdfonline.com/docs/api"
@@ -40,7 +40,7 @@
         "type": "object",
         "required": ["filename", "size_bytes"],
         "properties": {
-          "filename": { "type": "string", "description": "Original PDF or image filename." },
+          "filename": { "type": "string", "description": "Original PDF filename." },
           "size_bytes": { "type": "integer", "description": "File size in bytes." },
           "content_type": { "type": "string", "default": "application/pdf" }
         }
@@ -48,9 +48,9 @@
       "PresignedUploadResponse": {
         "type": "object",
         "properties": {
-          "document_id": { "type": "string" },
           "upload_url": { "type": "string", "format": "uri" },
-          "object_key": { "type": "string" }
+          "object_key": { "type": "string" },
+          "expires_at": { "type": "string", "format": "date-time" }
         }
       },
       "TranslateRequest": {
@@ -201,35 +201,6 @@
           },
           "404": {
             "description": "Task not found.",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
-          }
-        }
-      }
-    },
-    "/api/v1/tasks/{taskId}/markdown": {
-      "get": {
-        "summary": "Retrieve translated Markdown output",
-        "description": "Download the translated Markdown output once a task reaches completed status.",
-        "operationId": "getTaskMarkdown",
-        "tags": ["Tasks"],
-        "parameters": [
-          {
-            "name": "taskId",
-            "in": "path",
-            "required": true,
-            "schema": { "type": "string" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Translated Markdown text.",
-            "content": {
-              "text/markdown": { "schema": { "type": "string" } },
-              "application/json": { "schema": { "type": "object" } }
-            }
-          },
-          "404": {
-            "description": "Task or output not found.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
           }
         }

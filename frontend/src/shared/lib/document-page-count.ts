@@ -21,7 +21,9 @@ export async function extractPdfPageCountFromR2(
 ): Promise<number | null> {
   try {
     const pdfBytes = await getObjectBody(objectKey);
-    const srcPdf = await PDFDocument.load(pdfBytes);
+    const srcPdf = await PDFDocument.load(pdfBytes, {
+      ignoreEncryption: true,
+    });
     const totalPages = srcPdf.getPageCount();
     return totalPages > 0 ? totalPages : null;
   } catch {

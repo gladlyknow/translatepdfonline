@@ -164,7 +164,11 @@ export function ConversionToolPageShell({
             <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {whyHeading}
             </h2>
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
+            <div
+              className={`mt-7 grid gap-4 ${
+                whyItems.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+              }`}
+            >
               {whyItems.map((w, i) => (
                 <article
                   key={i}

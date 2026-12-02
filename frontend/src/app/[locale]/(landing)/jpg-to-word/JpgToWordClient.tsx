@@ -91,17 +91,53 @@ export function JpgToWordClient({
   }, [stopPoll]);
 
   const redirectToSignIn = useCallback(() => {
-    const redirect =
-      typeof window !== 'undefined' ? window.location.pathname : '';
-    router.push(`/sign-in?redirect=${encodeURIComponent(redirect)}`);
+    const callbackUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.pathname}${window.location.search}`
+        : '';
+    router.push(`/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }, [router]);
 
+  const convertToJpegIfNeeded = useCallback(async (f: File): Promise<File> => {
+    const isJpeg =
+      f.type === 'image/jpeg' || /\.jpe?g$/i.test(f.name);
+    if (isJpeg) return f;
+    // PNG / WebP 照片自动经 Canvas 转无损白底 JPEG，确保后端 jpg->word 兼容
+    const bitmapUrl = URL.createObjectURL(f);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error('Image decode failed'));
+        el.src = bitmapUrl;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return f;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, 'image/jpeg', 0.92)
+      );
+      if (!blob) return f;
+      const jpgName = f.name.replace(/\.[^.]+$/, '') + '.jpg';
+      return new File([blob], jpgName, { type: 'image/jpeg' });
+    } finally {
+      URL.revokeObjectURL(bitmapUrl);
+    }
+  }, []);
+
   const handleFile = useCallback(
-    (f: File | null) => {
+    async (f: File | null) => {
       if (!f) return;
       const okType =
         f.type === 'image/jpeg' ||
-        /\.jpe?g$/i.test(f.name);
+        f.type === 'image/png' ||
+        f.type === 'image/webp' ||
+        /\.(jpe?g|png|webp)$/i.test(f.name);
       if (!okType) {
         toast.error(t('errorInvalidType'));
         return;
@@ -110,11 +146,16 @@ export function JpgToWordClient({
         toast.error(t('errorTooLarge'));
         return;
       }
-      setFile(f);
-      setJob(null);
-      setLogs([]);
+      try {
+        const normalized = await convertToJpegIfNeeded(f);
+        setFile(normalized);
+        setJob(null);
+        setLogs([]);
+      } catch {
+        toast.error(t('errorInvalidType'));
+      }
     },
-    [t]
+    [t, convertToJpegIfNeeded]
   );
 
   const onDrop = useCallback(
@@ -235,6 +276,7 @@ export function JpgToWordClient({
         });
         const json = await res.json().catch(() => ({}));
         if (json.code !== 0) {
+          setProcessing(false);
           const msg = String(json.message || '');
           if (msg.includes('no auth') || msg.includes('sign in')) {
             redirectToSignIn();
@@ -254,9 +296,8 @@ export function JpgToWordClient({
         addLog(t('logConverting'));
         startPoll(id);
       } catch (e) {
+        setProcessing(false);
         toast.error(e instanceof Error ? e.message : t('errorGeneric'));
-      } finally {
-        // processing 在轮询 ready/failed 时关闭
       }
     },
     [job, addLog, t, startPoll, redirectToSignIn, router]
@@ -394,7 +435,7 @@ export function JpgToWordClient({
           >
             <input
               type="file"
-              accept="image/jpeg"
+              accept="image/jpeg,image/png,image/webp"
               className="hidden"
               onChange={onPick}
             />
@@ -413,8 +454,8 @@ export function JpgToWordClient({
         ) : (
           <div className="space-y-4">
             {/* File info */}
-            <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+            <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary">
                 <FileText className="size-5" />
               </div>
               <div className="min-w-0 flex-1">
@@ -455,7 +496,7 @@ export function JpgToWordClient({
               <div className="space-y-1">
                 <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full bg-sky-700 transition-all"
+                    className="h-full bg-primary transition-all"
                     style={{ width: `${Math.max(5, percent)}%` }}
                   />
                 </div>
@@ -484,7 +525,7 @@ export function JpgToWordClient({
                   onClick={handleUpload}
                   disabled={uploading}
                   className={cn(
-                    'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                    'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                     TRANSLATE_PRIMARY_CTA_CLASSNAME
                   )}
                 >
@@ -497,7 +538,7 @@ export function JpgToWordClient({
                   type="button"
                   disabled
                   className={cn(
-                    'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                    'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                     TRANSLATE_PRIMARY_CTA_CLASSNAME
                   )}
                 >
@@ -510,7 +551,7 @@ export function JpgToWordClient({
                   type="button"
                   disabled
                   className={cn(
-                    'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                    'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                     TRANSLATE_PRIMARY_CTA_CLASSNAME
                   )}
                 >
@@ -523,7 +564,7 @@ export function JpgToWordClient({
                   type="button"
                   disabled
                   className={cn(
-                    'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                    'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                     TRANSLATE_PRIMARY_CTA_CLASSNAME
                   )}
                 >
@@ -537,7 +578,7 @@ export function JpgToWordClient({
                   onClick={handleDownload}
                   disabled={downloading}
                   className={cn(
-                    'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                    'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                     TRANSLATE_PRIMARY_CTA_CLASSNAME
                   )}
                 >
@@ -567,7 +608,7 @@ export function JpgToWordClient({
           <SheetHeader>
             <SheetTitle>{t('historyTitle')}</SheetTitle>
           </SheetHeader>
-          <div className="max-h-[70vh] flex-1 overflow-y-auto px-4 pb-6">
+          <div className="flex-1 overflow-y-auto px-4 pb-6">
             {historyLoading ? (
               <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" />

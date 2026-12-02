@@ -7,7 +7,7 @@ import {
 import { buildSitemapUrlEntry, wrapSitemap } from '@/shared/lib/sitemap';
 import { getPosts, PostStatus, PostType } from '@/shared/models/post';
 
-const CONTENT_RELEASE_LASTMOD = '2026-12-01';
+const CONTENT_RELEASE_LASTMOD = '2026-12-02';
 
 async function getPublishedBlogPosts(): Promise<
   { slug: string; lastmod: string }[]
@@ -16,7 +16,7 @@ async function getPublishedBlogPosts(): Promise<
     const posts = await getPosts({
       type: PostType.ARTICLE,
       status: PostStatus.PUBLISHED,
-      limit: 100,
+      limit: 500,
     });
     return posts.map((post) => ({
       slug: post.slug,

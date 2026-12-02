@@ -86,8 +86,9 @@ test('indexable route registry excludes legal pages and limits duplicate shells'
 
   for (const path of ['/about', '/security']) {
     const page = indexableLandingRoutes.find((route) => route.path === path);
-    assert.deepEqual(page?.locales, ['en', 'zh']);
+    assert.deepEqual(page?.locales, locales);
   }
+  assert.equal(routes.has('/photo-to-word'), false);
 
   for (const path of [
     '/merge-pdf',

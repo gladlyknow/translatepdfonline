@@ -18,7 +18,7 @@
     "no_subscription": "Χωρίς πλάνο",
     "buttons": {
       "adjust": "Προσαρμογή πλάνου",
-      "subscribe": "Εγγραφή",
+      "subscribe": "Συνδρομή",
       "manage": "Διαχείριση συνδρομής",
       "cancel": "Ακύρωση συνδρομής"
     }
@@ -47,7 +47,13 @@
       "start_at": "Έναρξη",
       "end_at": "Λήξη"
     },
-    "crumbs": { "settings": "Ρυθμίσεις", "billing": "Χρέωση", "cancel": "Ακύρωση συνδρομής" },
-    "buttons": { "confirm_cancel": "Επιβεβαίωση ακύρωσης" }
+    "crumbs": {
+      "settings": "Ρυθμίσεις",
+      "billing": "Χρέωση",
+      "cancel": "Ακύρωση συνδρομής"
+    },
+    "buttons": {
+      "confirm_cancel": "Επιβεβαίωση ακύρωσης"
+    }
   }
 }

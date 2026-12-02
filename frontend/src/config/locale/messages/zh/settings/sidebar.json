@@ -32,9 +32,9 @@
   "top_nav": {
     "items": [
       {
-        "title": "活动",
-        "url": "/activity",
-        "icon": "Activity"
+        "title": "翻译记录",
+        "url": "/ocrtranslator?history=1",
+        "icon": "History"
       },
       {
         "title": "设置",

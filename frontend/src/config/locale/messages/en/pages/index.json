@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "Translate PDF Online — Layout-Aware OCR PDF Translator & Local PDF Tools",
-    "description": "Translate digital and scanned PDFs across 10 languages with side-by-side OCR review, convert PDFs to Word/Excel, or split, merge and compress PDFs locally in your browser.",
-    "keywords": "translate pdf, pdf translator, translate pdf online, ocr pdf translator, merge pdf, compress pdf, split pdf, organize pdf pages"
+    "title": "Translate PDF Online — OCR Translator & Local PDF Tools",
+    "description": "Translate digital and scanned PDFs across 10 languages into editable Word (DOCX) or PDF, convert to Excel/Markdown, and merge, compress, split, or organize PDFs locally.",
+    "keywords": "translate PDF online,OCR PDF translator,merge PDF locally,compress PDF,split PDF,PDF to Word"
   },
   "page": {
     "show_sections": [
@@ -18,18 +18,18 @@
         "id": "hero",
         "variant": "translateDark",
         "title": "Translate PDFs & Handle Everyday PDF Tasks in One Workspace",
-        "highlight_text": "Translate PDFs",
-        "description": "Translate and review complex documents, or merge, compress, split and organize pages directly in your browser. Each tool explains what it changes, where processing happens and when an account or credits are required.",
+        "highlight_text": "PDF Tasks",
+        "description": "Translate digital or scanned PDFs into editable Word (DOCX) or PDF, or merge, compress, split, and organize files right in your browser. Every tool states where files run and when credits apply.",
         "buttons": [
           {
-            "title": "Translate a PDF",
+            "title": "Translate PDF Now",
             "icon": "Languages",
             "url": "/ocrtranslator",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "Explore PDF tools",
+            "title": "Browse All Tools",
             "icon": "Wrench",
             "url": "#pdf-tools",
             "target": "_self",
@@ -40,13 +40,13 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF translation workspace with source and translated page preview",
+          "alt": "Side-by-side original and translated PDF workspace preview",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF translation workspace with source and translated page preview",
+          "alt": "Side-by-side original and translated PDF workspace preview",
           "width": 1000,
           "height": 610
         }
@@ -56,153 +56,152 @@
         "id": "pdf-tools",
         "label": "Choose by task",
         "title": "What do you need to do with your PDF?",
-        "description": "Start with the result you need. Quick utilities run locally; OCR, translation and comparison use the processing model stated on their page.",
+        "description": "Start with the result you need. Local utilities run in your browser with no upload; cloud OCR, translation, and comparison explain limits upfront.",
         "items": [
           {
             "title": "Translate PDF",
-            "description": "Translate text-based or scanned PDFs and review the output before download.",
+            "description": "Translate digital or scanned PDFs into Word (DOCX) or PDF across 10 languages.",
             "icon": "Languages",
             "url": "/ocrtranslator",
             "tip": "Open translator"
           },
           {
             "title": "Merge PDF",
-            "description": "Combine 2–20 PDFs in your chosen order without uploading them to our server.",
+            "description": "Combine 2–20 PDFs in your chosen order locally in the browser.",
             "icon": "Combine",
             "url": "/merge-pdf",
             "tip": "Merge locally"
           },
           {
             "title": "Compress PDF",
-            "description": "Keep selectable text or choose an image-based mode with a clear quality tradeoff.",
+            "description": "Keep selectable text or choose visual compression with clear quality trade-offs.",
             "icon": "Files",
             "url": "/compress-pdf",
             "tip": "Compress locally"
           },
           {
             "title": "Split PDF",
-            "description": "Export page groups such as 1-3, 5 or every page, packaged into one ZIP.",
+            "description": "Export custom page ranges like 1-3, 5 or split every page into a ZIP.",
             "icon": "Scissors",
             "url": "/split-pdf",
             "tip": "Split locally"
           },
           {
-            "title": "Organize PDF pages",
-            "description": "Preview, reorder, rotate, delete, duplicate or extract pages without uploading.",
+            "title": "Organize PDF",
+            "description": "Preview, reorder, rotate, delete, duplicate, or extract pages without uploading.",
             "icon": "GalleryVerticalEnd",
             "url": "/organize-pdf",
             "tip": "Organize locally"
           },
           {
-            "title": "PDF to text",
-            "description": "Extract embedded text first and use OCR when a page is image-based.",
+            "title": "PDF to Word",
+            "description": "Convert digital or scanned PDF pages into editable DOCX documents.",
             "icon": "ScanText",
-            "url": "/pdf-to-text",
-            "tip": "Extract text"
+            "url": "/pdf-to-word-doc",
+            "tip": "Convert to Word"
           }
         ]
       },
       "workflow": {
         "block": "features-step",
         "id": "workflow",
-        "title": "A tool should explain its processing before you start",
-        "description": "We separate browser-local utilities from account-based document services so you can choose with the right privacy, cost and output expectations.",
+        "title": "Know how your file is handled before you start",
+        "description": "Browser-local tools and account-based cloud workflows are clearly separated so you can choose based on privacy, cost, and output.",
         "items": [
           {
-            "title": "Browser-local utilities",
-            "description": "Merge, compress, split and page organization read files in the current tab. They do not require an account, use credits or upload files to our server."
+            "title": "Browser-local PDF utilities",
+            "description": "Merge, compress, split, and organize run inside your browser tab—no account, no credits, and no server upload."
           },
           {
-            "title": "OCR and conversion",
-            "description": "Image recognition and document conversion may use backend processing. Accuracy depends on scan quality, tables, fonts and document structure."
+            "title": "Cloud OCR & translation",
+            "description": "Digital PDFs, scans, and images are processed over HTTPS across 10 languages, defaulting to editable DOCX with optional PDF output."
           },
           {
-            "title": "Translation workflow",
-            "description": "Sign in, choose languages and pages, see the current credit cost, then review the translated result before export."
+            "title": "Upfront credit transparency",
+            "description": "Estimated credits are shown before a cloud task starts, and you can toggle embedded-image OCR on or off per file."
           },
           {
-            "title": "Keep the original",
-            "description": "Rebuilt, translated or raster-compressed PDFs can differ from the source. Retain the original and verify important documents."
+            "title": "Keep your original file",
+            "description": "Layout retention is best effort. Always review names, figures, tables, and stamps on important documents."
           }
         ]
       },
       "features": {
         "id": "features",
-        "title": "Designed around real document decisions",
-        "description": "No single claim fits every PDF. The page for each tool states its current limits and likely output behavior.",
+        "title": "Built for real document workflows",
+        "description": "Different PDFs behave differently. Every tool page documents its processing location, limits, and review checkpoints.",
         "items": [
           {
-            "title": "Processing location",
-            "description": "Know whether a file stays in the browser or is sent to a backend service.",
+            "title": "Clear processing location",
+            "description": "See immediately whether a file stays in your browser or runs in our encrypted cloud service.",
             "icon": "RiShieldCheckLine"
           },
           {
-            "title": "Output tradeoffs",
-            "description": "Understand when text, links, forms, layout or image quality may change.",
+            "title": "Explicit output trade-offs",
+            "description": "Understand upfront how text layers, forms, bookmarks, or layout may change.",
             "icon": "RiFileInfoLine"
           },
           {
-            "title": "Visible limits",
-            "description": "See supported sizes, page counts, formats and account requirements before processing.",
+            "title": "Visible limits & pricing",
+            "description": "File size limits, page caps, and credit estimates appear before you submit.",
             "icon": "RiListCheck3"
           },
           {
-            "title": "Review before use",
-            "description": "Preview or inspect generated documents when the workflow supports it.",
+            "title": "Side-by-side comparison",
+            "description": "Download directly or open the on-demand original-vs-translated view anytime.",
             "icon": "RiSearchEyeLine"
           },
           {
-            "title": "Scenario-based guidance",
-            "description": "Choose a tool based on email, archive, research, contract or application workflows.",
+            "title": "10 bidirectional languages",
+            "description": "Work naturally across EN, ZH, ES, FR, IT, EL, JA, KO, DE, and RU.",
             "icon": "RiRouteLine"
           },
           {
-            "title": "Honest results",
-            "description": "Compression and layout reconstruction report outcomes without guaranteeing a smaller or identical file.",
+            "title": "No exaggerated promises",
+            "description": "Compression never inflates file size, and OCR notes its limits honestly.",
             "icon": "RiScales3Line"
           }
         ]
       },
       "faq": {
         "id": "faq",
-        "title": "Questions about this PDF workspace",
-        "description": "The short version of how local and server-based tools differ.",
+        "title": "Frequently asked questions",
+        "description": "Key differences between browser-local PDF utilities and cloud translation workflows.",
         "items": [
           {
-            "question": "Which tools work without uploading my files?",
-            "answer": "Merge PDF, Compress PDF, Split PDF and Organize PDF run in your browser and do not send the selected file to our server. Translation, OCR, conversion and comparison can use backend services; their pages describe the relevant workflow."
+            "question": "Which PDF tools do not upload my files?",
+            "answer": "Merge PDF, Compress PDF, Split PDF, and Organize PDF run entirely inside your browser with zero server upload and no account required."
           },
           {
-            "question": "Are all PDF tools free?",
-            "answer": "Merge, compress, split and page organization are currently free and require no account. Translation, OCR and other server-based tasks may require sign-in and credits. The current cost is shown in the product interface before processing."
+            "question": "Are all tools free?",
+            "answer": "All 4 browser-local tools are free with no sign-in. Cloud PDF translation, OCR conversion, and document comparison require sign-in and account credits, shown before you start."
           },
           {
-            "question": "Will a converted or translated PDF look exactly like the source?",
-            "answer": "Not always. Complex tables, unusual fonts, handwriting, scans and interactive elements can change. Layout reconstruction is a goal rather than a guarantee, so review important output."
+            "question": "What output format does PDF translation produce?",
+            "answer": "PDF translation defaults to editable Word (DOCX) and lets you switch to layout-preserved PDF. Embedded-image translation is on by default for scanned PDFs and can be toggled off for text-only files."
           },
           {
-            "question": "Which compression mode should I choose?",
-            "answer": "Use Preserve text for searchable documents and forms. Balanced or Strong visual modes can reduce scan size further, but they flatten each page into an image and remove selectable text and interactive features."
+            "question": "Which compression mode should I pick?",
+            "answer": "Choose Keep Text for searchable PDFs and forms. Balanced or Strong visual modes shrink image-heavy scans further by flattening pages to images."
           },
           {
-            "question": "Do you support scanned PDFs?",
-            "answer": "Yes, supported OCR and translation workflows can process many scanned PDFs. Results depend on resolution, contrast, language, page structure and handwriting."
+            "question": "How long are uploaded cloud files stored?",
+            "answer": "Uploaded and generated cloud files are scheduled for automatic deletion after approximately 7 days, and you can delete tasks manually anytime."
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "Start with the PDF task in front of you",
-        "description": "Choose the task you need from the browser-local utilities and document workflows above.",
+        "title": "Start your PDF task now",
+        "description": "Pick a browser-local PDF utility or launch the 10-language document translator.",
         "buttons": [
           {
-            "title": "View PDF tools",
+            "title": "Browse PDF Tools",
             "url": "#pdf-tools",
             "target": "_self",
             "icon": "Wrench"
           }
-        ],
-        "className": "bg-muted"
+        ]
       }
     }
   }

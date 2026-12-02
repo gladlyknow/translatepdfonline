@@ -1,9 +1,9 @@
 {
-  "metaTitle": "API 文档 — 程序化 PDF 翻译接口 | TranslatePDFOnline",
+  "metaTitle": "PDF 翻译 REST API 文档 — 自动化接入指南 | TranslatePDFOnline",
   "metaDescription": "通过 REST API 将 PDF 翻译集成到你的工作流中。使用 API Key 程序化翻译 PDF，提供 cURL、Python、Node.js 代码示例。",
   "keywords": "PDF翻译API, REST API, 程序化翻译PDF, OCR API, 文档翻译接口",
   "heroTitle": "API 文档",
-  "heroText": "使用简洁的 REST API 程序化翻译 PDF。在设置中获取 API Key，几分钟内即可开始翻译 PDF。",
+  "heroText": "通过 REST API 将 10 语种 PDF 文档翻译集成到你的业务系统、自动化脚本或工作流中。",
   "authentication": "认证方式",
   "authenticationDesc": "在请求中通过 Authorization 头（Bearer token）或 X-API-Key 头携带你的 API Key。在 设置 → API 密钥 中创建和管理密钥。",
   "rateLimiting": "速率限制",
@@ -28,5 +28,8 @@
     "a4": "提交翻译后你会获得 task_id。轮询 GET /api/tasks/{task_id} 查看状态（queued → processing → completed/failed）。",
     "q5": "API 有速率限制吗？",
     "a5": "是的，每个 API Key 每分钟限 60 次请求。超限将返回 429 响应。如需更高限额请联系我们。"
-  }
+  },
+  "breadcrumbDocs": "使用文档",
+  "eyebrow": "REST API v1 参考",
+  "codeExamplesHeading": "代码示例"
 }

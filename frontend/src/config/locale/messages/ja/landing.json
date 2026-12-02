@@ -2,7 +2,7 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Translate PDF Online",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
@@ -14,7 +14,7 @@
     "nav": {
       "items": [
         {
-          "title": "PDFを翻訳",
+          "title": "PDF翻訳",
           "url": "/ocrtranslator",
           "icon": "FileText"
         },
@@ -24,9 +24,14 @@
           "children": []
         },
         {
-          "title": "契約比較",
+          "title": "文書比較",
           "url": "/contract-comparison",
           "icon": "GitCompare"
+        },
+        {
+          "title": "ブログ",
+          "url": "/blog",
+          "icon": "BookOpen"
         },
         {
           "title": "料金",
@@ -34,7 +39,7 @@
           "icon": "DollarSign"
         },
         {
-          "title": "ドキュメント",
+          "title": "ガイド",
           "url": "/docs",
           "icon": "BookOpenText"
         }
@@ -47,14 +52,14 @@
       "show_sign_out": true,
       "items": [
         {
-          "title": "請求",
+          "title": "お支払い・契約",
           "url": "/settings/billing",
           "icon": "CreditCard"
         },
         {
-          "title": "アクティビティ",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "翻訳履歴",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -63,12 +68,12 @@
     "show_locale": true,
     "topbanner": {
       "id": "signup-bonus-2026",
-      "promoBefore": "登録で",
+      "promoBefore": "新規登録で ",
       "promoCredits": "{credits} クレジット",
-      "promoMiddle": "。",
-      "promoFree": "無料",
-      "promoAfter": "を文書処理に利用できます。現在の費用は各タスクの開始前に表示されます。",
-      "buttonText": "登録",
+      "promoMiddle": "を",
+      "promoFree": "無料プレゼント",
+      "promoAfter": "。実行前に消費クレジットを確認できます。",
+      "buttonText": "無料で登録",
       "href": "/sign-up",
       "target": "_self",
       "dismissedExpiryDays": 1
@@ -77,19 +82,115 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Translate PDF Online",
-      "description": "10言語対応のOCR PDF翻訳、文書変換、契約書比較ワークスペース。レイアウト保持は可能な範囲で再現し、暗号化通信と約7日後の自動削除ポリシーで管理します。",
+      "title": "TranslatePDFOnline",
+      "description": "オンライン PDF 翻訳・OCR・文書ツール。結合・圧縮・分割・ページ整理はブラウザ内で完結し、クラウド翻訳や変換では上限と約 7 日間の自動削除方針を明示しています。",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "Translate PDF Online",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
       "url": "/"
     },
+    "nav": {
+      "items": [
+        {
+          "title": "翻訳・文書比較",
+          "children": [
+            {
+              "title": "PDF 翻訳",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "契約書・文書比較",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "REST API",
+              "url": "/docs/api"
+            }
+          ]
+        },
+        {
+          "title": "形式変換・OCR",
+          "children": [
+            {
+              "title": "PDF Word 変換",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF Excel 変換",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF Markdown 変換",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "PDF テキスト抽出",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "画像 テキスト抽出",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG・写真 Word 変換",
+              "url": "/jpg-to-word"
+            }
+          ]
+        },
+        {
+          "title": "ローカル PDF ツール",
+          "children": [
+            {
+              "title": "PDF 結合",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "PDF 圧縮",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "PDF 分割",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "PDF ページ整理",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
+          "title": "サポート・情報",
+          "children": [
+            {
+              "title": "料金プラン",
+              "url": "/pricing"
+            },
+            {
+              "title": "ドキュメント",
+              "url": "/docs"
+            },
+            {
+              "title": "ブログ",
+              "url": "/blog"
+            },
+            {
+              "title": "運営・製品方針",
+              "url": "/about"
+            },
+            {
+              "title": "セキュリティとデータ管理",
+              "url": "/security"
+            }
+          ]
+        }
+      ]
+    },
     "support_label": "サポート：",
     "support_email": "hello@translatepdfonline.com",
-    "payments_statement": "お支払いは Creem により安全に処理されます。",
+    "payments_statement": "決済は Creem を通じて安全に処理されます。",
     "social": {
       "items": [
         {
@@ -126,98 +227,6 @@
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true,
-    "nav": {
-      "items": [
-        {
-          "title": "翻訳・文書比較",
-          "children": [
-            {
-              "title": "OCR PDF翻訳",
-              "url": "/ocrtranslator"
-            },
-            {
-              "title": "契約書・文書比較",
-              "url": "/contract-comparison"
-            },
-            {
-              "title": "PDFテキスト抽出",
-              "url": "/pdf-to-text"
-            },
-            {
-              "title": "画像文字抽出",
-              "url": "/image-to-text"
-            }
-          ]
-        },
-        {
-          "title": "文書フォーマット変換",
-          "children": [
-            {
-              "title": "PDFをWordに変換",
-              "url": "/pdf-to-word-doc"
-            },
-            {
-              "title": "PDFをExcelに変換",
-              "url": "/pdf-to-excel"
-            },
-            {
-              "title": "PDFをMarkdownに変換",
-              "url": "/pdf-to-md"
-            },
-            {
-              "title": "JPGをWordに変換",
-              "url": "/jpg-to-word"
-            },
-            {
-              "title": "写真をWordに変換",
-              "url": "/photo-to-word"
-            }
-          ]
-        },
-        {
-          "title": "ローカル PDF ツール",
-          "children": [
-            {
-              "title": "PDF 結合",
-              "url": "/merge-pdf"
-            },
-            {
-              "title": "PDF 圧縮",
-              "url": "/compress-pdf"
-            },
-            {
-              "title": "PDF 分割",
-              "url": "/split-pdf"
-            },
-            {
-              "title": "PDF ページ整理",
-              "url": "/organize-pdf"
-            }
-          ]
-        },
-        {
-          "title": "ガイド・料金",
-          "children": [
-            {
-              "title": "ドキュメント",
-              "url": "/docs"
-            },
-            {
-              "title": "OCRガイド",
-              "url": "/docs/ocr-workbench"
-            },
-            {
-              "title": "アップロード手順",
-              "url": "/docs/upload"
-            },
-            {
-              "title": "料金プラン",
-              "url": "/pricing"
-            }
-          ]
-        }
-      ]
-    }
+    "show_locale": true
   }
 }

@@ -116,10 +116,6 @@ export function Hero({
               className="mt-4 text-xs text-muted-foreground"
               dangerouslySetInnerHTML={{ __html: section.tip }}
             />
-          ) : isTranslateWorkspace ? (
-            <p className="mx-auto mt-5 max-w-2xl text-xs leading-5 text-muted-foreground">
-              {tHome('homeOcrBridgeBody')}
-            </p>
           ) : null}
         </div>
 

@@ -1,14 +1,15 @@
 {
   "metadata": {
-    "title": "PDF online übersetzen – OCR für gescannte Dokumente",
-    "description": "Übersetzen Sie digitale und gescannte PDFs in 10 unterstützte Sprachen. Das Layout bleibt erhalten, soweit es technisch möglich ist. Anmeldung erforderlich."
+    "title": "PDF online übersetzen – Gescannte PDFs (OCR) & lokale PDF-Tools",
+    "description": "Übersetzen Sie digitale und gescannte PDFs in 10 Sprachen in bearbeitbares Word (DOCX) oder PDF mit Layout-Erhalt, oder fügen Sie PDFs lokal im Browser ohne Upload zusammen.",
+    "keywords": "PDF online übersetzen,gescannte PDF übersetzen,PDF in Word,PDF zusammenfügen,PDF komprimieren,PDF teilen"
   },
   "page": {
     "show_sections": [
       "hero",
       "tools",
+      "workflow",
       "features",
-      "stats",
       "faq",
       "cta"
     ],
@@ -16,28 +17,22 @@
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "PDFs mit OCR und layoutbewusster Ausgabe übersetzen",
-        "highlight_text": "OCR und layoutbewusster Ausgabe",
-        "description": "Übersetzen Sie textbasierte oder gescannte PDFs zwischen 10 unterstützten Sprachen. Prüfen Sie OCR und Ergebnis vor dem Download. Anmeldung ist erforderlich; die aktuellen Credit-Kosten werden vor der Verarbeitung angezeigt.",
-        "announcement": {
-          "badge": "Neu",
-          "title": "Layoutbewusster Workflow für PDF-Übersetzungen",
-          "url": "/ocrtranslator"
-        },
-        "tip": "Aktuelle Credit-Kosten werden vor der Verarbeitung angezeigt",
+        "title": "PDFs übersetzen & alltägliche PDF-Aufgaben an einem Ort erledigen",
+        "highlight_text": "PDF-Aufgaben",
+        "description": "Übersetzen Sie digitale oder gescannte PDFs in bearbeitbares Word (DOCX) oder PDF – oder fügen Sie Dateien direkt im Browser ohne Upload zusammen, komprimieren, teilen und organisieren Sie Seiten.",
         "buttons": [
           {
-            "title": "Loslegen",
-            "icon": "Zap",
+            "title": "PDF jetzt übersetzen",
+            "icon": "Languages",
             "url": "/ocrtranslator",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "Dokumentation",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "Alle Tools ansehen",
+            "icon": "Wrench",
+            "url": "#pdf-tools",
+            "target": "_self",
             "variant": "outline"
           }
         ],
@@ -45,337 +40,166 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "Vorschau der PDF-Übersetzung",
+          "alt": "Seitenvergleich zwischen Original-PDF und übersetztem Dokument",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "Vorschau der PDF-Übersetzung",
+          "alt": "Seitenvergleich zwischen Original-PDF und übersetztem Dokument",
           "width": 1000,
           "height": 610
         }
       },
-      "introduce": {
-        "block": "features-list",
-        "id": "introduce",
-        "title": "Was ist Translate PDF Online",
-        "label": "Produkt",
-        "description": "Translate PDF Online verarbeitet Aufsätze, Handbücher, Berichte und Bücher in einem layoutbewussten Übersetzungsablauf. Übersetzter Text wird, soweit unterstützt, wieder in die Dokumentstruktur eingesetzt, statt nur als Klartext ausgegeben zu werden.",
-        "image": {
-          "src": "/imgs/features/landing-page_new.webp",
-          "alt": "introduce",
-          "width": 1000,
-          "height": 610
-        },
+      "tools": {
+        "block": "tool-grid",
+        "id": "pdf-tools",
+        "label": "Nach Aufgabe wählen",
+        "title": "Was möchten Sie mit Ihrem PDF tun?",
+        "description": "Lokale Tools laufen ohne Konto direkt in Ihrem Browser; Cloud-Übersetzung und Konvertierung zeigen Limits und Credits vor dem Start.",
         "items": [
           {
-            "title": "Layout-erhaltende Ausgabe",
-            "description": "Die Layout-Pipeline versucht mehrspaltigen Text, Tabellen, Bilder und Überschriften zu rekonstruieren. Das Ergebnis hängt von PDF, Schriftarten, Scanqualität und Seitenkomplexität ab.",
-            "icon": "RiLayoutLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
+            "title": "PDF übersetzen",
+            "description": "Digitale oder gescannte PDFs in 10 Sprachen in DOCX oder PDF übersetzen.",
+            "icon": "Languages",
+            "url": "/ocrtranslator",
+            "tip": "Übersetzer öffnen"
           },
           {
-            "title": "Viele Sprachpaare",
-            "description": "Wählen Sie Quell- und Zielsprache aus den 10 derzeit im Auswahlfeld verfügbaren Sprachen für akademische, technische und berufliche Dokumente.",
-            "icon": "RiTranslate2",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
+            "title": "PDF zusammenfügen",
+            "description": "2–20 PDFs in gewünschter Reihenfolge lokal im Browser verbinden.",
+            "icon": "Combine",
+            "url": "/merge-pdf",
+            "tip": "Lokal verbinden"
           },
           {
-            "title": "Sichere, flüchtige Speicherung",
-            "description": "Dateien werden über HTTPS übertragen. Hochgeladene und erzeugte Objekte werden normalerweise nach etwa sieben Tagen zur Löschung vorgesehen; Richtlinie und gesetzliche Ausnahmen gelten.",
-            "icon": "RiShieldCheckLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
+            "title": "PDF komprimieren",
+            "description": "Dateigröße reduzieren – mit Texterhalt oder klaren Bildstufen.",
+            "icon": "Files",
+            "url": "/compress-pdf",
+            "tip": "Lokal komprimieren"
           },
           {
-            "title": "Verlauf und Aufgaben-Wiederherstellung",
-            "description": "Der Verlauf listet jedes PDF, das Sie online übersetzen, sodass Sie eine Aufgabe erneut öffnen können, ohne dieselbe Datei erneut hochzuladen, solange sie noch aufbewahrt wird.",
-            "icon": "RiHistoryLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "benefits": {
-        "block": "features-accordion",
-        "id": "benefits",
-        "title": "Warum Teams PDFs online bei uns übersetzen",
-        "label": "Vorteile",
-        "description": "Prüfen Sie das übersetzte Dokument vor dem Download. Komplexe Tabellen, ungewöhnliche Schriftarten, Handschrift und schwache Scans können manuelle Korrekturen erfordern.",
-        "items": [
-          {
-            "title": "Für dichte PDFs gebaut",
-            "description": "Optimiert für akademische und technische Layouts — Gleichungen, Abbildungen und Tabellen —, sodass Sie dichte PDFs online übersetzen, ohne Struktur zu verlieren, wo die Pipeline es unterstützt.",
-            "icon": "RiFilePdf2Line",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "benefits",
-              "width": 1000,
-              "height": 610
-            }
+            "title": "PDF teilen",
+            "description": "Seitenbereiche wie 1-3, 5 oder Einzelseiten als ZIP exportieren.",
+            "icon": "Scissors",
+            "url": "/split-pdf",
+            "tip": "Lokal teilen"
           },
           {
-            "title": "Seitengenaue Gegenüberstellung",
-            "description": "Vor dem Download Quell- und übersetzte Seiten im Browser mit synchronisiertem Scrollen vergleichen, sodass Sie die Qualität jedes PDFs beurteilen können, das Sie online übersetzen.",
-            "icon": "RiSplitCellsHorizontal",
-            "image": {
-              "src": "/imgs/features/dense_PDFs.webp",
-              "alt": "benefits",
-              "width": 630,
-              "height": 309
-            }
+            "title": "PDF organisieren",
+            "description": "Seiten ansehen, sortieren, drehen, löschen oder extrahieren ohne Upload.",
+            "icon": "GalleryVerticalEnd",
+            "url": "/organize-pdf",
+            "tip": "Lokal organisieren"
           },
           {
-            "title": "Optionale Seitenbereiche",
-            "description": "Übersetzen Sie die ganze Datei oder nur die Seiten, die Sie brauchen. Einen Seitenbereich festzulegen, lässt Sie ein großes PDF online schneller übersetzen und Credits sparen.",
-            "icon": "RiBookReadLine",
-            "image": {
-              "src": "/imgs/features/page_range.webp",
-              "alt": "benefits",
-              "width": 360,
-              "height": 540
-            }
+            "title": "PDF in Word",
+            "description": "Digitale oder gescannte PDF-Seiten in bearbeitbares DOCX umwandeln.",
+            "icon": "ScanText",
+            "url": "/pdf-to-word-doc",
+            "tip": "In Word umwandeln"
           }
         ]
       },
-      "usage": {
+      "workflow": {
         "block": "features-step",
-        "id": "usage",
-        "carousel": true,
-        "label": "",
-        "title": "So übersetzen Sie ein PDF online",
-        "description": "Vom Upload bis zum Download — PDF online übersetzen in fünf Schritten:",
-        "image": {
-          "src": "/imgs/features/upload_pdf.png",
-          "alt": "usage",
-          "width": 382,
-          "height": 113
-        },
-        "image_position": "left",
-        "text_align": "center",
+        "id": "workflow",
+        "title": "Vor dem Start wissen, wie Ihre Datei verarbeitet wird",
+        "description": "Lokale Browser-Tools und kontobasierte Cloud-Dienste sind klar getrennt – für volle Kontrolle bei Datenschutz, Kosten und Format.",
         "items": [
           {
-            "title": "Hochladen",
-            "description": "PDF ablegen oder Datei wählen. Große Dokumente werden innerhalb der auf der Übersetzungsseite angezeigten Grenzen unterstützt, sodass Sie ein großes PDF online in einem Durchgang übersetzen können.",
-            "image": {
-              "src": "/imgs/features/upload_pdf.png",
-              "alt": "PDF hochladen",
-              "width": 382,
-              "height": 113
-            }
+            "title": "Lokale Browser-Tools",
+            "description": "Zusammenfügen, Komprimieren, Teilen und Organisieren laufen direkt im Tab – kostenlos, ohne Konto und ohne Server-Upload."
           },
           {
-            "title": "Quellsprache",
-            "description": "Wählen Sie die Dokumentsprache, damit die Engine aus der korrekten Quelle übersetzt, wenn Sie PDF online übersetzen.",
-            "image": {
-              "src": "/imgs/features/choose_language_source.png",
-              "alt": "Quellsprache wählen",
-              "width": 254,
-              "height": 409
-            }
+            "title": "Cloud-Übersetzung & OCR",
+            "description": "10 Sprachen, Bildtext-Übersetzung standardmäßig aktiv (bei reinen Text-PDFs abschaltbar) und Ausgabe als DOCX (Standard) oder PDF."
           },
           {
-            "title": "Zielsprache",
-            "description": "Wählen Sie eine der unterstützten Zielsprachen — Englisch, Chinesisch, Spanisch, Französisch, Italienisch, Griechisch, Japanisch, Koreanisch, Deutsch oder Russisch — und starten Sie den Auftrag.",
-            "image": {
-              "src": "/imgs/features/choose_language_target.png",
-              "alt": "Zielsprache wählen",
-              "width": 257,
-              "height": 411
-            }
+            "title": "Transparente Credits vorab",
+            "description": "Geschätzter Credit-Verbrauch und Guthaben sind vor jedem Cloud-Start sichtbar."
           },
           {
-            "title": "Download",
-            "description": "Wenn der Auftrag fertig ist, laden Sie das übersetzte PDF auf derselben Seite herunter. Das Ergebnis behält das ursprüngliche Layout, wo unterstützt.",
-            "image": {
-              "src": "/imgs/features/download.png",
-              "alt": "Übersetztes PDF herunterladen",
-              "width": 257,
-              "height": 124
-            }
-          },
-          {
-            "title": "Verlauf",
-            "description": "Öffnen Sie fertige Übersetzungen aus dem Verlauf, solange die Datei noch verfügbar ist, sodass Sie ein online übersetztes PDF nie verlieren.",
-            "image": {
-              "src": "/imgs/features/history.png",
-              "alt": "Übersetzungsverlauf",
-              "width": 245,
-              "height": 302
-            }
+            "title": "Originaldatei aufbewahren",
+            "description": "Layout-Erhalt erfolgt bestmöglich. Prüfen Sie bei wichtigen Dokumenten Zahlen, Tabellen und Stempel gegen das Original."
           }
-        ],
-        "className": "bg-muted"
+        ]
       },
       "features": {
         "id": "features",
-        "title": "Was Sie bekommen, wenn Sie PDF online übersetzen",
-        "description": "Praktische Fähigkeiten für echte PDF-Übersetzungs-Workflows.",
+        "title": "Für reale Dokumenten-Workflows entwickelt",
+        "description": "Jedes PDF ist anders. Jede Tool-Seite beschreibt Verarbeitungsort, Grenzen und Prüfpunkte transparent.",
         "items": [
           {
-            "title": "Vektor-freundliche Pipeline",
-            "description": "Nutzt einen fortschrittlichen KI-Textplatzierungspfad, sodass übersetzter Text dort in die PDF-Struktur zurückgelegt wird, wo unterstützt — so behält ein online übersetztes PDF sein Layout.",
-            "icon": "RiStackLine"
+            "title": "Klarer Verarbeitungsort",
+            "description": "Sie sehen sofort, ob eine Datei lokal bleibt oder verschlüsselt per HTTPS verarbeitet wird.",
+            "icon": "RiShieldCheckLine"
           },
           {
-            "title": "Credits und Abrechnung",
-            "description": "Bezahlen Sie, was Sie übersetzen, mit einem Credit-Modell, das an Seiten und Produkteinstellungen geknüpft ist, sodass ein PDF online übersetzen berechenbar bleibt.",
-            "icon": "RiCoinsLine"
+            "title": "Klare Ausgabe-Hinweise",
+            "description": "Erfahren Sie vorab, ob Textebenen, Formulare oder Lesezeichen beeinflusst werden.",
+            "icon": "RiFileInfoLine"
           },
           {
-            "title": "Kontobasierte Verarbeitung",
-            "description": "Melden Sie sich an, um Dokumente zu verarbeiten, Credits zu verwenden und verfügbare Aufträge geräteübergreifend im Verlauf wieder zu öffnen.",
-            "icon": "RiUserLine"
+            "title": "Sichtbare Limits & Preise",
+            "description": "Dateilimits, Seitengrenzen und geschätzte Credits vor dem Absenden.",
+            "icon": "RiListCheck3"
           },
           {
-            "title": "Vorschau vor dem Download",
-            "description": "Prüfen Sie Quell- und übersetzte Seiten im Browser, bevor Sie das Ergebnis herunterladen.",
-            "icon": "RiCloudy2Fill"
+            "title": "Direktvergleich bei Bedarf",
+            "description": "Sofort herunterladen oder bei Bedarf den Original-Übersetzung-Vergleich öffnen.",
+            "icon": "RiSearchEyeLine"
           },
           {
-            "title": "Dokumentation",
-            "description": "Architektur-, Aufbewahrungs- und Compliance-Hinweise unter /docs für Transparenz darüber, was passiert, wenn Sie PDF online übersetzen.",
-            "icon": "RiBookOpenLine"
+            "title": "10 Sprachen bidirektional",
+            "description": "Reibungslos arbeiten in DE, EN, ZH, ES, FR, IT, EL, JA, KO und RU.",
+            "icon": "RiRouteLine"
           },
           {
-            "title": "Unterstützung für gescannte PDFs",
-            "description": "OCR extrahiert Text aus unterstützten gescannten PDFs vor der Übersetzung; die Genauigkeit hängt von Scanqualität, Sprache und Seitenkomplexität ab.",
-            "icon": "RiCodeSSlashLine"
+            "title": "Realistische Zusagen",
+            "description": "Komprimierung vergrößert Dateien nie, und OCR nennt Grenzen offen.",
+            "icon": "RiScales3Line"
           }
         ]
       },
-      "stats": {
-        "id": "stats",
-        "title": "Für anspruchsvolle Dokumente gebaut",
-        "description": "Verarbeiten Sie Aufsätze, Berichte und Handbücher innerhalb der im Übersetzungsbereich angezeigten Datei- und Seitenlimits.",
-        "items": [
-          {
-            "title": "10",
-            "description": "Oberflächensprachen"
-          },
-          {
-            "title": "7",
-            "description": "Tage Standard-Aufbewahrung"
-          },
-          {
-            "title": "1",
-            "description": "Layout-bewusste Pipeline"
-          }
-        ],
-        "className": "bg-muted"
-      },
       "faq": {
         "id": "faq",
-        "title": "Häufig gestellte Fragen zum PDFs online übersetzen",
-        "description": "Kurze Antworten, bevor Sie PDF online übersetzen. Mehr in /docs oder an hello@translatepdfonline.com.",
+        "title": "Häufige Fragen zum PDF-Arbeitsbereich",
+        "description": "Die wichtigsten Unterschiede zwischen lokalen Browser-Tools und Cloud-Funktionen.",
         "items": [
           {
-            "question": "Kann ich Text-PDFs und gescannte PDFs übersetzen?",
-            "answer": "Ja. Textbasierte PDFs werden direkt verarbeitet; gescannte oder bildbasierte PDFs durchlaufen zuerst OCR. Unscharfe Scans, Handschrift, komplexe Tabellen, ungewöhnliche Schriftarten und geschützte Dateien können Vorverarbeitung oder manuelle Prüfung erfordern."
+            "question": "Welche Tools laden meine Dateien nicht hoch?",
+            "answer": "PDF zusammenfügen, PDF komprimieren, PDF teilen und PDF organisieren laufen vollständig lokal im Browser – ohne Upload und ohne Konto."
           },
           {
-            "question": "Welche Sprachen werden derzeit unterstützt?",
-            "answer": "Derzeit stehen Englisch, Chinesisch, Spanisch, Französisch, Italienisch, Griechisch, Japanisch, Koreanisch, Deutsch und Russisch zur Auswahl. Wählen Sie vor dem Start eine unterstützte Quell- und Zielsprache."
+            "question": "Sind alle PDF-Tools kostenlos?",
+            "answer": "Die 4 lokalen Browser-Tools sind kostenlos und ohne Anmeldung nutzbar. Cloud-Übersetzung, OCR-Konvertierung und Vergleich erfordern Konto und Credits, die vorab angezeigt werden."
           },
           {
-            "question": "Brauche ich ein Konto und wie wird abgerechnet?",
-            "answer": "Zum Hochladen und Verarbeiten ist eine Anmeldung erforderlich. Übersetzung und OCR verwenden Credits entsprechend den aktuellen Aufgabeneinstellungen. Kosten und mögliche Einführungsgutschriften werden in der Produkt- oder Kontooberfläche angezeigt."
+            "question": "Welches Format erzeugt der PDF-Übersetzer?",
+            "answer": "Standardmäßig erhalten Sie bearbeitbares Word (DOCX), optional auch PDF mit Layout-Erhalt. Die Übersetzung von Text in Bildern ist standardmäßig aktiviert."
           },
           {
-            "question": "Findet die gesamte PDF-Verarbeitung im Browser statt?",
-            "answer": "Nein. Upload, Prüfung und Download erfolgen über die Browseroberfläche; OCR, Übersetzung und Dokumentrekonstruktion laufen auf Backend-Diensten. Dateien werden per HTTPS übertragen und folgen der veröffentlichten Aufbewahrungsrichtlinie."
+            "question": "Welchen Komprimierungsmodus soll ich wählen?",
+            "answer": "Für durchsuchbare Dokumente empfehlen wir „Text behalten“. Bei großen Scans verkleinern die Bildmodi stärker, wandeln Seiten jedoch in Bilder um."
           },
           {
-            "question": "Kann ich nur ausgewählte Seiten übersetzen?",
-            "answer": "Ja. Geben Sie beim Start einen Seitenbereich an, um nur die benötigten Seiten zu verarbeiten. Das kann bei längeren Dokumenten Zeit und Credits sparen."
-          },
-          {
-            "question": "Bleibt das Layout im übersetzten PDF erhalten?",
-            "answer": "Der Layouterhalt ist ein Ziel, keine Garantie. Der Dienst versucht Textblöcke, Spalten, Bilder und Überschriften zu rekonstruieren. Prüfen Sie die Vorschau, da komplexe Tabellen, ungewöhnliche Schriftarten, Handschrift und schwache Scans Abweichungen verursachen können."
+            "question": "Wie lange werden Cloud-Dateien gespeichert?",
+            "answer": "Hochgeladene und erzeugte Cloud-Dateien werden nach ca. 7 Tagen automatisch gelöscht und lassen sich jederzeit manuell entfernen."
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "Übersetzen Sie Ihr erstes PDF online",
-        "description": "Laden Sie auf der Übersetzungsseite hoch und übersetzen Sie jetzt PDF online — nutzen Sie den Verlauf, um zu einem aktuellen Auftrag zurückzukehren.",
+        "title": "Starten Sie jetzt Ihre PDF-Aufgabe",
+        "description": "Nutzen Sie lokale Tools ohne Upload oder öffnen Sie den 10-Sprachen-PDF-Übersetzer.",
         "buttons": [
           {
-            "title": "Jetzt übersetzen",
-            "url": "/ocrtranslator",
+            "title": "PDF-Tools ansehen",
+            "url": "#pdf-tools",
             "target": "_self",
-            "icon": "Zap"
-          },
-          {
-            "title": "Dokumentation",
-            "url": "/docs",
-            "target": "_blank",
-            "variant": "outline",
-            "icon": "BookOpenText"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "tools": {
-        "block": "tool-grid",
-        "id": "pdf-tools",
-        "label": "Dokument-Workflows",
-        "title": "Wählen Sie das passende PDF- oder OCR-Werkzeug",
-        "description": "Layoutbewusste PDF-Übersetzung in 10 Sprachen, Konvertierung in Word/Excel sowie Versionsvergleich mit transparenten Verarbeitungsgrenzen.",
-        "items": [
-          {
-            "title": "OCR-PDF-Übersetzer",
-            "description": "Übersetzen Sie digitale oder gescannte PDFs in 10 Sprachen und prüfen Sie das Ergebnis vor dem Export.",
-            "icon": "Languages",
-            "url": "/ocrtranslator",
-            "tip": "Öffnen"
-          },
-          {
-            "title": "PDF in Word (DOCX)",
-            "description": "Wandeln Sie PDF-Dokumente inklusive OCR für Scans in bearbeitbare DOCX-Dateien um.",
-            "icon": "FileText",
-            "url": "/pdf-to-word-doc",
-            "tip": "In DOCX"
-          },
-          {
-            "title": "PDF in Excel (XLSX)",
-            "description": "Extrahieren Sie Tabellenstrukturen aus Berichten und Belegen nach Excel.",
-            "icon": "FileSpreadsheet",
-            "url": "/pdf-to-excel",
-            "tip": "Tabellen"
-          },
-          {
-            "title": "PDF in Text",
-            "description": "Eingebetteten Text direkt auslesen und bei Bildseiten OCR anwenden.",
-            "icon": "ScanText",
-            "url": "/pdf-to-text",
-            "tip": "Text auslesen"
-          },
-          {
-            "title": "Bild in Text",
-            "description": "OCR-Texterkennung für Screenshots, PNG- und JPG-Aufnahmen.",
-            "icon": "Image",
-            "url": "/image-to-text",
-            "tip": "OCR starten"
-          },
-          {
-            "title": "Dokumentenvergleich",
-            "description": "Abweichungen zwischen Entwurf und überarbeiteter Fassung nebeneinander prüfen.",
-            "icon": "FileSearch",
-            "url": "/contract-comparison",
-            "tip": "Vergleichen"
+            "icon": "Wrench"
           }
         ]
       }

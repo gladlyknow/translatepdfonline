@@ -13,7 +13,7 @@
   "phaseQueued": "任务已排队，等待开始",
   "phaseStarted": "正在启动翻译任务...",
   "phasePreprocess": "预处理 PDF（版面分析、模型加载）",
-  "phaseTranslating": "使用 DeepSeek 翻译中...",
+  "phaseTranslating": "正在进行 AI 文档翻译...",
   "phaseUploading": "正在上传结果到存储...",
   "phaseGenerating": "正在生成译文 PDF...",
   "failedRetryHint": "可稍后重试或更换文档/页码范围。",

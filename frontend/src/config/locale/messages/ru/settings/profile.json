@@ -1,18 +1,18 @@
 {
   "fields": {
-    "email": "Email",
-    "name": "Name",
-    "avatar": "Avatar"
+    "email": "Эл. почта",
+    "name": "Имя",
+    "avatar": "Аватар"
   },
   "edit": {
-    "title": "Profile",
-    "description": "Update your profile",
+    "title": "Профиль",
+    "description": "Обновите данные профиля",
     "crumbs": {
-      "settings": "Settings",
-      "profile": "Profile"
+      "settings": "Настройки",
+      "profile": "Профиль"
     },
     "buttons": {
-      "submit": "Save"
+      "submit": "Сохранить"
     }
   }
 }

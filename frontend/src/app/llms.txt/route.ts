@@ -25,7 +25,7 @@ export async function GET(request: Request) {
 
   const content = `# TranslatePDFOnline — PDF Translation, OCR, and Document Tools
 
-> A PDF workspace for translation, OCR, conversion, comparison, and browser-local document utilities. The translation workflow uses layout-aware, best-effort formatting where the document and export format support it. The interface currently supports English, Chinese, Spanish, French, German, Italian, Japanese, Korean, Russian, and Greek.
+> A PDF workspace combining browser-local PDF utilities (no upload, no account) with cloud AI document translation, OCR conversion, and document comparison across 10 languages: English, Chinese, Spanish, French, German, Italian, Japanese, Korean, Russian, and Greek. Cloud translation uses layout-aware, best-effort formatting where the document and export format support it.
 
 ## Browser-Local PDF Utilities (No Upload, No Account)
 
@@ -33,36 +33,37 @@ ${localTools}
 
 ## Cloud OCR, Translation & Document Workflows
 
-- [OCR PDF Translator](${base}/ocrtranslator): Translate digital and scanned PDFs across 10 languages with interactive OCR review and PDF, Markdown, or HTML export.
+- [OCR PDF Translator](${base}/ocrtranslator): Translate digital PDFs, scanned PDFs, and images (PNG, JPG, WebP, BMP) across 10 languages into editable Word (DOCX, default) or layout-preserved PDF, with an embedded-image OCR toggle (on by default) and on-demand side-by-side comparison.
 ${serverTools}
 - [Document Comparison](${base}/contract-comparison): Compare an original and revised document (PDF, DOC, DOCX, WPS, PNG, JPG, BMP, TIFF up to 50 MB each) to review text additions, deletions, and edits side by side.
 
 ## Documentation & Guides
 
 - [Documentation Hub](${base}/docs): Task-based workspace guide covering processing location, limits, and data handling.
-- [OCR Workbench Guide](${base}/docs/ocr-workbench): Step-by-step instructions for OCR translation, proofing, and PDF/Markdown/HTML exports.
-- [Upload & Preparation Guide](${base}/docs/upload): Upload size limits, page ranges, and scan quality preparation for OCR translation.
-- [PDF to Text Guide](${base}/docs/pdf-to-text): Extracting editable text from digital and scanned PDFs.
+- [OCR Document Translator Guide](${base}/docs/ocr-workbench): Step-by-step instructions for PDF/image translation, image-text OCR toggle, DOCX/PDF output selection, and side-by-side comparison.
+- [Upload & Preparation Guide](${base}/docs/upload): Upload size limits (~37.5 MB raw / 50 MB Base64 for document translation), page ranges, and scan quality preparation.
+- [PDF to Text Guide](${base}/docs/pdf-to-text): Extracting editable text from digital and scanned PDFs into DOCX or PDF.
 - [Image to Text Guide](${base}/docs/image-to-text): Running OCR on PNG, JPG, BMP, and WebP images.
 - [Document Comparison Guide](${base}/docs/contract-comparison): Supported formats, account isolation, and manual verification boundaries.
 - [REST API Documentation](${base}/docs/api): Programmatic PDF translation with API keys (\`Authorization: Bearer <key>\` or \`X-API-Key\`).
 
 ## REST API & Machine-Readable Specs
 
-- [OpenAPI 3.0 Specification](${base}/.well-known/openapi.json): Endpoints for \`/api/v1/upload/presigned\`, \`/api/v1/translate\`, \`/api/v1/tasks/{taskId}\`, and \`/api/v1/tasks/{taskId}/markdown\`.
+- [OpenAPI 3.0 Specification](${base}/.well-known/openapi.json): Endpoints for \`/api/v1/upload/presigned\`, \`/api/v1/translate\`, and \`/api/v1/tasks/{taskId}\`.
 - [Full Context for LLMs](${base}/llms-full.txt): Consolidated specification tables, limits, and product boundaries in one document.
 
 ## Product Boundaries
 
-- Sign-in is required for translation, OCR, conversion, and comparison processing. The browser-local utilities listed above are the stated exceptions.
-- Processing for cloud workflows uses credits. Current rates and any active introductory offers are displayed before a task starts and on the pricing page.
+- Sign-in is required for cloud translation, OCR, conversion, and comparison processing. The 4 browser-local utilities listed above require no account and do not upload files.
+- Cloud workflows consume credits. Estimated credit cost is shown before a task starts and rates are listed on the pricing page.
+- Practical API limit for document translation is 50 MB after Base64 encoding (~37.5 MB raw binary). Split or compress larger PDFs locally first.
 - Password-protected files, handwriting, low-resolution scans, unusual fonts, and complex tables may require preprocessing or manual review.
 - Layout and formatting preservation are best effort, not guaranteed for every PDF.
-- Uploaded and generated objects are normally scheduled for deletion after approximately seven days, subject to the published privacy policy and legal requirements.
+- Uploaded and generated objects in cloud storage are scheduled for automatic deletion after approximately seven days, subject to the published privacy policy and legal requirements.
 
 ## Trust, Company & Legal
 
-- [Home](${base})
+- [Home](${base}/)
 - [About TranslatePDFOnline](${base}/about)
 - [Security & Data Handling](${base}/security)
 - [Pricing](${base}/pricing)

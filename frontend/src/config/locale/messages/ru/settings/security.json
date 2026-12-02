@@ -1,32 +1,32 @@
 {
   "fields": {
-    "email": "Email",
-    "password": "Password",
-    "new_password": "New Password",
-    "confirm_password": "Confirm Password"
+    "email": "Эл. почта",
+    "password": "Пароль",
+    "new_password": "Новый пароль",
+    "confirm_password": "Подтвердите пароль"
   },
   "reset_password": {
-    "title": "Reset Password",
-    "description": "Reset your password",
-    "tip": "We will send you an email to reset your password.",
+    "title": "Сброс пароля",
+    "description": "Измените пароль учётной записи",
+    "tip": "Мы отправим письмо со ссылкой для сброса пароля.",
     "crumbs": {
-      "settings": "Settings",
-      "security": "Security"
+      "settings": "Настройки",
+      "security": "Безопасность"
     },
     "buttons": {
-      "submit": "Save"
+      "submit": "Сохранить"
     }
   },
   "delete_account": {
-    "title": "Delete Account",
-    "description": "Delete your account",
-    "tip": "Are you sure you want to delete your account? This action cannot be undone.",
+    "title": "Удаление аккаунта",
+    "description": "Безвозвратно удалить учётную запись",
+    "tip": "Вы уверены, что хотите удалить аккаунт? Это действие нельзя отменить.",
     "crumbs": {
-      "settings": "Settings",
-      "security": "Security"
+      "settings": "Настройки",
+      "security": "Безопасность"
     },
     "buttons": {
-      "submit": "Delete"
+      "submit": "Удалить"
     }
   }
 }

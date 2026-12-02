@@ -413,8 +413,9 @@ export function OrganizePdfToolClient({
             </button>
             <button
               type="button"
+              disabled={selectedCount === 0}
               onClick={() => rotateSelected(-90)}
-              className="hover:bg-muted rounded-lg border p-2"
+              className="hover:bg-muted rounded-lg border p-2 disabled:cursor-not-allowed disabled:opacity-40"
               title={content.rotateLeft}
               aria-label={content.rotateLeft}
             >
@@ -422,8 +423,9 @@ export function OrganizePdfToolClient({
             </button>
             <button
               type="button"
+              disabled={selectedCount === 0}
               onClick={() => rotateSelected(90)}
-              className="hover:bg-muted rounded-lg border p-2"
+              className="hover:bg-muted rounded-lg border p-2 disabled:cursor-not-allowed disabled:opacity-40"
               title={content.rotateRight}
               aria-label={content.rotateRight}
             >
@@ -431,8 +433,9 @@ export function OrganizePdfToolClient({
             </button>
             <button
               type="button"
+              disabled={selectedCount === 0}
               onClick={duplicateSelected}
-              className="hover:bg-muted rounded-lg border p-2"
+              className="hover:bg-muted rounded-lg border p-2 disabled:cursor-not-allowed disabled:opacity-40"
               title={content.duplicateSelected}
               aria-label={content.duplicateSelected}
             >
@@ -440,8 +443,9 @@ export function OrganizePdfToolClient({
             </button>
             <button
               type="button"
+              disabled={selectedCount === 0}
               onClick={deleteSelected}
-              className="text-destructive hover:bg-destructive/10 rounded-lg border p-2"
+              className="text-destructive hover:bg-destructive/10 rounded-lg border p-2 disabled:cursor-not-allowed disabled:opacity-40"
               title={content.deleteSelected}
               aria-label={content.deleteSelected}
             >
@@ -453,7 +457,9 @@ export function OrganizePdfToolClient({
           </p>
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {pages.map((page, index) => (
+            {pages.map((page, index) => {
+              const isQuarterTurn = Math.abs(page.rotation % 180) === 90;
+              return (
               <article
                 key={page.id}
                 draggable
@@ -467,7 +473,7 @@ export function OrganizePdfToolClient({
                   page.selected && 'ring-primary ring-2'
                 )}
               >
-                <label className="absolute top-3 left-3 z-10 flex size-6 cursor-pointer items-center justify-center rounded bg-white/90 shadow">
+                <label className="absolute top-3 left-3 z-10 flex size-7 cursor-pointer items-center justify-center rounded-md border border-border bg-background/90 shadow-xs">
                   <input
                     type="checkbox"
                     checked={page.selected}
@@ -483,14 +489,30 @@ export function OrganizePdfToolClient({
                     aria-label={`${content.page} ${index + 1}`}
                   />
                 </label>
-                <div className="bg-muted flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg p-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPages((current) =>
+                      current.map((item) =>
+                        item.id === page.id
+                          ? { ...item, selected: !item.selected }
+                          : item
+                      )
+                    )
+                  }
+                  className="bg-muted flex aspect-[3/4] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg p-2"
+                >
                   <img
                     src={page.thumbnail}
                     alt={`${content.page} ${index + 1}`}
                     className="max-h-full max-w-full shadow transition-transform"
-                    style={{ transform: `rotate(${page.rotation}deg)` }}
+                    style={{
+                      transform: isQuarterTurn
+                        ? `rotate(${page.rotation}deg) scale(0.74)`
+                        : `rotate(${page.rotation}deg)`,
+                    }}
                   />
-                </div>
+                </button>
                 <div className="mt-2 flex items-center justify-between gap-1">
                   <button
                     type="button"
@@ -517,7 +539,8 @@ export function OrganizePdfToolClient({
                   </button>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {error ? (

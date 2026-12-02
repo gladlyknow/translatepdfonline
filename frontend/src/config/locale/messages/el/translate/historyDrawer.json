@@ -16,5 +16,6 @@
   "fileSizeMb": "{size} MB",
   "pagePrev": "Προηγούμενο",
   "pageNext": "Επόμενο",
-  "pageStatus": "Σελίδα {current} από {total}"
+  "pageStatus": "Σελίδα {current} από {total}",
+  "openHistory": "Ιστορικό"
 }

@@ -14,7 +14,7 @@
   "howStep2Title": "L'IA Estrae il Testo",
   "howStep2Desc": "L'OCR strutturato riconosce il testo da foto e screenshot conservando il layout. Funziona con note scritte a mano, testo stampato e contenuti misti.",
   "howStep3Title": "Modifica ed Esporta",
-  "howStep3Desc": "Perfeziona il testo estratto nell'editor, traduci se necessario, poi esporta in Word, TXT, HTML o Markdown.",
+  "howStep3Desc": "Perfeziona il testo estratto nell'editor, traduci se necessario, poi esporta in Word (DOCX) / PDF.",
   "faqHeading": "Domande Frequenti",
   "seoFaq": {
     "q1": "Come estrarre testo da un'immagine Online?",
@@ -60,5 +60,7 @@
   "explorePhotoToWordLabel": "Foto in Word",
   "explorePhotoToWordDesc": "Converti foto del cellulare in Word modificabile.",
   "explorePdfToExcelLabel": "PDF in Excel",
-  "explorePdfToExcelDesc": "Converti le tabelle PDF in fogli di calcolo Excel modificabili."
+  "explorePdfToExcelDesc": "Converti le tabelle PDF in fogli di calcolo Excel modificabili.",
+  "explorePdfToWordDocLabel": "PDF in Word Doc",
+  "explorePdfToWordDocDesc": "Converti file PDF in documenti Word modificabili online."
 }

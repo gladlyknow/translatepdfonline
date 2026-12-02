@@ -1,12 +1,12 @@
 {
-  "metaTitle": "图片转文字与 OCR — 识别照片和截图",
-  "metaDescription": "用 AI OCR 从 PNG、JPG、BMP 和 WebP 图片中提取可编辑文字。上传和处理前需要登录，并按当前积分规则计费。",
+  "metaTitle": "图片转文字（OCR）— PNG / JPG / 截图在线识别提取",
+  "metaDescription": "上传 PNG、JPG、WebP 等图片与截图，通过 OCR 识别文字并导出为可编辑 DOCX 或 PDF，支持 10 种语言。",
   "keywords": "图片转文字,在线图片转文字,照片转文字,截图转文字,ocr图片识别,免费图片转文字,ai图片识别,图片提取文字,手机拍照转文字,图片文字识别在线",
   "heroTitle": "图片转文字",
   "heroText": "识别符合要求的照片、截图和文档图片中的文字。翻译或导出前，先检查 OCR 结果。",
   "geoDescription": "OCR 处理需要登录并使用积分。清晰、光线均匀且文字可读的图片，比模糊、反光或手写图片更容易识别。",
   "seoFeature1": "AI 智能 OCR",
-  "seoFeature2": "10+语言支持",
+  "seoFeature2": "10 语言支持",
   "seoFeature3": "多格式导出",
   "howItWorks": "使用流程",
   "howStep1Title": "上传图片",
@@ -14,7 +14,7 @@
   "howStep2Title": "AI 提取文字",
   "howStep2Desc": "结构化 OCR 识别印刷文字，并尝试处理混排或手写内容；准确度取决于图片质量和页面结构。",
   "howStep3Title": "编辑并导出",
-  "howStep3Desc": "在工作台编辑器中校对提取的文字，可按需翻译后导出为 Word、TXT、HTML 或 Markdown。",
+  "howStep3Desc": "在工作台编辑器中校对提取的文字，可按需翻译后导出为 Word（DOCX）或 PDF。",
   "faqHeading": "常见问题",
   "seoFaq": {
     "q1": "怎么把图片上的文字提取出来？",
@@ -51,7 +51,7 @@
   "errorGeneric": "出了点问题，请重试。",
   "heroUploadLead": "上传图片并提取文字",
   "heroUploadSub": "支持 PNG、JPG、BMP、WebP；识别后请检查人名、数字和阅读顺序。",
-  "heroUploadHint": "OCR 识别完成后支持翻译为 10+ 种语言。",
+  "heroUploadHint": "OCR 识别完成后支持翻译为 10 种语言。",
   "errorPageCountPending": "文档页数正在准备中，请稍后重试。",
   "exploreContractCompareLabel": "AI 合同对比",
   "exploreContractCompareDesc": "使用 AI 驱动的条款检测和并排差异对比合同。",
@@ -60,5 +60,7 @@
   "explorePhotoToWordLabel": "照片转 Word",
   "explorePhotoToWordDesc": "把手机照片转成可编辑 Word。",
   "explorePdfToExcelLabel": "PDF转Excel",
-  "explorePdfToExcelDesc": "将PDF中的表格提取为可编辑的Excel电子表格。"
+  "explorePdfToExcelDesc": "将PDF中的表格提取为可编辑的Excel电子表格。",
+  "explorePdfToWordDocLabel": "PDF 转 Word 文档",
+  "explorePdfToWordDocDesc": "在线将 PDF 文件转换为可编辑的 Word 文档。"
 }

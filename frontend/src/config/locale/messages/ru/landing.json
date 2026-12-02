@@ -2,7 +2,7 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "Translate PDF Online",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
         "alt": "TranslatePDFOnline",
@@ -14,7 +14,7 @@
     "nav": {
       "items": [
         {
-          "title": "Перевести PDF",
+          "title": "Перевод PDF",
           "url": "/ocrtranslator",
           "icon": "FileText"
         },
@@ -24,9 +24,14 @@
           "children": []
         },
         {
-          "title": "Сравнение контрактов",
+          "title": "Сравнить",
           "url": "/contract-comparison",
           "icon": "GitCompare"
+        },
+        {
+          "title": "Блог",
+          "url": "/blog",
+          "icon": "BookOpen"
         },
         {
           "title": "Тарифы",
@@ -34,7 +39,7 @@
           "icon": "DollarSign"
         },
         {
-          "title": "Документация",
+          "title": "Справка",
           "url": "/docs",
           "icon": "BookOpenText"
         }
@@ -52,9 +57,9 @@
           "icon": "CreditCard"
         },
         {
-          "title": "Активность",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "История",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -65,9 +70,9 @@
       "id": "signup-bonus-2026",
       "promoBefore": "Зарегистрируйтесь и получите ",
       "promoCredits": "{credits} кредитов",
-      "promoMiddle": " — ",
+      "promoMiddle": " ",
       "promoFree": "бесплатно",
-      "promoAfter": "на обработку документов. Текущая стоимость показывается перед каждой задачей.",
+      "promoAfter": " на обработку документов. Стоимость видна до запуска задачи.",
       "buttonText": "Регистрация",
       "href": "/sign-up",
       "target": "_self",
@@ -77,19 +82,115 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "Translate PDF Online",
-      "description": "Перевод PDF с OCR, конвертация и сравнение документов на 10 языках. Сохранение структуры по мере технической возможности; шифрование при передаче и удаление примерно через 7 дней.",
+      "title": "TranslatePDFOnline",
+      "description": "Перевод PDF, OCR и инструменты для документов. Объединение, сжатие, разделение и сортировка работают локально в браузере; для облачных сервисов указаны лимиты и удаление через ~7 дней.",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "Translate PDF Online",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
       "url": "/"
     },
+    "nav": {
+      "items": [
+        {
+          "title": "Перевод и сравнение",
+          "children": [
+            {
+              "title": "Переводчик PDF",
+              "url": "/ocrtranslator"
+            },
+            {
+              "title": "Сравнение договоров",
+              "url": "/contract-comparison"
+            },
+            {
+              "title": "REST API",
+              "url": "/docs/api"
+            }
+          ]
+        },
+        {
+          "title": "Конвертация и OCR",
+          "children": [
+            {
+              "title": "PDF в Word",
+              "url": "/pdf-to-word-doc"
+            },
+            {
+              "title": "PDF в Excel",
+              "url": "/pdf-to-excel"
+            },
+            {
+              "title": "PDF в Markdown",
+              "url": "/pdf-to-md"
+            },
+            {
+              "title": "PDF в текст",
+              "url": "/pdf-to-text"
+            },
+            {
+              "title": "Изображение в текст",
+              "url": "/image-to-text"
+            },
+            {
+              "title": "JPG и фото в Word",
+              "url": "/jpg-to-word"
+            }
+          ]
+        },
+        {
+          "title": "Локальные PDF-инструменты",
+          "children": [
+            {
+              "title": "Объединить PDF",
+              "url": "/merge-pdf"
+            },
+            {
+              "title": "Сжать PDF",
+              "url": "/compress-pdf"
+            },
+            {
+              "title": "Разделить PDF",
+              "url": "/split-pdf"
+            },
+            {
+              "title": "Организовать PDF",
+              "url": "/organize-pdf"
+            }
+          ]
+        },
+        {
+          "title": "Ресурсы и доверие",
+          "children": [
+            {
+              "title": "Тарифы и кредиты",
+              "url": "/pricing"
+            },
+            {
+              "title": "Документация",
+              "url": "/docs"
+            },
+            {
+              "title": "Блог",
+              "url": "/blog"
+            },
+            {
+              "title": "О сервисе",
+              "url": "/about"
+            },
+            {
+              "title": "Безопасность и данные",
+              "url": "/security"
+            }
+          ]
+        }
+      ]
+    },
     "support_label": "Поддержка:",
     "support_email": "hello@translatepdfonline.com",
-    "payments_statement": "Платежи безопасно обрабатываются через Creem.",
+    "payments_statement": "Оплата безопасно обрабатывается через Creem.",
     "social": {
       "items": [
         {
@@ -119,105 +220,13 @@
           "url": "/terms-of-service"
         },
         {
-          "title": "Конфиденциальность",
+          "title": "Политика конфиденциальности",
           "url": "/privacy-policy"
         }
       ]
     },
     "show_built_with": false,
     "show_theme": true,
-    "show_locale": true,
-    "nav": {
-      "items": [
-        {
-          "title": "Перевод и сравнение",
-          "children": [
-            {
-              "title": "OCR-переводчик PDF",
-              "url": "/ocrtranslator"
-            },
-            {
-              "title": "Сравнение документов",
-              "url": "/contract-comparison"
-            },
-            {
-              "title": "PDF в текст",
-              "url": "/pdf-to-text"
-            },
-            {
-              "title": "Изображение в текст",
-              "url": "/image-to-text"
-            }
-          ]
-        },
-        {
-          "title": "Конвертация документов",
-          "children": [
-            {
-              "title": "PDF в Word",
-              "url": "/pdf-to-word-doc"
-            },
-            {
-              "title": "PDF в Excel",
-              "url": "/pdf-to-excel"
-            },
-            {
-              "title": "PDF в Markdown",
-              "url": "/pdf-to-md"
-            },
-            {
-              "title": "JPG в Word",
-              "url": "/jpg-to-word"
-            },
-            {
-              "title": "Фото в Word",
-              "url": "/photo-to-word"
-            }
-          ]
-        },
-        {
-          "title": "Локальные PDF-инструменты",
-          "children": [
-            {
-              "title": "Объединить PDF",
-              "url": "/merge-pdf"
-            },
-            {
-              "title": "Сжать PDF",
-              "url": "/compress-pdf"
-            },
-            {
-              "title": "Разделить PDF",
-              "url": "/split-pdf"
-            },
-            {
-              "title": "Организовать PDF",
-              "url": "/organize-pdf"
-            }
-          ]
-        },
-        {
-          "title": "Справка и тарифы",
-          "children": [
-            {
-              "title": "Документация",
-              "url": "/docs"
-            },
-            {
-              "title": "Руководство OCR",
-              "url": "/docs/ocr-workbench"
-            },
-            {
-              "title": "Загрузка PDF",
-              "url": "/docs/upload"
-            },
-            {
-              "title": "Тарифы",
-              "url": "/pricing"
-            }
-          ]
-        }
-      ]
-    }
+    "show_locale": true
   }
 }

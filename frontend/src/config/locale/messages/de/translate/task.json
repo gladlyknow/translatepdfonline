@@ -12,7 +12,7 @@
   "phaseQueued": "Aufgabe in Warteschlange",
   "phaseStarted": "Übersetzung wird gestartet…",
   "phasePreprocess": "PDF wird vorverarbeitet (Layout-Analyse, Modell laden)",
-  "phaseTranslating": "Übersetze mit DeepSeek…",
+  "phaseTranslating": "Dokument wird mit KI übersetzt...",
   "phaseUploading": "Ergebnis wird in den Speicher hochgeladen…",
   "phaseGenerating": "Übersetztes PDF wird erzeugt…",
   "failedRetryHint": "Später erneut versuchen oder anderes Dokument/Seitenbereich.",

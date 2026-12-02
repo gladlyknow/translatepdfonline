@@ -1,26 +1,26 @@
 {
   "fields": {
-    "transaction_no": "Transaction No",
-    "description": "Description",
-    "type": "Type",
-    "scene": "Scene",
+    "transaction_no": "Transaktions-Nr.",
+    "description": "Beschreibung",
+    "type": "Typ",
+    "scene": "Vorgang",
     "credits": "Credits",
-    "expires_at": "Expires At",
-    "created_at": "Created At",
-    "action": "Action"
+    "expires_at": "Gültig bis",
+    "created_at": "Datum",
+    "action": "Aktion"
   },
   "list": {
-    "title": "Credits Records",
+    "title": "Credit-Verlauf",
     "tabs": {
-      "all": "All",
-      "grant": "Grant",
-      "consume": "Consume"
+      "all": "Alle",
+      "grant": "Gutschrift",
+      "consume": "Verbrauch"
     }
   },
   "view": {
-    "title": "Credits Balance",
+    "title": "Credit-Guthaben",
     "buttons": {
-      "purchase": "Purchase Credits"
+      "purchase": "Credits kaufen"
     }
   }
 }

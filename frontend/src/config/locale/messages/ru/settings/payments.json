@@ -1,30 +1,30 @@
 {
   "fields": {
-    "order_no": "Order No",
-    "user": "User",
-    "amount": "Amount",
-    "product_name": "Product Name",
-    "price": "Price",
-    "paid_amount": "Paid Amount",
-    "discount_amount": "Discount Amount",
-    "description": "Description",
-    "type": "Type",
-    "provider": "Provider",
-    "created_at": "Created At",
-    "status": "Status",
-    "action": "Action",
+    "order_no": "№ заказа",
+    "user": "Пользователь",
+    "amount": "Сумма",
+    "product_name": "Продукт",
+    "price": "Цена",
+    "paid_amount": "Оплачено",
+    "discount_amount": "Скидка",
+    "description": "Описание",
+    "type": "Тип",
+    "provider": "Провайдер",
+    "created_at": "Дата",
+    "status": "Статус",
+    "action": "Действие",
     "actions": {
-      "view_invoice": "View Invoice"
+      "view_invoice": "Открыть счёт"
     }
   },
   "list": {
-    "title": "Payments",
-    "description": "View your payments",
+    "title": "Платежи",
+    "description": "История ваших платежей",
     "tabs": {
-      "all": "All",
-      "one-time": "One-Time",
-      "subscription": "Subscription",
-      "renew": "Renew"
+      "all": "Все",
+      "one-time": "Разовый",
+      "subscription": "Подписка",
+      "renew": "Продление"
     }
   }
 }

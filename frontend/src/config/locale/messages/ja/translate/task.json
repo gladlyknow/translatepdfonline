@@ -12,7 +12,7 @@
   "phaseQueued": "タスクはキューに入り、開始待ちです",
   "phaseStarted": "翻訳タスクを開始しています...",
   "phasePreprocess": "PDF を前処理中（レイアウト解析、モデル読み込み）",
-  "phaseTranslating": "DeepSeek で翻訳中...",
+  "phaseTranslating": "AI でドキュメントを翻訳中...",
   "phaseUploading": "結果をストレージにアップロード中...",
   "phaseGenerating": "翻訳済み PDF を生成中...",
   "failedRetryHint": "後でもう一度試すか、別の文書・ページ範囲をお試しください。",

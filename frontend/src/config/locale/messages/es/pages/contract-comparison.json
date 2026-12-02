@@ -24,7 +24,7 @@
   "statusComplete": "Completo",
   "uploadOriginalFile": "Subir Archivo Original",
   "uploadModifiedFile": "Subir Archivo Modificado",
-  "uploadFormatHint": "PDF, Word, PNG, JPG, BMP, TIFF (max 50MB)",
+  "uploadFormatHint": "PDF, Word, PNG, JPG, BMP, TIFF (max 50 MB)",
   "removeFile": "Eliminar",
   "uploadFilesBtn": "Subir Archivos",
   "uploading": "Subiendo...",

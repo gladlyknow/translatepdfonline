@@ -2,10 +2,10 @@
   "header": {
     "id": "header",
     "brand": {
-      "title": "在线 PDF 翻译",
+      "title": "TranslatePDFOnline",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "在线 PDF 翻译",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
@@ -29,7 +29,12 @@
           "icon": "GitCompare"
         },
         {
-          "title": "价格",
+          "title": "博客",
+          "url": "/blog",
+          "icon": "BookOpen"
+        },
+        {
+          "title": "定价",
           "url": "/pricing",
           "icon": "DollarSign"
         },
@@ -47,14 +52,14 @@
       "show_sign_out": true,
       "items": [
         {
-          "title": "账单",
+          "title": "账单与订阅",
           "url": "/settings/billing",
           "icon": "CreditCard"
         },
         {
-          "title": "活动",
-          "url": "/activity",
-          "icon": "Activity"
+          "title": "翻译记录",
+          "url": "/ocrtranslator?history=1",
+          "icon": "History"
         }
       ]
     },
@@ -63,12 +68,12 @@
     "show_locale": true,
     "topbanner": {
       "id": "signup-bonus-2026",
-      "promoBefore": "注册即送",
+      "promoBefore": "新用户注册即送 ",
       "promoCredits": "{credits} 积分",
-      "promoMiddle": "。",
+      "promoMiddle": "，",
       "promoFree": "免费",
-      "promoAfter": "用于文档处理，开始任务前会显示当前费用。",
-      "buttonText": "注册",
+      "promoAfter": "用于文档翻译与转换，提交前透明展示消耗。",
+      "buttonText": "立即注册",
       "href": "/sign-up",
       "target": "_self",
       "dismissedExpiryDays": 1
@@ -77,11 +82,11 @@
   "footer": {
     "id": "footer",
     "brand": {
-      "title": "在线 PDF 翻译",
-      "description": "提供 PDF 翻译、OCR 与文档工具。合并、压缩、拆分和页面整理在浏览器本地处理；需要服务器处理的功能会在对应页面说明流程与保留策略。",
+      "title": "TranslatePDFOnline",
+      "description": "在线 PDF 翻译、OCR 识别与文档工具。合并、压缩、拆分和页面整理在浏览器本地免费运行；云端翻译与转换透明说明处理边界与约 7 天自动清理机制。",
       "logo": {
         "src": "/brand/logo.webp",
-        "alt": "在线 PDF 翻译",
+        "alt": "TranslatePDFOnline",
         "width": 32,
         "height": 32
       },
@@ -93,17 +98,21 @@
           "title": "翻译与对比",
           "children": [
             {
-              "title": "OCR PDF 翻译工作台",
+              "title": "在线 PDF 翻译",
               "url": "/ocrtranslator"
             },
             {
               "title": "合同与文档对比",
               "url": "/contract-comparison"
+            },
+            {
+              "title": "开发者 REST API",
+              "url": "/docs/api"
             }
           ]
         },
         {
-          "title": "OCR 与格式转换",
+          "title": "格式转换与 OCR",
           "children": [
             {
               "title": "PDF 转 Word",
@@ -126,12 +135,8 @@
               "url": "/image-to-text"
             },
             {
-              "title": "JPG 转 Word",
+              "title": "JPG / 照片转 Word",
               "url": "/jpg-to-word"
-            },
-            {
-              "title": "照片转 Word",
-              "url": "/photo-to-word"
             }
           ]
         },
@@ -157,15 +162,19 @@
           ]
         },
         {
-          "title": "帮助与信任中心",
+          "title": "文档与信任",
           "children": [
             {
-              "title": "价格与积分",
+              "title": "定价与积分",
               "url": "/pricing"
             },
             {
               "title": "使用文档",
               "url": "/docs"
+            },
+            {
+              "title": "博客文章",
+              "url": "/blog"
             },
             {
               "title": "关于我们",
@@ -179,7 +188,7 @@
         }
       ]
     },
-    "support_label": "客服：",
+    "support_label": "技术支持：",
     "support_email": "hello@translatepdfonline.com",
     "payments_statement": "支付由 Creem 安全处理。",
     "social": {

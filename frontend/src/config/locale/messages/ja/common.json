@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "title": "PDF翻訳 無料オンライン — レイアウト保持",
-    "description": "PDFをオンラインで無料翻訳し、レイアウト・フォント・表・段組みを保持。英語、中国語、ドイツ語、日本語など多言語のPDF翻訳に対応。ブラウザ完結。",
+    "title": "TranslatePDFOnline — オンライン PDF 翻訳＆ローカル PDF ツール",
+    "description": "デジタル・スキャン PDF を 10 言語間で Word（DOCX）または PDF に翻訳。送信不要のブラウザ内 PDF 結合・圧縮・分割ツールも提供。",
     "keywords": "PDF 翻訳 オンライン, PDF オンライン 翻訳ツール, レイアウト保持 PDF 翻訳, PDF 英語 翻訳, PDF 日本語 翻訳, PDF ドイツ語 翻訳, PDF 中国語 翻訳, 多言語 PDF 翻訳, AI PDF 翻訳"
   },
   "sign": {
     "sign_in_title": "ログイン",
-    "sign_in_description": "アカウントにサインイン",
+    "sign_in_description": "アカウントにログイン",
     "sign_up_title": "新規登録",
     "sign_up_description": "アカウントを作成",
     "email_title": "メール",
@@ -24,7 +24,7 @@
     "github_sign_in_title": "GitHubでサインイン",
     "close_title": "閉じる",
     "cancel_title": "キャンセル",
-    "sign_out_title": "サインアウト",
+    "sign_out_title": "ログアウト",
     "billing_title": "請求",
     "name_title": "名前",
     "name_placeholder": "お名前を入力",

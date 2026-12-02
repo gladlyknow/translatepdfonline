@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Τιμολόγηση",
-    "description": "Πιστώσεις μετάφρασης και πλάνα"
+    "title": "Τιμές & Πακέτα Πιστώσεων — TranslatePDFOnline",
+    "description": "Συγκρίνετε πακέτα πιστώσεων εφάπαξ αγοράς και συνδρομές για μετάφραση PDF & OCR. Τα τοπικά εργαλεία PDF είναι δωρεάν."
   },
   "page": {
     "title": "Translate PDF Online — Τιμολόγηση",
@@ -15,11 +15,27 @@
         "terms_link_text": "Πλήρης πολιτική: Όροι χρήσης",
         "terms_path": "/terms-of-service",
         "groups": [
-          { "name": "one-time", "title": "Ανανέωση" },
-          { "name": "monthly", "title": "Μηνιαίο", "is_featured": true },
-          { "name": "quarterly", "title": "Τριμηνιαίο" },
-          { "name": "semi-annual", "title": "6 μήνες" },
-          { "name": "yearly", "title": "Ετήσιο" }
+          {
+            "name": "one-time",
+            "title": "Εφάπαξ αγορά"
+          },
+          {
+            "name": "monthly",
+            "title": "Μηνιαίο",
+            "is_featured": true
+          },
+          {
+            "name": "quarterly",
+            "title": "Τριμηνιαίο"
+          },
+          {
+            "name": "semi-annual",
+            "title": "6 μήνες"
+          },
+          {
+            "name": "yearly",
+            "title": "Ετήσιο"
+          }
         ],
         "items": [
           {
@@ -48,7 +64,9 @@
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 πιστώσεις / μήνα",
@@ -67,7 +85,7 @@
             "is_featured": true,
             "tip": "Καλύτερη αξία αν μεταφράζετε τακτικά.",
             "button": {
-              "title": "Εγγραφή",
+              "title": "Συνδρομή",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -77,7 +95,9 @@
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "Μηνιαίο",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -95,9 +115,9 @@
             "price": "$13",
             "unit": "/ τρίμηνο",
             "is_featured": false,
-            "tip": "Λιγότερη ταλαιπωρία από το μηνιαίο.",
+            "tip": "Πιο πρακτικό από τη μηνιαία χρέωση.",
             "button": {
-              "title": "Εγγραφή τριμηνιαία",
+              "title": "Συνδρομή",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -107,7 +127,9 @@
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "Τριμηνιαίο",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 πιστώσεις / 6 μήνες",
@@ -126,7 +148,7 @@
             "is_featured": false,
             "tip": "Ισορροπία τιμής και δέσμευσης.",
             "button": {
-              "title": "Εγγραφή (6 μήνες)",
+              "title": "Συνδρομή",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -136,7 +158,9 @@
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "Εξαμηνιαίο",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 πιστώσεις / έτος",
@@ -153,10 +177,10 @@
             "price": "$45",
             "unit": "/ έτος",
             "is_featured": false,
-            "label": "Εξοικονομήστε 25% σε σχέση με το μηνιαίο",
+            "label": "Έκπτωση 25%",
             "tip": "Χαμηλότερο κόστος ανά πίστωση από ένα έτος μηνιαίων πληρωμών.",
             "button": {
-              "title": "Εγγραφή ετήσια",
+              "title": "Συνδρομή",
               "url": "/pricing",
               "icon": "FileText"
             },
@@ -166,7 +190,9 @@
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "Ετήσιο",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

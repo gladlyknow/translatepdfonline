@@ -9,5 +9,7 @@
   "backToBlog": "← ブログに戻る",
   "noPosts": "まだ記事はありません。また後でチェックしてください！",
   "previousPage": "前のページ",
-  "nextPage": "次のページ"
+  "nextPage": "次のページ",
+  "eyebrow": "ガイド・最新情報",
+  "defaultCategory": "PDF ガイド"
 }

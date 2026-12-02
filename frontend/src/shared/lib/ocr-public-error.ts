@@ -1,11 +1,26 @@
 export function toPublicOcrErrorMessage(
   raw: string | null | undefined,
-  fallback = 'OCR processing failed, please retry'
+  fallback = 'Document translation failed. Please retry.'
 ): string {
   const msg = (raw || '').trim();
   if (!msg) return fallback;
   const v = msg.toLowerCase();
 
+  if (v.includes('50 mb') || v.includes('oversize') || v.includes('216202')) {
+    return 'File exceeds the 50 MB translation limit. Please split or compress the PDF and try again.';
+  }
+  if (v.includes('same') && v.includes('language')) {
+    return 'Source and target languages must be different.';
+  }
+  if (v.includes('quota') || v.includes('31005') || v.includes('usage limit')) {
+    return 'Translation service quota limit reached temporarily. Please try again shortly.';
+  }
+  if (v.includes('unsupported image') || v.includes('unsupported translation')) {
+    return msg;
+  }
+  if (v.includes('expired')) {
+    return 'Translation result expired before download. Please retry the task.';
+  }
   if (
     v.includes('connect timeout') ||
     v.includes('fetch failed') ||
@@ -13,19 +28,19 @@ export function toPublicOcrErrorMessage(
     v.includes('econn') ||
     v.includes('network')
   ) {
-    return 'Storage network timeout, check proxy/network and retry';
+    return 'Network timeout while transferring the file. Please retry.';
   }
   if (v.includes('timed out') || v.includes('timeout')) {
-    return 'Request timed out, please retry';
+    return 'Translation timed out. Please split large files or retry.';
   }
-  if (v.includes('baidu') || v.includes('ocr')) {
-    return 'AI OCR service temporarily unavailable, please retry';
+  if (v.includes('validation failed') || v.includes('invalid translation request')) {
+    return 'The document could not be processed by the translation service. Check file format and try again.';
   }
-  if (v.includes('deepseek') || v.includes('translate')) {
-    return 'Translation service temporarily unavailable, please retry';
+  if (v.includes('credentials') || v.includes('authorization')) {
+    return 'Translation service is temporarily unavailable. Please try again later.';
   }
   if (v.includes('missing')) {
-    return 'Required source is not ready yet, please retry';
+    return 'Required source file is not ready yet. Please retry.';
   }
   return fallback;
 }

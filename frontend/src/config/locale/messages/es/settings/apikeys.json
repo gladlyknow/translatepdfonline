@@ -1,59 +1,59 @@
 {
   "fields": {
-    "title": "Title",
-    "key": "Key",
-    "created_at": "Created At",
-    "action": "Action",
+    "title": "Nombre",
+    "key": "Clave",
+    "created_at": "Creada el",
+    "action": "Acción",
     "last_used_at": "Último uso"
   },
   "list": {
-    "title": "API Keys",
-    "empty_message": "No API Keys",
+    "title": "Claves API",
+    "empty_message": "No hay claves API",
     "buttons": {
-      "add": "Create API Key",
-      "edit": "Edit",
-      "delete": "Delete"
+      "add": "Crear clave API",
+      "edit": "Editar",
+      "delete": "Eliminar"
     }
   },
   "add": {
-    "title": "Create API Key",
+    "title": "Crear clave API",
     "crumbs": {
-      "apikeys": "API Keys",
-      "add": "Create API Key"
+      "apikeys": "Claves API",
+      "add": "Crear"
     },
     "buttons": {
-      "submit": "Create"
+      "submit": "Crear"
     }
   },
   "edit": {
-    "title": "Edit API Key",
+    "title": "Editar clave API",
     "crumbs": {
-      "apikeys": "API Keys",
-      "edit": "Edit API Key"
+      "apikeys": "Claves API",
+      "edit": "Editar"
     },
     "buttons": {
-      "submit": "Update"
+      "submit": "Actualizar"
     }
   },
   "delete": {
-    "title": "Delete API Key",
+    "title": "Eliminar clave API",
     "crumbs": {
-      "apikeys": "API Keys",
-      "delete": "Delete API Key"
+      "apikeys": "Claves API",
+      "delete": "Eliminar"
     },
     "buttons": {
-      "submit": "Confirm Delete"
+      "submit": "Confirmar eliminación"
     }
   },
   "usage": {
-    "title": "Uso de API",
+    "title": "Uso de la API",
     "total_calls": "Llamadas totales",
     "credits_consumed": "Créditos consumidos"
   },
   "create_success": {
-    "title": "API Key creada",
-    "message": "Copie y almacene su clave API de forma segura. No se mostrará de nuevo.",
+    "title": "Clave API creada",
+    "message": "Copia y guarda tu clave API en un lugar seguro. No volverá a mostrarse.",
     "copy_key": "Copiar clave",
-    "copied": "Copiado"
+    "copied": "Copiada"
   }
 }

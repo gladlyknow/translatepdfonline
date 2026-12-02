@@ -1,7 +1,7 @@
 {
-  "heroTitle": "Translate Academic PDFs without losing a single pixel.",
+  "heroTitle": "Translate Academic PDFs while preserving layout where supported.",
   "heroSubtitle": "Layout-preserving translation for papers, manuals, and books — formulas, figures, and structure stay faithful.",
-  "heroUploadLead": "Translate PDF, keep layout. Powered by DeepSeek.",
+  "heroUploadLead": "Translate PDF, keep layout.",
   "heroUploadSub": "Your document stays visually faithful — formulas, figures, and structure preserved.",
   "heroLanguagesHint": "English, Chinese, Spanish, French, Italian, Greek, Japanese, Korean, and more — pick source and target in the form.",
   "compareTitle": "See the difference",
@@ -30,8 +30,6 @@
   "step5Title": "History",
   "step5Desc": "Reopen finished translations from History while the file is still available.",
   "trustBarLabel": "Built for serious documents",
-  "trustDeepSeek": "DeepSeek",
-  "trustPdf2zh": "zotero-pdf2zh",
   "trustLatex": "LaTeX support",
   "trustMultilang": "Multi-language",
   "seoTitle": "Academic PDF translation that keeps every pixel",
@@ -58,7 +56,7 @@
   "taskId": "Task ID",
   "currentStatus": "Current status",
   "translationFailed": "Translation failed",
-  "translationFailedNoDetail": "Check worker logs for details or contact support.",
+  "translationFailedNoDetail": "Something went wrong during processing. Please try again or contact support.",
   "translationFailedContact": "Translation did not complete. For any questions or support, contact",
   "translationFailedContactEmail": "hello@translatepdfonline.com",
   "sourceFile": "Source file",
@@ -105,5 +103,7 @@
   "uploadFirstHint": "Upload a PDF on the left, then choose languages and start translation.",
   "historyWorkflowHint": "Roughly ~30 seconds per page on average.\nAfter you submit, you may leave this page and check History later.\nFailed jobs are not charged—you can submit again.\nSupport: hello@translatepdfonline.com",
   "pageRangeAdjustedNotice": "You entered {userRange}. This document has {docPages} pages; translation used pages {effectiveRange}.",
-  "pageRangeNoOverlap": "The page range you chose does not overlap this document ({docPages} pages)."
+  "pageRangeNoOverlap": "The page range you chose does not overlap this document ({docPages} pages).",
+  "trustAiEngine": "AI Document Translation",
+  "trustDocEngine": "Layout-Aware Engine"
 }

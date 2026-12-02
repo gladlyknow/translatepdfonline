@@ -28,5 +28,8 @@
     "a4": "Nach dem Absenden erhalten Sie eine task_id. Rufen Sie GET /api/tasks/{task_id} auf, um den Status zu prüfen (queued → processing → completed/failed).",
     "q5": "Gibt es ein Ratenlimit für die API?",
     "a5": "Ja, jeder API-Key ist auf 60 Anfragen pro Minute begrenzt. Bei Überschreitung erhalten Sie eine 429-Antwort."
-  }
+  },
+  "breadcrumbDocs": "Dokumentation",
+  "eyebrow": "REST API v1 Referenz",
+  "codeExamplesHeading": "Codebeispiele"
 }

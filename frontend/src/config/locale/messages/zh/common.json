@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "免费在线 PDF 翻译 — AI 保留原版式",
-    "description": "免费在线翻译 PDF，保留原始版式、字体、表格与分栏。支持中英、中日、中德等多语言 PDF 互译，浏览器内直接完成，无需安装。",
+    "title": "TranslatePDFOnline — 在线 PDF 翻译与浏览器本地 PDF 工具",
+    "description": "支持 10 种语言的电子版与扫描件 PDF 翻译（默认输出 DOCX 或 PDF），并提供免上传的浏览器本地合并、压缩、拆分和整理工具。",
     "keywords": "在线翻译pdf,pdf在线翻译,在线pdf翻译器,保留版式pdf翻译,pdf翻译成中文,pdf德语翻译中文,pdf翻译日语,多语言pdf翻译,AI pdf翻译"
   },
   "sign": {
@@ -24,7 +24,7 @@
     "github_sign_in_title": "使用 GitHub 登录",
     "close_title": "关闭",
     "cancel_title": "取消",
-    "sign_out_title": "登出",
+    "sign_out_title": "退出登录",
     "billing_title": "账单",
     "name_title": "姓名",
     "name_placeholder": "请输入您的姓名",

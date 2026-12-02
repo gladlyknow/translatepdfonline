@@ -67,73 +67,14 @@ const nextConfig = {
   experimental: {
     // Disable mdxRs for Vercel deployment compatibility with fumadocs-mdx
     ...(process.env.VERCEL ? {} : { mdxRs: true }),
-    // 优化包导入，减少 bundle 大小
+    // 优化包导入，减少 bundle 大小；保留 Next.js 15 原生 App Router splitChunks，
+    // 避免自定义 cacheGroups 破坏 RSC 客户端模块清单导致运行时 Cannot read properties of undefined (reading 'call')。
     optimizePackageImports: [
       'lucide-react',
       '@radix-ui/react-icons',
       'react-icons',
       '@tabler/icons-react',
     ],
-  },
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      // 客户端 chunk 分割策略：将大型 vendor 库分离
-      config.optimization.splitChunks = {
-        ...config.optimization.splitChunks,
-        cacheGroups: {
-          // PDF 相关（仅 translate 页异步使用）
-          pdfjs: {
-            test: /[\\/]node_modules[\\/](pdfjs-dist|react-pdf|@pdf-lib)[\\/]/,
-            name: 'vendor-pdf',
-            chunks: 'async',
-            priority: 30,
-          },
-          // 动画库（仅 features-media/flow 等异步 block 使用）
-          // 用 chunks:'async' 避免被动态 import context 提为 entry 级依赖，
-          // 否则首页会保守加载 vendor-animation（framer-motion ~50KB）。
-          framerMotion: {
-            test: /[\\/]node_modules[\\/](framer-motion|motion)[\\/]/,
-            name: 'vendor-animation',
-            chunks: 'async',
-            priority: 25,
-          },
-          // 文档框架（仅文档/MDX 异步页面使用）
-          fumadocs: {
-            test: /[\\/]node_modules[\\/](fumadocs|next-mdx-remote|shiki|rehype|remark)[\\/]/,
-            name: 'vendor-docs',
-            chunks: 'async',
-            priority: 20,
-          },
-          // UI 组件库
-          radixUI: {
-            test: /[\\/]node_modules[\\/]@radix-ui[\\/]/,
-            name: 'vendor-radix',
-            chunks: 'all',
-            priority: 15,
-          },
-          // 关键工具库：被几乎所有首屏组件使用，分离避免混入异步重型依赖。
-          // chunks:'all' 从初始+异步 chunk 共同提取，确保首屏不额外加载异步依赖。
-          vendorCritical: {
-            test: /[\\/]node_modules[\\/](class-variance-authority|clsx|tailwind-merge|lucide-react|@radix-ui\/react-slot)[\\/]/,
-            name: 'vendor-critical',
-            chunks: 'all',
-            priority: 12,
-            minChunks: 2,
-          },
-          // 通用 vendor：完全禁用。将共享 node_modules 提升到单一 chunk
-          // 会使首页加载大量未使用 JS。改为让各异步 chunk 自行内联依赖，
-          // 首页仅加载其实际需要的代码。
-          // vendor: {
-          //   test: /[\\/]node_modules[\\/]/,
-          //   name: 'vendor-common',
-          //   chunks: 'async',
-          //   priority: 10,
-          //   minChunks: 2,
-          // },
-        },
-      };
-    }
-    return config;
   },
 };
 

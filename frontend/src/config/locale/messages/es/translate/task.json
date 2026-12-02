@@ -12,7 +12,7 @@
   "phaseQueued": "Tarea en cola, esperando para comenzar",
   "phaseStarted": "Iniciando traducción…",
   "phasePreprocess": "Preprocesando PDF…",
-  "phaseTranslating": "Traduciendo con DeepSeek…",
+  "phaseTranslating": "Traduciendo documento con IA...",
   "phaseUploading": "Subiendo resultado al almacenamiento…",
   "phaseGenerating": "Generando PDF traducido…",
   "failedRetryHint": "Puede reintentarlo más tarde desde el Historial.",

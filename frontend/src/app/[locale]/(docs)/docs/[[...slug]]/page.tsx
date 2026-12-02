@@ -24,6 +24,19 @@ export const revalidate = 86400;
 export const dynamic = 'force-static';
 export const dynamicParams = true;
 
+const DOCS_BREADCRUMB_LABEL: Record<string, string> = {
+  en: 'Documentation',
+  zh: '使用文档',
+  es: 'Documentación',
+  fr: 'Documentation',
+  it: 'Documentazione',
+  el: 'Τεκμηρίωση',
+  ja: 'ドキュメント',
+  ko: '문서',
+  de: 'Dokumentation',
+  ru: 'Документация',
+};
+
 export default async function DocsContentPage(props: {
   params: Promise<{ slug?: string[]; locale?: string }>;
 }) {
@@ -37,14 +50,20 @@ export default async function DocsContentPage(props: {
   const localePrefix = locale !== defaultLocale ? `/${locale}` : '';
   const slugPath = params.slug?.length ? `/${params.slug.join('/')}` : '';
   const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
-  const homeUrl = localePrefix ? `${base}${localePrefix}` : base;
+  const homeUrl = localePrefix ? `${base}${localePrefix}` : `${base}/`;
   const docsHubUrl = `${base}${localePrefix}/docs`;
   const pageUrl = `${docsHubUrl}${slugPath}`;
+  const previewImage = envConfigs.app_preview_image.startsWith('http')
+    ? envConfigs.app_preview_image
+    : `${base}${envConfigs.app_preview_image}`;
 
   const breadcrumbs = slugPath
     ? [
         { name: 'TranslatePDFOnline', url: homeUrl },
-        { name: 'Documentation', url: docsHubUrl },
+        {
+          name: DOCS_BREADCRUMB_LABEL[locale] ?? 'Documentation',
+          url: docsHubUrl,
+        },
         { name: page.data.title, url: pageUrl },
       ]
     : [
@@ -58,6 +77,8 @@ export default async function DocsContentPage(props: {
     headline: page.data.title,
     description: page.data.description,
     url: pageUrl,
+    image: previewImage,
+    dateModified: '2026-12-02',
     inLanguage: locale,
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },

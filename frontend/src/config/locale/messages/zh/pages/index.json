@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "title": "TranslatePDFOnline — 多语种排版感知 PDF 翻译与浏览器本地 PDF 工具",
-    "description": "支持 10 种语言的文字型与扫描型 PDF 翻译及双栏复核，提供 PDF 转 Word/Excel 与文档对比；合并、压缩、拆分和页面整理均可在浏览器本地免费完成。",
-    "keywords": "PDF工具,PDF翻译,PDF合并,PDF压缩,PDF拆分,PDF页面整理,OCR识别"
+    "title": "PDF 在线翻译（保留原排版）— 扫描件翻译、PDF 转 Word 与本地工具",
+    "description": "在线翻译电子版与扫描件 PDF，支持 10 种语言互译，默认导出可编辑 Word（DOCX）或保留版式 PDF；同时提供 PDF 转 Word/Excel 及浏览器本地免费合并、压缩、拆分工具。",
+    "keywords": "PDF在线翻译,扫描件PDF翻译,PDF转Word,PDF合并,PDF压缩,PDF拆分,PDF页面整理"
   },
   "page": {
     "show_sections": [
@@ -17,9 +17,9 @@
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "一个工作区，处理日常 PDF 任务",
-        "highlight_text": "PDF 任务",
-        "description": "可以翻译并检查复杂文档，也可以在浏览器本地完成合并、压缩、拆分和页面整理。每个工具都会说明它会改变什么、在哪里处理，以及是否需要账户或积分。",
+        "title": "一个工作区，搞定日常 PDF 翻译与处理",
+        "highlight_text": "PDF 翻译与处理",
+        "description": "支持电子版与扫描件 PDF 在线翻译（默认输出可编辑 Word 或保留版式 PDF），也可在浏览器本地免费完成合并、压缩、拆分与页面整理。每个工具均提前写清运行位置、上限与费用。",
         "buttons": [
           {
             "title": "开始翻译 PDF",
@@ -40,13 +40,13 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF 原文与译文对照检查工作台",
+          "alt": "PDF 原文与译文双栏对照工作台预览",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF 原文与译文对照检查工作台",
+          "alt": "PDF 原文与译文双栏对照工作台预览",
           "width": 1000,
           "height": 610
         }
@@ -55,145 +55,145 @@
         "block": "tool-grid",
         "id": "pdf-tools",
         "label": "按任务选择",
-        "title": "你现在需要对 PDF 做什么？",
-        "description": "从需要的结果出发选择工具。快速工具在本地运行；OCR、翻译和对比会在对应页面说明处理方式。",
+        "title": "现在需要处理什么 PDF 任务？",
+        "description": "直接按目标结果选择工具：本地基础工具在浏览器内免上传免费运行，云端翻译与转换透明展示规则与积分消耗。",
         "items": [
           {
-            "title": "翻译 PDF",
-            "description": "翻译文字型或扫描型 PDF，并在下载前检查输出。",
+            "title": "在线 PDF 翻译",
+            "description": "支持电子版与扫描件 PDF 10 语种互译，默认导出 DOCX，可切换 PDF 并双栏对照。",
             "icon": "Languages",
             "url": "/ocrtranslator",
-            "tip": "打开翻译器"
+            "tip": "开始翻译"
           },
           {
             "title": "合并 PDF",
-            "description": "按指定顺序组合 2–20 个 PDF，文件不上传到本站服务器。",
+            "description": "按自定义顺序把 2–20 个 PDF 合并为一份，文件不上传服务器。",
             "icon": "Combine",
             "url": "/merge-pdf",
             "tip": "本地合并"
           },
           {
             "title": "压缩 PDF",
-            "description": "保留可选择文字，或在明确了解画质影响后使用图像模式。",
+            "description": "支持无损保留文字或清晰可选的图像压缩档位，不会越压越大。",
             "icon": "Files",
             "url": "/compress-pdf",
             "tip": "本地压缩"
           },
           {
             "title": "拆分 PDF",
-            "description": "按 1-3、5 这样的页码组或逐页导出，并打包为一个 ZIP。",
+            "description": "按 1-3、5 页码段或逐页拆分为独立 PDF 并打包下载 ZIP。",
             "icon": "Scissors",
             "url": "/split-pdf",
             "tip": "本地拆分"
           },
           {
             "title": "整理 PDF 页面",
-            "description": "预览、排序、旋转、删除、复制或提取页面，文件无需上传。",
+            "description": "缩略图预览排序、旋转、删除、复制或提取指定页面，全程本地处理。",
             "icon": "GalleryVerticalEnd",
             "url": "/organize-pdf",
             "tip": "本地整理"
           },
           {
-            "title": "PDF 转文字",
-            "description": "先提取内嵌文字，扫描页没有文字层时再使用 OCR。",
+            "title": "PDF 转 Word",
+            "description": "将电子版或扫描件 PDF 转换为可继续编辑的 DOCX 文档。",
             "icon": "ScanText",
-            "url": "/pdf-to-text",
-            "tip": "提取文字"
+            "url": "/pdf-to-word-doc",
+            "tip": "转为 Word"
           }
         ]
       },
       "workflow": {
         "block": "features-step",
         "id": "workflow",
-        "title": "开始前先知道文件如何处理",
-        "description": "本地工具与账户型文档服务分开说明，便于按照隐私、费用和输出要求作出选择。",
+        "title": "开始前，先清楚文件如何处理",
+        "description": "本地零上传工具与账号型云端服务分开呈现，方便你按隐私要求、费用与交付格式做决定。",
         "items": [
           {
             "title": "浏览器本地工具",
-            "description": "合并、压缩、拆分和页面整理在当前页面读取文件，不要求账户、不消耗积分，也不会上传到本站服务器。"
+            "description": "合并、压缩、拆分和页面整理仅在当前浏览器标签页运行，免登录、零积分、不上传服务器。"
           },
           {
-            "title": "OCR 与格式转换",
-            "description": "图像识别和文档转换可能使用服务器处理，准确度受扫描质量、表格、字体和结构影响。"
+            "title": "云端文档翻译与 OCR",
+            "description": "支持 10 种语言互译，默认开启文档内图片翻译（扫描件必开，电子版可手动关闭），默认导出可编辑 DOCX 或保留版式 PDF。"
           },
           {
-            "title": "翻译工作流",
-            "description": "登录后选择语言和页码范围，查看当前积分费用，再在导出前检查译文。"
+            "title": "提交前透明预估积分",
+            "description": "开始云端任务前即可看到预估积分与当前余额，无隐性扣费。"
           },
           {
-            "title": "保留原文件",
-            "description": "重建、翻译或图像压缩后的 PDF 可能与原件不同，重要文档需要保留原件并复核。"
+            "title": "重要文档建议留底复核",
+            "description": "复杂多栏、印章与模糊扫描件可能存在版式微调，交付前请结合原文核对关键数字与专有名词。"
           }
         ]
       },
       "features": {
         "id": "features",
-        "title": "围绕真实文档决策设计",
-        "description": "没有一个承诺适用于所有 PDF。每个工具页面会写明当前限制和可能的输出变化。",
+        "title": "按真实办公场景设计",
+        "description": "不同 PDF 结构差异很大，每个工具页都会提前写清适用范围、上限与复核要点。",
         "items": [
           {
-            "title": "处理位置",
-            "description": "明确文件只留在浏览器，还是会发送到服务器服务。",
+            "title": "处理位置一目了然",
+            "description": "清晰标注文件留在浏览器本地，还是经 HTTPS 发送至云端服务。",
             "icon": "RiShieldCheckLine"
           },
           {
-            "title": "输出取舍",
-            "description": "提前了解文字、链接、表单、版式或画质是否可能改变。",
+            "title": "输出变化提前说明",
+            "description": "操作前即可知晓文字层、表单、书签或画质是否会改变。",
             "icon": "RiFileInfoLine"
           },
           {
-            "title": "限制可见",
-            "description": "处理前说明大小、页数、格式和账户要求。",
+            "title": "上限与计费公开透明",
+            "description": "文件大小上限、页数限制与积分标准在提交前明确展示。",
             "icon": "RiListCheck3"
           },
           {
-            "title": "使用前复核",
-            "description": "工作流支持时，先预览或检查生成文档再使用。",
+            "title": "按需双栏对照",
+            "description": "翻译完成后可直接一键下载，需要逐页核对时再打开原文译文对照视图。",
             "icon": "RiSearchEyeLine"
           },
           {
-            "title": "按场景引导",
-            "description": "根据邮件、归档、研究、合同或申请材料选择工具。",
+            "title": "覆盖 10 种常用语种",
+            "description": "支持中、英、西、法、意、希、日、韩、德、俄 10 语种双向互译。",
             "icon": "RiRouteLine"
           },
           {
-            "title": "结果不夸大",
-            "description": "压缩和版式重建展示实际结果，不保证文件必然更小或完全一致。",
+            "title": "克制表达，不夸大效果",
+            "description": "压缩不保证固定比例但绝不增大文件；OCR 如实提示复杂场景复核要点。",
             "icon": "RiScales3Line"
           }
         ]
       },
       "faq": {
         "id": "faq",
-        "title": "关于 PDF 工作区的常见问题",
-        "description": "了解本地工具和服务器工具的主要区别。",
+        "title": "常见问题",
+        "description": "快速了解浏览器本地工具与云端翻译的核心区别。",
         "items": [
           {
-            "question": "哪些工具不会上传文件？",
-            "answer": "“合并 PDF”“压缩 PDF”“拆分 PDF”和“整理 PDF 页面”都在浏览器本地运行，不会把所选文件发送到本站服务器。翻译、OCR、转换和对比可能使用服务器服务，具体以对应页面说明为准。"
+            "question": "哪些工具不会上传我的文件？",
+            "answer": "「合并 PDF」「压缩 PDF」「拆分 PDF」「整理 PDF 页面」全部在浏览器本地运行，不上传服务器，也无需登录。"
           },
           {
-            "question": "所有 PDF 工具都免费吗？",
-            "answer": "合并、压缩、拆分和页面整理目前免费且无需账户。翻译、OCR 等服务器任务可能要求登录和积分，开始处理前会在产品界面显示当前费用。"
+            "question": "所有工具都免费吗？",
+            "answer": "上述 4 个浏览器本地工具免费且免注册；云端 PDF 翻译、格式转换与合同对比需要登录并使用账户积分，提交前会清晰显示预估消耗。"
           },
           {
-            "question": "转换或翻译后会和原文件完全一样吗？",
-            "answer": "不一定。复杂表格、特殊字体、手写内容、扫描页和交互元素都可能发生变化。版式重建是目标而不是保证，重要输出需要复核。"
+            "question": "PDF 翻译默认导出什么格式？",
+            "answer": "默认导出可编辑的 Word（DOCX），方便继续排版与修改；你也可以在提交前切换为保留原排版的 PDF，并自由开关「翻译文档内图片」。"
           },
           {
-            "question": "PDF 压缩应该选择哪种方式？",
-            "answer": "可搜索文档和表单优先选择“保留文字”。均衡或强力图像模式可以进一步减小扫描件，但会把页面扁平化为图片，移除可选择文字和交互功能。"
+            "question": "PDF 压缩应该选哪种模式？",
+            "answer": "电子合同与可搜索文档建议选「保留文字」；体积较大的扫描件可选「均衡」或「强力」模式，但页面会转为图像且不可选中文本。"
           },
           {
-            "question": "支持扫描型 PDF 吗？",
-            "answer": "支持的 OCR 和翻译流程可以处理许多扫描型 PDF。结果取决于分辨率、对比度、语言、页面结构和手写情况。"
+            "question": "上传到云端的文件会保留多久？",
+            "answer": "云端源文件与译文文件通常在约 7 天后自动清理，你也可以在历史记录中随时手动删除。"
           }
         ]
       },
       "cta": {
         "id": "cta",
-        "title": "从眼前的 PDF 任务开始",
-        "description": "从上方的浏览器本地工具和文档处理流程中选择当前任务。",
+        "title": "立即处理手头的 PDF",
+        "description": "选择免上传的浏览器本地工具，或直接体验 10 语种在线 PDF 翻译。",
         "buttons": [
           {
             "title": "查看 PDF 工具",
@@ -201,8 +201,7 @@
             "target": "_self",
             "icon": "Wrench"
           }
-        ],
-        "className": "bg-muted"
+        ]
       }
     }
   }

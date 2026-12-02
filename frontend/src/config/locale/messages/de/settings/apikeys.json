@@ -1,59 +1,59 @@
 {
   "fields": {
-    "title": "Title",
-    "key": "Key",
-    "created_at": "Created At",
-    "action": "Action",
-    "last_used_at": "Zuletzt verwendet"
+    "title": "Name",
+    "key": "Schlüssel",
+    "created_at": "Erstellt am",
+    "action": "Aktion",
+    "last_used_at": "Zuletzt genutzt"
   },
   "list": {
-    "title": "API Keys",
-    "empty_message": "No API Keys",
+    "title": "API-Schlüssel",
+    "empty_message": "Keine API-Schlüssel vorhanden",
     "buttons": {
-      "add": "Create API Key",
-      "edit": "Edit",
-      "delete": "Delete"
+      "add": "API-Schlüssel erstellen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen"
     }
   },
   "add": {
-    "title": "Create API Key",
+    "title": "API-Schlüssel erstellen",
     "crumbs": {
-      "apikeys": "API Keys",
-      "add": "Create API Key"
+      "apikeys": "API-Schlüssel",
+      "add": "Erstellen"
     },
     "buttons": {
-      "submit": "Create"
+      "submit": "Erstellen"
     }
   },
   "edit": {
-    "title": "Edit API Key",
+    "title": "API-Schlüssel bearbeiten",
     "crumbs": {
-      "apikeys": "API Keys",
-      "edit": "Edit API Key"
+      "apikeys": "API-Schlüssel",
+      "edit": "Bearbeiten"
     },
     "buttons": {
-      "submit": "Update"
+      "submit": "Aktualisieren"
     }
   },
   "delete": {
-    "title": "Delete API Key",
+    "title": "API-Schlüssel löschen",
     "crumbs": {
-      "apikeys": "API Keys",
-      "delete": "Delete API Key"
+      "apikeys": "API-Schlüssel",
+      "delete": "Löschen"
     },
     "buttons": {
-      "submit": "Confirm Delete"
+      "submit": "Löschen bestätigen"
     }
   },
   "usage": {
     "title": "API-Nutzung",
-    "total_calls": "Gesamtaufrufe",
+    "total_calls": "Aufrufe gesamt",
     "credits_consumed": "Verbrauchte Credits"
   },
   "create_success": {
-    "title": "API-Key erstellt",
-    "message": "Bitte kopieren und speichern Sie Ihren API-Key sicher. Er wird nicht erneut angezeigt.",
-    "copy_key": "Key kopieren",
+    "title": "API-Schlüssel erstellt",
+    "message": "Kopieren und speichern Sie Ihren API-Schlüssel sicher. Er wird nicht erneut angezeigt.",
+    "copy_key": "Schlüssel kopieren",
     "copied": "Kopiert"
   }
 }

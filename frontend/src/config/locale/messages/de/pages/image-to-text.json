@@ -14,7 +14,7 @@
   "howStep2Title": "KI extrahiert Text",
   "howStep2Desc": "Strukturiertes OCR erkennt Text aus Fotos und Screenshots layoutbewusst. Funktioniert mit handschriftlichen Notizen, gedrucktem Text und gemischten Inhalten.",
   "howStep3Title": "Bearbeiten & Exportieren",
-  "howStep3Desc": "Verfeinern Sie den extrahierten Text im Editor, übersetzen Sie bei Bedarf und exportieren Sie als Word, TXT, HTML oder Markdown.",
+  "howStep3Desc": "Verfeinern Sie den extrahierten Text im Editor, übersetzen Sie bei Bedarf und exportieren Sie als Word (DOCX) / PDF.",
   "faqHeading": "Häufig gestellte Fragen",
   "seoFaq": {
     "q1": "Wie extrahiere ich Text aus einem Bild Online?",
@@ -24,7 +24,7 @@
     "q3": "Welche Bildformate werden für OCR unterstützt?",
     "a3": "Wir unterstützen PNG, JPG/JPEG, BMP und WebP. Die maximale Dateigröße beträgt 50 MB pro Bild. Für beste Ergebnisse verwenden Sie klare, gut beleuchtete Bilder mit lesbarem Text.",
     "q4": "Ist der Bild-zu-Text-Konverter online?",
-    "a4": "Eine Anmeldung ist erforderlich. Startguthaben kann verfügbar sein, wenn es in der aktuellen Produktkonfiguration aktiviert ist. Den aktuellen Satz und Ihr Guthaben sehen Sie unter Einstellungen → Credits.",
+    "a4": "Eine Anmeldung ist erforderlich. Startguthaben kann verfügbar sein, wenn es in der aktuellen Produktkonfiguration aktiviert ist. Den aktuellen Satz und Ihr Credits sehen Sie unter Einstellungen → Credits.",
     "q5": "Kann ich den extrahierten Text in eine andere Sprache übersetzen?",
     "a5": "Ja. Nachdem das OCR den Text extrahiert hat, können Sie die integrierte Übersetzungsfunktion nutzen, um den Text direkt im Editor in eine unserer 10 Sprachen zu übersetzen."
   },
@@ -37,9 +37,9 @@
   "selectTargetLang": "Zielsprache auswählen",
   "startOcrImage": "Bild in Text",
   "starting": "OCR wird gestartet...",
-  "creditsLoadFailed": "Guthaben konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+  "creditsLoadFailed": "Credits konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
   "loginRequiredTranslate": "Bitte melden Sie sich an, um OCR zu nutzen. Übersetzung erfordert Credit-Abrechnung.",
-  "creditsModalTitle": "Unzureichendes Guthaben",
+  "creditsModalTitle": "Unzureichendes Credits",
   "creditsModalIntro": "Sie benötigen {need} Credits, haben aber nur noch {have}. Kaufen Sie ein Credit-Paket oder abonnieren Sie, um fortzufahren.",
   "creditsModalIntroGeneric": "Sie haben nicht genügend Credits für diese OCR-Aufgabe. Bitte kaufen Sie weitere Credits.",
   "creditsModalBuyPack": "Credit-Paket kaufen",
@@ -54,11 +54,13 @@
   "heroUploadHint": "Übersetzung in 10 Sprachen nach der OCR-Extraktion verfügbar.",
   "errorPageCountPending": "Die Seitenzahl wird noch ermittelt. Bitte versuchen Sie es in einigen Sekunden erneut.",
   "exploreContractCompareLabel": "KI-Vertragsvergleich",
-  "exploreContractCompareDesc": "Vergleichen Sie Verträge mit KI-gestützter Textvergleich.",
+  "exploreContractCompareDesc": "Vergleichen Sie Verträge mit KI-gestütztem Textvergleich.",
   "exploreJpgToWordLabel": "JPG zu Word",
   "exploreJpgToWordDesc": "JPG-Fotos mit KI-OCR in bearbeitbares Word(.docx) umwandeln.",
   "explorePhotoToWordLabel": "Foto in Word",
   "explorePhotoToWordDesc": "Wandeln Sie Handyfotos in bearbeitbares Word um.",
   "explorePdfToExcelLabel": "PDF in Excel",
-  "explorePdfToExcelDesc": "Wandeln Sie PDF-Tabellen in bearbeitbare Excel-Tabellen um."
+  "explorePdfToExcelDesc": "Wandeln Sie PDF-Tabellen in bearbeitbare Excel-Tabellen um.",
+  "explorePdfToWordDocLabel": "PDF in Word-Dokument",
+  "explorePdfToWordDocDesc": "Konvertieren Sie PDF-Dateien online in bearbeitbare Word-Dokumente."
 }

@@ -537,6 +537,53 @@ export function Pricing({
           })}
         </div>
 
+        {section.items && section.items.length > 1 ? (
+          <div className="mx-auto mt-12 w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-card">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="border-b border-border bg-muted/40 text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">
+                      {section.title || 'Plan'}
+                    </th>
+                    <th className="px-4 py-3 font-medium">Price</th>
+                    <th className="px-4 py-3 font-medium">Details</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {section.items.map((plan: PricingItem, i) => {
+                    const st = itemCurrencies[plan.product_id];
+                    const shown = st?.displayedItem || plan;
+                    return (
+                      <tr key={plan.product_id || i}>
+                        <td className="px-4 py-3 font-medium text-foreground">
+                          {plan.title}
+                          {plan.label ? (
+                            <span className="ml-2 inline-flex rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                              {plan.label}
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="px-4 py-3 font-semibold tabular-nums text-foreground">
+                          {shown.price}
+                          {plan.unit ? (
+                            <span className="ml-1 text-xs font-normal text-muted-foreground">
+                              {plan.unit}
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="px-4 py-3 text-muted-foreground">
+                          {plan.description || plan.features?.[0] || '—'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : null}
+
         {(section.footnote_usd ||
           section.footnote_summary ||
           section.terms_link_text) && (

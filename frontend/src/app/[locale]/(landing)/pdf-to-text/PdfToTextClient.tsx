@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from '@/core/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { Clock, CloudUpload, FileText, Loader2 } from 'lucide-react';
+import { Clock, CloudUpload, FileText, Loader2, X } from 'lucide-react';
 
 import { useAppContext } from '@/shared/contexts/app';
 import { translateApi, type UILang } from '@/shared/lib/translate-api';
@@ -69,11 +69,11 @@ function InsufficientCreditsDialog({
         <div className="space-y-3 mt-4">
           <Link
             href="/pricing?group=one-time"
-            className="block w-full rounded-lg bg-sky-700 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-sky-600"
+            className="block w-full rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             {t('creditsModalBuyPack')}
           </Link>
-          <p className="text-xs text-center text-zinc-500">{t('creditsModalPlansHeading')}</p>
+          <p className="text-xs text-center text-muted-foreground">{t('creditsModalPlansHeading')}</p>
           <div className="grid grid-cols-2 gap-2">
             {([
               ['/pricing?group=monthly', t('creditsModalSubscribeMonthly')],
@@ -84,7 +84,7 @@ function InsufficientCreditsDialog({
               <Link
                 key={href}
                 href={href}
-                className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-center text-xs font-medium text-zinc-800 hover:bg-zinc-100"
+                className="rounded-lg border border-border bg-background px-3 py-2 text-center text-xs font-medium text-foreground transition-colors hover:bg-muted"
               >
                 {label}
               </Link>
@@ -216,25 +216,25 @@ export function PdfToTextClient({ children }: { children?: ReactNode }) {
         <div className="rounded-xl border border-border bg-card p-6 shadow-2xs sm:p-7">
           <div className="mb-3 flex justify-end">
             <Link
-              href="/upload#translate-history"
+              href="/ocrtranslator?history=1"
               className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               <Clock className="h-3.5 w-3.5" /> {tHistory('openHistory')}
             </Link>
           </div>
-          <UploadDropzone
-            onUploaded={handleUploaded}
-            initialFile={lastUploadedFile}
-            variant="hero"
-            heroLead={t('heroUploadLead')}
-            heroSub={t('heroUploadSub')}
-            heroHint={t('heroUploadHint')}
-            fileTypeLabel="PDF"
-            onRequireSignIn={() => setIsShowSignModal(true)}
-          />
-
-          {documentId && lastUploadedFile ? (
-            <div className="mt-4 flex items-center gap-3 rounded-lg border border-border bg-muted/40 px-4 py-3">
+          {!documentId || !lastUploadedFile ? (
+            <UploadDropzone
+              onUploaded={handleUploaded}
+              initialFile={null}
+              variant="hero"
+              heroLead={t('heroUploadLead')}
+              heroSub={t('heroUploadSub')}
+              heroHint={t('heroUploadHint')}
+              fileTypeLabel="PDF"
+              onRequireSignIn={() => setIsShowSignModal(true)}
+            />
+          ) : (
+            <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/40 px-4 py-3.5">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-primary">
                 <FileText size={18} />
               </div>
@@ -247,8 +247,21 @@ export function PdfToTextClient({ children }: { children?: ReactNode }) {
                   {tUpload('success')}
                 </p>
               </div>
+              <button
+                type="button"
+                aria-label={tHome('delete')}
+                disabled={launching}
+                onClick={() => {
+                  setDocumentId(null);
+                  setLastUploadedFile(null);
+                  setError(null);
+                }}
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground disabled:opacity-50"
+              >
+                <X className="size-4" />
+              </button>
             </div>
-          ) : null}
+          )}
 
           {/* Language + Start */}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">

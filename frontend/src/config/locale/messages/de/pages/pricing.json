@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Preise & Credit-Pakete — TranslatePDFOnline",
-    "description": "Transparente Credit-Pakete und Abonnements für Cloud-PDF-Übersetzung, OCR, Konvertierung und Dokumentenvergleich. Zahlung sicher über Creem."
+    "description": "Vergleichen Sie einmalige Credit-Pakete und Abonnements für PDF-Übersetzung und OCR. Lokale Browser-PDF-Tools sind kostenlos."
   },
   "page": {
     "title": "TranslatePDFOnline — Preise",
@@ -15,11 +15,27 @@
         "terms_link_text": "Vollständige Bedingungen: Nutzungsbedingungen",
         "terms_path": "/terms-of-service",
         "groups": [
-          { "name": "one-time", "title": "Aufladen" },
-          { "name": "monthly", "title": "Monatlich", "is_featured": true },
-          { "name": "quarterly", "title": "Vierteljährlich" },
-          { "name": "semi-annual", "title": "6 Monate" },
-          { "name": "yearly", "title": "Jährlich" }
+          {
+            "name": "one-time",
+            "title": "Aufladen"
+          },
+          {
+            "name": "monthly",
+            "title": "Monatlich",
+            "is_featured": true
+          },
+          {
+            "name": "quarterly",
+            "title": "Vierteljährlich"
+          },
+          {
+            "name": "semi-annual",
+            "title": "6 Monate"
+          },
+          {
+            "name": "yearly",
+            "title": "Jährlich"
+          }
         ],
         "items": [
           {
@@ -38,13 +54,19 @@
             "unit": "",
             "is_featured": false,
             "tip": "Ideal bei gelegentlichem Bedarf.",
-            "button": { "title": "Credits kaufen", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Credits kaufen",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-topup",
             "product_name": "Translate PDF — 500 Credits (Aufladung)",
             "credits": 500,
             "valid_days": 0,
             "group": "one-time",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "550 Credits / Monat",
@@ -62,14 +84,20 @@
             "unit": "/ Monat",
             "is_featured": true,
             "tip": "Gute Wahl für regelmäßige Übersetzungen.",
-            "button": { "title": "Monatlich abonnieren", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Abonnieren",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-monthly",
             "product_name": "Translate PDF — Monatlich (550 Credits)",
             "credits": 550,
             "valid_days": 0,
             "group": "monthly",
             "plan_name": "Monatlich",
-            "payment_providers": ["creem"],
+            "payment_providers": [
+              "creem"
+            ],
             "trial_subscription": true
           },
           {
@@ -88,14 +116,20 @@
             "unit": "/ Quartal",
             "is_featured": false,
             "tip": "Weniger Verwaltungsaufwand als monatlich.",
-            "button": { "title": "Vierteljährlich abonnieren", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Abonnieren",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-quarterly",
             "product_name": "Translate PDF — Vierteljährlich (1600 Credits)",
             "credits": 1600,
             "valid_days": 0,
             "group": "quarterly",
             "plan_name": "Vierteljährlich",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "3300 Credits / 6 Monate",
@@ -113,14 +147,20 @@
             "unit": "/ 6 Monate",
             "is_featured": false,
             "tip": "Ausgewogenes Preis-Leistungs-Verhältnis.",
-            "button": { "title": "6 Monate abonnieren", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Abonnieren",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-semiannual",
             "product_name": "Translate PDF — Halbjährlich (3300 Credits)",
             "credits": 3300,
             "valid_days": 0,
             "group": "semi-annual",
             "plan_name": "6 Monate",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           },
           {
             "title": "6500 Credits / Jahr",
@@ -137,16 +177,22 @@
             "price": "$45",
             "unit": "/ Jahr",
             "is_featured": false,
-            "label": "25 % Ersparnis gegenüber Monatlich",
+            "label": "25 % sparen",
             "tip": "Niedrigster Preis pro Credit im Jahresvergleich.",
-            "button": { "title": "Jährlich abonnieren", "url": "/pricing", "icon": "FileText" },
+            "button": {
+              "title": "Abonnieren",
+              "url": "/pricing",
+              "icon": "FileText"
+            },
             "product_id": "translate-credits-yearly",
             "product_name": "Translate PDF — Jährlich (6500 Credits)",
             "credits": 6500,
             "valid_days": 0,
             "group": "yearly",
             "plan_name": "Jährlich",
-            "payment_providers": ["creem"]
+            "payment_providers": [
+              "creem"
+            ]
           }
         ]
       }

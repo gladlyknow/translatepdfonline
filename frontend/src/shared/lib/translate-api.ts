@@ -234,13 +234,17 @@ export const translateApi = {
       method: 'DELETE',
     }),
 
-  createPresignedUpload: (filename: string, sizeBytes: number) =>
+  createPresignedUpload: (
+    filename: string,
+    sizeBytes: number,
+    contentType = 'application/pdf'
+  ) =>
     fetchTranslateApi<PresignedUploadResponse>('/api/upload/presigned', {
       method: 'POST',
       body: JSON.stringify({
         filename,
         size_bytes: sizeBytes,
-        content_type: 'application/pdf',
+        content_type: contentType || 'application/pdf',
       }),
     }),
 
@@ -304,6 +308,7 @@ export const translateApi = {
       page_range?: string | null;
       source_slice_object_key?: string | null;
       output_format?: 'pdf' | 'docx';
+      trans_image?: boolean | 0 | 1;
     }
   ) =>
     fetchTranslateApi<OcrTaskCreatedResponse>('/api/ocr/tasks', {
@@ -314,7 +319,9 @@ export const translateApi = {
         target_lang: targetLang,
         page_range: options?.page_range ?? null,
         source_slice_object_key: options?.source_slice_object_key ?? null,
-        output_format: options?.output_format ?? 'pdf',
+        output_format: options?.output_format ?? 'docx',
+        trans_image:
+          options?.trans_image === false || options?.trans_image === 0 ? 0 : 1,
       }),
     }),
 

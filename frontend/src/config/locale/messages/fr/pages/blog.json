@@ -9,5 +9,7 @@
   "backToBlog": "← Retour au Blog",
   "noPosts": "Aucun article pour le moment. Revenez bientôt !",
   "previousPage": "Précédent",
-  "nextPage": "Suivant"
+  "nextPage": "Suivant",
+  "eyebrow": "Guides et actualités",
+  "defaultCategory": "Guide PDF"
 }

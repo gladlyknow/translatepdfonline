@@ -39,6 +39,12 @@ export async function POST(req: Request) {
       .trim()
       .toLowerCase();
     const outputFormat = normalizeBaiduOutputFormat(body.output_format);
+    const transImage: 0 | 1 =
+      body.trans_image === false ||
+      body.trans_image === 0 ||
+      body.trans_image === '0'
+        ? 0
+        : 1;
 
     if (!documentId) {
       return Response.json({ detail: 'document_id required' }, { status: 400 });
@@ -221,6 +227,7 @@ export async function POST(req: Request) {
       }
     }
 
+    const effectiveTransImage: 0 | 1 = isImageFile ? 1 : transImage;
     const taskId = nanoid(21);
     await db().insert(translationTasks).values({
       id: taskId,
@@ -232,7 +239,10 @@ export async function POST(req: Request) {
       pageRange,
       pageRangeUserInput: pageRangeUserInputDb,
       sourceSliceObjectKey: sourceSliceObjectKey ?? undefined,
-      outputPrimaryPath: encodeBaiduDocConfig(outputFormat),
+      outputPrimaryPath: encodeBaiduDocConfig(
+        outputFormat,
+        effectiveTransImage
+      ),
       status: 'queued',
       preprocessWithOcr: true,
       progressPercent: 10,
@@ -254,6 +264,7 @@ export async function POST(req: Request) {
     return Response.json({
       task_id: taskId,
       output_format: outputFormat,
+      trans_image: effectiveTransImage,
       page_range_effective: pageRange,
       page_range_adjusted: pageRangeAdjusted,
       page_range_user_input: pageRangeUserInputDb,

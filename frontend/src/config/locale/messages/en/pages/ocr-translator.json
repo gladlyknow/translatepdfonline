@@ -1,50 +1,50 @@
 {
   "metadata": {
-    "title": "OCR PDF Translator for Scanned Documents",
-    "description": "Use OCR to recognize text in scanned PDFs, review the detected layout, translate supported languages, and export the result. Sign-in is required."
+    "title": "Translate PDF Online (OCR) — Editable Word & PDF | TranslatePDFOnline",
+    "description": "Translate digital PDFs, scanned PDFs, and images across 10 languages into editable Word (DOCX, default) or layout-preserved PDF with optional side-by-side comparison."
   },
   "eyebrow": "PDF Document Translation",
   "h1": "Translate PDF Documents Online",
-  "intro": "Upload a digital or scanned PDF, choose a target language, and download the translated PDF or Word file. Open side-by-side comparison whenever you want.",
+  "intro": "Upload a digital or scanned PDF (or image), choose a target language, and download editable Word (DOCX) or layout-preserved PDF. Open side-by-side comparison whenever you want.",
   "useCasesTitle": "Useful for",
-  "useCases": "Scanned research papers, supplier documents, manuals, and other PDFs whose text cannot be selected or copied.",
+  "useCases": "Digital or scanned research papers, supplier contracts, technical manuals, invoices, and image-based PDFs across 10 languages.",
   "limitsTitle": "Before you start",
-  "limits": "Sign-in is required. Blurry scans, handwriting, complex tables, unusual fonts, and password-protected PDFs may need manual review or preprocessing.",
+  "limits": "Sign-in is required. Practical file limit is ~37.5 MB raw (50 MB Base64). Blurry scans, handwriting, complex tables, and encrypted PDFs may need review or preprocessing.",
   "workflow": {
-    "title": "How the OCR translation workflow works",
-    "intro": "Use this workflow when the page is an image and ordinary PDF text extraction cannot produce reliable, selectable text.",
-    "step1Title": "Upload the PDF",
-    "step1Description": "Sign in, upload your digital or scanned PDF (up to 100 MB), select the source and target languages, and optionally set a page range.",
-    "step2Title": "Recognize text and layout",
-    "step2Description": "OCR detects text blocks, reading order, tables, and page regions. Scan quality and document structure affect what can be recognized.",
-    "step3Title": "Review the detected blocks",
-    "step3Description": "Compare the source page with the workbench result. Correct names, numbers, headings, and reading order before relying on a translation.",
-    "step4Title": "Translate and export",
-    "step4Description": "Translate the reviewed content, inspect the final pages, and generate PDF, Markdown, or HTML output for the next stage of your work."
+    "title": "How online PDF translation works",
+    "intro": "One unified workflow handles both digital PDFs and image-based scans—with embedded-image OCR enabled by default and direct DOCX or PDF output.",
+    "step1Title": "Upload your PDF or image",
+    "step1Description": "Sign in and upload a digital PDF, scanned PDF, PNG, JPG, WebP, or BMP (up to ~37.5 MB raw).",
+    "step2Title": "Choose languages & options",
+    "step2Description": "Pick source (or auto-detect) and target language, keep Word (DOCX) or switch to PDF, and adjust the image-text translation toggle or optional page range.",
+    "step3Title": "Automatic OCR & translation",
+    "step3Description": "Cloud document translation recognizes text and embedded images while preserving document structure where possible.",
+    "step4Title": "Download or compare side by side",
+    "step4Description": "Download your translated DOCX or PDF right away, or open the on-demand comparison view to inspect pages against the original."
   },
   "review": {
-    "title": "What to review",
-    "description": "Check names, dates, measurements, table cells, footnotes, stamps, and text near page edges. Legal, academic, and financial documents should always be compared with the source."
+    "title": "What to review before sharing",
+    "description": "Verify names, dates, currencies, table cells, footnotes, stamps, and edge text against the original document for legal, academic, or financial material."
   },
   "outputs": {
-    "title": "Available outputs",
-    "description": "The workbench can generate PDF, Markdown, and HTML. Layout is retained where technically possible, but complex tables, unusual fonts, and low-resolution scans can require editing."
+    "title": "Flexible DOCX & PDF output",
+    "description": "Tasks default to editable Word (DOCX) for easy revision, and you can switch to layout-preserved PDF before starting. Keep image-text translation enabled for scans."
   },
   "privacy": {
-    "title": "Account and file handling",
-    "description": "File processing requires sign-in and tasks are separated by account. Documents and stored objects are normally scheduled for deletion after about seven days, subject to the published privacy policy and legal exceptions."
+    "title": "Account isolation & retention",
+    "description": "Processing requires sign-in and tasks stay isolated to your account. Uploaded files and translated outputs are scheduled for deletion after ~7 days or can be deleted anytime."
   },
   "faq": {
-    "title": "OCR PDF translation questions",
-    "q1": "Does the OCR translator work for both digital and scanned PDFs?",
-    "a1": "Yes. Both digital PDFs and scanned image-based PDFs are handled through this unified OCR translation workbench so you can inspect recognized blocks, review reading order, and export translated files.",
-    "q2": "Can OCR accurately read handwriting and complex tables?",
-    "a2": "Results vary with image quality, handwriting style, table borders, and reading order. Treat these areas as review points rather than assuming they were reproduced perfectly.",
-    "q3": "Which formats can I download from the OCR workbench?",
-    "a3": "After recognition and translation, the workbench can prepare PDF, Markdown, and HTML exports. Review the generated file before publishing or sharing it.",
+    "title": "PDF translation questions",
+    "q1": "Does this translator work for both digital and scanned PDFs?",
+    "a1": "Yes. Digital PDFs, scanned PDFs, and uploaded images all run through this unified workflow. Keep \"Translate text inside images\" enabled for scans, or toggle it off for text-only digital PDFs.",
+    "q2": "What output formats can I choose?",
+    "a2": "Word (DOCX) is selected by default so you can easily edit text and tables, and you can switch to layout-preserved PDF before starting translation.",
+    "q3": "Why is there an image-text translation switch?",
+    "a3": "Enabling it runs OCR on scanned pages and embedded charts (required for scanned PDFs). Turning it off on pure text PDFs avoids counting decorative graphics.",
     "q4": "Do I need an account, and how long are files kept?",
-    "a4": "You must sign in to upload and process files. Documents and related objects are normally retained for about seven days before scheduled deletion, with details and exceptions described in the privacy policy."
+    "a4": "Yes, sign-in is required for cloud translation. Files are scheduled for automatic deletion after approximately 7 days and can be deleted manually from your History drawer."
   },
-  "reviewedLabel": "Product information reviewed on October 27, 2026. Features, credits, and processing availability can depend on the current account and runtime configuration.",
-  "guideLink": "Read the detailed OCR workbench guide"
+  "reviewedLabel": "Product details verified on December 2, 2026. Supported languages: 10 (EN, ZH, ES, FR, IT, EL, JA, KO, DE, RU).",
+  "guideLink": "Read the PDF & OCR translation guide"
 }

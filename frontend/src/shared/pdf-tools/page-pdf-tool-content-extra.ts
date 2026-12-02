@@ -508,7 +508,7 @@ export const SPLIT_EXTRA_LOCALES: Record<
     faqTitle: 'PDF 분할 자주 묻는 질문',
     faq: [
       { question: '파일이 서버에 업로드되나요?', answer: '아니요. 브라우저 안에서 로컬로만 분할됩니다.' },
-      { question: '«1-3, 5»는 어떤 결과를 만드나요?', answer: '1~3페이지 PDF와 5페이지 PDF 두 개가 하나의 ZIP 안에 생성됩니다.' },
+      { question: "'1-3, 5'는 어떤 결과를 만드나요?", answer: '1~3페이지 PDF와 5페이지 PDF 두 개가 하나의 ZIP 안에 생성됩니다.' },
       { question: '최대 몇 페이지까지 분할되나요?', answer: '파일당 최대 100페이지, 50 MB까지 지원합니다.' },
       { question: '미리보기를 보며 추출할 수 있나요?', answer: '네, 「PDF 페이지 정리」 도구에서 썸네일을 보고 선택 추출할 수 있습니다.' },
     ],

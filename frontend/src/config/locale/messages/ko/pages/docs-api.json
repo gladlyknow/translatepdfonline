@@ -28,5 +28,8 @@
     "a4": "번역을 요청하면 task_id가 반환됩니다. GET /api/tasks/{task_id}로 상태(queued → processing → completed/failed)를 확인하세요.",
     "q5": "API에 속도 제한이 있나요?",
     "a5": "네, API 키당 분당 60회로 제한됩니다. 초과 시 429 응답이 반환됩니다."
-  }
+  },
+  "breadcrumbDocs": "사용 문서",
+  "eyebrow": "REST API v1 레퍼런스",
+  "codeExamplesHeading": "코드 예제"
 }

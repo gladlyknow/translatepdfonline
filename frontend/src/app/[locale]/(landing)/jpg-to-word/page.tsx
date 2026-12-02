@@ -85,8 +85,9 @@ export default async function JpgToWordPage({
         applicationCategory="UtilitiesApplication"
         isAccessibleForFree={false}
         url={pageUrl}
+        inLanguage={locale}
       />
-      <HomeFaqJsonLd items={faqItems} />
+      <HomeFaqJsonLd items={faqItems} inLanguage={locale} />
 
       <ConversionToolPageShell
         locale={locale}
@@ -104,12 +105,6 @@ export default async function JpgToWordPage({
         exploreHeading={exploreHeading}
         exploreLinks={[
           {
-            href: '/photo-to-word',
-            icon: 'generalocr.svg',
-            label: t('explorePhotoToWordLabel') || 'Photo to Word',
-            desc: t('explorePhotoToWordDesc'),
-          },
-          {
             href: '/pdf-to-word-doc',
             icon: 'pdf.png',
             label: t('explorePdfToWordDocLabel') || 'PDF to Word',
@@ -120,6 +115,12 @@ export default async function JpgToWordPage({
             icon: 'generalocr.svg',
             label: t('exploreImageToTextLabel') || 'Image to Text',
             desc: t('exploreImageToTextDesc'),
+          },
+          {
+            href: '/pdf-to-text',
+            icon: 'pdf.png',
+            label: t('explorePdfToTextLabel') || 'PDF to Text',
+            desc: t('explorePdfToTextDesc'),
           },
           {
             href: '/ocrtranslator',

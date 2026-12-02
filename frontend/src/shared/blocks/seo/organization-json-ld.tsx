@@ -15,8 +15,13 @@ export function OrganizationJsonLd() {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: 'TranslatePDFOnline',
-    url: siteUrl,
-    logo: `${siteUrl}/brand/logo-512.png`,
+    url: `${siteUrl}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/brand/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
     email: 'hello@translatepdfonline.com',
     contactPoint: [
       {
@@ -45,17 +50,20 @@ export function OrganizationJsonLd() {
   );
 }
 
-export function WebSiteJsonLd() {
-  const payload = {
+export function WebSiteJsonLd({ inLanguage }: { inLanguage?: string } = {}) {
+  const payload: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: 'TranslatePDFOnline',
-    url: siteUrl,
+    url: `${siteUrl}/`,
     publisher: {
       '@id': ORGANIZATION_ID,
     },
   };
+  if (inLanguage) {
+    payload.inLanguage = inLanguage;
+  }
 
   return (
     <script

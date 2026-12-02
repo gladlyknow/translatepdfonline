@@ -94,9 +94,11 @@ export function PdfToWordClient({
   }, [stopPoll]);
 
   const redirectToSignIn = useCallback(() => {
-    const redirect =
-      typeof window !== 'undefined' ? window.location.pathname : '';
-    router.push(`/sign-in?redirect=${encodeURIComponent(redirect)}`);
+    const callbackUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.pathname}${window.location.search}`
+        : '';
+    router.push(`/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }, [router]);
 
   const handleFile = useCallback(
@@ -242,6 +244,7 @@ export function PdfToWordClient({
         });
         const json = await res.json().catch(() => ({}));
         if (json.code !== 0) {
+          setProcessing(false);
           const msg = String(json.message || '');
           if (msg.includes('no auth') || msg.includes('sign in')) {
             redirectToSignIn();
@@ -261,6 +264,7 @@ export function PdfToWordClient({
         addLog(t('logConverting'));
         startPoll(id);
       } catch (e) {
+        setProcessing(false);
         toast.error(e instanceof Error ? e.message : t('errorGeneric'));
       }
     },
@@ -419,8 +423,8 @@ export function PdfToWordClient({
           ) : (
             <div className="space-y-4">
               {/* File info */}
-              <div className="flex items-center gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+              <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary">
                   <FileText className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -452,7 +456,7 @@ export function PdfToWordClient({
                   onChange={(e) => setPageRange(e.target.value)}
                   placeholder={t('pageRangePlaceholder')}
                   disabled={processing || uploading || !!job}
-                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-700 disabled:opacity-50"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
                 />
               </div>
 
@@ -476,7 +480,7 @@ export function PdfToWordClient({
                 <div className="space-y-1">
                   <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-full bg-sky-700 transition-all"
+                      className="h-full bg-primary transition-all"
                       style={{ width: `${Math.max(5, percent)}%` }}
                     />
                   </div>
@@ -505,7 +509,7 @@ export function PdfToWordClient({
                     onClick={handleUpload}
                     disabled={uploading}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                      'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                       TRANSLATE_PRIMARY_CTA_CLASSNAME
                     )}
                   >
@@ -518,7 +522,7 @@ export function PdfToWordClient({
                     type="button"
                     disabled
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                      'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                       TRANSLATE_PRIMARY_CTA_CLASSNAME
                     )}
                   >
@@ -531,7 +535,7 @@ export function PdfToWordClient({
                     type="button"
                     disabled
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                      'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                       TRANSLATE_PRIMARY_CTA_CLASSNAME
                     )}
                   >
@@ -544,7 +548,7 @@ export function PdfToWordClient({
                     type="button"
                     disabled
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                      'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                       TRANSLATE_PRIMARY_CTA_CLASSNAME
                     )}
                   >
@@ -558,7 +562,7 @@ export function PdfToWordClient({
                     onClick={handleDownload}
                     disabled={downloading}
                     className={cn(
-                      'flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-bold transition-all disabled:opacity-50',
+                      'flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-all disabled:opacity-50',
                       TRANSLATE_PRIMARY_CTA_CLASSNAME
                     )}
                   >
@@ -588,7 +592,7 @@ export function PdfToWordClient({
             <SheetHeader>
               <SheetTitle>{t('historyTitle')}</SheetTitle>
             </SheetHeader>
-            <div className="max-h-[70vh] flex-1 overflow-y-auto px-4 pb-6">
+            <div className="flex-1 overflow-y-auto px-4 pb-6">
               {historyLoading ? (
                 <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
                   <Loader2 className="size-4 animate-spin" />

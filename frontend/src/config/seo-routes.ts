@@ -39,7 +39,7 @@ export const currentPricingLocales = [
   'ru',
 ] as const;
 
-export const trustEntityLocales = ['en', 'zh'] as const;
+export const trustEntityLocales = currentPricingLocales;
 
 /**
  * Canonical, indexable landing routes. Navigation, Sitemap and future SEO

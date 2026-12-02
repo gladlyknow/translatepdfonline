@@ -1,14 +1,15 @@
 {
   "metadata": {
-    "title": "PDFオンライン翻訳｜スキャン文書のOCRにも対応",
-    "description": "デジタルPDFとスキャンPDFを対応する10言語間で翻訳し、可能な範囲で元の構造を保ちます。ファイル処理にはログインが必要です。"
+    "title": "PDF 翻訳オンライン｜スキャン PDF の OCR 翻訳・Word 変換・結合圧縮",
+    "description": "デジタル・スキャン PDF を 10 言語間でレイアウトを保ったまま翻訳（既定の Word DOCX または PDF 出力）。PDF の Word/Excel 変換や、サーバー送信不要のブラウザ内 PDF 結合・圧縮・分割も利用できます。",
+    "keywords": "PDF 翻訳 オンライン,スキャン PDF 翻訳,PDF Word 変換,PDF 結合,PDF 圧縮,PDF 分割"
   },
   "page": {
     "show_sections": [
       "hero",
       "tools",
+      "workflow",
       "features",
-      "stats",
       "faq",
       "cta"
     ],
@@ -16,28 +17,22 @@
       "hero": {
         "id": "hero",
         "variant": "translateDark",
-        "title": "OCR とレイアウト対応で PDF を翻訳",
-        "highlight_text": "OCR とレイアウト対応",
-        "description": "テキスト PDF とスキャン PDF を、対応する10言語間で翻訳できます。OCR と出力結果をダウンロード前に確認できます。処理にはログインが必要で、使用クレジットは開始前に表示されます。",
-        "announcement": {
-          "badge": "新着",
-          "title": "レイアウト対応の PDF 翻訳ワークフロー",
-          "url": "/ocrtranslator"
-        },
-        "tip": "現在のクレジット数は処理前に表示されます",
+        "title": "PDF の翻訳も整理も、ひとつのワークスペースで",
+        "highlight_text": "PDF の翻訳も整理も",
+        "description": "デジタル・スキャン PDF を編集しやすい Word（DOCX）やレイアウト保持 PDF に翻訳。結合・圧縮・分割・ページ整理はサーバー送信なしでブラウザ内で完結します。",
         "buttons": [
           {
-            "title": "始める",
-            "icon": "Zap",
+            "title": "PDF を翻訳する",
+            "icon": "Languages",
             "url": "/ocrtranslator",
             "target": "_self",
             "variant": "dark"
           },
           {
-            "title": "ドキュメントを見る",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
+            "title": "すべてのツールを見る",
+            "icon": "Wrench",
+            "url": "#pdf-tools",
+            "target": "_self",
             "variant": "outline"
           }
         ],
@@ -45,337 +40,166 @@
         "show_award": false,
         "image": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF 翻訳のプレビュー",
+          "alt": "原文 PDF と訳文を並べて確認するワークスペースのプレビュー",
           "width": 1000,
           "height": 610
         },
         "image_invert": {
           "src": "/imgs/features/landing-page_new.webp",
-          "alt": "PDF 翻訳のプレビュー",
+          "alt": "原文 PDF と訳文を並べて確認するワークスペースのプレビュー",
           "width": 1000,
           "height": 610
         }
       },
-      "introduce": {
-        "block": "features-list",
-        "id": "introduce",
-        "title": "Translate PDF Online とは",
-        "label": "プロダクト",
-        "description": "Translate PDF Online は、論文、取扱説明書、報告書、書籍をレイアウト対応の処理で翻訳するサービスです。対応できる範囲で訳文を文書構造へ戻し、単なるテキスト抽出ではない結果を目指します。",
-        "image": {
-          "src": "/imgs/features/landing-page_new.webp",
-          "alt": "introduce",
-          "width": 1000,
-          "height": 610
-        },
-        "items": [
-          {
-            "title": "レイアウト保持の出力",
-            "description": "段組み、表、画像、見出しの再構成を試みます。結果は元の PDF、フォント、スキャン品質、ページの複雑さによって異なります。",
-            "icon": "RiLayoutLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "豊富な言語ペア",
-            "description": "現在の選択画面に表示される10言語から原文と訳文の言語を選択し、論文、技術資料、業務文書を処理できます。",
-            "icon": "RiTranslate2",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "安全な一時保存",
-            "description": "ファイルは HTTPS で転送されます。アップロード物と生成物は通常約7日後の削除対象となりますが、公開ポリシーと法的要件が優先されます。",
-            "icon": "RiShieldCheckLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "履歴とタスク復元",
-            "description": "履歴パネルにオンライン翻訳した PDF がすべて一覧表示され、保持期間中は同じファイルを再アップロードせずにタスクを開き直せます。",
-            "icon": "RiHistoryLine",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "introduce"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "benefits": {
-        "block": "features-accordion",
-        "id": "benefits",
-        "title": "チームが PDF をオンライン翻訳で選ぶ理由",
-        "label": "メリット",
-        "description": "ダウンロード前に訳文を確認してください。複雑な表、特殊なフォント、手書き文字、低品質なスキャンは手作業での修正が必要になる場合があります。",
-        "items": [
-          {
-            "title": "高密度 PDF 向け",
-            "description": "学術・技術レイアウト（数式、図、表）向けに調整しており、パイプラインが対応する範囲で構造を失わずに高密度 PDF をオンライン翻訳できます。",
-            "icon": "RiFilePdf2Line",
-            "image": {
-              "src": "/imgs/features/landing-page_new.webp",
-              "alt": "benefits",
-              "width": 1000,
-              "height": 610
-            }
-          },
-          {
-            "title": "並べてプレビュー",
-            "description": "ダウンロード前に、ブラウザで原文と訳文ページを同期スクロールで比較し、オンライン翻訳した PDF の品質を一つひとつ確認できます。",
-            "icon": "RiSplitCellsHorizontal",
-            "image": {
-              "src": "/imgs/features/dense_PDFs.webp",
-              "alt": "benefits",
-              "width": 630,
-              "height": 309
-            }
-          },
-          {
-            "title": "ページ範囲の指定（任意）",
-            "description": "ファイル全体でも必要なページだけでも翻訳可能。ページ範囲を指定すれば、大きい PDF をより速くオンライン翻訳しつつクレジットも節約できます。",
-            "icon": "RiBookReadLine",
-            "image": {
-              "src": "/imgs/features/page_range.webp",
-              "alt": "benefits",
-              "width": 360,
-              "height": 540
-            }
-          }
-        ]
-      },
-      "usage": {
-        "block": "features-step",
-        "id": "usage",
-        "carousel": true,
-        "label": "",
-        "title": "PDF のオンライン翻訳の手順",
-        "description": "アップロードからダウンロードまで、5 ステップで PDF 翻訳をオンラインで：",
-        "image": {
-          "src": "/imgs/features/upload_pdf.png",
-          "alt": "usage",
-          "width": 382,
-          "height": 113
-        },
-        "image_position": "left",
-        "text_align": "center",
-        "items": [
-          {
-            "title": "アップロード",
-            "description": "PDF をドロップするかファイルを選択。翻訳ページに表示された上限内で大きなドキュメントにも対応するため、大きい PDF も一度にオンライン翻訳できます。",
-            "image": {
-              "src": "/imgs/features/upload_pdf.png",
-              "alt": "PDF をアップロード",
-              "width": 382,
-              "height": 113
-            }
-          },
-          {
-            "title": "原文の言語",
-            "description": "文書の言語を選ぶことで、PDF をオンライン翻訳するときに正しい原文から訳すようにエンジンを導きます。",
-            "image": {
-              "src": "/imgs/features/choose_language_source.png",
-              "alt": "原文の言語を選択",
-              "width": 254,
-              "height": 409
-            }
-          },
-          {
-            "title": "訳文の言語",
-            "description": "対応する訳文言語（英語、中国語、スペイン語、フランス語、イタリア語、ギリシャ語、日本語、韓国語、ドイツ語、ロシア語）を選んで処理を開始します。",
-            "image": {
-              "src": "/imgs/features/choose_language_target.png",
-              "alt": "訳文の言語を選択",
-              "width": 257,
-              "height": 411
-            }
-          },
-          {
-            "title": "ダウンロード",
-            "description": "ジョブが完了したら、同じ画面から訳文 PDF をダウンロードします。対応範囲で原文のレイアウトが保持されます。",
-            "image": {
-              "src": "/imgs/features/download.png",
-              "alt": "翻訳済み PDF をダウンロード",
-              "width": 257,
-              "height": 124
-            }
-          },
-          {
-            "title": "履歴",
-            "description": "ファイルが利用可能な間は履歴から完了した翻訳を開けるため、オンライン翻訳した PDF を見失うことはありません。",
-            "image": {
-              "src": "/imgs/features/history.png",
-              "alt": "翻訳履歴",
-              "width": 245,
-              "height": 302
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "features": {
-        "id": "features",
-        "title": "PDF のオンライン翻訳で得られるもの",
-        "description": "実務の PDF 翻訳ワークフロー向けの実用的な機能。",
-        "items": [
-          {
-            "title": "ベクター対応パイプライン",
-            "description": "高度なAIテキスト配置経路を採用し、対応箇所では訳文テキストを PDF 構造へ戻します。これがオンライン翻訳した PDF のレイアウト保持を支えます。",
-            "icon": "RiStackLine"
-          },
-          {
-            "title": "クレジットと請求",
-            "description": "ページ数とプロダクト設定に基づくクレジット制で、使った分だけ支払うため PDF のオンライン翻訳コストが予測しやすいです。",
-            "icon": "RiCoinsLine"
-          },
-          {
-            "title": "アカウントでの処理",
-            "description": "ログインして文書を処理し、クレジットを使用します。保持期間中のジョブは複数端末から履歴で開き直せます。",
-            "icon": "RiUserLine"
-          },
-          {
-            "title": "ダウンロード前のプレビュー",
-            "description": "結果をダウンロードする前に、ブラウザで原文ページと訳文ページを確認できます。",
-            "icon": "RiCloudy2Fill"
-          },
-          {
-            "title": "ドキュメント",
-            "description": "アーキテクチャ、保持ポリシー、コンプライアンスの注記を /docs で公開し、PDF をオンライン翻訳するときの透明性を担保します。",
-            "icon": "RiBookOpenLine"
-          },
-          {
-            "title": "スキャン PDF に対応",
-            "description": "対応するスキャン PDF は翻訳前に OCR で文字を抽出します。精度はスキャン品質、言語、ページの複雑さによって異なります。",
-            "icon": "RiCodeSSlashLine"
-          }
-        ]
-      },
-      "stats": {
-        "id": "stats",
-        "title": "本気の文書向け",
-        "description": "翻訳画面に表示されるファイルとページの上限内で、論文、報告書、取扱説明書を処理できます。",
-        "items": [
-          {
-            "title": "10",
-            "description": "UI 言語"
-          },
-          {
-            "title": "7",
-            "description": "デフォルト保存日数"
-          },
-          {
-            "title": "1",
-            "description": "レイアウト対応パイプライン"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "faq": {
-        "id": "faq",
-        "title": "PDFのオンライン翻訳に関するよくある質問",
-        "description": "PDFをオンライン翻訳する前の簡単な回答。詳細は /docs、または hello@translatepdfonline.com まで。",
-        "items": [
-          {
-            "question": "テキスト PDF とスキャン PDF の両方を翻訳できますか？",
-            "answer": "はい。文字情報のある PDF は直接処理し、スキャンまたは画像ベースの PDF は先に OCR を行います。ぼやけた画像、手書き文字、複雑な表、特殊なフォント、保護されたファイルは前処理や手動確認が必要になる場合があります。"
-          },
-          {
-            "question": "現在対応している言語は何ですか？",
-            "answer": "英語、中国語、スペイン語、フランス語、イタリア語、ギリシャ語、日本語、韓国語、ドイツ語、ロシア語に対応しています。処理前に対応する原文言語と訳文言語を選択してください。"
-          },
-          {
-            "question": "アカウントは必要ですか？料金はどう決まりますか？",
-            "answer": "ファイルのアップロードと処理にはログインが必要です。翻訳と OCR は現在のタスク設定に応じてクレジットを使用します。必要なクレジットと利用可能な初回特典は、製品またはアカウント画面に表示されます。"
-          },
-          {
-            "question": "PDF の処理はすべてブラウザ内で行われますか？",
-            "answer": "いいえ。アップロード、確認、ダウンロードはブラウザ画面から行いますが、OCR、翻訳、文書の再構成はバックエンドサービスで実行されます。ファイルは HTTPS で転送され、公開された保持ポリシーに従います。"
-          },
-          {
-            "question": "必要なページだけ翻訳できますか？",
-            "answer": "はい。タスク開始時にページ範囲を指定すると、必要なページだけ処理できます。長い文書では処理時間とクレジット使用量を減らせます。"
-          },
-          {
-            "question": "翻訳後もレイアウトは保たれますか？",
-            "answer": "レイアウト保持は目標であり保証ではありません。対応できる範囲でテキストブロック、段組み、画像、見出しの再構成を試みます。複雑な表、特殊なフォント、手書き文字、低品質なスキャンでは差異が生じるため、プレビューで確認してください。"
-          }
-        ]
-      },
-      "cta": {
-        "id": "cta",
-        "title": "最初の PDF をオンライン翻訳する",
-        "description": "翻訳ページでアップロードして、今すぐ PDF をオンライン翻訳。最近のジョブは履歴から開けます。",
-        "buttons": [
-          {
-            "title": "翻訳を始める",
-            "url": "/ocrtranslator",
-            "target": "_self",
-            "icon": "Zap"
-          },
-          {
-            "title": "ドキュメント",
-            "url": "/docs",
-            "target": "_blank",
-            "variant": "outline",
-            "icon": "BookOpenText"
-          }
-        ],
-        "className": "bg-muted"
-      },
       "tools": {
         "block": "tool-grid",
         "id": "pdf-tools",
-        "label": "ドキュメントツール",
-        "title": "目的に合わせて PDF・OCR ワークフローを選択",
-        "description": "10言語対応のレイアウト配慮型 PDF 翻訳、Word・Excel 変換、文書比較を一つのワークスペースで提供します。",
+        "label": "目的から選ぶ",
+        "title": "どの PDF 作業を行いますか？",
+        "description": "ローカルツールはログイン不要・ブラウザ内で完結。クラウド翻訳や変換は開始前に上限と消費クレジットを明示します。",
         "items": [
           {
-            "title": "OCR PDF 翻訳",
-            "description": "デジタルPDFやスキャンPDFを10言語間で翻訳し、ダウンロード前に並列プレビューで確認できます。",
+            "title": "PDF 翻訳",
+            "description": "デジタル・スキャン PDF を 10 言語で翻訳。既定の DOCX または PDF で出力。",
             "icon": "Languages",
             "url": "/ocrtranslator",
             "tip": "翻訳を開く"
           },
           {
+            "title": "PDF 結合",
+            "description": "2〜20 件の PDF を好きな順番でブラウザ内結合（アップロード不要）。",
+            "icon": "Combine",
+            "url": "/merge-pdf",
+            "tip": "ローカル結合"
+          },
+          {
+            "title": "PDF 圧縮",
+            "description": "テキスト保持モードまたは画質を選べる視覚圧縮で容量を削減。",
+            "icon": "Files",
+            "url": "/compress-pdf",
+            "tip": "ローカル圧縮"
+          },
+          {
+            "title": "PDF 分割",
+            "description": "「1-3, 5」の範囲指定や全ページ分割を ZIP で一括ダウンロード。",
+            "icon": "Scissors",
+            "url": "/split-pdf",
+            "tip": "ローカル分割"
+          },
+          {
+            "title": "PDF ページ整理",
+            "description": "サムネイルを見ながら並べ替え・回転・削除・抽出をローカル実行。",
+            "icon": "GalleryVerticalEnd",
+            "url": "/organize-pdf",
+            "tip": "ローカル整理"
+          },
+          {
             "title": "PDF Word 変換",
-            "description": "テキストPDFやスキャン文書を編集可能な DOCX 形式へ変換します。",
-            "icon": "FileText",
-            "url": "/pdf-to-word-doc",
-            "tip": "DOCX 変換"
-          },
-          {
-            "title": "PDF Excel 変換",
-            "description": "PDF内の表データを抽出し、編集可能な XLSX シートに出力します。",
-            "icon": "FileSpreadsheet",
-            "url": "/pdf-to-excel",
-            "tip": "表を抽出"
-          },
-          {
-            "title": "PDF テキスト抽出",
-            "description": "埋め込み文字を優先抽出し、画像ページには OCR を適用します。",
+            "description": "デジタル・スキャン PDF を編集可能な DOCX 文書へ変換。",
             "icon": "ScanText",
-            "url": "/pdf-to-text",
-            "tip": "文字抽出"
+            "url": "/pdf-to-word-doc",
+            "tip": "Word に変換"
+          }
+        ]
+      },
+      "workflow": {
+        "block": "features-step",
+        "id": "workflow",
+        "title": "実行前に、ファイルの処理方法を確認できます",
+        "description": "ローカル処理とクラウド処理を明確に分け、プライバシーや費用・出力形式に合わせて選べる設計です。",
+        "items": [
+          {
+            "title": "ブラウザ内ローカルツール",
+            "description": "結合・圧縮・分割・ページ整理は端末のブラウザ内で完結。ログイン・クレジット不要、サーバー送信なし。"
           },
           {
-            "title": "画像 テキスト抽出",
-            "description": "PNG・JPG スクリーンショットや書類画像から文字を認識します。",
-            "icon": "Image",
-            "url": "/image-to-text",
-            "tip": "OCR 実行"
+            "title": "クラウド文書翻訳・OCR",
+            "description": "10 言語対応。画像内テキスト翻訳は既定でオン（テキストのみの PDF はオフ可）、DOCX（既定）または PDF で出力。"
           },
           {
-            "title": "文書・契約書比較",
-            "description": "旧版と改訂版の2つのファイルを比較し、追加・削除箇所を可視化します。",
-            "icon": "FileSearch",
-            "url": "/contract-comparison",
-            "tip": "差分を確認"
+            "title": "開始前のクレジット明示",
+            "description": "クラウド作業は実行前に消費クレジット目安と残高を確認できます。"
+          },
+          {
+            "title": "重要文書は原本と照合を",
+            "description": "複雑な表・印影・手書きを含む文書は共有前に原文と数値・固有名詞をご確認ください。"
+          }
+        ]
+      },
+      "features": {
+        "id": "features",
+        "title": "実務・学術文書の現場に合わせた設計",
+        "description": "PDF の構造は文書ごとに異なります。各ツールページで処理場所・上限・確認ポイントを事前に案内します。",
+        "items": [
+          {
+            "title": "処理場所を明確に表示",
+            "description": "ブラウザ内完結か HTTPS 経由のクラウド処理かが一目で分かります。",
+            "icon": "RiShieldCheckLine"
+          },
+          {
+            "title": "出力時の変化を事前案内",
+            "description": "テキスト層・フォーム・しおり・画質への影響を事前に確認できます。",
+            "icon": "RiFileInfoLine"
+          },
+          {
+            "title": "上限と料金を透明化",
+            "description": "容量上限・ページ数・クレジット目安を送信前に表示します。",
+            "icon": "RiListCheck3"
+          },
+          {
+            "title": "必要な時だけ並べて比較",
+            "description": "完了後はすぐダウンロードでき、確認したい時だけ原文・訳文の並列比較を開けます。",
+            "icon": "RiSearchEyeLine"
+          },
+          {
+            "title": "10 言語の双方向翻訳",
+            "description": "日・英・中・西・仏・伊・希・韓・独・露の 10 言語に対応。",
+            "icon": "RiRouteLine"
+          },
+          {
+            "title": "誇張のない案内",
+            "description": "圧縮で元ファイルより大きくならず、OCR の限界も誠実に記載しています。",
+            "icon": "RiScales3Line"
+          }
+        ]
+      },
+      "faq": {
+        "id": "faq",
+        "title": "よくある質問",
+        "description": "ローカル PDF ツールとクラウド翻訳の違いをご案内します。",
+        "items": [
+          {
+            "question": "ファイルをサーバーに送信しないツールはどれですか？",
+            "answer": "「PDF 結合」「PDF 圧縮」「PDF 分割」「PDF ページ整理」はすべてお使いのブラウザ内で処理され、サーバーへ送信されません。"
+          },
+          {
+            "question": "すべてのツールが無料ですか？",
+            "answer": "上記 4 つのローカルツールはログイン不要・無料です。クラウド翻訳・OCR 変換・文書比較はログインとクレジットが必要で、実行前に目安が表示されます。"
+          },
+          {
+            "question": "PDF 翻訳の出力形式は何ですか？",
+            "answer": "既定では編集しやすい Word（DOCX）を出力し、レイアウト保持 PDF にも切り替えられます。スキャン向け画像内翻訳スイッチも既定でオンです。"
+          },
+          {
+            "question": "PDF 圧縮はどのモードを選ぶべきですか？",
+            "answer": "検索可能な文書やフォームには「テキスト保持」をおすすめします。スキャン画像が重い場合は「バランス」または「強力」モードでさらに軽量化できます。"
+          },
+          {
+            "question": "クラウドにアップロードしたファイルはいつ削除されますか？",
+            "answer": "アップロードファイルと生成物は約 7 日後に自動削除されるようスケジュールされ、履歴からいつでも手動削除できます。"
+          }
+        ]
+      },
+      "cta": {
+        "id": "cta",
+        "title": "今すぐ PDF 作業を始める",
+        "description": "送信不要のローカルツール、または 10 言語対応の PDF 翻訳をお試しください。",
+        "buttons": [
+          {
+            "title": "PDF ツールを見る",
+            "url": "#pdf-tools",
+            "target": "_self",
+            "icon": "Wrench"
           }
         ]
       }

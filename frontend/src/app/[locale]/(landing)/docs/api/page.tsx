@@ -87,24 +87,43 @@ print(response.json())  # {"task_id": "...", "status": "queued"}`;
 const data = await response.json();
 console.log(data); // { task_id: "...", status: "queued" }`;
 
+  const localePrefix = locale !== defaultLocale ? `/${locale}` : '';
+  const homeUrl = localePrefix
+    ? `${canonicalSiteOrigin}${localePrefix}`
+    : `${canonicalSiteOrigin}/`;
+  const docsUrl = `${canonicalSiteOrigin}${localePrefix}/docs`;
+  const apiUrl = `${canonicalSiteOrigin}${localePrefix}/docs/api`;
+
   const techArticleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: t('heroTitle'),
     description: t('heroText'),
-    url: `${canonicalSiteOrigin}/docs/api`,
+    url: apiUrl,
+    image: `${canonicalSiteOrigin}/preview.png`,
+    dateModified: '2026-12-02',
     inLanguage: locale,
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
   };
 
+  const docsLabel = t.has('breadcrumbDocs')
+    ? t('breadcrumbDocs')
+    : 'Documentation';
+  const eyebrowLabel = t.has('eyebrow')
+    ? t('eyebrow')
+    : 'REST API v1 Reference';
+  const codeExamplesLabel = t.has('codeExamplesHeading')
+    ? t('codeExamplesHeading')
+    : 'Code Examples';
+
   return (
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: 'TranslatePDFOnline', url: canonicalSiteOrigin },
-          { name: 'Documentation', url: `${canonicalSiteOrigin}/docs` },
-          { name: t('heroTitle'), url: `${canonicalSiteOrigin}/docs/api` },
+          { name: 'TranslatePDFOnline', url: homeUrl },
+          { name: docsLabel, url: docsUrl },
+          { name: t('heroTitle'), url: apiUrl },
         ]}
       />
       <script
@@ -113,13 +132,13 @@ console.log(data); // { task_id: "...", status: "queued" }`;
           __html: safeJsonLdStringify(techArticleJsonLd),
         }}
       />
-      <HomeFaqJsonLd items={faqItems} />
+      <HomeFaqJsonLd items={faqItems} inLanguage={locale} />
 
       <div className="min-h-dvh w-full bg-background py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <header className="border-b border-border/80 pb-8">
             <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              REST API v1 Reference
+              {eyebrowLabel}
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {t('heroTitle')}
@@ -170,7 +189,7 @@ console.log(data); // { task_id: "...", status: "queued" }`;
           <section className="mt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-xl font-semibold text-foreground">
-                Code Examples
+                {codeExamplesLabel}
               </h2>
               <a
                 href="/.well-known/openapi.json"
