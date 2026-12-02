@@ -123,5 +123,13 @@
   "sameLangError": "Η γλώσσα πηγής και η γλώσσα στόχος πρέπει να διαφέρουν.",
   "mobileTabSource": "Πρωτότυπο",
   "mobileTabTranslated": "Μετάφραση",
-  "startTranslateBtn": "Έναρξη μετάφρασης"
+  "startTranslateBtn": "Έναρξη μετάφρασης",
+  "historyButton": "Ιστορικό",
+  "translationReadyTitle": "Η μετάφραση ολοκληρώθηκε",
+  "compareSideBySide": "Σύγκριση πρωτοτύπου και μετάφρασης",
+  "compareShort": "Σύγκριση",
+  "backToSimple": "Πίσω",
+  "translateAnother": "Μετάφραση άλλου αρχείου",
+  "pageRangeToggle": "Εύρος σελίδων (προαιρετικό)",
+  "openInNewTab": "Άνοιγμα σε νέα καρτέλα"
 }

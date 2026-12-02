@@ -3,9 +3,9 @@
     "title": "Traduttore OCR per PDF scansionati",
     "description": "Riconosci il testo nei PDF scansionati, controlla i blocchi, traduci nelle lingue supportate ed esporta il risultato. È necessario accedere."
   },
-  "eyebrow": "Flusso per PDF scansionati",
-  "h1": "Traduci PDF scansionati con OCR",
-  "intro": "Carica un PDF scansionato o composto da immagini, verifica il testo e i blocchi rilevati, quindi traduci il contenuto in una lingua supportata prima dell’esportazione.",
+  "eyebrow": "Traduzione di documenti PDF",
+  "h1": "Traduci documenti PDF online",
+  "intro": "Carica un PDF digitale o scansionato, scegli la lingua di destinazione e scarica il file tradotto in PDF o Word. Apri il confronto affiancato quando ti serve.",
   "useCasesTitle": "Utile per",
   "useCases": "Articoli accademici scansionati, documenti di fornitori, manuali e altri PDF in cui il testo non è selezionabile o copiabile.",
   "limitsTitle": "Prima di iniziare",

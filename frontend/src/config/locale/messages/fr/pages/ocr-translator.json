@@ -3,9 +3,9 @@
     "title": "Traducteur OCR de PDF pour documents numérisés",
     "description": "Reconnaissez le texte d’un PDF numérisé, vérifiez les blocs, traduisez vers une langue prise en charge puis exportez. Connexion requise."
   },
-  "eyebrow": "Traitement des PDF numérisés",
-  "h1": "Traduire un PDF numérisé avec l’OCR",
-  "intro": "Téléversez un PDF numérisé ou composé d’images, vérifiez le texte et les blocs détectés, puis traduisez le contenu dans une langue prise en charge avant l’export.",
+  "eyebrow": "Traduction de documents PDF",
+  "h1": "Traduire des documents PDF en ligne",
+  "intro": "Importez un PDF numérique ou scanné, choisissez la langue cible et téléchargez le fichier traduit en PDF ou Word. Ouvrez la comparaison côte à côte à la demande.",
   "useCasesTitle": "Adapté à",
   "useCases": "Articles universitaires numérisés, documents fournisseurs, manuels et autres PDF dont le texte ne peut pas être sélectionné ou copié.",
   "limitsTitle": "Avant de commencer",

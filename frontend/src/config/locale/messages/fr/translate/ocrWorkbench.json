@@ -123,5 +123,13 @@
   "sameLangError": "Les langues source et cible doivent être différentes.",
   "mobileTabSource": "Original",
   "mobileTabTranslated": "Traduit",
-  "startTranslateBtn": "Lancer la traduction"
+  "startTranslateBtn": "Lancer la traduction",
+  "historyButton": "Historique",
+  "translationReadyTitle": "Traduction terminée",
+  "compareSideBySide": "Comparer l’original et la traduction",
+  "compareShort": "Comparer",
+  "backToSimple": "Retour",
+  "translateAnother": "Traduire un autre fichier",
+  "pageRangeToggle": "Plage de pages (optionnel)",
+  "openInNewTab": "Ouvrir dans un nouvel onglet"
 }

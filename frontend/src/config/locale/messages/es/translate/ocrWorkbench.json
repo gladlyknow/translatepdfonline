@@ -123,5 +123,13 @@
   "sameLangError": "El idioma de origen y el de destino deben ser diferentes.",
   "mobileTabSource": "Original",
   "mobileTabTranslated": "Traducido",
-  "startTranslateBtn": "Iniciar traducción"
+  "startTranslateBtn": "Iniciar traducción",
+  "historyButton": "Historial",
+  "translationReadyTitle": "Traducción completada",
+  "compareSideBySide": "Comparar original y traducción",
+  "compareShort": "Comparar",
+  "backToSimple": "Volver",
+  "translateAnother": "Traducir otro archivo",
+  "pageRangeToggle": "Rango de páginas (opcional)",
+  "openInNewTab": "Abrir en pestaña nueva"
 }

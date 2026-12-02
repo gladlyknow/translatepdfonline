@@ -123,5 +123,13 @@
   "sameLangError": "元の言語と翻訳先の言語は異なる言語を選択してください。",
   "mobileTabSource": "原文",
   "mobileTabTranslated": "訳文",
-  "startTranslateBtn": "翻訳を開始"
+  "startTranslateBtn": "翻訳を開始",
+  "historyButton": "履歴",
+  "translationReadyTitle": "翻訳が完了しました",
+  "compareSideBySide": "原文と訳文を比較",
+  "compareShort": "比較",
+  "backToSimple": "戻る",
+  "translateAnother": "別のファイルを翻訳",
+  "pageRangeToggle": "ページ範囲を指定（任意）",
+  "openInNewTab": "新しいタブで開く"
 }

@@ -123,5 +123,13 @@
   "sameLangError": "Исходный и целевой языки должны различаться.",
   "mobileTabSource": "Оригинал",
   "mobileTabTranslated": "Перевод",
-  "startTranslateBtn": "Начать перевод"
+  "startTranslateBtn": "Начать перевод",
+  "historyButton": "История",
+  "translationReadyTitle": "Перевод завершён",
+  "compareSideBySide": "Сравнить оригинал и перевод",
+  "compareShort": "Сравнить",
+  "backToSimple": "Назад",
+  "translateAnother": "Перевести другой файл",
+  "pageRangeToggle": "Диапазон страниц (необязательно)",
+  "openInNewTab": "Открыть в новой вкладке"
 }

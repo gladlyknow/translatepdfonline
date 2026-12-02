@@ -3,9 +3,9 @@
     "title": "OCR-PDF-Übersetzer für gescannte Dokumente",
     "description": "Text in gescannten PDFs per OCR erkennen, Layoutblöcke prüfen, in unterstützte Sprachen übersetzen und exportieren. Anmeldung erforderlich."
   },
-  "eyebrow": "Workflow für gescannte PDFs",
-  "h1": "Gescannte PDFs mit OCR übersetzen",
-  "intro": "Laden Sie ein gescanntes oder bildbasiertes PDF hoch, erkennen und prüfen Sie Textblöcke und übersetzen Sie den Inhalt anschließend in eine unterstützte Sprache.",
+  "eyebrow": "PDF-Dokumentübersetzung",
+  "h1": "PDF-Dokumente online übersetzen",
+  "intro": "Laden Sie ein digitales oder gescanntes PDF hoch, wählen Sie die Zielsprache und laden Sie die übersetzte PDF- oder Word-Datei herunter. Öffnen Sie den Direktvergleich bei Bedarf.",
   "useCasesTitle": "Geeignet für",
   "useCases": "Gescannte Fachartikel, Lieferantendokumente, Handbücher und andere PDFs, deren Text sich nicht markieren oder kopieren lässt.",
   "limitsTitle": "Vor dem Start",

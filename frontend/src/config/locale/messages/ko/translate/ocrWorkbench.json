@@ -123,5 +123,13 @@
   "sameLangError": "원본 언어와 번역 언어는 서로 달라야 합니다.",
   "mobileTabSource": "원본",
   "mobileTabTranslated": "번역본",
-  "startTranslateBtn": "번역 시작"
+  "startTranslateBtn": "번역 시작",
+  "historyButton": "기록",
+  "translationReadyTitle": "번역 완료",
+  "compareSideBySide": "원문·번역본 나란히 비교",
+  "compareShort": "비교",
+  "backToSimple": "뒤로",
+  "translateAnother": "다른 파일 번역",
+  "pageRangeToggle": "페이지 범위 지정 (선택)",
+  "openInNewTab": "새 탭에서 열기"
 }

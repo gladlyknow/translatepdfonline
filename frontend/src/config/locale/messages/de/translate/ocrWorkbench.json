@@ -123,5 +123,13 @@
   "sameLangError": "Ausgangs- und Zielsprache müssen unterschiedlich sein.",
   "mobileTabSource": "Original",
   "mobileTabTranslated": "Übersetzung",
-  "startTranslateBtn": "Übersetzung starten"
+  "startTranslateBtn": "Übersetzung starten",
+  "historyButton": "Verlauf",
+  "translationReadyTitle": "Übersetzung abgeschlossen",
+  "compareSideBySide": "Original & Übersetzung vergleichen",
+  "compareShort": "Vergleichen",
+  "backToSimple": "Zurück",
+  "translateAnother": "Weitere Datei übersetzen",
+  "pageRangeToggle": "Seitenbereich (optional)",
+  "openInNewTab": "In neuem Tab öffnen"
 }
