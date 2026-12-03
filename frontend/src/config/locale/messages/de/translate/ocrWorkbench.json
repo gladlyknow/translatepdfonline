@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "Dokument wird übersetzt…",
   "translatedProcessingHint": "Die KI-Dokumentübersetzung läuft. Längere Dokumente können rund eine Minute dauern.",
   "translatedDocxReadyTitle": "Übersetztes Word-Dokument (.docx) ist bereit",
-  "translatedDocxReadyHint": "Laden Sie die bearbeitbare Word-Datei herunter.",
+  "translatedDocxReadyHint": "Word-Dateien (.docx) mit komplexem Layout lassen sich im Browser nicht exakt anzeigen. Laden Sie die Datei herunter, um sie in Word oder WPS zu prüfen, oder wählen Sie beim nächsten Mal PDF für die Online-Direktansicht.",
   "downloadTranslatedPdf": "PDF herunterladen",
   "downloadTranslatedDocx": "Word herunterladen",
   "syncPagesLabel": "Seiten synchronisieren",

@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "문서를 번역하는 중…",
   "translatedProcessingHint": "AI 문서 번역을 진행 중입니다. 페이지가 많은 문서는 1분 정도 걸릴 수 있습니다.",
   "translatedDocxReadyTitle": "번역된 Word(.docx) 파일이 준비되었습니다",
-  "translatedDocxReadyHint": "편집 가능한 Word 문서를 다운로드하여 확인하세요.",
+  "translatedDocxReadyHint": "Word(.docx) 파일의 서식과 수식은 브라우저에서 정확히 미리 볼 수 없습니다. 파일을 내려받아 Word 또는 WPS에서 비교해 주세요. 웹에서 바로 나란히 비교하려면 다음 번에 PDF 출력을 선택하세요.",
   "downloadTranslatedPdf": "번역된 PDF 다운로드",
   "downloadTranslatedDocx": "번역된 DOCX 다운로드",
   "syncPagesLabel": "페이지 동기화",

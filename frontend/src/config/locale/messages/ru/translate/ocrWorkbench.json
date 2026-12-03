@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "Перевод документа…",
   "translatedProcessingHint": "Идёт ИИ-перевод документа. Объёмные файлы обычно обрабатываются около минуты.",
   "translatedDocxReadyTitle": "Переведённый файл Word (.docx) готов",
-  "translatedDocxReadyHint": "Скачайте редактируемый документ Word.",
+  "translatedDocxReadyHint": "Файлы Word (.docx) со сложной вёрсткой и формулами не отображаются точно в браузере. Скачайте файл для проверки в Word или WPS либо выберите в следующий раз формат PDF для онлайн-сравнения.",
   "downloadTranslatedPdf": "Скачать PDF",
   "downloadTranslatedDocx": "Скачать Word",
   "syncPagesLabel": "Синхронизация страниц",

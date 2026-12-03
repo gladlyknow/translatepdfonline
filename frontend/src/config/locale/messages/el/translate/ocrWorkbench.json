@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "Μετάφραση εγγράφου…",
   "translatedProcessingHint": "Η μετάφραση ΤΝ βρίσκεται σε εξέλιξη. Μεγάλα έγγραφα μπορεί να χρειαστούν ένα λεπτό.",
   "translatedDocxReadyTitle": "Το μεταφρασμένο αρχείο Word (.docx) είναι έτοιμο",
-  "translatedDocxReadyHint": "Κατεβάστε το επεξεργάσιμο έγγραφο Word.",
+  "translatedDocxReadyHint": "Τα αρχεία Word (.docx) δεν προεπισκοπούνται με ακρίβεια στον περιηγητή. Κατεβάστε το αρχείο για έλεγχο σε Word ή WPS, ή επιλέξτε έξοδο PDF την επόμενη φορά για online σύγκριση δίπλα-δίπλα.",
   "downloadTranslatedPdf": "Λήψη μεταφρασμένου PDF",
   "downloadTranslatedDocx": "Λήψη μεταφρασμένου DOCX",
   "syncPagesLabel": "Συγχρονισμός σελίδων",

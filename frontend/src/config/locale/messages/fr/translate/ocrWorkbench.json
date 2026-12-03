@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "Traduction du document…",
   "translatedProcessingHint": "La traduction IA est en cours. Les documents volumineux peuvent prendre une minute.",
   "translatedDocxReadyTitle": "Le document Word (.docx) traduit est prêt",
-  "translatedDocxReadyHint": "Téléchargez le fichier Word modifiable pour le relire localement.",
+  "translatedDocxReadyHint": "Les fichiers Word (.docx) ne peuvent pas être prévisualisés fidèlement dans le navigateur. Téléchargez le fichier pour le vérifier dans Word ou WPS, ou choisissez le format PDF la prochaine fois pour comparer en ligne.",
   "downloadTranslatedPdf": "Télécharger le PDF traduit",
   "downloadTranslatedDocx": "Télécharger le DOCX traduit",
   "syncPagesLabel": "Synchroniser les pages",

@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "ドキュメントを翻訳しています…",
   "translatedProcessingHint": "AI による文書翻訳を実行中です。ページ数が多い場合は数十秒ほどかかります。",
   "translatedDocxReadyTitle": "翻訳済み Word（.docx）の準備が完了しました",
-  "translatedDocxReadyHint": "下のボタンから編集可能な Word ファイルをダウンロードできます。",
+  "translatedDocxReadyHint": "Word（.docx）の複雑なレイアウトや数式はブラウザ上で正確にプレビューできません。ダウンロードして Word や WPS でご確認ください。ブラウザ上で並べて比較したい場合は、次回 PDF 出力を選択してください。",
   "downloadTranslatedPdf": "翻訳済み PDF をダウンロード",
   "downloadTranslatedDocx": "翻訳済み DOCX をダウンロード",
   "syncPagesLabel": "ページ同期",

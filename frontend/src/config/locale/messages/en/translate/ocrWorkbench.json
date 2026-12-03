@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "Translating document…",
   "translatedProcessingHint": "AI document translation is running. Larger files may take a minute.",
   "translatedDocxReadyTitle": "Translated Word (.docx) is ready",
-  "translatedDocxReadyHint": "Download the editable Word document to review and edit locally.",
+  "translatedDocxReadyHint": "Word (.docx) files cannot be previewed accurately in the browser. Download to open and compare in Word or WPS, or choose PDF output next time for online side-by-side preview.",
   "downloadTranslatedPdf": "Download Translated PDF",
   "downloadTranslatedDocx": "Download Translated DOCX",
   "syncPagesLabel": "Sync pages",

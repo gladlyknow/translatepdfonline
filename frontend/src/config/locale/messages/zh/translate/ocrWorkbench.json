@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "正在执行大模型文档翻译…",
   "translatedProcessingHint": "AI 文档翻译正在处理中，页数较多时通常需要数十秒。",
   "translatedDocxReadyTitle": "可编辑译文 Word（.docx）已生成",
-  "translatedDocxReadyHint": "点击下方按钮下载译文 DOCX 文档，即可在 Word 或 WPS 中继续编辑。",
+  "translatedDocxReadyHint": "Word（.docx）包含浮动排版与公式，浏览器暂不支持精确在线预览。请下载后用 Word 或 WPS 打开检查对比；如需网页直接双栏对照，下次翻译前可切换为 PDF 格式。",
   "downloadTranslatedPdf": "下载译文 PDF",
   "downloadTranslatedDocx": "下载译文 DOCX",
   "syncPagesLabel": "同步翻页",

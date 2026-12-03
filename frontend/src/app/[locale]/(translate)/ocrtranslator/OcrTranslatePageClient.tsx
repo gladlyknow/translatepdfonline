@@ -34,7 +34,6 @@ import {
 import { useSession } from '@/core/auth/client';
 import { usePathname, useRouter } from '@/core/i18n/navigation';
 import { TRANSLATE_PRIMARY_CTA_CLASSNAME } from '@/config/translate-ui';
-import { DocxPreviewPane } from '@/shared/components/translate/DocxPreviewPane';
 import { UploadDropzone } from '@/shared/components/translate/UploadDropzone';
 import {
   Sheet,
@@ -658,9 +657,7 @@ export function OcrTranslatePageClient({
       `/api/tasks/${encodeURIComponent(taskId)}/file?role=source&disposition=inline`
     : null;
   const translatedInlineUrl =
-    taskStatus === 'completed' &&
-    (effectiveOutputFormat === 'pdf' || effectiveOutputFormat === 'docx') &&
-    taskId
+    taskStatus === 'completed' && effectiveOutputFormat === 'pdf' && taskId
       ? taskView?.translated_preview_url ||
         `/api/tasks/${encodeURIComponent(taskId)}/file?role=translated&disposition=inline`
       : null;
@@ -1022,14 +1019,6 @@ export function OcrTranslatePageClient({
                     {stageLabel(taskDetail?.progress_stage)} · {taskProgress}%
                   </p>
                 </div>
-              ) : translatedInlineUrl && effectiveOutputFormat === 'docx' ? (
-                <DocxPreviewPane
-                  fileUrl={translatedInlineUrl}
-                  downloadUrl={primaryDownloadUrl}
-                  downloadLabel={tOcrWb('downloadTranslatedDocx')}
-                  fallbackTitle={tOcrWb('translatedDocxReadyTitle')}
-                  fallbackHint={tOcrWb('translatedDocxReadyHint')}
-                />
               ) : translatedInlineUrl ? (
                 <iframe
                   title="Translated PDF"
@@ -1037,13 +1026,13 @@ export function OcrTranslatePageClient({
                   className="h-[calc(100dvh-11rem)] w-full border-0 bg-white"
                 />
               ) : primaryDownloadUrl ? (
-                <div className="flex max-w-sm flex-col items-center gap-4 p-8 text-center">
+                <div className="flex max-w-md flex-col items-center gap-4 p-8 text-center">
                   <FileText className="size-10 text-primary" />
                   <div>
                     <p className="text-base font-semibold text-foreground">
                       {tOcrWb('translatedDocxReadyTitle')}
                     </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
                       {tOcrWb('translatedDocxReadyHint')}
                     </p>
                   </div>
@@ -1158,15 +1147,23 @@ export function OcrTranslatePageClient({
                   </a>
                 ) : null}
 
-                <button
-                  type="button"
-                  onClick={() => openCompareConsole(taskId)}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                >
-                  <Columns2 className="size-4" />
-                  {wb('compareSideBySide', 'Compare Original & Translated')}
-                </button>
+                {effectiveOutputFormat === 'pdf' ? (
+                  <button
+                    type="button"
+                    onClick={() => openCompareConsole(taskId)}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                  >
+                    <Columns2 className="size-4" />
+                    {wb('compareSideBySide', 'Compare Original & Translated')}
+                  </button>
+                ) : null}
               </div>
+
+              {effectiveOutputFormat === 'docx' ? (
+                <p className="mx-auto max-w-md text-center text-xs leading-5 text-muted-foreground">
+                  {tOcrWb('translatedDocxReadyHint')}
+                </p>
+              ) : null}
 
               <div className="border-t border-border/70 pt-4 text-center">
                 <button

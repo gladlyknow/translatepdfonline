@@ -116,7 +116,7 @@
   "translatedProcessingTitle": "Traduciendo documento…",
   "translatedProcessingHint": "La traducción con IA está en curso. Los documentos largos pueden tardar un minuto.",
   "translatedDocxReadyTitle": "El archivo Word (.docx) traducido está listo",
-  "translatedDocxReadyHint": "Descarga el documento editable de Word para revisarlo en tu dispositivo.",
+  "translatedDocxReadyHint": "Los archivos Word (.docx) no se previsualizan con precisión en el navegador. Descárgalo para revisarlo en Word o WPS, o elige salida PDF la próxima vez para comparar online lado a lado.",
   "downloadTranslatedPdf": "Descargar PDF traducido",
   "downloadTranslatedDocx": "Descargar DOCX traducido",
   "syncPagesLabel": "Sincronizar páginas",

@@ -71,7 +71,7 @@ export async function GET(
         const baseName = (documentFilename || 'document').replace(/\.[^.]+$/, '');
         const downloadFilename = `${baseName}_translated.${outputFormat}`;
         primaryFileUrl = `/api/tasks/${encodeURIComponent(taskId)}/file?role=translated&disposition=attachment`;
-        if (outputFormat === 'pdf' || outputFormat === 'docx') {
+        if (outputFormat === 'pdf') {
           translatedPreviewUrl = `/api/tasks/${encodeURIComponent(taskId)}/file?role=translated&disposition=inline`;
         }
         outputs.push({
