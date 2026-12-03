@@ -658,7 +658,9 @@ export function OcrTranslatePageClient({
       `/api/tasks/${encodeURIComponent(taskId)}/file?role=source&disposition=inline`
     : null;
   const translatedInlineUrl =
-    taskStatus === 'completed' && effectiveOutputFormat === 'pdf' && taskId
+    taskStatus === 'completed' &&
+    (effectiveOutputFormat === 'pdf' || effectiveOutputFormat === 'docx') &&
+    taskId
       ? taskView?.translated_preview_url ||
         `/api/tasks/${encodeURIComponent(taskId)}/file?role=translated&disposition=inline`
       : null;

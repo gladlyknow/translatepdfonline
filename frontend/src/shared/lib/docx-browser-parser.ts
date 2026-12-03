@@ -78,29 +78,13 @@ async function inflateRaw(compressed: Uint8Array): Promise<Uint8Array> {
   if (typeof DecompressionStream === 'undefined') {
     throw new Error('Browser does not support DecompressionStream');
   }
-  const ds = new DecompressionStream('deflate-raw');
-  const writer = ds.writable.getWriter();
   const copy = new Uint8Array(compressed.byteLength);
   copy.set(compressed);
-  void writer.write(copy).then(() => writer.close());
-  const reader = ds.readable.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (value) {
-      chunks.push(value);
-      total += value.byteLength;
-    }
-  }
-  const out = new Uint8Array(total);
-  let offset = 0;
-  for (const chunk of chunks) {
-    out.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return out;
+  const stream = new Blob([copy])
+    .stream()
+    .pipeThrough(new DecompressionStream('deflate-raw'));
+  const ab = await new Response(stream).arrayBuffer();
+  return new Uint8Array(ab);
 }
 
 /**
@@ -144,14 +128,18 @@ export async function unzipDocxEntries(
     const localHeaderOffset = view.getUint32(ptr + 42, true);
 
     const nameBytes = bytes.subarray(ptr + 46, ptr + 46 + fileNameLen);
-    const entryName = decoder.decode(nameBytes).replace(/^\/+/, '');
+    const entryName = decoder
+      .decode(nameBytes)
+      .replace(/\\/g, '/')
+      .replace(/^\/+/, '');
     ptr += 46 + fileNameLen + extraLen + commentLen;
 
+    const lowerName = entryName.toLowerCase();
     // Only inflate XML/rels/media entries we actually render
     const needed =
-      entryName === 'word/document.xml' ||
-      entryName === 'word/_rels/document.xml.rels' ||
-      entryName.startsWith('word/media/');
+      lowerName === 'word/document.xml' ||
+      lowerName === 'word/_rels/document.xml.rels' ||
+      lowerName.startsWith('word/media/');
     if (!needed) continue;
 
     if (localHeaderOffset + 30 > bytes.byteLength) continue;
@@ -164,9 +152,9 @@ export async function unzipDocxEntries(
     const rawSlice = bytes.subarray(dataStart, dataStart + compressedSize);
 
     if (method === 0) {
-      entries.set(entryName, new Uint8Array(rawSlice));
+      entries.set(lowerName, new Uint8Array(rawSlice));
     } else if (method === 8) {
-      entries.set(entryName, await inflateRaw(rawSlice));
+      entries.set(lowerName, await inflateRaw(rawSlice));
     }
   }
 
@@ -240,17 +228,96 @@ function parseRelsXml(
 }
 
 function resolveWordMediaPath(target: string): string {
-  const cleaned = target.replace(/^\/+/, '').replace(/^\.\.\//, '');
+  const cleaned = target
+    .replace(/\\/g, '/')
+    .replace(/^\/+/, '')
+    .replace(/^\.\.\//, '')
+    .toLowerCase();
   if (cleaned.startsWith('word/')) return cleaned;
   return `word/${cleaned}`;
+}
+
+function extractMathText(mathEl: Element): string {
+  const parts: string[] = [];
+  const all = mathEl.getElementsByTagName('*');
+  for (let i = 0; i < all.length; i++) {
+    if (localName(all[i]) === 't' && all[i].textContent) {
+      parts.push(all[i].textContent);
+    }
+  }
+  return parts.join('');
+}
+
+function extractTextBoxBlocks(
+  containerEl: Element,
+  rels: Map<string, { target: string; external: boolean }>
+): DocxBlockNode[] {
+  const blocks: DocxBlockNode[] = [];
+  const seen = new Set<Element>();
+  const all = containerEl.getElementsByTagName('*');
+  for (let i = 0; i < all.length; i++) {
+    const el = all[i];
+    if (localName(el) !== 'txbxContent' || seen.has(el)) continue;
+    seen.add(el);
+    collectBlocksFromContainer(el, rels, blocks);
+  }
+  return blocks;
+}
+
+function collectBlocksFromContainer(
+  containerEl: Element,
+  rels: Map<string, { target: string; external: boolean }>,
+  out: DocxBlockNode[]
+): void {
+  for (const child of childElements(containerEl)) {
+    const tag = localName(child);
+    if (tag === 'p') {
+      const { paragraph, nestedBlocks, pageBreakAfter } = parseParagraphElement(
+        child,
+        rels
+      );
+      if (paragraph.runs.length > 0) {
+        out.push(paragraph);
+      }
+      if (nestedBlocks.length > 0) {
+        out.push(...nestedBlocks);
+      }
+      if (pageBreakAfter) {
+        out.push({ type: 'pageBreak' });
+      }
+    } else if (tag === 'tbl') {
+      const tbl = parseTableElement(child, rels);
+      if (tbl.rows.length > 0) {
+        out.push(tbl);
+      }
+    } else if (tag === 'sdt') {
+      const sdtContent = firstChild(child, 'sdtContent');
+      if (sdtContent) {
+        collectBlocksFromContainer(sdtContent, rels, out);
+      }
+    } else if (tag === 'AlternateContent') {
+      const choice = firstChild(child, 'Choice');
+      const fallback = firstChild(child, 'Fallback');
+      const beforeLen = out.length;
+      if (choice) collectBlocksFromContainer(choice, rels, out);
+      if (out.length === beforeLen && fallback) {
+        collectBlocksFromContainer(fallback, rels, out);
+      }
+    }
+  }
 }
 
 function parseRunElement(
   runEl: Element,
   rels: Map<string, { target: string; external: boolean }>,
   href?: string
-): { nodes: DocxRunNode[]; hasPageBreak: boolean } {
+): {
+  nodes: DocxRunNode[];
+  nestedBlocks: DocxBlockNode[];
+  hasPageBreak: boolean;
+} {
   const nodes: DocxRunNode[] = [];
+  const nestedBlocks: DocxBlockNode[] = [];
   let hasPageBreak = false;
 
   const rPr = firstChild(runEl, 'rPr');
@@ -291,6 +358,32 @@ function parseRunElement(
     }
   }
 
+  const processVisualNode = (visualEl: Element) => {
+    const txbx = extractTextBoxBlocks(visualEl, rels);
+    if (txbx.length > 0) {
+      nestedBlocks.push(...txbx);
+    }
+    const descendants = visualEl.getElementsByTagName('*');
+    const seenImages = new Set<string>();
+    for (let i = 0; i < descendants.length; i++) {
+      const d = descendants[i];
+      const dName = localName(d);
+      if (dName === 'blip' || dName === 'imagedata') {
+        const rId = attrByLocalName(d, 'embed') || attrByLocalName(d, 'id');
+        if (rId && rels.has(rId)) {
+          const rel = rels.get(rId)!;
+          if (!rel.external) {
+            const mediaPath = resolveWordMediaPath(rel.target);
+            if (!seenImages.has(mediaPath)) {
+              seenImages.add(mediaPath);
+              nodes.push({ type: 'image', mediaPath });
+            }
+          }
+        }
+      }
+    }
+  };
+
   for (const child of childElements(runEl)) {
     const tag = localName(child);
     if (tag === 't') {
@@ -318,35 +411,34 @@ function parseRunElement(
         nodes.push({ type: 'break' });
       }
     } else if (tag === 'drawing' || tag === 'pict') {
-      // Find any nested <a:blip r:embed="..."> or <v:imagedata r:id="...">
-      const descendants = child.getElementsByTagName('*');
-      for (let i = 0; i < descendants.length; i++) {
-        const d = descendants[i];
-        const dName = localName(d);
-        if (dName === 'blip' || dName === 'imagedata') {
-          const rId =
-            attrByLocalName(d, 'embed') || attrByLocalName(d, 'id');
-          if (rId && rels.has(rId)) {
-            const rel = rels.get(rId)!;
-            if (!rel.external) {
-              nodes.push({
-                type: 'image',
-                mediaPath: resolveWordMediaPath(rel.target),
-              });
-            }
-          }
-        }
+      processVisualNode(child);
+    } else if (tag === 'AlternateContent') {
+      const choice = firstChild(child, 'Choice');
+      const fallback = firstChild(child, 'Fallback');
+      const beforeNodes = nodes.length;
+      const beforeBlocks = nestedBlocks.length;
+      if (choice) processVisualNode(choice);
+      if (
+        nodes.length === beforeNodes &&
+        nestedBlocks.length === beforeBlocks &&
+        fallback
+      ) {
+        processVisualNode(fallback);
       }
     }
   }
 
-  return { nodes, hasPageBreak };
+  return { nodes, nestedBlocks, hasPageBreak };
 }
 
 function parseParagraphElement(
   pEl: Element,
   rels: Map<string, { target: string; external: boolean }>
-): { paragraph: DocxParagraphNode; pageBreakAfter: boolean } {
+): {
+  paragraph: DocxParagraphNode;
+  nestedBlocks: DocxBlockNode[];
+  pageBreakAfter: boolean;
+} {
   const pPr = firstChild(pEl, 'pPr');
   let headingLevel: 1 | 2 | 3 | 4 | undefined;
   let align: DocxParagraphNode['align'];
@@ -385,6 +477,7 @@ function parseParagraphElement(
   }
 
   const runs: DocxRunNode[] = [];
+  const nestedBlocks: DocxBlockNode[] = [];
   let hasInlinePageBreak = false;
 
   for (const child of childElements(pEl)) {
@@ -392,6 +485,7 @@ function parseParagraphElement(
     if (tag === 'r') {
       const parsed = parseRunElement(child, rels);
       runs.push(...parsed.nodes);
+      nestedBlocks.push(...parsed.nestedBlocks);
       if (parsed.hasPageBreak) hasInlinePageBreak = true;
     } else if (tag === 'hyperlink') {
       const rId = attrByLocalName(child, 'id');
@@ -403,7 +497,22 @@ function parseParagraphElement(
       for (const hChild of childElements(child, 'r')) {
         const parsed = parseRunElement(hChild, rels, href);
         runs.push(...parsed.nodes);
+        nestedBlocks.push(...parsed.nestedBlocks);
         if (parsed.hasPageBreak) hasInlinePageBreak = true;
+      }
+    } else if (tag === 'oMath' || tag === 'oMathPara') {
+      const mathText = extractMathText(child);
+      if (mathText) {
+        runs.push({ type: 'text', text: mathText, italic: true });
+      }
+    } else if (tag === 'sdt') {
+      const sdtContent = firstChild(child, 'sdtContent');
+      if (sdtContent) {
+        for (const rChild of childElements(sdtContent, 'r')) {
+          const parsed = parseRunElement(rChild, rels);
+          runs.push(...parsed.nodes);
+          nestedBlocks.push(...parsed.nestedBlocks);
+        }
       }
     }
   }
@@ -416,6 +525,7 @@ function parseParagraphElement(
       isListItem: isListItem || undefined,
       runs,
     },
+    nestedBlocks,
     pageBreakAfter: hasInlinePageBreak || pageBreakBefore,
   };
 }
@@ -487,24 +597,17 @@ export async function parseDocxArrayBuffer(
     throw new Error('Invalid DOCX: w:body element not found');
   }
 
-  const pages: DocxBlockNode[][] = [[]];
-  const currentPage = () => pages[pages.length - 1];
+  const allBlocks: DocxBlockNode[] = [];
+  collectBlocksFromContainer(bodyEl, rels, allBlocks);
 
-  for (const child of childElements(bodyEl)) {
-    const tag = localName(child);
-    if (tag === 'p') {
-      const { paragraph, pageBreakAfter } = parseParagraphElement(child, rels);
-      if (paragraph.runs.length > 0) {
-        currentPage().push(paragraph);
-      }
-      if (pageBreakAfter && currentPage().length > 0) {
+  const pages: DocxBlockNode[][] = [[]];
+  for (const blk of allBlocks) {
+    if (blk.type === 'pageBreak') {
+      if (pages[pages.length - 1].length > 0) {
         pages.push([]);
       }
-    } else if (tag === 'tbl') {
-      const tbl = parseTableElement(child, rels);
-      if (tbl.rows.length > 0) {
-        currentPage().push(tbl);
-      }
+    } else {
+      pages[pages.length - 1].push(blk);
     }
   }
 
