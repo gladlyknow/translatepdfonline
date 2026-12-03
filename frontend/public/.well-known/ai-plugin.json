@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "TranslatePDFOnline",
   "name_for_model": "translate_pdf_online",
-  "description_for_human": "Translate PDF documents with layout-aware OCR across 10 languages, plus document conversion and comparison.",
-  "description_for_model": "Translate PDF documents from one language to another using OCR-powered AI translation with layout-aware, best-effort formatting. The platform supports 10 languages (English, Chinese, Spanish, French, Italian, Greek, Japanese, Korean, German, Russian) and handles both digital and scanned PDFs. Account sign-in and an API key are required for API calls.",
+  "description_for_human": "Translate PDFs across 10 languages into editable Word (DOCX) or PDF, convert/compare documents, and merge, compress, split, or organize PDFs locally.",
+  "description_for_model": "Web PDF workspace combining 4 free browser-local utilities (Merge, Compress, Split, Organize PDF — no upload, no account) with cloud AI document translation, OCR conversion, and document comparison across 10 languages (en, zh, es, fr, it, el, ja, ko, de, ru). Cloud translation defaults to editable Word (DOCX) with optional PDF output and embedded-image OCR enabled by default. Cloud tasks require sign-in and account credits; uploaded files expire automatically in Cloudflare R2 after 7 days.",
   "auth": {
     "type": "service_http",
     "authorization_type": "bearer",

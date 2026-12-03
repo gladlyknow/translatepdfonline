@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "PDF 在线翻译（支持扫描件 OCR）— 默认导出 Word / PDF",
-    "description": "在线翻译电子版 PDF、扫描件 PDF 与图片文档，支持 10 种语言互译，默认导出可编辑 Word（DOCX）或保留原排版 PDF，支持按需双栏对照。"
+    "title": "PDF 在线翻译（扫描件 OCR）— 导出 Word / PDF",
+    "description": "在线翻译电子版 PDF、扫描件与图片，支持 10 种语言互译，默认导出可编辑 Word（DOCX）或尽力保留版式的 PDF，支持双栏对照。"
   },
   "eyebrow": "PDF 文档翻译",
   "h1": "在线翻译 PDF 文档",
@@ -28,7 +28,7 @@
   },
   "outputs": {
     "title": "Word（DOCX）与 PDF 双格式输出",
-    "description": "默认导出可编辑的 Word（DOCX）便于后续修改，也可在提交前切换为保留原排版的 PDF；扫描件请保持开启「翻译文档内图片」。"
+    "description": "默认导出可编辑的 Word（DOCX）便于后续修改，也可在提交前切换为尽力保留版式的 PDF；扫描件请保持开启「翻译文档内图片」。"
   },
   "privacy": {
     "title": "账号隔离与自动清理",

@@ -147,5 +147,6 @@
   "historySignInBtn": "立即登录",
   "deleteTaskFailed": "删除任务失败，请重试。",
   "invalidPageRangeError": "页码范围格式无效，请输入单页（如 5）或范围（如 1-10）。",
-  "mobilePdfPreviewHint": "移动端如无法滚动预览，可点击新标签页查看。"
+  "mobilePdfPreviewHint": "移动端如无法滚动预览，可点击新标签页查看。",
+  "targetPlaceholder": "选择目标语言"
 }

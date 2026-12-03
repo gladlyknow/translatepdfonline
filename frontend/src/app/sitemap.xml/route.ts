@@ -4,27 +4,45 @@ import {
   indexableDocsSubPaths,
   indexableLandingRoutes,
 } from '@/config/seo-routes';
+import {
+  isLowQualityTestPost,
+  LOCAL_BLOG_POSTS,
+} from '@/shared/lib/local-blog-posts';
 import { buildSitemapUrlEntry, wrapSitemap } from '@/shared/lib/sitemap';
 import { getPosts, PostStatus, PostType } from '@/shared/models/post';
 
-const CONTENT_RELEASE_LASTMOD = '2026-12-02';
+const CONTENT_RELEASE_LASTMOD = '2026-12-03';
 
 async function getPublishedBlogPosts(): Promise<
   { slug: string; lastmod: string }[]
 > {
+  const results: { slug: string; lastmod: string }[] = [];
+  const seen = new Set<string>();
   try {
     const posts = await getPosts({
       type: PostType.ARTICLE,
       status: PostStatus.PUBLISHED,
       limit: 500,
     });
-    return posts.map((post) => ({
-      slug: post.slug,
-      lastmod: (post.updatedAt || post.createdAt).toISOString().slice(0, 10),
-    }));
+    for (const post of posts) {
+      if (isLowQualityTestPost(post)) continue;
+      seen.add(post.slug);
+      results.push({
+        slug: post.slug,
+        lastmod: (post.updatedAt || post.createdAt).toISOString().slice(0, 10),
+      });
+    }
   } catch {
-    return [];
+    // fallback to bundled editorial posts
   }
+  for (const local of LOCAL_BLOG_POSTS) {
+    if (seen.has(local.slug)) continue;
+    results.push({
+      slug: local.slug,
+      lastmod: (local.updatedAt || local.createdAt).toISOString().slice(0, 10),
+    });
+  }
+  return results;
 }
 
 export async function buildSitemapXml(base: string): Promise<string> {

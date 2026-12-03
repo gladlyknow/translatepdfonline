@@ -11,8 +11,14 @@ import {
   safeJsonLdStringify,
 } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
+import {
+  isLowQualityTestPost,
+  LOCAL_BLOG_POSTS,
+  sanitizeAuthorLabel,
+  sanitizeCategoryLabel,
+} from '@/shared/lib/local-blog-posts';
 import { toOpenGraphLocale } from '@/shared/lib/seo';
-import { getPosts, getPostsCount, PostStatus, PostType } from '@/shared/models/post';
+import { getPosts, PostStatus, PostType } from '@/shared/models/post';
 
 export const revalidate = 3600;
 
@@ -85,10 +91,30 @@ export default async function BlogPage({
   const page = Math.max(1, parseInt(pageParam || '1', 10) || 1);
   const limit = 12;
 
-  const [posts, total] = await Promise.all([
-    getPosts({ type: PostType.ARTICLE, status: PostStatus.PUBLISHED, page, limit }),
-    getPostsCount({ type: PostType.ARTICLE, status: PostStatus.PUBLISHED }),
-  ]);
+  let dbPosts: Awaited<ReturnType<typeof getPosts>> = [];
+  try {
+    dbPosts = await getPosts({
+      type: PostType.ARTICLE,
+      status: PostStatus.PUBLISHED,
+      page: 1,
+      limit: 200,
+    });
+  } catch {
+    dbPosts = [];
+  }
+
+  const validDbPosts = dbPosts.filter((p) => !isLowQualityTestPost(p));
+  const seenSlugs = new Set(validDbPosts.map((p) => p.slug));
+  const mergedPosts = [
+    ...validDbPosts,
+    ...LOCAL_BLOG_POSTS.filter((lp) => !seenSlugs.has(lp.slug)),
+  ].sort(
+    (a, b) =>
+      new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+  );
+
+  const total = mergedPosts.length;
+  const posts = mergedPosts.slice((page - 1) * limit, page * limit);
 
   const totalPages = Math.max(1, Math.ceil(total / limit));
 
@@ -165,12 +191,10 @@ export default async function BlogPage({
                       <div className="p-5">
                         <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                           <span className="truncate font-medium">
-                            {post.categories
-                              ? post.categories
-                                  .split(',')
-                                  .filter(Boolean)[0]
-                                  ?.trim()
-                              : defaultCategory}
+                            {sanitizeCategoryLabel(
+                              post.categories,
+                              defaultCategory
+                            )}
                           </span>
                           {post.createdAt ? (
                             <time className="shrink-0 tabular-nums">
@@ -199,7 +223,7 @@ export default async function BlogPage({
                     </div>
 
                     <div className="flex items-center justify-between border-t border-border/60 px-5 py-3 text-xs text-muted-foreground">
-                      <span>{post.authorName || 'TranslatePDFOnline'}</span>
+                      <span>{sanitizeAuthorLabel(post.authorName)}</span>
                       <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
                     </div>
                   </Link>

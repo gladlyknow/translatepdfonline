@@ -147,5 +147,6 @@
   "historySignInBtn": "Accedi",
   "deleteTaskFailed": "Impossibile eliminare l’attività. Riprova.",
   "invalidPageRangeError": "Intervallo pagine non valido. Inserisci una pagina (es. 5) o un intervallo (es. 1-10).",
-  "mobilePdfPreviewHint": "Se l’anteprima non scorre da mobile, aprila in una nuova scheda."
+  "mobilePdfPreviewHint": "Se l’anteprima non scorre da mobile, aprila in una nuova scheda.",
+  "targetPlaceholder": "Scegli lingua di destinazione"
 }

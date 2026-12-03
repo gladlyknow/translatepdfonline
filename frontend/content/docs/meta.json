@@ -1,0 +1,11 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "upload",
+    "ocr-workbench",
+    "pdf-to-text",
+    "image-to-text",
+    "contract-comparison"
+  ]
+}

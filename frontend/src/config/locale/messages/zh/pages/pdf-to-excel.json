@@ -57,7 +57,7 @@
   "exploreImageToTextLabel": "图片转文字",
   "exploreImageToTextDesc": "用AI OCR从任何图片中提取纯文本。",
   "explorePdfToTextLabel": "PDF转文字",
-  "explorePdfToTextDesc": "从任意PDF文件中提取可选中文字。",
+  "explorePdfToTextDesc": "从电子版和扫描件 PDF 中提取可编辑文字。",
   "exploreTranslateLabel": "PDF翻译",
   "exploreTranslateDesc": "将PDF文档翻译成10种语言。",
   "uploadHint": "将PDF拖到此处或点击浏览",

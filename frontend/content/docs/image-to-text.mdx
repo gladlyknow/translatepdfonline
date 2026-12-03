@@ -1,65 +1,35 @@
 ---
-title: Image to Text
-description: >-
-  Extract text from images using AI OCR. Supports PNG, JPG, BMP, and WebP. Turn photos, screenshots, and scanned documents into editable text.
+title: "Image to Text Guide — Photo & Screenshot OCR to DOCX"
+description: "How to recognize text from PNG, JPG, WebP, and BMP images with cloud OCR and export editable Word (DOCX) or PDF across 10 languages."
 ---
 
-## Overview
+**Image to Text** extracts editable text from photos, screenshots, and scanned document pages using cloud OCR across 10 languages.
 
-**Image to Text** extracts text from any image using AI-powered OCR. Upload a photo, screenshot, or scanned page and get editable text in seconds. Export to DOCX / PDF — then translate or refine in the workbench editor.
+## Supported files & limits
 
-## Supported image formats
+- **Formats**: PNG, JPG / JPEG, WebP, and BMP (WebP/BMP images are normalized automatically in the browser before upload)
+- **File size limit**: up to **~37.5 MB raw** (50 MB Base64 API ceiling)
 
-| Format         | Notes                             |
-| -------------- | --------------------------------- |
-| **PNG**        | Best for screenshots and graphics |
-| **JPG / JPEG** | Best for photos                   |
-| **BMP**        | Uncompressed, full quality        |
-| **WebP**       | Modern web format, smaller files  |
+## How it works
 
-Maximum file size: **50 MB**. For optimal results, use clear, well-lit images where text is readable.
-
-## How to extract text from an image
-
-1. Go to the **[Image to Text](/image-to-text)** page.
-2. Upload an image — drag and drop, or click to browse.
-3. Pick a **target language** if you plan to translate after extraction.
-4. Click **Image to Text** — AI OCR processes the image.
-5. The **OCR workbench** opens with the extracted text.
-6. Review, edit, translate if needed, then export.
-
-## Common use cases
-
-- **Photo OCR** — snap a picture of a document, whiteboard, receipt, or sign and extract its text
-- **Screenshot OCR** — pull text from UI screenshots, social media posts, error messages, or chat logs
-- **Scanned document OCR** — digitize a single scanned page into editable format
+1. Open the [Image to Text](/image-to-text) page and sign in.
+2. Upload a well-lit photo, screenshot, or scanned page and choose your target language.
+3. Start OCR processing; credits apply at the active rate shown before start.
+4. Download editable **Word (DOCX, default)** or **PDF** and review key figures against the original image.
 
 ## Output formats
 
-| Format       | Best for                                       |
-| ------------ | ---------------------------------------------- |
-| **TXT**      | Plain text, copy-paste, simple editing         |
-| **DOCX**     | Microsoft Word, formatted documents            |
+| Format | Best for |
+| --- | --- |
+| **Word (.docx, default)** | Copying, editing, and reusing recognized text and tables |
+| **PDF (optional)** | Archiving or viewing layout-aware output |
 
-## Language support
+## Verification & retention
 
-AI OCR auto-detects the text language in the image. Supported languages: English, Chinese, Spanish, French, German, Japanese, Korean, Russian, Greek, Italian, and more. After extraction, translate the text into any supported language from within the workbench.
+Sign-in is required and tasks stay isolated to your account. Use sharp, straight images (150+ DPI) for best recognition accuracy; handwriting and low-contrast photos require manual verification. Files in Cloudflare R2 expire automatically after **7 days** and can be deleted anytime from History (see [Security & Data Handling](/security)).
 
-## Pricing and credits
+## Related guides
 
-Sign-in is required. Starter credits may be available when enabled in the current product configuration. The current cost and limits are shown in the pricing and credit screens before processing.
-
-See the **[Pricing](/pricing)** page for details.
-
-## Tips for best results
-
-- Use **well-lit, sharp images** — avoid blur or heavy shadows
-- Text should be **roughly horizontal** and readable at screen size
-- For handwriting, clear print-style writing produces better results than cursive
-- Crop to the **text area** when possible to reduce processing noise
-
-## Related features
-
-- **[PDF to Text](/docs/pdf-to-text)** — extract text from multi-page PDF documents
-- **[OCR Workbench](/docs/ocr-workbench)** — edit, translate, and export OCR output
-- **[PDF Translate](/docs/upload)** — translate PDFs with original layout preserved
+- [PDF to Text Guide](/docs/pdf-to-text)
+- [OCR & Document Translation Guide](/docs/ocr-workbench)
+- [Upload & Preparation Guide](/docs/upload)

@@ -1,57 +1,35 @@
 ---
-title: PDF in Testo
-description: >-
-  Estrai testo modificabile da PDF digitali o scansionati con OCR basato su IA
-  ed esportalo in DOCX / PDF.
+title: "Guida PDF in testo — Estrarre testo con OCR"
+description: "Come estrarre testo modificabile da PDF digitali e scansionati con OCR cloud in Word (DOCX) o PDF in 10 lingue, limiti e conservazione di 7 giorni."
 ---
 
-## Panoramica
+**PDF in testo** esegue l’OCR cloud su PDF digitali e scansionati supportati per ottenere testo modificabile in 10 lingue.
 
-**PDF in Testo** estrae testo da qualsiasi PDF usando l'OCR AI. A differenza di PDF Translate — che traduce preservando il layout — PDF in Testo si concentra sull'ottenere testo modificabile dai PDF, in particolare documenti scansionati o basati su immagini dove il testo non è selezionabile.
+## File supportati e limiti
 
-## Tipi di PDF supportati
+- **PDF digitali e scansionati**: documenti con testo o pagine immagine.
+- **Limite dimensione**: fino a **~37,5 MB** originali (50 MB Base64). Per file più grandi usa prima [Dividi PDF](/it/split-pdf) o [Comprimi PDF](/it/compress-pdf).
 
-- **PDF digitali** — livelli di testo nativi, estrazione rapida e precisa
-- **PDF scansionati / immagine** — le pagine sono immagini; l'OCR AI riconosce il testo visivamente
-- **Contenuto misto** — documenti con testo digitale e immagini incorporate
+## Come funziona
 
-Dimensione massima: **50 MB**.
+1. Apri [PDF in testo](/it/pdf-to-text) ed effettua l’accesso.
+2. Carica il PDF supportato e scegli la lingua di destinazione.
+3. Avvia l’OCR verificando i crediti stimati.
+4. Scarica il documento **Word (DOCX predefinito)** o **PDF** e controllalo rispetto all’originale.
 
-## Come estrarre testo da un PDF
+## Formati di uscita
 
-1. Vai alla pagina **[PDF in Testo](/it/pdf-to-text)**.
-2. Carica un PDF — trascina e rilascia, o clicca per sfogliare.
-3. Opzionalmente scegli una **lingua di destinazione** se prevedi di tradurre dopo l'estrazione.
-4. Clicca su **PDF in Testo** — la pipeline OCR AI si avvia.
-5. Attendi l'elaborazione — il **workbench OCR** si apre automaticamente con l'avanzamento in tempo reale.
-6. Rivedi e modifica il testo estratto nell'editor.
-7. Esporta nel formato che preferisci.
+| Formato | Ideale per |
+| --- | --- |
+| **Word (.docx, predefinito)** | Modificare testo, paragrafi e tabelle |
+| **PDF (opzionale)** | Consultare e archiviare con impaginazione coerente |
 
-## Formati di output
+## Verifica e conservazione
 
-| Formato      | Ideale per                                          |
-| ------------ | --------------------------------------------------- |
-| **TXT**      | Testo semplice, copia-incolla, modifica rapida      |
-| **DOCX**     | Microsoft Word, documenti formattati                |
+Richiede accesso e crediti. Verifica manualmente tabelle complesse e testo scritto a mano. I file su Cloudflare R2 vengono eliminati automaticamente dopo **7 giorni** ([Sicurezza](/it/security)).
 
-## Lingue supportate
+## Guide correlate
 
-L'OCR AI rileva automaticamente la lingua del documento. Lingue supportate: inglese, cinese, spagnolo, francese, tedesco, giapponese, coreano, russo, greco, italiano e altre. Dopo l'estrazione, il motore di traduzione integrato può tradurre il testo in qualsiasi lingua supportata direttamente nel workbench.
-
-## Prezzi e crediti
-
-Per convertire i file è necessario accedere. I crediti iniziali possono essere disponibili se abilitati nella configurazione corrente del prodotto. Ogni pagina consuma crediti alla tariffa vigente; verifica costo e saldo in Impostazioni → Crediti.
-
-Consulta la **[pagina Prezzi](/it/pricing)** per i pacchetti di crediti e i piani di abbonamento attuali.
-
-## Consigli per risultati migliori
-
-- Usa **scansioni nitide ad alta risoluzione** — 150 DPI o superiore funziona meglio
-- Assicurati che il testo sia **leggibile e ben illuminato** nel documento sorgente
-- Per documenti multilingue, l'IA rileva automaticamente la lingua dominante
-
-## Funzionalità correlate
-
-- **[Immagine in Testo](/it/docs/image-to-text)** — estrai testo da foto, screenshot e immagini singole
-- **[Workbench OCR](/it/docs/ocr-workbench)** — perfeziona i risultati OCR, traduci ed esporta
-- **[PDF Translate](/it/docs/upload)** — traduci interi PDF preservando il layout
+- [Guida immagine in testo](/it/docs/image-to-text)
+- [Guida alla traduzione PDF e OCR](/it/docs/ocr-workbench)
+- [Guida al caricamento](/it/docs/upload)

@@ -29,6 +29,19 @@ const RETENTION_7D: Record<SupportedLocale, string> = {
   ru: 'Плановое автоудаление примерно через 7 дней (доступно ручное удаление)',
 };
 
+const LIMIT_37_5MB_OCR: Record<SupportedLocale, string> = {
+  en: '~37.5 MB raw file (50 MB Base64 API limit)',
+  zh: '原文件建议 ≤ 37.5 MB（Base64 编码后 50 MB 上限）',
+  es: '~37,5 MB en archivo original (50 MB en Base64)',
+  fr: '~37,5 Mo en fichier brut (50 Mo en Base64)',
+  it: '~37,5 MB file originale (50 MB in Base64)',
+  el: '~37,5 MB αρχικό αρχείο (50 MB σε Base64)',
+  ja: '元ファイル約 37.5 MB（Base64 上限 50 MB）',
+  ko: '원본 파일 약 37.5 MB (Base64 50 MB 한도)',
+  de: '~37,5 MB Originaldatei (50 MB Base64-Limit)',
+  ru: '~37,5 МБ исходный файл (лимит 50 МБ в Base64)',
+};
+
 const LIMIT_50MB: Record<SupportedLocale, string> = {
   en: 'Up to 50 MB per file',
   zh: '单文件上限 50 MB',

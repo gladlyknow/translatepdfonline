@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "온라인 PDF 번역 (스캔 OCR 지원) — Word(DOCX)·PDF 출력",
-    "description": "디지털 PDF, 스캔 PDF, 이미지를 10개 언어로 온라인 번역합니다. 기본 Word(DOCX) 또는 레이아웃 유지 PDF로 내려받고 필요할 때 원문·번역본을 비교하세요."
+    "title": "온라인 PDF 번역 (스캔 OCR) — Word·PDF 출력",
+    "description": "디지털 PDF, 스캔 PDF, 이미지를 10개 언어로 번역합니다. 기본 Word(DOCX) 또는 PDF로 저장하고 원문과 번역본을 나란히 비교하세요."
   },
   "eyebrow": "PDF 문서 번역",
   "h1": "온라인 PDF 문서 번역",

@@ -147,5 +147,6 @@
   "historySignInBtn": "Sign in",
   "deleteTaskFailed": "Failed to delete task. Please try again.",
   "invalidPageRangeError": "Invalid page range. Enter a single page (e.g. 5) or a range (e.g. 1-10).",
-  "mobilePdfPreviewHint": "If the preview does not scroll on mobile, open it in a new tab."
+  "mobilePdfPreviewHint": "If the preview does not scroll on mobile, open it in a new tab.",
+  "targetPlaceholder": "Select target language"
 }

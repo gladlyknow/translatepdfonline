@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionCookie } from 'better-auth/cookies';
 import createIntlMiddleware from 'next-intl/middleware';
 
+import { isCanonicalSiteHost } from '@/config/seo-routes';
 import { routing } from '@/core/i18n/config';
 import { isWorkersRuntime } from '@/shared/lib/env';
 
@@ -149,7 +150,10 @@ export async function middleware(request: NextRequest) {
     pathWithoutLocale.startsWith('/pricing') ||
     pathWithoutLocale.startsWith('/contract-comparison/');
 
-  if (
+  const isCanonicalHost = isCanonicalSiteHost(request.nextUrl.hostname);
+  if (!isCanonicalHost) {
+    intlResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  } else if (
     pathWithoutLocale.startsWith('/admin') ||
     pathWithoutLocale.startsWith('/settings') ||
     pathWithoutLocale.startsWith('/activity') ||

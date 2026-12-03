@@ -96,7 +96,7 @@ export const SPLIT_EXTRA_LOCALES: Record<
   },
   fr: {
     metadata: {
-      title: 'Diviser PDF en ligne — Extraire des plages ou chaque page localement',
+      title: 'Diviser PDF en ligne — Extraire des plages localement',
       description:
         'Divisez un PDF par plages de pages ou exportez chaque page en un ZIP directement dans votre navigateur, sans envoi serveur.',
       keywords:
@@ -521,7 +521,7 @@ export const SPLIT_EXTRA_LOCALES: Record<
   },
   de: {
     metadata: {
-      title: 'PDF teilen online — Seitenbereiche oder Einzelseiten lokal extrahieren',
+      title: 'PDF teilen online – Seitenbereiche lokal extrahieren',
       description:
         'Teilen Sie ein PDF nach Seitenbereichen oder exportieren Sie jede Seite einzeln als ZIP — direkt im Browser ohne Upload.',
       keywords:
@@ -697,7 +697,7 @@ export const ORGANIZE_EXTRA_LOCALES: Record<
 > = {
   es: {
     metadata: {
-      title: 'Organizar páginas PDF online — Reordenar, rotar y extraer localmente',
+      title: 'Organizar páginas PDF — Reordenar y rotar localmente',
       description:
         'Previsualiza y organiza páginas PDF en tu navegador. Arrastra, rota, elimina, duplica o extrae páginas sin subir archivos.',
       keywords:
@@ -881,7 +881,7 @@ export const ORGANIZE_EXTRA_LOCALES: Record<
   },
   it: {
     metadata: {
-      title: 'Organizza pagine PDF online — Riordina, ruota ed estrai localmente',
+      title: 'Organizza pagine PDF — Riordina e ruota localmente',
       description:
         'Visualizza l’anteprima e organizza le pagine PDF nel browser: sposta, ruota, elimina, duplica o estrai pagine senza caricamento.',
       keywords:
@@ -1065,7 +1065,7 @@ export const ORGANIZE_EXTRA_LOCALES: Record<
   },
   ja: {
     metadata: {
-      title: 'PDF ページ整理（オンライン・ローカル処理）— 並べ替え・回転・削除・抽出',
+      title: 'PDF ページ整理 — 並べ替え・回転・削除（ローカル）',
       description:
         'ブラウザ内でサムネイルを見ながら PDF ページの並べ替え・回転・削除・複製・選択抽出ができます。サーバーアップロード不要。',
       keywords:
@@ -1157,7 +1157,7 @@ export const ORGANIZE_EXTRA_LOCALES: Record<
   },
   ko: {
     metadata: {
-      title: 'PDF 페이지 정리 온라인 — 순서 변경, 회전, 삭제, 추출 (로컬)',
+      title: 'PDF 페이지 정리 — 순서 변경·회전·추출 (로컬)',
       description:
         '브라우저에서 미리보기를 보며 PDF 페이지 순서를 바꾸고 회전·삭제·복제·추출하세요. 서버 업로드 없이 로컬로 처리됩니다.',
       keywords:
@@ -1341,7 +1341,7 @@ export const ORGANIZE_EXTRA_LOCALES: Record<
   },
   ru: {
     metadata: {
-      title: 'Организовать страницы PDF — Сортировка, поворот и извлечение локально',
+      title: 'Организовать страницы PDF — Сортировка и поворот',
       description:
         'Просматривайте миниатюры и управляйте страницами PDF в браузере: меняйте порядок, поворачивайте, удаляйте, дублируйте и извлекайте без загрузки на сервер.',
       keywords:

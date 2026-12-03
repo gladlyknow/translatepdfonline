@@ -23,7 +23,7 @@ Not every PDF task requires uploading a document to a server. TranslatePDFOnline
 | Workflow Group | Tools Included | Processing Location | Access & Billing |
 | --- | --- | --- | --- |
 | **Browser-Local Utilities** | [Merge PDF](/merge-pdf), [Compress PDF](/compress-pdf), [Split PDF](/split-pdf), [Organize PDF](/organize-pdf) | Current browser tab (files stay on your device) | No account or credits required |
-| **Cloud OCR & Translation** | [OCR PDF Translator](/ocrtranslator), [PDF to Text](/pdf-to-text), [PDF to Word](/pdf-to-word-doc), [PDF to Excel](/pdf-to-excel), [PDF to Markdown](/pdf-to-md), [Image to Text](/image-to-text), [JPG to Word](/jpg-to-word), [Photo to Word](/photo-to-word) | Cloud OCR and conversion workers (HTTPS in transit) | Sign-in required; uses current account credits |
+| **Cloud OCR & Translation** | [OCR PDF Translator](/ocrtranslator), [PDF to Text](/pdf-to-text), [PDF to Word](/pdf-to-word-doc), [PDF to Excel](/pdf-to-excel), [PDF to Markdown](/pdf-to-md), [Image to Text](/image-to-text), [JPG & Photo to Word](/jpg-to-word) | Cloud OCR and conversion workers (HTTPS in transit) | Sign-in required; uses current account credits |
 | **Document Diff & API** | [Document Comparison](/contract-comparison), [REST API v1](/docs/api) | Cloud text extraction and job queue | Sign-in / API key required; uses current account credits |
 
 ---
@@ -60,15 +60,15 @@ Because browser-side rebuilding constructs a new PDF structure, bookmarks, attac
 ## 4. Cloud OCR Translation, Conversion & Comparison
 
 ### OCR PDF Translator (`/ocrtranslator`)
-Upload a digital or scanned PDF (up to 100 MB), select the source and target languages, and optionally limit the page range. For scanned or image-heavy pages, OCR extracts reading order before translation so you can inspect recognized text in the workbench and export PDF, Markdown, or HTML. Layout preservation is **layout-aware and best effort**—complex tables, uncommon fonts, handwriting, stamps, and low-resolution scans should be reviewed manually before distribution.
+Upload a digital PDF, scanned PDF, or image (practical limit ~37.5 MB raw / 50 MB Base64), select source (or auto-detect) and target languages, and optionally limit the page range. Tasks default to editable **Word (DOCX)** with an optional **PDF** output mode, and include a toggle to translate text inside embedded images (enabled by default for scans). Open on-demand side-by-side comparison anytime to inspect pages against the original. Layout preservation is **layout-aware and best effort**—complex tables, uncommon fonts, handwriting, stamps, and low-resolution scans should be reviewed manually before distribution.
 
 ![OCR Translator workflow — upload, recognize, review, translate, and export](https://storage.translatepdfonline.com/blob/blog/tpo-ocr-workflow.jpg)
 
 ### Format Conversion Tools
 - **[PDF to Word](/pdf-to-word-doc)** & **[PDF to Markdown](/pdf-to-md)**: Reconstruct editable `.docx` or structured `.md` files from digital or scanned PDFs.
 - **[PDF to Excel](/pdf-to-excel)**: Extract tabular data into `.xlsx` spreadsheets (always verify merged cells and numeric formatting).
-- **[PDF to Text](/pdf-to-text)** & **[Image to Text](/image-to-text)**: Extract copyable plain text from PDFs, PNG, JPG, BMP, or WebP files.
-- **[JPG to Word](/jpg-to-word)** & **[Photo to Word](/photo-to-word)**: Convert document images and camera photos into editable `.docx` files.
+- **[PDF to Text](/pdf-to-text)** & **[Image to Text](/image-to-text)**: Extract editable text from PDFs, PNG, JPG, BMP, or WebP files into Word (DOCX) or PDF.
+- **[JPG & Photo to Word](/jpg-to-word)**: Convert JPG, PNG, and WebP document photos or scans into editable `.docx` files.
 
 ### Document Comparison (`/contract-comparison`)
 Upload an original and a revised file (PDF, DOC, DOCX, WPS, PNG, JPG/JPEG, BMP, or TIFF, up to 50 MB each) to inspect detected text additions, deletions, and modifications side by side. Comparison tasks are isolated to your signed-in account and can be deleted from history at any time. Always verify clauses, numbers, tables, signatures, and stamps against the original source files.
@@ -81,8 +81,9 @@ Upload an original and a revised file (PDF, DOC, DOCX, WPS, PNG, JPG/JPEG, BMP, 
 
 Automate PDF translation inside scripts, CI pipelines, or AI agents using API keys created in **Settings → API Keys** (`Authorization: Bearer <API_KEY>` or `X-API-Key: <API_KEY>`).
 
-1. Request a presigned upload URL via `POST /api/v1/upload/presigned` and upload your PDF bytes.
-2. Submit the translation job via `POST /api/v1/translate`:
+1. Request a presigned upload URL via `POST /api/v1/upload/presigned` and PUT your PDF bytes directly to the returned `upload_url`.
+2. Confirm upload completion via `POST /api/v1/upload/presigned/complete` with `{ object_key, filename, size_bytes }` to obtain `document_id`.
+3. Submit the translation job via `POST /api/v1/translate`:
 
 ```bash
 curl -X POST https://translatepdfonline.com/api/v1/translate \
@@ -96,7 +97,7 @@ curl -X POST https://translatepdfonline.com/api/v1/translate \
   }'
 ```
 
-3. Poll `GET /api/v1/tasks/{task_id}` until `status` becomes `completed`, then fetch translated Markdown from `GET /api/v1/tasks/{task_id}/markdown`.
+4. Poll `GET /api/v1/tasks/{task_id}` until `status` becomes `completed` (and review or download outputs from your account workspace).
 
 See the full [API Documentation](/docs/api) and machine-readable [OpenAPI specification](/.well-known/openapi.json) for request schemas and rate-limit headers.
 

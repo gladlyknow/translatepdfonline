@@ -156,7 +156,7 @@ export const PDF_TOOL_CONTENT: Record<
       ],
       detailsTitle: 'Privacy and output behavior',
       details: [
-        'Merging runs in the current browser tab. The files are not sent to the Translate PDF Online server.',
+        'Merging runs in the current browser tab. The files are not sent to the TranslatePDFOnline server.',
         'The browser rebuilds the page tree into a new PDF. Check important forms, links and signatures after download.',
       ],
       faqTitle: 'PDF merge questions',

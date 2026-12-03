@@ -66,10 +66,11 @@ ${toolRows}
 - OpenAPI 3.0 Spec: ${base}/.well-known/openapi.json
 - Auth Headers: \`Authorization: Bearer <API_KEY>\` or \`X-API-Key: <API_KEY>\`
 - Workflow:
-  1. \`POST ${base}/api/v1/upload/presigned\` — get \`upload_url\`, \`object_key\`, and \`expires_at\` for \`application/pdf\`
+  1. \`POST ${base}/api/v1/upload/presigned\` — get \`upload_url\`, \`object_key\`, and \`expires_at\` for \`application/pdf\` (presigned upload accepts up to 100 MB; practical document translation limit is ~37.5 MB raw / 50 MB Base64)
   2. PUT PDF bytes directly to \`upload_url\`
-  3. \`POST ${base}/api/v1/translate\` — submit \`{ document_id, source_lang, target_lang, page_range? }\` to receive \`task_id\`
-  4. \`GET ${base}/api/v1/tasks/{taskId}\` — poll task status until \`completed\` and download the translated document
+  3. \`POST ${base}/api/v1/upload/presigned/complete\` — confirm upload with \`{ object_key, filename, size_bytes }\` to receive \`document_id\` and \`page_count\`
+  4. \`POST ${base}/api/v1/translate\` — submit \`{ document_id, source_lang, target_lang, page_range?, output_format?, trans_image? }\` to receive \`task_id\`
+  5. \`GET ${base}/api/v1/tasks/{taskId}\` — poll task status and progress until \`completed\`; finished DOCX/PDF outputs are available in the authenticated account workspace
 
 ## 6. Key Reference Pages
 

@@ -43,7 +43,7 @@
   "exploreImageToTextLabel": "画像→テキスト",
   "exploreImageToTextDesc": "AI文字抽出で画像からプレーンテキストを抽出。",
   "explorePdfToTextLabel": "PDF→テキスト",
-  "explorePdfToTextDesc": "PDFファイルから選択可能なテキストを抽出。",
+  "explorePdfToTextDesc": "デジタル・スキャン PDF から編集可能な文字を抽出します。",
   "exploreTranslateLabel": "PDF翻訳",
   "exploreTranslateDesc": "PDF文書を10言語に翻訳。",
   "exploreContractCompareLabel": "AI契約書比較",

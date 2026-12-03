@@ -57,7 +57,7 @@
   "exploreImageToTextLabel": "Imagen a Texto",
   "exploreImageToTextDesc": "Extrae texto plano de cualquier imagen con OCR IA.",
   "explorePdfToTextLabel": "PDF a Texto",
-  "explorePdfToTextDesc": "Extrae texto seleccionable de cualquier archivo PDF.",
+  "explorePdfToTextDesc": "Extrae texto editable de PDF digitales y escaneados compatibles.",
   "exploreTranslateLabel": "Traducción de PDF",
   "exploreTranslateDesc": "Traduce documentos PDF a 10 idiomas.",
   "uploadHint": "Arrastra un PDF aquí o haz clic para buscar",

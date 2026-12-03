@@ -405,15 +405,39 @@ test('public content does not reintroduce unsupported Norwegian claims, no-signu
     /senza registrazione|nessun account richiesto/i,
     /χωρίς (?:εγγραφή|λογαριασμό)/i,
     /登録不要|アカウント登録なし|アカウント不要/i,
-    /회원가입 없이|회원가입 불필요|가입 없이|계정 없이/i,
+    /회원가입 없이|회원가입 불필요|가입 없이|가입 불필요|등록 불필요|계정 없이/i,
     /без регистрации|регистрация не требуется/i,
+  ];
+
+  const globalExtraCorruption = [
+    /Word\s*[（(]DOCX[）)][,、]\s*Word\s*[（(]DOCX[）)]|\(DOCX\),\s*Word\s*\(DOCX\)/i,
+    /바로으로/,
   ];
 
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
     const rel = path.relative(ROOT, file);
-    for (const pattern of globalForbidden) {
+    for (const pattern of [...globalForbidden, ...globalExtraCorruption]) {
       assert.doesNotMatch(content, pattern, `${rel}: ${pattern}`);
+    }
+    if (
+      rel.includes('/messages/ja/') ||
+      rel.includes('/messages/ko/') ||
+      rel.endsWith('.ja.mdx') ||
+      rel.endsWith('.ko.mdx')
+    ) {
+      assert.doesNotMatch(content, /或\s*PDF/, `${rel}: Chinese particle 或 leaked into JA/KO`);
+    }
+    if (
+      rel.endsWith('/pages/pdf-to-text.json') ||
+      rel.endsWith('/pages/image-to-text.json') ||
+      /content\/docs\/(?:pdf-to-text|image-to-text)(?:\.[a-z]{2})?\.mdx$/.test(rel)
+    ) {
+      assert.doesNotMatch(
+        content,
+        /\bTXT\b|\bHTML\b|workbench editor|ワークベンチ|워크벤치/i,
+        `${rel}: retired TXT/HTML/workbench claim`
+      );
     }
     const explainsLocalTools =
       rel.endsWith('/pages/index.json') ||
@@ -527,7 +551,10 @@ test('priority PDF-to-text docs have non-empty frontmatter descriptions', () => 
       path.join(CONTENT_ROOT, `docs/pdf-to-text.${locale}.mdx`),
       'utf8'
     );
-    assert.match(content, /description:\s*>-\s*\n\s+\S/);
+    assert.match(
+      content,
+      /description:\s*(?:>-\s*\n\s+\S|["']?\S.{15,})/
+    );
   }
 });
 

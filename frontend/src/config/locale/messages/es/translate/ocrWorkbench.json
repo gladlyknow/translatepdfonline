@@ -147,5 +147,6 @@
   "historySignInBtn": "Iniciar sesión",
   "deleteTaskFailed": "No se pudo eliminar la tarea. Inténtalo de nuevo.",
   "invalidPageRangeError": "Rango de páginas no válido. Usa una página (ej. 5) o un rango (ej. 1-10).",
-  "mobilePdfPreviewHint": "Si no puedes desplazarte en móvil, ábrelo en una nueva pestaña."
+  "mobilePdfPreviewHint": "Si no puedes desplazarte en móvil, ábrelo en una nueva pestaña.",
+  "targetPlaceholder": "Elegir idioma de destino"
 }

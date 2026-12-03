@@ -57,7 +57,7 @@
   "exploreImageToTextLabel": "Εικόνα σε Κείμενο",
   "exploreImageToTextDesc": "Εξάγετε απλό κείμενο από οποιαδήποτε εικόνα με OCR AI.",
   "explorePdfToTextLabel": "PDF σε Κείμενο",
-  "explorePdfToTextDesc": "Εξάγετε επιλέξιμο κείμενο από οποιοδήποτε αρχείο PDF.",
+  "explorePdfToTextDesc": "Εξαγάγετε κείμενο από ψηφιακά και σαρωμένα PDF.",
   "exploreTranslateLabel": "Μετάφραση PDF",
   "exploreTranslateDesc": "Μεταφράστε έγγραφα PDF σε 10 γλώσσες.",
   "uploadHint": "Σύρετε ένα PDF εδώ ή κάντε κλικ για περιήγηση",

@@ -48,7 +48,7 @@ export function SoftwareApplicationJsonLd({
     payload.offers = {
       '@type': 'AggregateOffer',
       lowPrice: '5',
-      highPrice: '89',
+      highPrice: '45',
       priceCurrency,
       offerCount: 5,
     };

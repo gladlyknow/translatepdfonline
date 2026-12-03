@@ -140,7 +140,10 @@ export default async function PricingPage({
       <BreadcrumbJsonLd
         items={[
           { name: 'TranslatePDFOnline', url: homeUrl },
-          { name: String(t.raw('page.title') || 'Pricing'), url: pricingUrl },
+          {
+            name: String(pricingSection?.title || 'Pricing'),
+            url: pricingUrl,
+          },
         ]}
       />
       <script

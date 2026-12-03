@@ -15,11 +15,26 @@ export async function GET(request: Request) {
     )
     .join('\n');
 
+  const serverToolDescriptions: Record<string, string> = {
+    'pdf-to-text':
+      'Extract editable text from digital and scanned PDFs (~37.5 MB raw / 50 MB Base64) into Word (DOCX, default) or PDF across 10 languages. Requires sign-in and credits.',
+    'pdf-to-word-doc':
+      'Convert digital or scanned PDFs (up to 50 MB) into editable Microsoft Word (.docx) with best-effort paragraph and table reconstruction. Requires sign-in and credits.',
+    'pdf-to-md':
+      'Convert digital or scanned PDFs (up to 50 MB) into structured Markdown (.md) preserving headings, lists, and tables where supported. Requires sign-in and credits.',
+    'pdf-to-excel':
+      'Extract tables and numeric data from digital or scanned PDFs (up to 50 MB) into editable Excel (.xlsx) spreadsheets. Requires sign-in and credits.',
+    'image-to-text':
+      'Recognize text from PNG, JPG, WebP, and BMP photos or screenshots (~37.5 MB raw) into editable Word (DOCX, default) or PDF across 10 languages. Requires sign-in and credits.',
+    'jpg-to-word':
+      'Convert scanned JPG, PNG, and WebP document photos (up to 50 MB) into editable Microsoft Word (.docx) using cloud OCR. Requires sign-in and credits.',
+  };
+
   const serverTools = livePdfTools
     .filter((tool) => tool.llmsVisible && tool.processing === 'server')
     .map(
       (tool) =>
-        `- [${tool.navigation.en.title}](${base}${tool.path}): Server-based OCR and document conversion workflow; requires sign-in and current account credits.`
+        `- [${tool.navigation.en.title}](${base}${tool.path}): ${serverToolDescriptions[tool.id] ?? 'Cloud OCR and document conversion workflow; requires sign-in and current account credits.'}`
     )
     .join('\n');
 
@@ -49,7 +64,7 @@ ${serverTools}
 
 ## REST API & Machine-Readable Specs
 
-- [OpenAPI 3.0 Specification](${base}/.well-known/openapi.json): Endpoints for \`/api/v1/upload/presigned\`, \`/api/v1/translate\`, and \`/api/v1/tasks/{taskId}\`.
+- [OpenAPI 3.0 Specification](${base}/.well-known/openapi.json): Endpoints for \`/api/v1/upload/presigned\`, \`/api/v1/upload/presigned/complete\`, \`/api/v1/translate\`, and \`/api/v1/tasks/{taskId}\`.
 - [Full Context for LLMs](${base}/llms-full.txt): Consolidated specification tables, limits, and product boundaries in one document.
 
 ## Product Boundaries

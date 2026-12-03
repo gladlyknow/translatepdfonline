@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "PDF 翻訳オンライン（スキャン OCR 対応）｜Word・PDF 出力",
-    "description": "デジタル PDF・スキャン PDF・画像を 10 言語間でオンライン翻訳。編集しやすい Word（DOCX・既定）またはレイアウト保持 PDF で出力し、必要に応じて並べて比較できます。"
+    "title": "PDF 翻訳オンライン（OCR 対応）— Word・PDF 出力",
+    "description": "デジタル PDF・スキャン PDF・画像を 10 言語間で翻訳。既定の Word（DOCX）またはレイアウトに配慮した PDF で出力し並べて比較できます。"
   },
   "eyebrow": "PDF 文書翻訳",
   "h1": "PDF ドキュメントをオンライン翻訳",

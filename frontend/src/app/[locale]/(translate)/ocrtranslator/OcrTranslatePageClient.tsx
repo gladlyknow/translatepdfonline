@@ -34,6 +34,7 @@ import {
 import { useSession } from '@/core/auth/client';
 import { usePathname, useRouter } from '@/core/i18n/navigation';
 import { TRANSLATE_PRIMARY_CTA_CLASSNAME } from '@/config/translate-ui';
+import { DocxPreviewPane } from '@/shared/components/translate/DocxPreviewPane';
 import { UploadDropzone } from '@/shared/components/translate/UploadDropzone';
 import {
   Sheet,
@@ -987,7 +988,7 @@ export function OcrTranslatePageClient({
               <span className="font-semibold text-foreground">
                 {tOcrWb('translatedPanelTitle')}
               </span>
-              {translatedInlineUrl ? (
+              {translatedInlineUrl && effectiveOutputFormat === 'pdf' ? (
                 <a
                   href={translatedInlineUrl}
                   target="_blank"
@@ -996,6 +997,15 @@ export function OcrTranslatePageClient({
                 >
                   {wb('openInNewTab', 'Open in new tab')}
                   <ExternalLink className="size-3" />
+                </a>
+              ) : primaryDownloadUrl && effectiveOutputFormat === 'docx' ? (
+                <a
+                  href={primaryDownloadUrl}
+                  download
+                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+                >
+                  <Download className="size-3" />
+                  {tOcrWb('downloadTranslatedDocx')}
                 </a>
               ) : null}
             </div>
@@ -1010,6 +1020,14 @@ export function OcrTranslatePageClient({
                     {stageLabel(taskDetail?.progress_stage)} · {taskProgress}%
                   </p>
                 </div>
+              ) : translatedInlineUrl && effectiveOutputFormat === 'docx' ? (
+                <DocxPreviewPane
+                  fileUrl={translatedInlineUrl}
+                  downloadUrl={primaryDownloadUrl}
+                  downloadLabel={tOcrWb('downloadTranslatedDocx')}
+                  fallbackTitle={tOcrWb('translatedDocxReadyTitle')}
+                  fallbackHint={tOcrWb('translatedDocxReadyHint')}
+                />
               ) : translatedInlineUrl ? (
                 <iframe
                   title="Translated PDF"
@@ -1062,7 +1080,7 @@ export function OcrTranslatePageClient({
         {/* Compact Centered Title */}
         {heroTitle ? (
           <div className="mb-8 text-center">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
               {heroTitle}
             </h1>
             {heroSubtitle ? (

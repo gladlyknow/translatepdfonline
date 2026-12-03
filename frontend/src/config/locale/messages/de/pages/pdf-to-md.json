@@ -1,7 +1,7 @@
 {
   "metaTitle": "PDF in Markdown (.md) umwandeln (OCR) | TranslatePDFOnline",
   "metaDescription": "Digitale oder gescannte PDFs mit KI-OCR in strukturiertes Markdown umwandeln. Anmeldung vor dem Upload erforderlich.",
-  "keywords": "PDF in Markdown umwandeln, PDF in Markdown konvertieren, PDF zu Markdown Konverter, PDF zu MD online, PDF in MD, PDF zu Markdown Online, KI PDF zu Markdown, PDF Markdown Konverter, PDF in md Datei umwandeln, online PDF zu Markdown Konverter",
+  "keywords": "PDF in Markdown umwandeln, PDF in Markdown konvertieren, PDF zu Markdown Konverter, PDF zu MD online, PDF in MD, PDF zu Markdown online, KI PDF zu Markdown, PDF Markdown Konverter, PDF in md Datei umwandeln, online PDF zu Markdown Konverter",
   "heroTitle": "PDF in Markdown Konverter — PDF online in .md-Dateien umwandeln",
   "heroText": "Wandeln Sie digitale und gescannte PDFs per Cloud-OCR in strukturiertes Markdown (.md) mit Überschriften und Tabellen um.",
   "geoDescription": "Online-PDF-zu-Markdown-Konverter — KI-gestützt, extrahiert Tabellen und Bilder, funktioniert direkt im Browser.",
@@ -43,7 +43,7 @@
   "exploreImageToTextLabel": "Bild zu Text",
   "exploreImageToTextDesc": "Extrahiere Text aus jedem Bild mit KI-OCR.",
   "explorePdfToTextLabel": "PDF zu Text",
-  "explorePdfToTextDesc": "Extrahiere auswählbaren Text aus jeder PDF-Datei.",
+  "explorePdfToTextDesc": "Extrahieren Sie Text aus digitalen und gescannten PDFs.",
   "exploreTranslateLabel": "PDF-Übersetzung",
   "exploreTranslateDesc": "Übersetze PDF-Dokumente in 10 Sprachen.",
   "exploreContractCompareLabel": "KI-Vertragsvergleich",

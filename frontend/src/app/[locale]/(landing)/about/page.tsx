@@ -39,7 +39,7 @@ const COPY: Record<
   }
 > = {
   en: {
-    metaTitle: 'About TranslatePDFOnline — Workspace Architecture & Editorial Standards',
+    metaTitle: 'About TranslatePDFOnline — Architecture & Standards',
     metaDescription:
       'Learn how TranslatePDFOnline separates browser-local PDF utilities from cloud OCR translation, how we verify product claims, and how to contact support.',
     eyebrow: 'About TranslatePDFOnline',
@@ -200,7 +200,7 @@ const COPY: Record<
     ],
   },
   it: {
-    metaTitle: 'Chi siamo — TranslatePDFOnline',
+    metaTitle: 'Chi siamo — Architettura e trasparenza | TranslatePDFOnline',
     metaDescription:
       'Scopri come TranslatePDFOnline separa gli strumenti PDF locali nel browser dai flussi OCR cloud e come contattare il nostro team di supporto.',
     eyebrow: 'Chi siamo',
@@ -280,7 +280,7 @@ const COPY: Record<
     ],
   },
   ja: {
-    metaTitle: 'TranslatePDFOnline について — 処理アーキテクチャと透明性基準',
+    metaTitle: 'TranslatePDFOnline について — 処理構造と透明性',
     metaDescription:
       'TranslatePDFOnline がブラウザ内ローカル PDF ツールとクラウド OCR 翻訳を明確に分離する理由、品質方針、サポート窓口をご案内します。',
     eyebrow: '運営・製品方針',
@@ -320,7 +320,7 @@ const COPY: Record<
     ],
   },
   ko: {
-    metaTitle: 'TranslatePDFOnline 소개 — 처리 구조 및 투명성 기준',
+    metaTitle: 'TranslatePDFOnline 소개 — 처리 구조와 원칙',
     metaDescription:
       '브라우저 로컬 PDF 도구와 클라우드 OCR 번역 워크플로를 명확히 구분하는 TranslatePDFOnline의 설계 원칙과 고객 지원 안내입니다.',
     eyebrow: '서비스 소개',
@@ -503,7 +503,7 @@ export default async function AboutPage({
           <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             {copy.eyebrow}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
             {copy.h1}
           </h1>
           <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">

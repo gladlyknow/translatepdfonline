@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "TranslatePDFOnline API",
-    "version": "1.2.0",
-    "description": "REST API for uploading PDFs, submitting AI document translation tasks across 10 languages, and polling task status.",
+    "version": "1.3.0",
+    "description": "REST API for uploading PDFs, confirming uploads to obtain a document_id, submitting AI document translation tasks across 10 languages, and polling task status. Presigned uploads accept PDFs up to 100 MB; practical document translation limit is ~37.5 MB raw binary (50 MB Base64).",
     "contact": {
       "email": "hello@translatepdfonline.com",
       "url": "https://translatepdfonline.com/docs/api"
@@ -16,10 +16,8 @@
     }
   ],
   "security": [
-    {
-      "ApiKeyAuth": [],
-      "BearerAuth": []
-    }
+    { "ApiKeyAuth": [] },
+    { "BearerAuth": [] }
   ],
   "components": {
     "securitySchemes": {
@@ -41,7 +39,11 @@
         "required": ["filename", "size_bytes"],
         "properties": {
           "filename": { "type": "string", "description": "Original PDF filename." },
-          "size_bytes": { "type": "integer", "description": "File size in bytes." },
+          "size_bytes": {
+            "type": "integer",
+            "maximum": 104857600,
+            "description": "File size in bytes (up to 100 MB presigned upload; practical document translation ceiling is ~37.5 MB raw / 50 MB Base64)."
+          },
           "content_type": { "type": "string", "default": "application/pdf" }
         }
       },
@@ -53,13 +55,33 @@
           "expires_at": { "type": "string", "format": "date-time" }
         }
       },
+      "PresignedUploadCompleteRequest": {
+        "type": "object",
+        "required": ["object_key", "filename", "size_bytes"],
+        "properties": {
+          "object_key": {
+            "type": "string",
+            "description": "The object_key returned by /api/v1/upload/presigned."
+          },
+          "filename": { "type": "string", "description": "Original PDF filename." },
+          "size_bytes": { "type": "integer", "description": "Uploaded file size in bytes." }
+        }
+      },
+      "PresignedUploadCompleteResponse": {
+        "type": "object",
+        "properties": {
+          "document_id": { "type": "string", "description": "Created document identifier for /api/v1/translate." },
+          "page_count": { "type": "integer", "nullable": true },
+          "page_count_ready": { "type": "boolean" }
+        }
+      },
       "TranslateRequest": {
         "type": "object",
         "required": ["document_id", "source_lang", "target_lang"],
         "properties": {
           "document_id": {
             "type": "string",
-            "description": "Document ID from the presigned upload endpoint."
+            "description": "Document ID returned by /api/v1/upload/presigned/complete."
           },
           "source_lang": {
             "type": "string",
@@ -74,6 +96,17 @@
           "page_range": {
             "type": "string",
             "description": "Optional page range, e.g. '1-10' or '5'."
+          },
+          "output_format": {
+            "type": "string",
+            "enum": ["docx", "pdf"],
+            "default": "docx",
+            "description": "Output format (Word DOCX by default, or layout-aware PDF)."
+          },
+          "trans_image": {
+            "type": "boolean",
+            "default": true,
+            "description": "Translate text inside embedded images and scanned pages (enabled by default)."
           }
         }
       },
@@ -90,11 +123,21 @@
         "type": "object",
         "properties": {
           "id": { "type": "string" },
+          "document_id": { "type": "string" },
           "status": { "type": "string", "enum": ["queued", "processing", "completed", "failed", "cancelled"] },
           "source_lang": { "type": "string" },
           "target_lang": { "type": "string" },
           "page_range": { "type": "string", "nullable": true },
-          "created_at": { "type": "string", "format": "date-time" }
+          "page_range_user_input": { "type": "string", "nullable": true },
+          "progress_percent": { "type": "integer", "nullable": true },
+          "progress_stage": { "type": "string", "nullable": true },
+          "progress_current": { "type": "integer", "nullable": true },
+          "progress_total": { "type": "integer", "nullable": true },
+          "error_code": { "type": "string", "nullable": true },
+          "error_message": { "type": "string", "nullable": true },
+          "preprocess_with_ocr": { "type": "boolean" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
         }
       },
       "ErrorResponse": {
@@ -111,7 +154,7 @@
     "/api/v1/upload/presigned": {
       "post": {
         "summary": "Create a presigned upload URL",
-        "description": "Request a presigned URL to upload a source PDF before starting translation.",
+        "description": "Step 1: Request a presigned R2 URL to PUT a source PDF before confirming upload completion.",
         "operationId": "createPresignedUpload",
         "tags": ["Upload"],
         "requestBody": {
@@ -138,10 +181,44 @@
         }
       }
     },
+    "/api/v1/upload/presigned/complete": {
+      "post": {
+        "summary": "Confirm presigned upload completion",
+        "description": "Step 2: Register the uploaded R2 object and receive document_id and detected page count.",
+        "operationId": "completePresignedUpload",
+        "tags": ["Upload"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PresignedUploadCompleteRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Document record created.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PresignedUploadCompleteResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid object_key or size_bytes.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "401": {
+            "description": "Missing or invalid API key.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
     "/api/v1/translate": {
       "post": {
         "summary": "Translate a PDF document",
-        "description": "Submit an uploaded PDF document for OCR-powered AI translation. Returns a task_id for status polling.",
+        "description": "Step 3: Submit a confirmed document_id for OCR-powered AI document translation. Returns task_id for status polling.",
         "operationId": "translatePdf",
         "tags": ["Translation"],
         "requestBody": {
@@ -179,7 +256,7 @@
     "/api/v1/tasks/{taskId}": {
       "get": {
         "summary": "Get translation task status",
-        "description": "Poll the current status and metadata of a translation task.",
+        "description": "Step 4: Poll current status, progress, and error metadata of a translation task. Completed DOCX/PDF outputs are accessible in the authenticated account workspace.",
         "operationId": "getTaskStatus",
         "tags": ["Tasks"],
         "parameters": [

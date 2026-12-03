@@ -1,6 +1,6 @@
 {
   "metaTitle": "PDF を Markdown（.md）に変換｜構造化 OCR 出力",
-  "metaDescription": "PDFをMarkdownに変換するオンラインツール。AI文字抽出でPDF内の文字・表・画像を抽出し、きれいな.mdファイルに再構築。インストール不要、ブラウザですぐ使えるPDF Markdown変換。",
+  "metaDescription": "デジタル・スキャン PDF から文字や表を OCR で抽出し、構造化された Markdown（.md）へ変換します。要ログイン。",
   "keywords": "PDFをMarkdownに変換, PDF Markdown変換 オンライン, PDFをMDに変換, PDF Markdown変換ツール, PDF→Markdown, AI PDF Markdown変換, オンラインPDF Markdown変換, スキャンPDF Markdown, PDFをmdファイルに, PDF Markdown 抽出",
   "heroTitle": "PDFをMarkdownに変換 — オンラインでPDFを.mdファイルへ簡単変換",
   "heroText": "あらゆるPDFを構造化されたMarkdownに変換します。AI文字抽出でPDF内の文字・表・画像を読み取り、きれいな.mdファイルに再構築。ブログ、ドキュメントサイト、静的サイトジェネレーターに使えます。ソフトウェアのインストールは不要ですが、アップロード前にログインが必要です。",
@@ -43,7 +43,7 @@
   "exploreImageToTextLabel": "画像→テキスト",
   "exploreImageToTextDesc": "AI文字抽出で画像からプレーンテキストを抽出。",
   "explorePdfToTextLabel": "PDF→テキスト",
-  "explorePdfToTextDesc": "PDFファイルから選択可能なテキストを抽出。",
+  "explorePdfToTextDesc": "デジタル・スキャン PDF から編集可能な文字を抽出します。",
   "exploreTranslateLabel": "PDF翻訳",
   "exploreTranslateDesc": "PDF文書を10言語に翻訳。",
   "exploreContractCompareLabel": "AI契約書比較",

@@ -1,57 +1,35 @@
 ---
-title: PDF en Texte
-description: >-
-  Extrayez le texte modifiable de PDF numériques ou numérisés grâce à l’OCR IA,
-  puis exportez-le en DOCX / PDF.
+title: "Guide PDF en texte — Extraire du contenu par OCR"
+description: "Comment extraire du texte modifiable depuis des PDF numériques et scannés par OCR cloud vers Word (DOCX) ou PDF dans 10 langues."
 ---
 
-## Aperçu
+**PDF en texte** applique l’OCR cloud aux PDF numériques et scannés pris en charge afin de produire un texte modifiable dans 10 langues.
 
-**PDF en Texte** extrait le texte de tout PDF grâce à l'OCR IA. Contrairement à PDF Translate — qui traduit en préservant la mise en page — PDF en Texte se concentre sur l'extraction de texte éditable, particulièrement pour les PDF numérisés ou basés sur des images où le texte n'est pas sélectionnable.
+## Fichiers pris en charge et limites
 
-## Types de PDF pris en charge
+- **PDF numériques et scannés** : documents texte ou scans image.
+- **Taille maximale** : environ **37,5 Mo** brut (limite API 50 Mo en Base64). Pour les fichiers volumineux, utilisez d’abord [Diviser PDF](/fr/split-pdf) ou [Compresser PDF](/fr/compress-pdf).
 
-- **PDF numériques** — couches de texte natives, extraction rapide et précise
-- **PDF numérisés / image** — les pages sont des images ; l'OCR IA reconnaît le texte visuellement
-- **Contenu mixte** — documents avec texte numérique et images intégrées
+## Étapes
 
-Taille maximale : **50 Mo**.
-
-## Comment extraire du texte d'un PDF
-
-1. Allez sur la page **[PDF en Texte](/fr/pdf-to-text)**.
-2. Téléversez un PDF — glissez-déposez ou cliquez pour parcourir.
-3. Choisissez éventuellement une **langue cible** si vous prévoyez de traduire après extraction.
-4. Cliquez sur **PDF en Texte** — le pipeline OCR IA démarre.
-5. Attendez le traitement — l'**atelier OCR** s'ouvre automatiquement avec la progression en direct.
-6. Révisez et modifiez le texte extrait dans l'éditeur.
-7. Exportez dans le format de votre choix.
+1. Ouvrez [PDF en texte](/fr/pdf-to-text) et connectez-vous.
+2. Importez votre PDF et choisissez la langue cible.
+3. Lancez l’OCR après vérification des crédits estimés.
+4. Téléchargez votre fichier **Word (DOCX par défaut)** ou **PDF** et relisez les passages clés.
 
 ## Formats de sortie
 
-| Format       | Idéal pour                                            |
-| ------------ | ----------------------------------------------------- |
-| **TXT**      | Texte brut, copier-coller, édition simple             |
-| **DOCX**     | Microsoft Word, documents formatés                    |
+| Format | Usage recommandé |
+| --- | --- |
+| **Word (.docx, par défaut)** | Modifier facilement texte, paragraphes et tableaux |
+| **PDF (optionnel)** | Consulter et archiver avec mise en page approchée |
 
-## Langues prises en charge
+## Vérification et conservation
 
-L'OCR IA détecte automatiquement la langue du document. Langues prises en charge : anglais, chinois, espagnol, français, allemand, japonais, coréen, russe, grec, italien et plus. Après extraction, le moteur de traduction intégré peut traduire le texte dans n'importe quelle langue prise en charge depuis l'atelier.
+Une connexion et des crédits sont requis. Relisez les tableaux complexes et l’écriture manuscrite. Les fichiers stockés dans Cloudflare R2 expirent automatiquement après **7 jours** et restent supprimables à tout moment ([Sécurité](/fr/security)).
 
-## Tarifs et crédits
+## Guides associés
 
-La connexion est obligatoire pour convertir des fichiers. Des crédits de démarrage peuvent être disponibles s'ils sont activés dans la configuration actuelle du produit. Chaque page consomme des crédits au tarif en vigueur ; consultez le coût et le solde dans Paramètres → Crédits.
-
-Consultez la **[page Tarifs](/fr/pricing)** pour les packs de crédits et les abonnements actuels.
-
-## Conseils pour de meilleurs résultats
-
-- Utilisez des **numérisations nettes en haute résolution** — 150 DPI ou plus donne les meilleurs résultats
-- Assurez-vous que le texte est **lisible et bien éclairé** dans le document source
-- Pour les documents multilingues, l'IA détecte automatiquement la langue dominante
-
-## Fonctionnalités associées
-
-- **[Image en Texte](/fr/docs/image-to-text)** — extrayez le texte de photos, captures d'écran et images
-- **[Atelier OCR](/fr/docs/ocr-workbench)** — affinez les résultats OCR, traduisez et exportez
-- **[PDF Translate](/fr/docs/upload)** — traduisez des PDFs entiers en préservant la mise en page
+- [Guide image en texte](/fr/docs/image-to-text)
+- [Guide de traduction PDF et OCR](/fr/docs/ocr-workbench)
+- [Guide de téléversement](/fr/docs/upload)

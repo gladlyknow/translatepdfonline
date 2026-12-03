@@ -9,7 +9,7 @@
       "pricing": {
         "id": "pricing",
         "title": "定价",
-        "description": "通过 Creem 支付。每翻译 1 页 PDF 消耗 {creditsPerPage} 积分；不足时可随时 $5 加购 500 积分。",
+        "description": "通过 Creem 支付。每翻译 1 页消耗 {creditsPerPage} 积分（$5 = 500 积分，约 50 页），失败任务不扣费。",
         "footnote_usd": "标价单位为美元（USD）。",
         "footnote_summary": "订阅可随时取消。积分一经使用恕不退款。",
         "terms_link_text": "完整政策见《服务条款》",

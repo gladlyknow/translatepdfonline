@@ -14,7 +14,26 @@ import {
 } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
 import { buildAlternates } from '@/shared/lib/hreflang';
+import {
+  findLocalBlogPostBySlug,
+  isLowQualityTestPost,
+  sanitizeAuthorLabel,
+  sanitizeCategoryLabel,
+} from '@/shared/lib/local-blog-posts';
 import { findPost, PostStatus } from '@/shared/models/post';
+
+async function resolveBlogPost(slug: string) {
+  let dbPost = null;
+  try {
+    dbPost = await findPost({ slug, status: PostStatus.PUBLISHED });
+  } catch {
+    dbPost = null;
+  }
+  if (dbPost && !isLowQualityTestPost(dbPost)) {
+    return dbPost;
+  }
+  return findLocalBlogPostBySlug(slug);
+}
 
 export const revalidate = 3600;
 
@@ -42,10 +61,7 @@ export async function generateMetadata({
     notFound();
   }
 
-  const post = await findPost({
-    slug: slug as string,
-    status: PostStatus.PUBLISHED,
-  });
+  const post = await resolveBlogPost(slug as string);
   if (!post) {
     return { title: 'Not Found' };
   }
@@ -90,10 +106,7 @@ export default async function BlogPostPage({
   }
 
   const t = await getTranslations({ locale, namespace: 'pages.blog' });
-  const post = await findPost({
-    slug: slug as string,
-    status: PostStatus.PUBLISHED,
-  });
+  const post = await resolveBlogPost(slug as string);
 
   if (!post) {
     return notFound();
@@ -170,13 +183,14 @@ export default async function BlogPostPage({
               <div className="mb-3 flex flex-wrap gap-1.5">
                 {post.categories
                   .split(',')
+                  .map((cat: string) => sanitizeCategoryLabel(cat, ''))
                   .filter(Boolean)
                   .map((cat: string) => (
                     <span
                       key={cat}
                       className="inline-flex items-center rounded-md border border-border bg-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
                     >
-                      {cat.trim()}
+                      {cat}
                     </span>
                   ))}
               </div>
@@ -187,11 +201,9 @@ export default async function BlogPostPage({
             </h1>
 
             <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              {post.authorName ? (
-                <span>
-                  {t('by')} {post.authorName}
-                </span>
-              ) : null}
+              <span>
+                {t('by')} {sanitizeAuthorLabel(post.authorName)}
+              </span>
               {formattedDate ? (
                 <span className="tabular-nums">
                   {t('publishedOn')} {formattedDate}

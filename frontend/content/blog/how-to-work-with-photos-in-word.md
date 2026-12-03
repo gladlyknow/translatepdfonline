@@ -80,8 +80,8 @@ Use a borderless table when you want two photos and captions to stay aligned wit
 
 When your photo contains text you need to edit—such as a printed memo, book page, or invoice—use an OCR converter instead of manually retyping:
 
-1. Open [Photo to Word](/photo-to-word) (for phone camera captures) or [JPG to Word](/jpg-to-word) (for clean JPG scans and screenshots).
-2. Sign in to your account and upload a JPG/JPEG image (up to 50 MB). Current credit usage is shown before processing starts.
+1. Open [JPG & Photo to Word](/jpg-to-word) for scanned pages, screenshots, or phone camera photos.
+2. Sign in to your account and upload a JPG, PNG, or WebP image (up to 50 MB). Current credit usage is shown before processing starts.
 3. Run OCR conversion and download the resulting `.docx` file.
 
 ### What to Review Before Using the Output

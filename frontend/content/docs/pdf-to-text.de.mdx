@@ -1,56 +1,35 @@
 ---
-title: PDF in Text
-description: >-
-  Text aus PDFs mit KI-OCR extrahieren — gescannte Dokumente, bildbasierte PDFs und digitale Dateien. Export als DOCX / PDF.
+title: "Anleitung: PDF in Text mit Cloud-OCR extrahieren"
+description: "So extrahieren Sie bearbeitbaren Text aus digitalen und gescannten PDFs per Cloud-OCR als Word (DOCX) oder PDF in 10 Sprachen inkl. Limits."
 ---
 
-## Übersicht
+**PDF in Text** extrahiert mit Cloud-OCR bearbeitbaren Text aus unterstützten digitalen und gescannten PDFs in 10 Sprachen.
 
-**PDF in Text** extrahiert Text aus jedem PDF mithilfe von KI-OCR. Anders als PDF Translate – das Texte mit Layouterhalt übersetzt – konzentriert sich PDF in Text darauf, bearbeitbaren Text aus PDFs zu gewinnen, besonders aus gescannten oder bildbasierten Dokumenten, bei denen Text nicht auswählbar ist.
+## Unterstützte Dateien & Grenzen
 
-## Unterstützte PDF-Typen
+- **Digitale & gescannte PDFs**: Dokumente mit Textebene sowie Bild-Scans.
+- **Größenlimit**: bis **~37,5 MB** Rohdatei (50 MB Base64-Limit). Größere Dateien vorher lokal mit [PDF teilen](/de/split-pdf) oder [PDF komprimieren](/de/compress-pdf) verkleinern.
 
-- **Digitale PDFs** – native Textebenen, schnelle und präzise Extraktion
-- **Gescannte / bildbasierte PDFs** – Seiten sind Bilder; KI-OCR erkennt Text visuell
-- **Gemischte Inhalte** – Dokumente mit digitalem Text und eingebetteten Bildern
+## Ablauf
 
-Maximale Dateigröße: **50 MB**.
-
-## Text aus einem PDF extrahieren
-
-1. Öffnen Sie die Seite **[PDF in Text](/de/pdf-to-text)**.
-2. Laden Sie ein PDF hoch – per Drag-and-Drop oder Klick zum Durchsuchen.
-3. Wählen Sie optional eine **Zielsprache**, falls Sie nach der Extraktion übersetzen möchten.
-4. Klicken Sie auf **PDF in Text** – die KI-OCR-Pipeline startet.
-5. Warten Sie auf die Verarbeitung – die **OCR-Workbench** öffnet sich automatisch mit Live-Fortschritt.
-6. Überprüfen und bearbeiten Sie den extrahierten Text im Editor.
-7. Exportieren Sie in Ihr bevorzugtes Format.
+1. Öffnen Sie [PDF in Text](/de/pdf-to-text) und melden Sie sich an.
+2. Laden Sie das PDF hoch und wählen Sie die Zielsprache.
+3. Starten Sie die OCR-Verarbeitung nach Prüfung der Credit-Schätzung.
+4. Laden Sie das Ergebnis als **Word (DOCX, Standard)** oder **PDF** herunter und prüfen Sie es.
 
 ## Ausgabeformate
 
-| Format       | Am besten für                                        |
-| ------------ | ---------------------------------------------------- |
-| **TXT**      | Plaintext, Kopieren & Einfügen, einfache Bearbeitung |
-| **DOCX**     | Microsoft Word, formatierte Dokumente                |
+| Format | Geeignet für |
+| --- | --- |
+| **Word (.docx, Standard)** | Bearbeitung von Text, Absätzen und Tabellen |
+| **PDF (optional)** | Layoutnahe Ansicht und Archivierung |
 
-## Sprachunterstützung
+## Prüfung & Aufbewahrung
 
-KI-OCR erkennt die Dokumentsprache automatisch. Unterstützte Sprachen: Englisch, Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Koreanisch, Russisch, Griechisch, Italienisch und mehr. Nach der Extraktion kann die integrierte Übersetzungs-Engine den Text direkt in der Workbench in jede unterstützte Sprache übersetzen.
+Anmeldung und Credits sind erforderlich. Komplexe Tabellen und Handschrift bitte manuell prüfen. Objekte in Cloudflare R2 werden nach **7 Tagen** automatisch gelöscht ([Sicherheit](/de/security)).
 
-## Preise und Credits
+## Weiterführende Anleitungen
 
-Für die Konvertierung ist eine Anmeldung erforderlich. Startguthaben kann verfügbar sein, wenn es in der aktuellen Produktkonfiguration aktiviert ist. Jede Seite verbraucht Credits gemäß der aktuellen Preisgestaltung; den aktuellen Stand sehen Sie unter Einstellungen → Credits.
-
-Besuchen Sie die **[Preisseite](/de/pricing)** für aktuelle Credit-Pakete und Abo-Pläne.
-
-## Tipps für beste Ergebnisse
-
-- Verwenden Sie **klare, hochauflösende Scans** – 150 DPI oder mehr liefern die besten Ergebnisse
-- Stellen Sie sicher, dass der Text im Quelldokument **lesbar und gut ausgeleuchtet** ist
-- Bei mehrsprachigen Dokumenten erkennt die KI automatisch die dominante Sprache
-
-## Verwandte Funktionen
-
-- **[Bild in Text](/de/docs/image-to-text)** – Text aus Fotos, Screenshots und Einzelbildern extrahieren
-- **[OCR-Workbench](/de/docs/ocr-workbench)** – OCR-Ergebnisse verfeinern, übersetzen und exportieren
-- **[PDF Translate](/de/docs/upload)** – PDFs vollständig mit Layouterhalt übersetzen
+- [Anleitung: Bild in Text](/de/docs/image-to-text)
+- [Anleitung: PDF- & OCR-Übersetzung](/de/docs/ocr-workbench)
+- [Leitfaden zum Hochladen](/de/docs/upload)

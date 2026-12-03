@@ -41,7 +41,7 @@ const COPY: Record<
   en: {
     metaTitle: 'Security & Data Handling — TranslatePDFOnline',
     metaDescription:
-      'How TranslatePDFOnline handles files across browser-local PDF utilities and cloud OCR/translation workflows, including HTTPS transport, account isolation, and ~7-day scheduled deletion.',
+      'How TranslatePDFOnline separates local browser PDF tools from cloud OCR workflows, with HTTPS transport, account isolation, and 7-day automatic deletion.',
     eyebrow: 'Security & Data Handling',
     h1: 'How Your Documents Are Processed, Isolated, and Deleted',
     lead: 'We separate browser-local PDF utilities from account-based cloud OCR and translation workflows so you can verify exactly where a file travels before uploading.',
@@ -149,7 +149,7 @@ const COPY: Record<
   fr: {
     metaTitle: 'Sécurité et gestion des données — TranslatePDFOnline',
     metaDescription:
-      'Comment TranslatePDFOnline traite, isole et supprime vos fichiers entre outils PDF locaux dans le navigateur et services cloud OCR (HTTPS et suppression après ~7 jours).',
+      'Comment TranslatePDFOnline traite, isole et supprime vos fichiers : outils locaux sans envoi et services cloud OCR avec suppression après 7 jours.',
     eyebrow: 'Sécurité et données',
     h1: 'Où vos documents sont traités, comment ils sont isolés et supprimés',
     lead: 'Nous séparons clairement les outils PDF locaux dans le navigateur des services cloud OCR et traduction afin que vous sachiez précisément où circule chaque fichier.',
@@ -462,7 +462,7 @@ export default async function SecurityPage({
           <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             {copy.eyebrow}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-2 text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
             {copy.h1}
           </h1>
           <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">

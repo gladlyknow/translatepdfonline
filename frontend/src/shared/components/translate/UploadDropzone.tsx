@@ -401,7 +401,7 @@ export function UploadDropzone({
                   {heroHint || tHome('heroLanguagesHint')}
                 </span>
                 {showLoginRequired ? (
-                  <span className="mt-1 inline-flex items-center rounded-md border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground">
+                  <span className="mt-2 inline-flex items-center rounded-lg bg-[#0e4a5a] px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#0b3b48]">
                     {t('loginRequired')}
                   </span>
                 ) : null}

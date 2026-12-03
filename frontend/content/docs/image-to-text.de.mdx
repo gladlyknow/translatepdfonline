@@ -1,65 +1,35 @@
 ---
-title: Bild in Text
-description: >-
-  Text aus Bildern mit KI-OCR extrahieren. Unterstützt PNG, JPG, BMP und WebP. Fotos, Screenshots und gescannte Dokumente in editierbaren Text umwandeln.
+title: "Anleitung: Bild in Text – Foto- & Screenshot-OCR"
+description: "So erkennen Sie Text aus PNG-, JPG-, WebP- und BMP-Bildern per Cloud-OCR und exportieren ihn als bearbeitbares Word (DOCX) oder PDF."
 ---
 
-## Übersicht
+**Bild in Text** erkennt Text aus Fotos, Screenshots und gescannten Einzelseiten per Cloud-OCR in 10 Sprachen.
 
-**Bild in Text** extrahiert Text aus jedem Bild mithilfe von KI-OCR. Laden Sie ein Foto, einen Screenshot oder eine gescannte Seite hoch und erhalten Sie in Sekunden bearbeitbaren Text. Exportieren Sie als DOCX / PDF und übersetzen oder verfeinern Sie das Ergebnis im Workbench-Editor.
+## Unterstützte Formate & Grenzen
 
-## Unterstützte Bildformate
+- **Formate**: PNG, JPG / JPEG, WebP und BMP.
+- **Größenlimit**: bis **~37,5 MB** Rohdatei (50 MB Base64-Limit).
 
-| Format         | Hinweise                               |
-| -------------- | -------------------------------------- |
-| **PNG**        | Am besten für Screenshots und Grafiken |
-| **JPG / JPEG** | Am besten für Fotos                    |
-| **BMP**        | Unkomprimiert, volle Qualität          |
-| **WebP**       | Modernes Webformat, kleinere Dateien   |
+## Ablauf
 
-Maximale Dateigröße: **50 MB**. Für optimale Ergebnisse verwenden Sie klare, gut ausgeleuchtete Bilder mit lesbarem Text.
-
-## Text aus einem Bild extrahieren
-
-1. Öffnen Sie die Seite **[Bild in Text](/de/image-to-text)**.
-2. Laden Sie ein Bild hoch — per Drag-and-Drop oder Klick zum Durchsuchen.
-3. Wählen Sie eine **Zielsprache**, falls Sie nach der Extraktion übersetzen möchten.
-4. Klicken Sie auf **Bild in Text** — die KI-OCR verarbeitet das Bild.
-5. Die **OCR-Workbench** öffnet sich mit dem extrahierten Text.
-6. Überprüfen, bearbeiten, bei Bedarf übersetzen und exportieren.
-
-## Häufige Anwendungsfälle
-
-- **Foto-OCR** — machen Sie ein Foto von einem Dokument, Whiteboard, Beleg oder Schild und extrahieren Sie den Text
-- **Screenshot-OCR** — extrahieren Sie Text aus UI-Screenshots, Social-Media-Posts, Fehlermeldungen oder Chat-Verläufen
-- **OCR für gescannte Dokumente** — digitalisieren Sie eine einzelne gescannte Seite in ein editierbares Format
+1. Öffnen Sie [Bild in Text](/de/image-to-text) und melden Sie sich an.
+2. Laden Sie ein scharfes Bild hoch und wählen Sie die Zielsprache.
+3. Starten Sie die Cloud-OCR.
+4. Laden Sie **Word (DOCX, Standard)** oder **PDF** herunter und prüfen Sie wichtige Werte.
 
 ## Ausgabeformate
 
-| Format       | Am besten für                                        |
-| ------------ | ---------------------------------------------------- |
-| **TXT**      | Plaintext, Kopieren & Einfügen, einfache Bearbeitung |
-| **DOCX**     | Microsoft Word, formatierte Dokumente                |
+| Format | Geeignet für |
+| --- | --- |
+| **Word (.docx, Standard)** | Weiterbearbeitung von erkanntem Text und Tabellen |
+| **PDF (optional)** | Archivierung und Ansicht |
 
-## Sprachunterstützung
+## Prüfung & Aufbewahrung
 
-KI-OCR erkennt die Textsprache im Bild automatisch. Unterstützte Sprachen: Englisch, Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Koreanisch, Russisch, Griechisch, Italienisch und mehr. Nach der Extraktion können Sie den Text aus der Workbench in jede unterstützte Sprache übersetzen.
+Aufträge sind pro Konto isoliert; gespeicherte Dateien in Cloudflare R2 laufen nach **7 Tagen** automatisch ab ([Sicherheit](/de/security)).
 
-## Preise und Credits
+## Weiterführende Anleitungen
 
-Für die Konvertierung ist eine Anmeldung erforderlich. Startguthaben kann verfügbar sein, wenn es in der aktuellen Produktkonfiguration aktiviert ist. Jedes verarbeitete Bild verbraucht Credits gemäß der aktuellen Preisgestaltung; den aktuellen Stand sehen Sie unter Einstellungen → Credits.
-
-Weitere Details finden Sie auf der **[Preisseite](/de/pricing)**.
-
-## Tipps für beste Ergebnisse
-
-- Verwenden Sie **gut ausgeleuchtete, scharfe Bilder** — vermeiden Sie Unschärfe oder starke Schatten
-- Der Text sollte **etwa waagerecht** und in Bildschirmgröße lesbar sein
-- Bei Handschrift liefert ein klarer Druckschriftstil bessere Ergebnisse als Schreibschrift
-- Schneiden Sie nach Möglichkeit auf den **Textbereich** zu, um Verarbeitungsrauschen zu reduzieren
-
-## Verwandte Funktionen
-
-- **[PDF in Text](/de/docs/pdf-to-text)** — Text aus mehrseitigen PDF-Dokumenten extrahieren
-- **[OCR-Workbench](/de/docs/ocr-workbench)** — OCR-Ergebnisse bearbeiten, übersetzen und exportieren
-- **[PDF Translate](/de/docs/upload)** — PDFs mit originalem Layout übersetzen
+- [Anleitung: PDF in Text](/de/docs/pdf-to-text)
+- [Anleitung: PDF- & OCR-Übersetzung](/de/docs/ocr-workbench)
+- [Leitfaden zum Hochladen](/de/docs/upload)

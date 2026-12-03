@@ -1,65 +1,35 @@
 ---
-title: Image en Texte
-description: >-
-  Extrayez le texte des images avec l'OCR IA. Prend en charge PNG, JPG, BMP et WebP. Transformez vos photos, captures d'écran et documents numérisés en texte éditable.
+title: "Guide image en texte — OCR pour photos et captures"
+description: "Comment reconnaître le texte d’images PNG, JPG, WebP et BMP par OCR cloud et exporter vers Word (DOCX) ou PDF dans 10 langues."
 ---
 
-## Aperçu
+**Image en texte** extrait le texte modifiable de photos, captures d’écran et pages numérisées par OCR cloud dans 10 langues.
 
-**Image en Texte** extrait le texte de toute image grâce à l'OCR IA. Téléversez une photo, une capture d'écran ou une page numérisée et obtenez du texte éditable en quelques secondes. Exportez en DOCX / PDF, puis traduisez ou peaufinez dans l'éditeur de l'atelier.
+## Formats pris en charge et limites
 
-## Formats d'image pris en charge
+- **Formats** : PNG, JPG / JPEG, WebP et BMP.
+- **Taille maximale** : environ **37,5 Mo** brut (50 Mo en Base64).
 
-| Format         | Notes                                             |
-| -------------- | ------------------------------------------------- |
-| **PNG**        | Idéal pour les captures d'écran et les graphiques |
-| **JPG / JPEG** | Idéal pour les photos                             |
-| **BMP**        | Sans compression, qualité maximale                |
-| **WebP**       | Format web moderne, fichiers plus légers          |
+## Étapes
 
-Taille maximale : **50 Mo**. Pour des résultats optimaux, utilisez des images nettes et bien éclairées où le texte est lisible.
-
-## Comment extraire du texte d'une image
-
-1. Allez sur la page **[Image en Texte](/fr/image-to-text)**.
-2. Téléversez une image — glissez-déposez ou cliquez pour parcourir.
-3. Choisissez une **langue cible** si vous prévoyez de traduire après extraction.
-4. Cliquez sur **Image en Texte** — l'OCR IA traite l'image.
-5. L'**atelier OCR** s'ouvre avec le texte extrait.
-6. Révisez, modifiez, traduisez si nécessaire, puis exportez.
-
-## Cas d'usage courants
-
-- **OCR photo** — prenez une photo d'un document, tableau blanc, reçu ou panneau et extrayez son texte
-- **OCR capture d'écran** — extrayez le texte de captures d'interface, publications réseaux sociaux, messages d'erreur ou historiques de chat
-- **OCR document numérisé** — numérisez une page scannée en format éditable
+1. Ouvrez [Image en texte](/fr/image-to-text) et connectez-vous.
+2. Importez une image nette et sélectionnez la langue cible.
+3. Lancez l’OCR cloud.
+4. Téléchargez le résultat en **Word (DOCX par défaut)** ou **PDF** et vérifiez les chiffres importants.
 
 ## Formats de sortie
 
-| Format       | Idéal pour                                            |
-| ------------ | ----------------------------------------------------- |
-| **TXT**      | Texte brut, copier-coller, édition simple             |
-| **DOCX**     | Microsoft Word, documents formatés                    |
+| Format | Usage recommandé |
+| --- | --- |
+| **Word (.docx, par défaut)** | Copier et modifier le texte et les tableaux reconnus |
+| **PDF (optionnel)** | Archiver le résultat mis en page |
 
-## Langues prises en charge
+## Vérification et conservation
 
-L'OCR IA détecte automatiquement la langue du texte dans l'image. Langues prises en charge : anglais, chinois, espagnol, français, allemand, japonais, coréen, russe, grec, italien et plus. Après extraction, traduisez le texte dans n'importe quelle langue prise en charge depuis l'atelier.
+Les tâches sont isolées par compte. Les objets stockés dans Cloudflare R2 sont supprimés automatiquement au bout de **7 jours** ([Sécurité](/fr/security)).
 
-## Tarifs et crédits
+## Guides associés
 
-La connexion est obligatoire pour convertir des images. Des crédits de démarrage peuvent être disponibles s'ils sont activés dans la configuration actuelle du produit. Chaque image consomme des crédits au tarif en vigueur ; consultez le coût et le solde dans Paramètres → Crédits.
-
-Consultez la **[page Tarifs](/fr/pricing)** pour plus de détails.
-
-## Conseils pour de meilleurs résultats
-
-- Utilisez des **images nettes et bien éclairées** — évitez le flou ou les ombres marquées
-- Le texte doit être **à peu près horizontal** et lisible à la taille d'écran
-- Pour l'écriture manuscrite, un style d'imprimerie clair donne de meilleurs résultats que l'écriture cursive
-- Recadrez si possible sur la **zone de texte** pour réduire le bruit de traitement
-
-## Fonctionnalités associées
-
-- **[PDF en Texte](/fr/docs/pdf-to-text)** — extrayez le texte de documents PDF de plusieurs pages
-- **[Atelier OCR](/fr/docs/ocr-workbench)** — modifiez, traduisez et exportez les résultats OCR
-- **[PDF Translate](/fr/docs/upload)** — traduisez des PDFs en conservant la mise en page d'origine
+- [Guide PDF en texte](/fr/docs/pdf-to-text)
+- [Guide de traduction PDF et OCR](/fr/docs/ocr-workbench)
+- [Guide de téléversement](/fr/docs/upload)

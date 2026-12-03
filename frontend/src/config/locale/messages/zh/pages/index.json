@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "PDF 在线翻译（保留原排版）— 扫描件翻译、PDF 转 Word 与本地工具",
-    "description": "在线翻译电子版与扫描件 PDF，支持 10 种语言互译，默认导出可编辑 Word（DOCX）或保留版式 PDF；同时提供 PDF 转 Word/Excel 及浏览器本地免费合并、压缩、拆分工具。",
+    "title": "在线 PDF 工作区 — AI 翻译、格式转换与本地工具",
+    "description": "一站式 PDF 工作区：10 语种电子/扫描 PDF 翻译（Word/PDF 导出）、PDF 转 Excel，及免上传浏览器本地合并、压缩与拆分。",
     "keywords": "PDF在线翻译,扫描件PDF翻译,PDF转Word,PDF合并,PDF压缩,PDF拆分,PDF页面整理"
   },
   "page": {
@@ -178,7 +178,7 @@
           },
           {
             "question": "PDF 翻译默认导出什么格式？",
-            "answer": "默认导出可编辑的 Word（DOCX），方便继续排版与修改；你也可以在提交前切换为保留原排版的 PDF，并自由开关「翻译文档内图片」。"
+            "answer": "默认导出可编辑的 Word（DOCX），方便继续排版与修改；你也可以在提交前切换为尽力保留版式的 PDF，并自由开关「翻译文档内图片」。"
           },
           {
             "question": "PDF 压缩应该选哪种模式？",

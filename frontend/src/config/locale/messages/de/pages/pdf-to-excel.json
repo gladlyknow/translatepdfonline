@@ -57,7 +57,7 @@
   "exploreImageToTextLabel": "Bild in Text",
   "exploreImageToTextDesc": "Extrahieren Sie Klartext aus jedem Bild mit KI-OCR.",
   "explorePdfToTextLabel": "PDF in Text",
-  "explorePdfToTextDesc": "Extrahieren Sie auswählbaren Text aus jeder PDF-Datei.",
+  "explorePdfToTextDesc": "Extrahieren Sie Text aus digitalen und gescannten PDFs.",
   "exploreTranslateLabel": "PDF-Übersetzung",
   "exploreTranslateDesc": "Übersetzen Sie PDF-Dokumente in 10 Sprachen.",
   "uploadHint": "PDF hier ablegen oder zum Durchsuchen klicken",

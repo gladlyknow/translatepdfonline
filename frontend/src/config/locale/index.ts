@@ -60,7 +60,6 @@ export const localeMessagesPaths = [
   'pages/pdf-to-text',
   'pages/image-to-text',
   'pages/jpg-to-word',
-  'pages/photo-to-word',
   'pages/pricing',
   'pages/contract-comparison',
   'pages/ocr-translator',

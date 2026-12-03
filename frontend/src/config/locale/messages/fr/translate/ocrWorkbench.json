@@ -147,5 +147,6 @@
   "historySignInBtn": "Se connecter",
   "deleteTaskFailed": "Échec de la suppression. Veuillez réessayer.",
   "invalidPageRangeError": "Plage de pages invalide. Indiquez une page (ex. 5) ou une plage (ex. 1-10).",
-  "mobilePdfPreviewHint": "Si l’aperçu ne défile pas sur mobile, ouvrez-le dans un nouvel onglet."
+  "mobilePdfPreviewHint": "Si l’aperçu ne défile pas sur mobile, ouvrez-le dans un nouvel onglet.",
+  "targetPlaceholder": "Choisir la langue cible"
 }

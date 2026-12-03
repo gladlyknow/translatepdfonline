@@ -147,5 +147,6 @@
   "historySignInBtn": "로그인",
   "deleteTaskFailed": "작업을 삭제하지 못했습니다. 다시 시도해 주세요.",
   "invalidPageRangeError": "페이지 범위 형식이 올바르지 않습니다. 단일 페이지(예: 5) 또는 범위(예: 1-10)로 입력하세요.",
-  "mobilePdfPreviewHint": "모바일에서 스크롤이 안 되면 새 탭에서 열어 확인하세요."
+  "mobilePdfPreviewHint": "모바일에서 스크롤이 안 되면 새 탭에서 열어 확인하세요.",
+  "targetPlaceholder": "번역할 언어 선택"
 }

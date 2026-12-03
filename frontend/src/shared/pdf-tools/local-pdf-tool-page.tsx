@@ -74,7 +74,7 @@ export function LocalPdfToolPage({
             <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
               {content.eyebrow}
             </p>
-            <h1 className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h1 className="mt-2.5 text-3xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.15]">
               {content.title}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">

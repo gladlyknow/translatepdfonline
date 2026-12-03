@@ -147,5 +147,6 @@
   "historySignInBtn": "Anmelden",
   "deleteTaskFailed": "Aufgabe konnte nicht gelöscht werden. Bitte erneut versuchen.",
   "invalidPageRangeError": "Ungültiger Seitenbereich. Bitte eine Seite (z. B. 5) oder einen Bereich (z. B. 1-10) eingeben.",
-  "mobilePdfPreviewHint": "Falls die Vorschau mobil nicht scrollt, öffnen Sie sie in einem neuen Tab."
+  "mobilePdfPreviewHint": "Falls die Vorschau mobil nicht scrollt, öffnen Sie sie in einem neuen Tab.",
+  "targetPlaceholder": "Zielsprache wählen"
 }

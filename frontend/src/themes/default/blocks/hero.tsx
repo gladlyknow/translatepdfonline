@@ -63,7 +63,7 @@ export function Hero({
             </Link>
           ) : null}
 
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+          <h1 className="text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance [word-break:auto-phrase] text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.14]">
             {section.title}
           </h1>
 

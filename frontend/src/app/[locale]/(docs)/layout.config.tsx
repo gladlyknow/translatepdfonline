@@ -93,11 +93,26 @@ export function baseOptions(locale: string): BaseLayoutProps {
 
   return {
     links: [
-      { text: labels.home, url: prefix || '/' },
-      { text: labels.translator, url: `${prefix}/ocrtranslator` },
-      { text: labels.merge, url: `${prefix}/merge-pdf` },
-      { text: labels.compress, url: `${prefix}/compress-pdf` },
-      { text: labels.pricing, url: `${prefix}/pricing` },
+      {
+        text: <span className="whitespace-nowrap">{labels.home}</span>,
+        url: prefix || '/',
+      },
+      {
+        text: <span className="whitespace-nowrap">{labels.translator}</span>,
+        url: `${prefix}/ocrtranslator`,
+      },
+      {
+        text: <span className="whitespace-nowrap">{labels.merge}</span>,
+        url: `${prefix}/merge-pdf`,
+      },
+      {
+        text: <span className="whitespace-nowrap">{labels.compress}</span>,
+        url: `${prefix}/compress-pdf`,
+      },
+      {
+        text: <span className="whitespace-nowrap">{labels.pricing}</span>,
+        url: `${prefix}/pricing`,
+      },
     ],
     nav: {
       title: (

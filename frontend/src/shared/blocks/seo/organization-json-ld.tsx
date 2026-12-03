@@ -23,6 +23,7 @@ export function OrganizationJsonLd() {
       height: 512,
     },
     email: 'hello@translatepdfonline.com',
+    foundingDate: '2025',
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -36,7 +37,7 @@ export function OrganizationJsonLd() {
     sameAs: [
       'https://x.com/translatep73025',
       'https://github.com/translatepdfonline',
-      'https://discord.gg/cJnmgtMEZd',
+      'https://discord.com/invite/cJnmgtMEZd',
     ],
   };
 

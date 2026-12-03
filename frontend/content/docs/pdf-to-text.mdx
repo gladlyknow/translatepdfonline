@@ -1,57 +1,36 @@
 ---
-title: PDF to Text
-description: >-
-  Extract text from PDFs using AI OCR — scanned documents, image-based PDFs,
-  and digital files. Export to DOCX / PDF.
+title: "PDF to Text Guide — Extract Editable Content with OCR"
+description: "Learn how to extract editable text from digital and scanned PDFs into Word (DOCX, default) or PDF across 10 languages, including size limits and review tips."
 ---
 
-## Overview
+**PDF to Text** runs cloud OCR on supported digital and scanned PDFs so you can turn non-selectable pages into editable text across 10 languages.
 
-**PDF to Text** extracts text from any PDF using AI-powered OCR. Unlike PDF Translate — which translates text while preserving layout — PDF to Text focuses on getting editable text out of PDFs, especially scanned or image-heavy documents where text cannot be selected.
+## Supported files & limits
 
-## Supported PDF types
+- **Digital PDFs**: documents with an existing text layer
+- **Scanned / image-based PDFs**: pages captured as images requiring OCR
+- **File size limit**: up to **~37.5 MB raw** (50 MB Base64 API ceiling). For larger files, split or compress locally first with [Split PDF](/split-pdf) or [Compress PDF](/compress-pdf).
 
-- **Digital PDFs** — native text layers, extraction is fast and accurate
-- **Scanned / image-based PDFs** — pages are images; AI OCR recognizes text from the visuals
-- **Mixed content** — documents with both digital text and embedded images
+## How it works
 
-Maximum file size: **50 MB**.
-
-## How to extract text from a PDF
-
-1. Go to the **[PDF to Text](/pdf-to-text)** page.
-2. Upload a PDF — drag and drop, or click to browse.
-3. Optionally pick a **target language** if you plan to translate after extraction.
-4. Click **PDF to Text** — the AI OCR pipeline starts.
-5. Wait for processing — the **OCR workbench** opens automatically with live progress.
-6. Review and edit the extracted text in the workbench editor.
-7. Export to your preferred format.
+1. Open the [PDF to Text](/pdf-to-text) page and sign in.
+2. Upload your supported PDF and choose the output language.
+3. Start OCR processing; estimated credits are shown before billing.
+4. Download your **Word (DOCX, default)** or **PDF** result, or open on-demand side-by-side comparison to inspect pages.
 
 ## Output formats
 
-| Format       | Best for                                       |
-| ------------ | ---------------------------------------------- |
-| **TXT**      | Plain text, copy-paste, simple editing         |
-| **DOCX**     | Microsoft Word, formatted documents            |
+| Format | Best for |
+| --- | --- |
+| **Word (.docx, default)** | Editing text, paragraphs, and tables in Microsoft Word or Google Docs |
+| **PDF (optional)** | Reviewing layout-aware pages alongside the original document |
 
-## Language support
+## Verification & retention
 
-AI OCR detects the document language automatically. Supported languages include English, Chinese, Spanish, French, German, Japanese, Korean, Russian, Greek, Italian, and more. After extraction, the built-in translation engine can translate the text into any of these languages directly in the workbench.
+Sign-in and account credits are required. Complex tables, dense multi-column layouts, stamps, and handwriting should always be reviewed against the original PDF. Uploaded files and generated outputs in Cloudflare R2 are scheduled for automatic deletion after **7 days** and can be removed manually anytime from History (see [Security & Data Handling](/security)).
 
-## Pricing and credits
+## Related guides
 
-Sign-in is required. Starter credits may be available when enabled in the current product configuration. The current cost and limits are shown in the pricing and credit screens before processing.
-
-See the **[Pricing](/pricing)** page for current credit packs and subscription plans.
-
-## Tips for best results
-
-- Use **clear, high-resolution scans** — 150 DPI or higher works best
-- Ensure text is **legible and well-lit** in the source document
-- For mixed-language documents, the AI auto-detects the dominant language
-
-## Related features
-
-- **[Image to Text](/docs/image-to-text)** — extract text from photos, screenshots, and single images
-- **[OCR Workbench](/docs/ocr-workbench)** — fine-tune OCR results, translate, and export
-- **[PDF Translate](/docs/upload)** — translate entire PDFs with layout preservation
+- [Image to Text Guide](/docs/image-to-text)
+- [OCR & Document Translation Guide](/docs/ocr-workbench)
+- [Upload & Preparation Guide](/docs/upload)

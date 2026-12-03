@@ -57,7 +57,7 @@
   "exploreImageToTextLabel": "画像をテキストに変換",
   "exploreImageToTextDesc": "AI OCRで任意の画像からプレーンテキストを抽出します。",
   "explorePdfToTextLabel": "PDFをテキストに変換",
-  "explorePdfToTextDesc": "任意のPDFファイルから選択可能なテキストを抽出します。",
+  "explorePdfToTextDesc": "デジタル・スキャン PDF から編集可能な文字を抽出します。",
   "exploreTranslateLabel": "PDF翻訳",
   "exploreTranslateDesc": "PDF文書を10言語に翻訳します。",
   "uploadHint": "PDFをここにドロップするか、クリックして参照",
