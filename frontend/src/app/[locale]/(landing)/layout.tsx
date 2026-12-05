@@ -1,16 +1,17 @@
 import { Fragment, ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { getThemeLayout } from '@/core/theme';
 import { withRegisteredToolsNavigation } from '@/config/pdf-tool-registry';
 import { TRANSLATE_PRIMARY_PRICE_GRADIENT_CLASSNAME } from '@/config/translate-ui';
-import { LocaleDetector, TopBanner } from '@/shared/blocks/common';
+import { LocaleDetector } from '@/shared/blocks/common/locale-detector';
+import { TopBanner } from '@/shared/blocks/common/top-banner';
 import { cn } from '@/shared/lib/utils';
 import { getAllConfigs } from '@/shared/models/config';
 import {
   Footer as FooterType,
   Header as HeaderType,
 } from '@/shared/types/blocks/landing';
+import Layout from '@/themes/default/layouts/landing';
 
 function landingTopBannerPromoText(
   t: {
@@ -56,8 +57,6 @@ export default async function LandingLayout({
   const t = await getTranslations({ locale, namespace: 'landing' });
   const configs = await getAllConfigs();
   const initialCredits = getEnabledInitialCredits(configs);
-
-  const Layout = await getThemeLayout('landing');
 
   const header = withRegisteredToolsNavigation(
     t.raw('header') as HeaderType,

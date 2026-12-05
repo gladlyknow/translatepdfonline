@@ -1,12 +1,3 @@
-import { LazyImage } from '@/shared/blocks/common';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/shared/components/ui/carousel';
-import { resolveImageAlt } from '@/shared/lib/image-alt';
 import { cn } from '@/shared/lib/utils';
 import { Section } from '@/shared/types/blocks/landing';
 
@@ -17,7 +8,7 @@ export function FeaturesStep({
   section: Section;
   className?: string;
 }) {
-  const useCarousel = Boolean(section.carousel);
+  const useCarousel = false;
   const items = section.items ?? [];
   const stepGridClass =
     items.length > 4
@@ -57,55 +48,10 @@ export function FeaturesStep({
           ) : null}
         </div>
 
-        {useCarousel ? (
-          <div className="relative mx-auto mt-10 max-w-5xl px-10 md:px-14">
-            <Carousel opts={{ loop: true, align: 'start' }} className="w-full">
-              <CarouselContent>
-                {items.map((item, idx) => (
-                  <CarouselItem key={idx}>
-                    <div className="space-y-4 rounded-xl border border-border bg-card p-6">
-                      <div className="flex items-baseline gap-3">
-                        <span className="font-mono text-xs font-semibold text-muted-foreground">
-                          0{idx + 1}
-                        </span>
-                        <h3 className="text-base font-semibold text-foreground">
-                          {item.title}
-                        </h3>
-                      </div>
-                      {item.image?.src ? (
-                        <div className="flex min-h-[120px] items-center justify-center rounded-lg border border-border/60 bg-muted/40 p-3">
-                          <LazyImage
-                            src={item.image.src}
-                            alt={resolveImageAlt(
-                              item.image.alt,
-                              item.title || 'Step'
-                            )}
-                            width={item.image.width ?? 960}
-                            height={item.image.height ?? 600}
-                            className="max-h-[min(48vh,420px)] w-auto max-w-full object-contain"
-                          />
-                        </div>
-                      ) : null}
-                      <p className="text-sm leading-6 text-muted-foreground">
-                        {item.description}
-                      </p>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="left-0 md:left-1" />
-              <CarouselNext className="right-0 md:right-1" />
-            </Carousel>
-          </div>
-        ) : null}
-
         {!useCarousel ? (
           <div className={cn('mt-10 grid gap-6', stepGridClass)}>
             {items.map((item, idx) => (
-              <div
-                className="border-t border-border pt-5"
-                key={idx}
-              >
+              <div className="border-t border-border pt-5" key={idx}>
                 <span className="font-mono text-xs font-medium text-muted-foreground">
                   0{idx + 1}
                 </span>

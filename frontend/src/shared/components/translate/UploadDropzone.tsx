@@ -395,7 +395,7 @@ export function UploadDropzone({
                 </span>
                 <span
                   className={`text-center text-xs ${
-                    heroDark ? 'text-zinc-400' : 'text-muted-foreground/80'
+                    heroDark ? 'text-zinc-300' : 'text-muted-foreground'
                   }`}
                 >
                   {heroHint || tHome('heroLanguagesHint')}

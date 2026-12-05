@@ -1,12 +1,13 @@
 import { ReactNode } from 'react';
 
-import { getThemeBlock } from '@/core/theme';
 import { TranslateHistoryDrawerProvider } from '@/shared/contexts/translate-history-drawer';
 import {
   Footer as FooterType,
   Header as HeaderType,
 } from '@/shared/types/blocks/landing';
+import { Footer } from '../blocks/footer';
 import { FooterWithTranslateBehavior } from '../blocks/FooterWithTranslateBehavior';
+import { Header } from '../blocks/header';
 import { HeaderWithTranslateBehavior } from '../blocks/HeaderWithTranslateBehavior';
 
 export default async function LandingLayout({
@@ -18,9 +19,6 @@ export default async function LandingLayout({
   header: HeaderType;
   footer: FooterType;
 }) {
-  const Header = await getThemeBlock('header');
-  const Footer = await getThemeBlock('footer');
-
   return (
     <TranslateHistoryDrawerProvider>
       <div className="flex min-h-screen w-full flex-col">

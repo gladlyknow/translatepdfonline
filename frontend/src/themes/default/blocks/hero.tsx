@@ -1,14 +1,11 @@
-'use client';
-
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
 
 import {
   TRANSLATE_PRIMARY_CTA_CLASSNAME,
   TRANSLATE_SECONDARY_OUTLINE_CTA_CLASSNAME,
 } from '@/config/translate-ui';
 import { Link } from '@/core/i18n/navigation';
-import { SmartIcon } from '@/shared/blocks/common';
+import { SmartIcon } from '@/shared/blocks/common/smart-icon';
 import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/lib/utils';
 import { Section } from '@/shared/types/blocks/landing';
@@ -20,6 +17,13 @@ function responsiveSrcset(src: string): string | undefined {
   return `${m[1]}-672${m[2]} 672w, ${src} 1000w, ${m[1]}-1344${m[2]} 1344w`;
 }
 
+function responsiveSmallSrc(src: string): string {
+  if (!src || src.startsWith('http')) return src;
+  const m = src.match(/^(.*?)(\.\w+)$/);
+  if (!m) return src;
+  return `${m[1]}-672${m[2]}`;
+}
+
 export function Hero({
   section,
   className,
@@ -27,7 +31,6 @@ export function Hero({
   section: Section;
   className?: string;
 }) {
-  const tHome = useTranslations('translate.home');
   const isTranslateWorkspace = section.variant === 'translateDark';
   const heroImageAltFallback =
     section.title?.replace(/<[^>]*>/g, '').trim() ||
@@ -138,29 +141,39 @@ export function Hero({
               </div>
 
               {isTranslateWorkspace ? (
-                <img
-                  className="block h-auto w-full max-w-full bg-background"
-                  src={previewSrc}
-                  srcSet={responsiveSrcset(previewSrc)}
-                  sizes="(max-width: 768px) 100vw, 1024px"
-                  width={previewWidth}
-                  height={previewHeight}
-                  alt={previewAlt}
-                  fetchPriority="high"
-                  decoding="async"
-                />
+                <div
+                  className="w-full bg-background"
+                  style={{ aspectRatio: `${previewWidth} / ${previewHeight}` }}
+                >
+                  <img
+                    className="block h-full w-full object-cover bg-background"
+                    src={responsiveSmallSrc(previewSrc)}
+                    srcSet={responsiveSrcset(previewSrc)}
+                    sizes="(max-width: 768px) calc(100vw - 32px), 1000px"
+                    width={previewWidth}
+                    height={previewHeight}
+                    alt={previewAlt}
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
               ) : (
-                <Image
-                  className="block h-auto w-full bg-background"
-                  src={previewSrc}
-                  alt={previewAlt}
-                  width={previewWidth}
-                  height={previewHeight}
-                  sizes="(max-width: 768px) 100vw, 1024px"
-                  loading="eager"
-                  fetchPriority="high"
-                  unoptimized={previewSrc.startsWith('http')}
-                />
+                <div
+                  className="w-full bg-background"
+                  style={{ aspectRatio: `${previewWidth} / ${previewHeight}` }}
+                >
+                  <Image
+                    className="block h-full w-full object-cover bg-background"
+                    src={previewSrc}
+                    alt={previewAlt}
+                    width={previewWidth}
+                    height={previewHeight}
+                    sizes="(max-width: 768px) calc(100vw - 32px), 1000px"
+                    loading="eager"
+                    fetchPriority="high"
+                    unoptimized={previewSrc.startsWith('http')}
+                  />
+                </div>
               )}
             </div>
           </div>

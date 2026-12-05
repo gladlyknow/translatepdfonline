@@ -62,6 +62,18 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(dest, 308);
   }
 
+  // 博客仅维护英文规范版：非默认语言前缀的 /{locale}/blog 及 /{locale}/blog/*
+  // 统一 308 永久重定向至 /blog 与 /blog/*，消除 GSC 中历史收录的 404 / noindex 冲突并回流权重。
+  if (
+    hasLocalePrefix &&
+    segments[0] !== routing.defaultLocale &&
+    headPath === 'blog'
+  ) {
+    const rest = segments.slice(1).join('/');
+    const dest = new URL(`/${rest}${request.nextUrl.search}`, request.url);
+    return NextResponse.redirect(dest, 308);
+  }
+
   // 已删除的历史路径（旧版 landing 页）一律返回 410 Gone。
   // 否则 next-intl 会重定向到字面量 `/:locale*`（→404）或 locale 首页（Google 判软 404）
   if (

@@ -1,4 +1,4 @@
-import { getThemeBlock } from '@/core/theme';
+import { PageDetail } from '../blocks/page-detail';
 
 export default async function StaticPage({
   locale,
@@ -14,7 +14,5 @@ export default async function StaticPage({
     content?: string;
   };
 }) {
-  const PageDetail = await getThemeBlock('page-detail');
-
   return <PageDetail post={post} />;
 }

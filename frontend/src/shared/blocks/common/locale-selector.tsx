@@ -85,19 +85,22 @@ export function LocaleSelector({ type = 'icon' }: LocaleSelectorProps) {
   return (
     <details ref={detailsRef} className="group/locale relative">
       <summary
-        aria-label="Switch language"
         className={cn(
           'inline-flex h-9 cursor-pointer list-none items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden',
           type === 'button' && 'border border-border bg-background px-3 text-foreground'
         )}
       >
-        <Globe className="size-3.5 shrink-0" />
+        <Globe className="size-3.5 shrink-0" aria-hidden />
+        <span className="sr-only">Switch language: </span>
         <span>
           {type === 'button'
             ? localeNames[currentLocale]
             : (LOCALE_SHORT_CODES[currentLocale] ?? currentLocale.toUpperCase())}
         </span>
-        <ChevronDown className="size-3 text-muted-foreground/80 transition-transform duration-150 group-open/locale:rotate-180" />
+        <ChevronDown
+          aria-hidden
+          className="size-3 text-muted-foreground/80 transition-transform duration-150 group-open/locale:rotate-180"
+        />
       </summary>
 
       <div className="absolute right-0 z-50 mt-1.5 w-44 rounded-lg border border-border bg-popover p-1 shadow-md">

@@ -1,6 +1,7 @@
 import { defaultLocale, localeNames, locales } from '@/config/locale';
 import { Link } from '@/core/i18n/navigation';
-import { BrandLogo, Copyright } from '@/shared/blocks/common';
+import { BrandLogo } from '@/shared/blocks/common/brand-logo';
+import { Copyright } from '@/shared/blocks/common/copyright';
 import { SmartIcon } from '@/shared/blocks/common/smart-icon';
 import { cn } from '@/shared/lib/utils';
 import { NavItem } from '@/shared/types/blocks/common';
@@ -127,7 +128,7 @@ export function Footer({ footer }: { footer: FooterType }) {
         <div className="mt-10 border-t border-border/70 pt-6">
           <nav
             aria-label="Languages"
-            className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground"
           >
             {locales.map((loc) => {
               const href = loc === defaultLocale ? '/' : `/${loc}`;
@@ -137,7 +138,7 @@ export function Footer({ footer }: { footer: FooterType }) {
                   href={href}
                   hrefLang={loc}
                   lang={loc}
-                  className="transition-colors hover:text-foreground"
+                  className="inline-flex min-h-8 items-center rounded px-1.5 py-1 transition-colors hover:text-foreground"
                 >
                   {localeNames[loc]}
                 </a>
@@ -161,13 +162,13 @@ export function Footer({ footer }: { footer: FooterType }) {
             </div>
 
             {footer.agreement?.items?.length ? (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
                 {footer.agreement.items.map((item: NavItem, index: number) => (
                   <Link
                     key={index}
                     href={item.url || '/'}
                     target={item.target || '_self'}
-                    className="transition-colors hover:text-foreground"
+                    className="inline-flex min-h-8 items-center py-1 transition-colors hover:text-foreground"
                   >
                     {item.title || ''}
                   </Link>

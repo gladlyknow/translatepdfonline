@@ -582,6 +582,7 @@ export function OrganizePdfToolClient({
         type="file"
         accept="application/pdf,.pdf"
         onChange={onSelect}
+        aria-label={content.chooseFile}
         className="sr-only"
       />
       {!file && error ? (

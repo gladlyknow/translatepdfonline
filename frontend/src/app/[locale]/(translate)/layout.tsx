@@ -2,12 +2,12 @@ import type { ReactNode } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
-import { getThemeBlock } from '@/core/theme';
 import { withRegisteredToolsNavigation } from '@/config/pdf-tool-registry';
 import type {
   Footer as FooterType,
   Header as HeaderType,
 } from '@/shared/types/blocks/landing';
+import { Footer } from '@/themes/default/blocks/footer';
 import { FooterWithTranslateBehavior } from '@/themes/default/blocks/FooterWithTranslateBehavior';
 import { Header } from '@/themes/default/blocks/header';
 
@@ -25,7 +25,6 @@ export default async function TranslateGroupLayout({
     t.raw('header') as HeaderType,
     locale
   );
-  const Footer = await getThemeBlock('footer');
 
   return (
     <ScopedIntlProvider namespaces={['translate']}>

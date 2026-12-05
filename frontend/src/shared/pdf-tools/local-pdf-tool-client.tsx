@@ -237,6 +237,7 @@ export function LocalPdfToolClient({ kind, content, privacyNote }: Props) {
               accept="application/pdf,.pdf"
               multiple={kind === 'merge'}
               onChange={onSelect}
+              aria-label={content.chooseFiles}
               className="sr-only"
             />
           </div>

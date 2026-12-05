@@ -6,8 +6,12 @@ import { Brand as BrandType } from '@/shared/types/blocks/common';
 
 export function BrandLogo({ brand }: { brand: BrandType }) {
   const rawSrc = brand.logo?.src ?? '';
-  const logoSrc =
+  const normalizedSrc =
     !rawSrc || rawSrc === '/brand/tpdf.svg' ? '/brand/logo.webp' : rawSrc;
+  // 顶栏与页脚展示尺寸仅 30x30px，使用 64x64 轻量化 WebP（~1.5 KB 替代 16 KB 原图）；
+  // /brand/logo.webp 原图继续保留给 favicon / OG / GSC 契约使用。
+  const logoSrc =
+    normalizedSrc === '/brand/logo.webp' ? '/brand/logo-64.webp' : normalizedSrc;
   const isSvg = logoSrc.endsWith('.svg');
   const unoptimized = isSvg || logoSrc.startsWith('http');
   const logoAlt = brand.logo?.alt || brand.title || 'TranslatePDFOnline';

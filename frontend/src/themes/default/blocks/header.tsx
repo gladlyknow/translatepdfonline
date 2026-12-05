@@ -3,13 +3,11 @@
 import { Fragment, useState } from 'react';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
-import {
-  BrandLogo,
-  LocaleSelector,
-  SignUser,
-  SmartIcon,
-  ThemeToggler,
-} from '@/shared/blocks/common';
+import { BrandLogo } from '@/shared/blocks/common/brand-logo';
+import { LocaleSelector } from '@/shared/blocks/common/locale-selector';
+import { SmartIcon } from '@/shared/blocks/common/smart-icon';
+import { ThemeToggler } from '@/shared/blocks/common/theme-toggler';
+import { SignUser } from '@/shared/blocks/sign/sign-user';
 import { useTranslateHistoryDrawerOptional } from '@/shared/contexts/translate-history-drawer';
 import { cn } from '@/shared/lib/utils';
 import { NavItem } from '@/shared/types/blocks/common';

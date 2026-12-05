@@ -275,6 +275,7 @@ export function SplitPdfToolClient({
             type="file"
             accept="application/pdf,.pdf"
             onChange={onSelect}
+            aria-label={content.chooseFile}
             className="sr-only"
           />
 
