@@ -34,6 +34,17 @@ type SpecLabels = {
   colScenario: string;
   colBehavior: string;
   colNote: string;
+  workspaceLinksHeading: string;
+  links: {
+    ocr: string;
+    merge: string;
+    compress: string;
+    split: string;
+    organize: string;
+    pricing: string;
+    about: string;
+    security: string;
+  };
 };
 
 const LABELS: Record<string, SpecLabels> = {
@@ -54,6 +65,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Document source',
     colBehavior: 'Processing mechanism',
     colNote: 'Verification checkpoint',
+    workspaceLinksHeading: 'Local PDF Tools & Trust Resources',
+    links: {
+      ocr: 'OCR PDF Translator',
+      merge: 'Merge PDF',
+      compress: 'Compress PDF',
+      split: 'Split PDF',
+      organize: 'Organize PDF',
+      pricing: 'Pricing',
+      about: 'About',
+      security: 'Security',
+    },
   },
   zh: {
     heading: '技术规格与处理边界',
@@ -72,6 +94,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: '文档来源类型',
     colBehavior: '识别与转换机制',
     colNote: '交付前复核建议',
+    workspaceLinksHeading: '本地 PDF 工具与安全信任入口',
+    links: {
+      ocr: 'PDF OCR 翻译',
+      merge: '合并 PDF',
+      compress: '压缩 PDF',
+      split: '拆分 PDF',
+      organize: '页面排序',
+      pricing: '定价方案',
+      about: '关于我们',
+      security: '安全与数据',
+    },
   },
   es: {
     heading: 'Especificaciones técnicas y límites de procesamiento',
@@ -90,6 +123,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Tipo de origen',
     colBehavior: 'Mecanismo',
     colNote: 'Punto de revisión',
+    workspaceLinksHeading: 'Herramientas PDF locales y confianza',
+    links: {
+      ocr: 'Traductor PDF OCR',
+      merge: 'Unir PDF',
+      compress: 'Comprimir PDF',
+      split: 'Dividir PDF',
+      organize: 'Organizar PDF',
+      pricing: 'Precios',
+      about: 'Acerca de',
+      security: 'Seguridad',
+    },
   },
   fr: {
     heading: 'Spécifications techniques et limites de traitement',
@@ -108,6 +152,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Source du document',
     colBehavior: 'Mécanisme',
     colNote: 'Vérification conseillée',
+    workspaceLinksHeading: 'Outils PDF locaux et confiance',
+    links: {
+      ocr: 'Traducteur PDF OCR',
+      merge: 'Fusionner PDF',
+      compress: 'Compresser PDF',
+      split: 'Diviser PDF',
+      organize: 'Organiser PDF',
+      pricing: 'Tarifs',
+      about: 'À propos',
+      security: 'Sécurité',
+    },
   },
   de: {
     heading: 'Technische Spezifikationen & Verarbeitungsgrenzen',
@@ -126,6 +181,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Dokumentquelle',
     colBehavior: 'Verarbeitung',
     colNote: 'Prüfhinweis',
+    workspaceLinksHeading: 'Lokale PDF-Tools & Vertrauen',
+    links: {
+      ocr: 'PDF-OCR-Übersetzer',
+      merge: 'PDF zusammenfügen',
+      compress: 'PDF komprimieren',
+      split: 'PDF teilen',
+      organize: 'PDF organisieren',
+      pricing: 'Preise',
+      about: 'Über uns',
+      security: 'Sicherheit',
+    },
   },
   it: {
     heading: 'Specifiche tecniche e limiti di elaborazione',
@@ -144,6 +210,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Origine documento',
     colBehavior: 'Meccanismo',
     colNote: 'Controllo consigliato',
+    workspaceLinksHeading: 'Strumenti PDF locali e trasparenza',
+    links: {
+      ocr: 'Traduttore PDF OCR',
+      merge: 'Unisci PDF',
+      compress: 'Comprimi PDF',
+      split: 'Dividi PDF',
+      organize: 'Organizza PDF',
+      pricing: 'Prezzi',
+      about: 'Chi siamo',
+      security: 'Sicurezza',
+    },
   },
   ja: {
     heading: '技術仕様と処理境界',
@@ -162,6 +239,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: '原稿タイプ',
     colBehavior: '処理方式',
     colNote: '確認ポイント',
+    workspaceLinksHeading: 'ローカル PDF ツール・信頼性情報',
+    links: {
+      ocr: 'PDF OCR 翻訳',
+      merge: 'PDF 結合',
+      compress: 'PDF 圧縮',
+      split: 'PDF 分割',
+      organize: 'PDF ページ整理',
+      pricing: '料金プラン',
+      about: '運営情報',
+      security: 'セキュリティ',
+    },
   },
   ko: {
     heading: '기술 사양 및 처리 경계',
@@ -180,6 +268,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: '문서 유형',
     colBehavior: '처리 메커니즘',
     colNote: '검수 권장 사항',
+    workspaceLinksHeading: '로컬 PDF 도구 및 신뢰 안내',
+    links: {
+      ocr: 'PDF OCR 번역기',
+      merge: 'PDF 병합',
+      compress: 'PDF 압축',
+      split: 'PDF 분할',
+      organize: 'PDF 페이지 정리',
+      pricing: '요금제',
+      about: '소개',
+      security: '보안 및 데이터',
+    },
   },
   ru: {
     heading: 'Технические характеристики и границы обработки',
@@ -198,6 +297,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Тип исходника',
     colBehavior: 'Механизм',
     colNote: 'Что проверить',
+    workspaceLinksHeading: 'Локальные PDF-инструменты и безопасность',
+    links: {
+      ocr: 'OCR-переводчик PDF',
+      merge: 'Объединить PDF',
+      compress: 'Сжать PDF',
+      split: 'Разделить PDF',
+      organize: 'Упорядочить PDF',
+      pricing: 'Тарифы',
+      about: 'О сервисе',
+      security: 'Безопасность',
+    },
   },
   el: {
     heading: 'Τεχνικές προδιαγραφές & όρια επεξεργασίας',
@@ -216,6 +326,17 @@ const LABELS: Record<string, SpecLabels> = {
     colScenario: 'Πηγή εγγράφου',
     colBehavior: 'Μηχανισμός',
     colNote: 'Σημείο ελέγχου',
+    workspaceLinksHeading: 'Τοπικά εργαλεία PDF & εμπιστοσύνη',
+    links: {
+      ocr: 'Μεταφραστής PDF OCR',
+      merge: 'Συγχώνευση PDF',
+      compress: 'Συμπίεση PDF',
+      split: 'Διαχωρισμός PDF',
+      organize: 'Οργάνωση PDF',
+      pricing: 'Τιμές',
+      about: 'Σχετικά',
+      security: 'Ασφάλεια',
+    },
   },
 };
 
@@ -312,6 +433,62 @@ export function ToolSpecsCard({
             </div>
           </div>
         ) : null}
+
+        <div className="border-t border-border bg-muted/20 px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <span className="font-semibold tracking-wider text-muted-foreground uppercase">
+              {l.workspaceLinksHeading}:
+            </span>
+            <Link
+              href="/ocrtranslator"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.ocr}
+            </Link>
+            <Link
+              href="/merge-pdf"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.merge}
+            </Link>
+            <Link
+              href="/compress-pdf"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.compress}
+            </Link>
+            <Link
+              href="/split-pdf"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.split}
+            </Link>
+            <Link
+              href="/organize-pdf"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.organize}
+            </Link>
+            <Link
+              href="/pricing"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.pricing}
+            </Link>
+            <Link
+              href="/about"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.about}
+            </Link>
+            <Link
+              href="/security"
+              className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+            >
+              {l.links.security}
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

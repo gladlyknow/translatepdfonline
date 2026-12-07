@@ -28,7 +28,9 @@ const interSans = Inter({
   subsets: ['latin', 'latin-ext', 'cyrillic', 'greek'],
   variable: '--font-inter',
   display: 'swap',
-  preload: true,
+  // 关闭 4 个子集（latin/latin-ext/cyrillic/greek）的全局 <link rel="preload">，
+  // 避免在移动端 4G 首屏抢占 Hero LCP 图片带宽（仍通过 @font-face unicode-range 按语种按需加载）。
+  preload: false,
   fallback: ['system-ui', '-apple-system', 'sans-serif'],
 });
 

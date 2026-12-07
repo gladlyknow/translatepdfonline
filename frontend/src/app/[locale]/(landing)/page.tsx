@@ -53,27 +53,6 @@ export default async function LandingPage({
     .map((it: any) => ({ question: it?.question, answer: it?.answer }))
     .filter((it: any) => it.question && it.answer);
 
-  // LCP 图预加载：hero 改为原生 <img srcset> 后，需在 <head> 显式 preload
-  // （用 imagesrcset/imagesizes 匹配 srcset，让浏览器按视口选最优尺寸尽早下载）。
-  const heroImg =
-    (page as any).sections?.hero?.image_invert?.src ||
-    (page as any).sections?.hero?.image?.src ||
-    '';
-  const heroSrcset = (() => {
-    if (!heroImg || heroImg.startsWith('http')) return undefined;
-    const m = heroImg.match(/^(.*?)(\.\w+)$/);
-    if (!m) return undefined;
-    return `${m[1]}-672${m[2]} 672w, ${heroImg} 1000w, ${m[1]}-1344${m[2]} 1344w`;
-  })();
-  // preload 的 href 用 672 变体（移动端默认尺寸）。若用基图 1000px 作 href，
-  // 浏览器会预加载 1000px 并被 <img src=1000> 复用，绕过 srcset 的 672w 选择。
-  const heroImg672 = (() => {
-    if (!heroImg || heroImg.startsWith('http')) return heroImg;
-    const m = heroImg.match(/^(.*?)(\.\w+)$/);
-    if (!m) return heroImg;
-    return `${m[1]}-672${m[2]}`;
-  })();
-
   const sections = page.sections;
   const sectionKeys =
     sections == null
@@ -91,18 +70,10 @@ export default async function LandingPage({
     return <Block key={sectionKey} section={section} />;
   });
 
+  // 注：Hero 内原生 <img fetchPriority="high" srcSet=...> 已由 React 19 自动提升为单条
+  // <link rel="preload" as="image" ...>，不再手写第二条重复 preload。
   return (
     <>
-      {heroSrcset ? (
-        <link
-          rel="preload"
-          as="image"
-          href={heroImg672}
-          imageSrcSet={heroSrcset}
-          imageSizes="(max-width: 768px) calc(100vw - 32px), 1000px"
-          fetchPriority="high"
-        />
-      ) : null}
       <WebSiteJsonLd inLanguage={locale} />
       <HomeFaqJsonLd items={faqItems} inLanguage={locale} />
       {renderedSections}

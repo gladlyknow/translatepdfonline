@@ -4,17 +4,21 @@ import { envConfigs } from '@/config';
 import { defaultLocale } from '@/config/locale';
 import { canonicalSiteOrigin, currentPricingLocales } from '@/config/seo-routes';
 import { ScopedIntlProvider } from '@/core/i18n/scoped-provider';
-import { getThemePage } from '@/core/theme';
 import {
   BreadcrumbJsonLd,
   safeJsonLdStringify,
 } from '@/shared/blocks/seo/breadcrumb-json-ld';
+import { HomeFaqJsonLd } from '@/shared/blocks/seo/home-faq-json-ld';
 import { ORGANIZATION_ID } from '@/shared/blocks/seo/organization-json-ld';
+import {
+  getPricingFaqItems,
+  PricingGuideSection,
+} from '@/shared/blocks/seo/pricing-guide-section';
 import { getMetadata } from '@/shared/lib/seo';
 import { getTranslateCreditsPerPage } from '@/shared/lib/translate-billing';
 import { getCurrentSubscription } from '@/shared/models/subscription';
 import { getUserInfo } from '@/shared/models/user';
-import { DynamicPage } from '@/shared/types/blocks/landing';
+import { Pricing } from '@/themes/default/blocks/pricing';
 
 export const revalidate = 3600;
 
@@ -77,29 +81,13 @@ export default async function PricingPage({
     });
     pricingSection = fallback.raw('page.sections.pricing');
   }
-  pricingSection = applyCurrentCreditRate(
-    pricingSection,
-    getTranslateCreditsPerPage()
-  );
+  const creditsPerPage = getTranslateCreditsPerPage();
+  pricingSection = applyCurrentCreditRate(pricingSection, creditsPerPage);
 
-  // build page sections
-  const page: DynamicPage = {
-    title: t.raw('page.title'),
-    sections: {
-      pricing: {
-        ...pricingSection,
-        data: {
-          currentSubscription,
-        },
-      },
-    },
-  };
-
-  // load page component
-  const Page = await getThemePage('dynamic-page');
   const base = (envConfigs.app_url || canonicalSiteOrigin).replace(/\/+$/, '');
   const homeUrl = locale === defaultLocale ? base : `${base}/${locale}`;
   const pricingUrl = `${homeUrl}/pricing`;
+  const faqItems = getPricingFaqItems(locale, creditsPerPage);
 
   const pricingItems: Array<{
     title?: string;
@@ -150,7 +138,12 @@ export default async function PricingPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(offersJsonLd) }}
       />
-      <Page locale={locale} page={page} />
+      <HomeFaqJsonLd items={faqItems} inLanguage={locale} />
+      <Pricing
+        section={pricingSection}
+        currentSubscription={currentSubscription}
+      />
+      <PricingGuideSection locale={locale} creditsPerPage={creditsPerPage} />
     </ScopedIntlProvider>
   );
 }

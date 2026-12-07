@@ -155,9 +155,9 @@ See the full [API Documentation](/docs/api) and machine-readable [OpenAPI specif
     id: 'local-how-to-work-with-photos-in-word',
     slug: 'how-to-work-with-photos-in-word',
     title:
-      'How to Work with Photos in Word: Insert, Arrange, and Convert Document Photos',
+      'How to Insert, Wrap & Convert Photos in Word (JPG to Editable DOCX Guide)',
     description:
-      'Practical guide to inserting JPG photos in Microsoft Word, configuring text wrapping and captions, compressing image-heavy .docx files, and converting camera photos of documents into editable Word text with OCR.',
+      'Step-by-step guide to inserting JPG photos in Microsoft Word, fixing text wrapping and captions, compressing large .docx files, and converting paper document photos into editable Word text with OCR.',
     categories: 'Image to Word, Document Tips',
     authorName: 'TranslatePDFOnline Editorial Team',
     image: null,

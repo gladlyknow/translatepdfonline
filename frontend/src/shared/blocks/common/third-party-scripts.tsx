@@ -26,16 +26,61 @@ function getEmbeddedConfigs(): Record<string, string> | null {
 
 /**
  * 客户端异步加载第三方营销/分析脚本。
- * 使用 requestIdleCallback 延迟到页面完全渲染后执行，不阻塞 FCP/LCP。
+ * 延后至页面 load 完成且首次用户交互（pointerdown / keydown / scroll / touchstart）
+ * 或 load 后 3.5 秒空闲时再注入，彻底避免抢占首屏 FCP / LCP / TBT。
  */
 export function ThirdPartyScripts() {
   useEffect(() => {
-    if (typeof requestIdleCallback === 'undefined') {
-      const id = setTimeout(() => injectScripts(), 500);
-      return () => clearTimeout(id);
+    let injected = false;
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+    const events: Array<keyof WindowEventMap> = [
+      'pointerdown',
+      'keydown',
+      'scroll',
+      'touchstart',
+    ];
+
+    const cleanupListeners = () => {
+      for (const evt of events) {
+        window.removeEventListener(evt, triggerInject);
+      }
+      window.removeEventListener('load', scheduleAfterLoad);
+      if (fallbackTimer !== undefined) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = undefined;
+      }
+    };
+
+    const triggerInject = () => {
+      if (injected) return;
+      injected = true;
+      cleanupListeners();
+      if (typeof requestIdleCallback !== 'undefined') {
+        requestIdleCallback(() => injectScripts(), { timeout: 2000 });
+      } else {
+        injectScripts();
+      }
+    };
+
+    const scheduleAfterLoad = () => {
+      if (injected || fallbackTimer !== undefined) return;
+      fallbackTimer = setTimeout(triggerInject, 3500);
+    };
+
+    for (const evt of events) {
+      window.addEventListener(evt, triggerInject, {
+        once: true,
+        passive: true,
+      });
     }
-    const id = requestIdleCallback(() => injectScripts());
-    return () => cancelIdleCallback(id);
+
+    if (document.readyState === 'complete') {
+      scheduleAfterLoad();
+    } else {
+      window.addEventListener('load', scheduleAfterLoad, { once: true });
+    }
+
+    return cleanupListeners;
   }, []);
 
   return null;

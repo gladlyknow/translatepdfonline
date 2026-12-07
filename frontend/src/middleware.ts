@@ -62,12 +62,13 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(dest, 308);
   }
 
-  // 博客仅维护英文规范版：非默认语言前缀的 /{locale}/blog 及 /{locale}/blog/*
-  // 统一 308 永久重定向至 /blog 与 /blog/*，消除 GSC 中历史收录的 404 / noindex 冲突并回流权重。
+  // 博客与 API 文档仅维护英文规范版：非默认语言前缀的 /{locale}/blog* 与 /{locale}/docs/api
+  // 统一 308 永久重定向至英文规范路径，消除 GSC 中历史收录的 404 / noindex 冲突并回流权重。
+  const isNonDefaultLocale =
+    hasLocalePrefix && segments[0] !== routing.defaultLocale;
   if (
-    hasLocalePrefix &&
-    segments[0] !== routing.defaultLocale &&
-    headPath === 'blog'
+    isNonDefaultLocale &&
+    (headPath === 'blog' || (headPath === 'docs' && segments[2] === 'api'))
   ) {
     const rest = segments.slice(1).join('/');
     const dest = new URL(`/${rest}${request.nextUrl.search}`, request.url);
