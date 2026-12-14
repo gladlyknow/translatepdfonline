@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 
+import { Link } from '@/core/i18n/navigation';
 import {
   ExploreMoreLinks,
   type ExploreLink,
@@ -89,6 +90,7 @@ export function ConversionToolPageShell({
   faqItems = [],
   exploreHeading,
   exploreLinks,
+  docsLink,
 }: {
   locale: string;
   children: ReactNode;
@@ -104,6 +106,8 @@ export function ConversionToolPageShell({
   faqItems?: ToolFaqItem[];
   exploreHeading: string;
   exploreLinks: ExploreLink[];
+  /** Optional contextual link to the in-depth docs guide. Renders nothing when omitted. */
+  docsLink?: { href: string; label: string };
 }) {
   const stepColsClass =
     steps.length >= 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3';
@@ -240,6 +244,18 @@ export function ConversionToolPageShell({
             </div>
           </div>
         </section>
+      ) : null}
+
+      {docsLink ? (
+        <div className="mx-auto w-full max-w-5xl px-4 pt-10 sm:px-6">
+          <Link
+            href={docsLink.href}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            {docsLink.label}
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </div>
       ) : null}
 
       <ExploreMoreLinks heading={exploreHeading} links={exploreLinks} />

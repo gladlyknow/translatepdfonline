@@ -10,7 +10,7 @@
         "id": "pricing",
         "title": "Prezzi",
         "description": "Pagamento con Creem. {creditsPerPage} crediti per pagina PDF tradotta. Ricarica $5 / 500 crediti in qualsiasi momento.",
-        "footnote_usd": "Tutti i prezzi sono in USD.",
+        "footnote_usd": "Tutti i prezzi sono in USD. La tua banca può convertire l'addebito al cambio del giorno; l'importo finale è quello dell'estratto conto.",
         "footnote_summary": "Gli abbonamenti sono annullabili in qualsiasi momento. Nessun rimborso dopo l’uso dei crediti.",
         "terms_link_text": "Norme complete: Termini di servizio",
         "terms_path": "/terms-of-service",

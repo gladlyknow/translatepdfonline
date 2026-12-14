@@ -10,7 +10,7 @@
         "id": "pricing",
         "title": "Pricing",
         "description": "Pay with Creem. {creditsPerPage} credits per translated PDF page ($5 = 500 credits / ~50 pages). Failed tasks are not charged.",
-        "footnote_usd": "All prices are shown in USD.",
+        "footnote_usd": "All prices are shown in USD. Your bank may convert the charge at its own daily exchange rate; your card statement is the final amount.",
         "footnote_summary": "Subscriptions can be canceled at any time. Purchases are non-refundable once credits have been used.",
         "terms_link_text": "Full policy: Terms of Service",
         "terms_path": "/terms-of-service",

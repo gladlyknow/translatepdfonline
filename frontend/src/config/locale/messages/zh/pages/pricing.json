@@ -10,7 +10,7 @@
         "id": "pricing",
         "title": "定价",
         "description": "通过 Creem 支付。每翻译 1 页消耗 {creditsPerPage} 积分（$5 = 500 积分，约 50 页），失败任务不扣费。",
-        "footnote_usd": "标价单位为美元（USD）。",
+        "footnote_usd": "标价单位为美元（USD）。实际扣款时，银行可能按当日汇率折算为本币，最终金额以银行账单为准。",
         "footnote_summary": "订阅可随时取消。积分一经使用恕不退款。",
         "terms_link_text": "完整政策见《服务条款》",
         "terms_path": "/terms-of-service",

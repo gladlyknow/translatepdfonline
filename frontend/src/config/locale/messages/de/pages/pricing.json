@@ -10,7 +10,7 @@
         "id": "pricing",
         "title": "Preise & Credit-Pakete",
         "description": "Sichere Zahlung über Creem. {creditsPerPage} Credits pro übersetzter PDF-Seite. Einmaliges Guthaben ab 5 $ / 500 Credits jederzeit aufladbar.",
-        "footnote_usd": "Alle Preise sind in USD angegeben.",
+        "footnote_usd": "Alle Preise sind in USD angegeben. Ihre Bank kann den Betrag zum Tageskurs umrechnen; maßgeblich ist der Betrag auf Ihrer Abrechnung.",
         "footnote_summary": "Abonnements können jederzeit gekündigt werden. Verbrauchte Credits sind von einer Erstattung ausgeschlossen.",
         "terms_link_text": "Vollständige Bedingungen: Nutzungsbedingungen",
         "terms_path": "/terms-of-service",

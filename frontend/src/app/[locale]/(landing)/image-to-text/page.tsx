@@ -9,6 +9,7 @@ import {
 } from '@/shared/blocks/conversion-tool-page-shell';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import {
+  getDocsGuideLink,
   getLocalCrossLinks,
   getSecondaryToolMeta,
 } from '@/shared/blocks/seo/converter-specs-i18n';
@@ -91,6 +92,7 @@ export default async function ImageToTextPage({
         ]}
         faqHeading={t('faqHeading')}
         faqItems={faqItems}
+        docsLink={getDocsGuideLink(locale, 'image-to-text')}
         exploreHeading={exploreHeading}
         exploreLinks={[
           {

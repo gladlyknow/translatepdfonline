@@ -11,6 +11,7 @@ import {
 import DocumentCompareClient from '@/shared/blocks/document-compare';
 import { BreadcrumbJsonLd } from '@/shared/blocks/seo/breadcrumb-json-ld';
 import {
+  getDocsGuideLink,
   getLocalCrossLinks,
   getSecondaryToolMeta,
 } from '@/shared/blocks/seo/converter-specs-i18n';
@@ -93,6 +94,7 @@ export default async function ContractComparisonPage({
           { title: t('scopeTitle'), desc: t('scopeBody') },
           { title: t('reviewTitle'), desc: t('reviewBody') },
         ]}
+        docsLink={getDocsGuideLink(locale, 'contract-comparison')}
         exploreHeading={t('exploreMoreHeading')}
         exploreLinks={[
           {

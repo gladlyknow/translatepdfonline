@@ -10,7 +10,7 @@
         "id": "pricing",
         "title": "Precios y planes de créditos",
         "description": "Pago seguro con Creem. {creditsPerPage} créditos por página PDF traducida. Recarga 500 créditos por 5 $ cuando lo necesites.",
-        "footnote_usd": "Todos los precios se muestran en USD.",
+        "footnote_usd": "Todos los precios se muestran en USD. Tu banco puede convertir el cargo al tipo de cambio del día; el importe final es el de tu extracto.",
         "footnote_summary": "Las suscripciones se pueden cancelar en cualquier momento. Los créditos ya utilizados no son reembolsables.",
         "terms_link_text": "Política completa: Términos de servicio",
         "terms_path": "/terms-of-service",

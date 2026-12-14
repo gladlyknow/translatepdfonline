@@ -4,14 +4,13 @@ import {
   indexableDocsSubPaths,
   indexableLandingRoutes,
 } from '@/config/seo-routes';
+import { resolveContentLastmod } from '@/config/seo-lastmod';
 import {
   isLowQualityTestPost,
   LOCAL_BLOG_POSTS,
 } from '@/shared/lib/local-blog-posts';
 import { buildSitemapUrlEntry, wrapSitemap } from '@/shared/lib/sitemap';
 import { getPosts, PostStatus, PostType } from '@/shared/models/post';
-
-const CONTENT_RELEASE_LASTMOD = '2026-12-03';
 
 async function getPublishedBlogPosts(): Promise<
   { slug: string; lastmod: string }[]
@@ -60,7 +59,7 @@ export async function buildSitemapXml(base: string): Promise<string> {
           locale,
           alternateLocales: routeLocales,
           defaultLocale,
-          lastmod: CONTENT_RELEASE_LASTMOD,
+          lastmod: resolveContentLastmod(route.path, locale),
         })
       );
     }
@@ -75,7 +74,7 @@ export async function buildSitemapXml(base: string): Promise<string> {
           locale,
           alternateLocales: locales,
           defaultLocale,
-          lastmod: CONTENT_RELEASE_LASTMOD,
+          lastmod: resolveContentLastmod(`/docs/${subPath}`, locale),
         })
       );
     }

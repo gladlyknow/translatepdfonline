@@ -1806,3 +1806,58 @@ export function getLocalCrossLinks(
     desc: LOCAL_CROSS_COPY[id][loc].desc,
   }));
 }
+
+export type DocsGuideSlug =
+  | 'pdf-to-text'
+  | 'image-to-text'
+  | 'contract-comparison';
+
+const DOCS_GUIDE_LABEL: Record<
+  DocsGuideSlug,
+  Record<SupportedLocale, string>
+> = {
+  'pdf-to-text': {
+    en: 'Read the full PDF to Text guide',
+    zh: '阅读完整的 PDF 转文本指南',
+    es: 'Lee la guía completa de PDF a texto',
+    fr: 'Lire le guide complet PDF vers texte',
+    it: 'Leggi la guida completa PDF in testo',
+    el: 'Διαβάστε τον πλήρη οδηγό PDF σε κείμενο',
+    ja: 'PDF からテキストへの完全ガイドを読む',
+    ko: 'PDF 텍스트 변환 전체 가이드 읽기',
+    de: 'Vollständige Anleitung zu PDF in Text lesen',
+    ru: 'Читать полное руководство: PDF в текст',
+  },
+  'image-to-text': {
+    en: 'Read the full Image to Text guide',
+    zh: '阅读完整的图片转文字指南',
+    es: 'Lee la guía completa de imagen a texto',
+    fr: 'Lire le guide complet image vers texte',
+    it: 'Leggi la guida completa immagine in testo',
+    el: 'Διαβάστε τον πλήρη οδηγό εικόνας σε κείμενο',
+    ja: '画像からテキストへの完全ガイドを読む',
+    ko: '이미지 텍스트 변환 전체 가이드 읽기',
+    de: 'Vollständige Anleitung zu Bild in Text lesen',
+    ru: 'Читать полное руководство: изображение в текст',
+  },
+  'contract-comparison': {
+    en: 'Read the full Document Comparison guide',
+    zh: '阅读完整的文档对比指南',
+    es: 'Lee la guía completa de comparación de documentos',
+    fr: 'Lire le guide complet de comparaison de documents',
+    it: 'Leggi la guida completa al confronto di documenti',
+    el: 'Διαβάστε τον πλήρη οδηγό σύγκρισης εγγράφων',
+    ja: 'ドキュメント比較の完全ガイドを読む',
+    ko: '문서 비교 전체 가이드 읽기',
+    de: 'Vollständige Anleitung zum Dokumentenvergleich lesen',
+    ru: 'Читать полное руководство: сравнение документов',
+  },
+};
+
+/** Contextual link from a tool page to its in-depth docs guide (/docs/<slug>). */
+export function getDocsGuideLink(locale: string, slug: DocsGuideSlug) {
+  return {
+    href: `/docs/${slug}`,
+    label: DOCS_GUIDE_LABEL[slug][safeLocale(locale)],
+  };
+}
