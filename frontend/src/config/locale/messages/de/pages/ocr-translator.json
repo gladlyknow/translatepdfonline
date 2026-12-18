@@ -46,5 +46,6 @@
     "a4": "Ja, für Cloud-Übersetzungen ist eine Anmeldung erforderlich. Dateien werden nach etwa 7 Tagen automatisch gelöscht oder jederzeit manuell im Verlauf."
   },
   "reviewedLabel": "Produktangaben geprüft am 2. Dezember 2026. 10 unterstützte Sprachen.",
-  "guideLink": "Anleitung zur PDF- & OCR-Übersetzung lesen"
+  "guideLink": "Anleitung zur PDF- & OCR-Übersetzung lesen",
+  "uploadGuideLink": "Upload-Limits, Seitenbereiche und Scan-Tipps"
 }

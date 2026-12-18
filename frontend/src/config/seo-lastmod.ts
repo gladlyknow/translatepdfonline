@@ -30,6 +30,10 @@ const PAGE_LASTMOD: Readonly<Record<string, string>> = {
   'en:/pdf-to-text': '2026-12-11',
   'fr:/jpg-to-word': '2026-12-11',
   'ru:/pdf-to-text': '2026-12-11',
+  // 2026-12-18: /docs/upload troubleshooting section (en/ru) + size-limit fix (fr/ru)
+  'en:/docs/upload': '2026-12-18',
+  'ru:/docs/upload': '2026-12-18',
+  'fr:/docs/upload': '2026-12-18',
 };
 
 export function resolveContentLastmod(pathname: string, locale: string): string {

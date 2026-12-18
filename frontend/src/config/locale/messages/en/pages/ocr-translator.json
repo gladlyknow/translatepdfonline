@@ -46,5 +46,6 @@
     "a4": "Yes, sign-in is required for cloud translation. Files are scheduled for automatic deletion after approximately 7 days and can be deleted manually from your History drawer."
   },
   "reviewedLabel": "Product details verified on December 2, 2026. Supported languages: 10 (EN, ZH, ES, FR, IT, EL, JA, KO, DE, RU).",
-  "guideLink": "Read the PDF & OCR translation guide"
+  "guideLink": "Read the PDF & OCR translation guide",
+  "uploadGuideLink": "Upload limits, page ranges & scan tips"
 }

@@ -29,6 +29,15 @@ All cloud PDF translation workflows run in the unified **[OCR PDF Translator](/o
 - **Unlock encrypted files:** Password-protected PDFs must be unlocked by an authorized owner before upload.
 - **Review critical outputs:** Layout retention is layout-aware and best effort; always review tables, numbers, footnotes, stamps, and specialized terminology before sharing.
 
+## Common Upload Problems
+
+- **The upload area asks me to sign in.** Cloud translation requires an account. Sign in on the [OCR PDF Translator](/ocrtranslator) page first, then drop the file again.
+- **The file is rejected as too large.** The practical limit is about 37.5 MB per file (50 MB once Base64-encoded). Cut the pages you do not need with [Split PDF](/split-pdf), or reduce the file with [Compress PDF](/compress-pdf) in your browser, then upload the smaller version.
+- **A password-protected PDF fails.** Encrypted files must be unlocked by an authorized owner before upload; the workbench cannot process them.
+- **Scanned pages come back with missing or wrong text.** Keep the image-text option enabled for scans, re-scan at 200–300 DPI if the original was a skewed or blurry phone photo, and check numbers, tables and footnotes against the source.
+- **I only need part of a long document.** Enter a page range such as `1-10` or `5` before starting the task so that only those pages are processed.
+- **I want to remove a finished file.** Open the History drawer in the workspace and delete the task; otherwise files are normally scheduled for automatic deletion after approximately 7 days.
+
 ## History & Data Retention
 
 - Completed and in-progress tasks appear in your account History panel and are isolated to your signed-in account.

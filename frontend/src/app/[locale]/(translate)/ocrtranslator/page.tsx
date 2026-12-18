@@ -319,12 +319,20 @@ export default async function OcrTranslatorPage({
               <p className="text-xs leading-5 text-muted-foreground sm:text-sm">
                 {t('reviewedLabel')}
               </p>
-              <Link
-                href="/docs/ocr-workbench"
-                className="shrink-0 text-xs font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground sm:text-sm"
-              >
-                {t('guideLink')} →
-              </Link>
+              <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+                <Link
+                  href="/docs/ocr-workbench"
+                  className="text-xs font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground sm:text-sm"
+                >
+                  {t('guideLink')} →
+                </Link>
+                <Link
+                  href="/docs/upload"
+                  className="text-xs font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground sm:text-sm"
+                >
+                  {t('uploadGuideLink')} →
+                </Link>
+              </div>
             </div>
           </div>
         </section>

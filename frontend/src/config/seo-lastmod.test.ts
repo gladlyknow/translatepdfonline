@@ -10,7 +10,7 @@ import { getDocsGuideLink } from '@/shared/blocks/seo/converter-specs-i18n';
 
 test('lastmod: default applies to untouched pages', () => {
   assert.equal(resolveContentLastmod('/merge-pdf', 'en'), DEFAULT_CONTENT_LASTMOD);
-  assert.equal(resolveContentLastmod('/docs/upload', 'ru'), DEFAULT_CONTENT_LASTMOD);
+  assert.equal(resolveContentLastmod('/docs/upload', 'de'), DEFAULT_CONTENT_LASTMOD);
 });
 
 test('lastmod: route and page overrides win in order', () => {

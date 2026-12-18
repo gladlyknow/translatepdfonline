@@ -46,5 +46,6 @@
     "a4": "Oui, la connexion est requise. Les fichiers sont supprimés automatiquement après environ 7 jours ou manuellement depuis l’historique."
   },
   "reviewedLabel": "Informations vérifiées le 2 décembre 2026. 10 langues prises en charge.",
-  "guideLink": "Lire le guide de traduction PDF et OCR"
+  "guideLink": "Lire le guide de traduction PDF et OCR",
+  "uploadGuideLink": "Limites de téléversement, plages de pages et conseils pour les scans"
 }
